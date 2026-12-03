@@ -308,3 +308,15 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 
 
 .zf .zs { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* shop: khung thử đồ + tab con đứng yên ngoài vùng cuộn; chỉ lưới món cuộn (tránh rung do sticky/bounce trên iOS) */
+.modal-card:has(.shop2) { height: calc(var(--appH, 100dvh) * .92); }
+.modal-body:has(.shop2) { overflow: hidden; display: flex; flex-direction: column; min-height: 0; flex: 1; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.shop2 { flex: 1; min-height: 0; align-items: stretch; }
+.shop2 .srail { position: static; overflow-y: auto; max-height: 100%; overscroll-behavior: contain; scrollbar-width: none; }
+.shop2 .srail::-webkit-scrollbar { display: none; }
+.shop2 .spane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.shop2 .stry { position: relative; top: 0; flex: none; box-shadow: 0 4px 10px rgba(74,44,42,.12); }
+.shop2 .stry::after { display: none; }
+.shop2 .ssub { flex: none; }
+.shop2 .sgrid { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; align-content: start; padding: 8px 2px 4px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
