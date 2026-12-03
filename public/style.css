@@ -1,0 +1,149 @@
+/* ===== Chung Một Bé — style "nhãn dán hoạt hình": viền nâu dày, màu phẳng, tông kem + tím tro ===== */
+:root {
+  --brown: #4b2d29; --brown2: #6b4540; --cream: #fff6e6; --cream2: #ffe9c4; --paper: #fff6e6; --text: #4b2d29; --muted: #8a6b66;
+  --mauve: #a99294; --mauve-d: #8d767a; --orange: #f28c3c; --orange-d: #c5601f; --yellow: #ffc94a; --teal: #3b9bb5; --teal-d: #26718a;
+  --pink: #f4a6b8; --rose: #e8607a; --green: #6cc57a; --red: #e0524d; --good: #6cc57a; --warn: #ffc94a; --bad: #e8607a;
+  --ink: #4b2d29; --ink2: #4b2d29; --amber: #f28c3c; --amber-d: #c5601f; --violet: #8a6fd6;
+  --font: "Baloo 2", "Nunito", "Segoe UI", ui-rounded, system-ui, sans-serif; --font-h: "Baloo 2", "Nunito", "Segoe UI", ui-rounded, system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: var(--font); font-weight: 600; color: var(--text); font-size: 16px; line-height: 1.4; min-height: 100vh;
+  background: radial-gradient(140% 62% at 50% 104%, var(--mauve) 0 64%, transparent 64.4%), #fff2dc; background-attachment: fixed;
+}
+#app { max-width: 560px; margin: 0 auto; padding: 14px 14px 40px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { #app.wide { max-width: 980px; } }
+
+/* chữ tiêu đề: trắng, viền nâu, đổ bóng cam — giống mẫu */
+h1, h2, h3 { font-family: var(--font-h); margin: 0; font-weight: 800; letter-spacing: .3px; }
+h1 { font-size: 44px; line-height: 1.18; color: #fff; -webkit-text-stroke: 4.5px var(--brown); paint-order: stroke fill; text-shadow: 0 5px 0 var(--orange); transform: rotate(-2deg); display: inline-block; }
+h2 { font-size: 26px; line-height: 1.25; color: #fff; -webkit-text-stroke: 3px var(--brown); paint-order: stroke fill; text-shadow: 0 3px 0 var(--orange); }
+h3 { font-size: 18px; color: var(--brown); margin: 16px 0 6px; }
+.screen { display: none; } .screen.active { display: block; animation: fadein .3s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.card { background: var(--cream); border: 2px solid var(--brown); border-radius: 26px; padding: 16px; box-shadow: 0 4px 0 var(--brown); }
+.sub { color: var(--muted); margin: 6px 0 14px; font-weight: 600; } .err { color: var(--rose); font-weight: 800; min-height: 1.2em; margin: 8px 0 0; }
+.row { display: flex; gap: 8px; align-items: center; } .row > * { min-width: 0; }
+.field { display: block; margin: 10px 0; } .field > span { display: block; font-weight: 800; font-size: 14px; color: var(--brown); margin-bottom: 4px; }
+input[type=text], input[type=password], input:not([type]), select {
+  width: 100%; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--brown); background: #fff; color: var(--brown); font: inherit; font-weight: 700; outline: none; box-shadow: 0 3px 0 rgba(75,45,41,.25);
+}
+input[type=password]:focus, input:focus, select:focus { border-color: var(--orange); box-shadow: 0 3px 0 var(--orange); }
+input[type=color] { width: 46px; height: 36px; padding: 2px; border: 2px solid var(--brown); border-radius: 12px; background: #fff; cursor: pointer; }
+
+/* nút: chữ trắng viền nâu như logo */
+.btn {
+  font-family: var(--font-h); font-weight: 800; font-size: 20px; padding: 10px 18px; border-radius: 20px; border: 2px solid var(--brown); cursor: pointer; color: #fff; letter-spacing: .4px;
+  -webkit-text-stroke: 2px var(--brown); paint-order: stroke fill;
+  background: var(--orange); box-shadow: 0 3.5px 0 var(--brown); transition: transform .08s, box-shadow .08s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 1.5px 0 var(--brown); }
+.btn.big { width: 100%; font-size: 23px; padding: 13px; margin-top: 6px; }
+.btn.alt { background: var(--teal); }
+.btn:disabled { filter: grayscale(.7) opacity(.7); cursor: not-allowed; }
+.icon-btn { width: 44px; height: 44px; border-radius: 16px; border: 2px solid var(--brown); background: var(--cream); color: var(--brown); font-size: 22px; font-weight: 800; cursor: pointer; box-shadow: 0 2.5px 0 var(--brown); }
+.icon-btn:active { transform: translateY(3px); box-shadow: 0 1.5px 0 var(--brown); }
+.pill { border: 2px solid var(--brown); border-radius: 999px; padding: 4px 14px; background: var(--yellow); color: var(--brown); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 2.5px 0 var(--brown); }
+.pill b { letter-spacing: 2px; font-family: var(--font-h); font-weight: 800; font-size: 19px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 14px; }
+
+/* ----- trang chủ ----- */
+.home-card { text-align: center; margin-top: 18px; padding: 22px 18px; }
+/* hai bé nằm sát nhau như ảnh biểu tượng: hơi nghiêng, trái tim ở giữa phía trên, tên game đè lên phần thân dưới */
+.logo-pets { position: relative; height: 244px; margin: -4px 0 0; }
+.logo-pets .pet-box { position: absolute; top: 36px; width: 196px; height: auto; }
+.logo-pets .pet-box:nth-child(1) { left: calc(50% - 178px); transform: rotate(-6deg); } .logo-pets .pet-box:nth-child(2) { left: calc(50% - 22px); transform: rotate(6deg); }
+.logo-pets .pet { height: auto; }
+.logo-pets .lp-heart { position: absolute; left: calc(50% - 18px); top: -6px; width: 36px; height: 34px; animation: lpbeat 1.6s ease-in-out infinite; filter: drop-shadow(0 2px 0 rgba(74,44,42,.5)); z-index: 3; }
+@keyframes lpbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+.home-card h1 { position: relative; z-index: 2; margin-top: -58px; white-space: nowrap; font-size: clamp(32px, 10.6vw, 46px); }
+.or { margin: 18px 0 8px; color: var(--muted); font-weight: 800; font-size: 14px; }
+.code-in { text-align: center; letter-spacing: 4px; font-family: var(--font-h); font-weight: 800; font-size: 21px; text-transform: uppercase; }
+.recent { margin-top: 14px; display: grid; gap: 8px; text-align: left; }
+.recent button { display: flex; align-items: center; gap: 10px; width: 100%; background: #fff; border: 2px solid var(--brown); border-radius: 18px; padding: 6px 12px; font: inherit; font-weight: 800; color: var(--brown); cursor: pointer; box-shadow: 0 2.5px 0 var(--brown); }
+.recent small { color: var(--muted); margin-left: auto; letter-spacing: 1px; } .recent .pet-box { width: 42px; height: 42px; flex: none; }
+
+/* ----- tạo thú cưng nhanh ----- */
+.make-grid { display: grid; gap: 14px; } @media (min-width: 900px) { .make-grid { grid-template-columns: 380px 1fr; align-items: start; } .make-preview { position: sticky; top: 12px; } }
+.preview-stage { height: 300px; border-radius: 20px; position: relative; overflow: hidden; background: #ead9c8; border: 2px solid var(--brown); }
+.preview-stage.small { height: 210px; } .pet-box { width: 100%; height: 100%; }
+.pet-name-in { text-align: center; font-family: var(--font-h) !important; font-weight: 800 !important; font-size: 22px; margin-top: 10px; }
+.breed-info { margin-top: 8px; text-align: center; color: var(--muted); font-size: 14px; min-height: 40px; } .breed-info b { color: var(--brown); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--cream2); padding: 5px; border-radius: 20px; border: 2px solid var(--brown); }
+.seg button { font-family: var(--font-h); font-size: 20px; padding: 7px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--yellow); color: var(--brown); box-shadow: 0 2px 0 var(--brown); border: 1.5px solid var(--brown); }
+.breed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; max-height: 330px; overflow: auto; padding: 4px 4px 8px; margin: 0 -4px; }
+.breed-grid button { background: #fff; border: 2px solid var(--brown); border-radius: 16px; padding: 4px 2px 6px; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--brown); line-height: 1.15; box-shadow: 0 2px 0 var(--brown); }
+.breed-grid button .pet-box { height: 68px; } .breed-grid button.on { background: var(--yellow); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 6px; border-radius: 999px; border: 2px solid var(--brown); background: #fff; font: inherit; font-weight: 800; font-size: 14px; color: var(--brown); cursor: pointer; box-shadow: 0 2px 0 var(--brown); }
+.chips button i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--brown); } .chips button.on { background: var(--yellow); }
+.adv { margin: 12px 0 0; background: #fff; border: 3.5px dashed var(--mauve-d); border-radius: 16px; padding: 8px 12px; } .adv summary { cursor: pointer; font-weight: 800; color: var(--brown); }
+.colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; } .colors label, .mini { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--brown); }
+.roles { display: grid; gap: 8px; } .roles button { text-align: left; font: inherit; padding: 10px 14px; border-radius: 18px; border: 2px solid var(--brown); background: #fff; cursor: pointer; color: var(--brown); box-shadow: 0 2.5px 0 var(--brown); }
+.roles button b { font-family: var(--font-h); font-weight: 800; font-size: 19px; display: block; } .roles button small { color: var(--muted); font-weight: 700; } .roles button.on { background: #bfeaf2; }
+.join-card { text-align: center; margin-top: 10px; } .join-card h3 { font-size: 27px; margin: 12px 0 2px; }
+
+/* ----- trong game ----- */
+.game-top { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; }
+.who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.who b { font-family: var(--font-h); font-weight: 800; font-size: 27px; line-height: 1.05; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; -webkit-text-stroke: 3.5px var(--brown); paint-order: stroke fill; text-shadow: 0 3px 0 var(--orange); }
+.who small { font-weight: 800; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--brown); margin-top: 2px; }
+
+.status-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.chip { background: #fff; color: var(--brown); font-weight: 800; font-size: 13.5px; padding: 3px 12px; border-radius: 999px; border: 2px solid var(--brown); box-shadow: 0 2px 0 var(--brown); display: inline-flex; align-items: center; gap: 6px; }
+.chip .dot { width: 11px; height: 11px; border-radius: 50%; background: #c9bbb8; border: 1.5px solid var(--brown); } .chip .dot.on { background: var(--green); }
+.chip.bond { position: relative; overflow: hidden; background: var(--pink); } .chip.bond i { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--rose); border-top: 1.5px solid var(--brown); }
+
+.panel { margin-bottom: 14px; }
+.panel h3 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-size: 20px; } .panel h3 small { margin-left: auto; font-family: var(--font); font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.stat { display: grid; grid-template-columns: 26px 92px 1fr 38px; align-items: center; gap: 8px; margin: 8px 0; font-weight: 800; font-size: 14.5px; }
+.bar { height: 18px; border-radius: 99px; background: #fff; border: 2px solid var(--brown); overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 99px; transition: width .6s, background .6s; background: var(--green); border-right: 1.5px solid var(--brown); }
+.bar.mid i { background: var(--yellow); } .bar.low i { background: var(--rose); animation: flash 1s infinite; }
+@keyframes flash { 50% { opacity: .55; } } .stat output { text-align: right; color: var(--muted); }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 10px; margin-top: 14px; }
+.act { position: relative; border-radius: 18px; padding: 8px 4px 7px; background: #fff; border: 2px solid var(--brown); box-shadow: 0 3px 0 var(--brown); cursor: pointer; font: inherit; color: var(--brown); font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 0; overflow: hidden; }
+.act em { font-style: normal; font-size: 28px; line-height: 1.15; } .act:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1.5px 0 var(--brown); }
+.act:disabled { cursor: not-allowed; opacity: .75; } .act .cd { position: absolute; inset: 0; background: rgba(75,45,41,.7); color: #fff; display: none; place-items: center; font-family: var(--font-h); font-size: 22px; } .act.wait .cd { display: grid; }
+.hintbox { background: #fff; border: 3.5px dashed var(--mauve-d); border-radius: 16px; padding: 8px 12px; margin: 8px 0; font-weight: 700; font-size: 14.5px; color: var(--brown); }
+.pokes { display: flex; flex-wrap: wrap; gap: 8px; } .pokes button { font: inherit; font-weight: 800; font-size: 13.5px; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--brown); background: #bfeaf2; color: var(--brown); cursor: pointer; box-shadow: 0 2px 0 var(--brown); }
+.pokes button:active { transform: translateY(2px); box-shadow: 0 1.5px 0 var(--brown); } .pokes button:disabled { opacity: .6; }
+.tabs { display: flex; gap: 8px; margin: 16px 0 10px; } .tabs button { flex: 1; font-family: var(--font-h); font-size: 18px; padding: 7px; border: 2px solid var(--brown); border-radius: 18px; background: #fff; color: var(--brown); cursor: pointer; position: relative; box-shadow: 0 2.5px 0 var(--brown); } .tabs button.on { background: var(--yellow); }
+.tabs i { position: absolute; top: 4px; right: 10px; background: var(--rose); border: 1.5px solid var(--brown); border-radius: 999px; width: 12px; height: 12px; }
+.feed { max-height: 320px; overflow: auto; } .feed:not([hidden]) { display: block; }
+.log-i { display: flex; gap: 8px; padding: 7px 0; border-bottom: 2.5px dashed var(--mauve); font-size: 14.5px; font-weight: 700; } .log-i:last-child { border: 0; } .log-i time { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; align-self: center; } .log-i.sys { color: var(--teal-d); }
+.msg { max-width: 82%; padding: 6px 13px; border-radius: 18px; margin: 7px 0; font-weight: 700; font-size: 15px; background: #fff; border: 1.5px solid var(--brown); } .msg small { display: block; font-size: 11px; color: var(--muted); }
+.msg.me { margin-left: auto; background: #bfeaf2; } .msg.poke { background: var(--yellow); }
+#chatForm { margin-top: 10px; position: sticky; bottom: 0; }
+.foot { color: var(--brown); font-size: 13.5px; text-align: center; margin: 18px 6px 0; font-weight: 700; }
+#toasts { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); display: grid; gap: 8px; z-index: 60; width: min(92vw, 420px); pointer-events: none; }
+.toast { background: #fff; color: var(--brown); padding: 9px 14px; border-radius: 18px; font-weight: 800; font-size: 15px; box-shadow: 0 3px 0 var(--brown); border: 2px solid var(--brown); animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+.toast.bad { background: #ffd6dd; } .toast.good { background: #cdf2d6; }
+@keyframes pop { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
+.breed-grid .pet-box .pet, .recent .pet-box .pet { overflow: hidden; }
+h1 { margin-top: -4px; }
+
+/* iOS Safari tự phóng to trang khi ô nhập có chữ < 16px -> luôn để >= 16px */
+input, select, textarea { font-size: 16px; }
+
+/* tên game: chữ viết tay Pacifico, cute hơn: trắng kem, viền nâu, bóng cam, nét lượn hồng + sparkle */
+h1 { position: relative; font-family: 'Pacifico', 'Baloo 2', cursive; font-weight: 400; font-size: 46px; line-height: 1.3; letter-spacing: .5px; color: #fff; -webkit-text-stroke: 5px var(--brown); paint-order: stroke fill; text-shadow: 0 5px 0 var(--orange), 0 9px 0 rgba(74,44,42,.18); transform: rotate(-3deg); padding: 0 6px 12px; animation: h1bob 3.2s ease-in-out infinite; }
+h1::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M6 12 C60 2 120 22 180 10 S270 6 294 12' fill='none' stroke='%234a2c2a' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M6 12 C60 2 120 22 180 10 S270 6 294 12' fill='none' stroke='%23ff7fa0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; -webkit-text-stroke: 0; }
+h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L24 15 L36 16 L27 24 L30 36 L20 29 L10 36 L13 24 L4 16 L16 15Z' fill='%23ffd24d' stroke='%234a2c2a' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: h1tw 1.8s ease-in-out infinite; -webkit-text-stroke: 0; }
+@keyframes h1bob { 50% { transform: rotate(-3deg) translateY(-3px); } } @keyframes h1tw { 50% { transform: scale(.7) rotate(25deg); opacity: .8; } }
+.cov h1 { font-size: 38px; animation: none; transform: rotate(-2deg); }
+
+.adopt[hidden] { display: none; } .adopt { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: #fff3d6; border: 1.5px solid var(--brown); font-weight: 800; font-size: 13px; color: var(--brown); } .adopt b { color: var(--rose); }
+
+/* hai bé ở màn hình đầu: thở nhẹ, gật gù, chớp mắt, vẫy tai thỉnh thoảng */
+.logo-pets .pet:not(.static) .head-g { animation-duration: 3.4s; }
+.logo-pets .pet-box:nth-child(2) .head-g { animation-delay: -1.1s; } .logo-pets .pet-box:nth-child(2) .eye-open { animation-delay: -2s; }
+.logo-pets .pet:not(.static) .earw.el { animation: earTwitch 5.2s ease-in-out infinite; }
+.logo-pets .pet:not(.static) .earw.er { animation: earTwitchR 5.2s ease-in-out 1.3s infinite; }
+.logo-pets .pet-box:nth-child(2) .earw.el { animation-delay: .9s; } .logo-pets .pet-box:nth-child(2) .earw.er { animation-delay: 2.6s; }
+@keyframes earTwitch { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-9deg); } 90% { transform: rotate(5deg); } 95% { transform: rotate(-4deg); } }
+@keyframes earTwitchR { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } 95% { transform: rotate(4deg); } }
+
+.home-card { position: relative; } .snd-home { position: absolute; top: 10px; right: 10px; z-index: 4; width: 40px; height: 40px; }

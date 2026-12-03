@@ -1,0 +1,123 @@
+/* ===== Thú cưng SVG: biểu cảm + hoạt ảnh ===== */
+.pet { display: block; width: 100%; height: 100%; overflow: visible; }
+.pet .es-happy, .pet .es-sleep,
+.pet .ms-open, .pet .ms-frown, .pet .ms-flat, .pet .ms-munch,
+.pet .fx, .pet .brow { display: none; }
+.pet .ms-smile { display: inline; }
+.pet .blush { opacity: .55; transition: opacity .4s; }
+
+/* --- biểu cảm (class ex-* trên <svg>) --- */
+.pet.ex-happy .es-open, .pet.ex-sleep .es-open, .pet.ex-eat .es-open, .pet.ex-love .es-open { display: none; }
+.pet.ex-happy .es-happy, .pet.ex-eat .es-happy, .pet.ex-love .es-happy { display: inline; }
+.pet.ex-sleep .es-sleep { display: inline; }
+.pet.ex-happy .ms-smile, .pet.ex-love .ms-smile { display: none; }
+.pet.ex-happy .ms-open, .pet.ex-love .ms-open { display: inline; }
+.pet.ex-happy .blush, .pet.ex-sleep .blush, .pet.ex-eat .blush, .pet.ex-love .blush { opacity: 1; }
+.pet.ex-sad .ms-smile, .pet.ex-sick .ms-smile { display: none; }
+.pet.ex-sad .ms-frown, .pet.ex-sick .ms-frown { display: inline; }
+.pet.ex-sad .brow, .pet.ex-sick .brow, .pet.ex-grumpy .brow { display: inline; }
+.pet.ex-sad .brow-l { transform: rotate(-16deg); } .pet.ex-sad .brow-r { transform: rotate(16deg); }
+.pet.ex-sad .blush, .pet.ex-grumpy .blush { opacity: .15; }
+.pet.ex-grumpy .ms-smile { display: none; } .pet.ex-grumpy .ms-flat { display: inline; }
+.pet.ex-grumpy .brow-l { transform: rotate(16deg); } .pet.ex-grumpy .brow-r { transform: rotate(-16deg); }
+.pet.ex-grumpy .eye-open { transform: scaleY(.62); animation: none !important; }
+.pet.ex-sleepy .eye-open { transform: scaleY(.42); animation: none !important; }
+.pet.ex-sleepy .ms-smile { display: none; } .pet.ex-sleepy .ms-flat { display: inline; }
+.pet.ex-eat .ms-smile { display: none; } .pet.ex-eat .ms-munch { display: inline; animation: munch .45s ease-in-out infinite; transform-origin: 200px 250px; }
+.pet.ex-sick .eye-open { transform: scaleY(.55); }
+
+/* --- hiệu ứng trạng thái --- */
+.pet.fxs-stink .fx-stink { display: inline; }
+.pet.fxs-stink .st1 { animation: stink 2.4s ease-in-out infinite; } .pet.fxs-stink .st2 { animation: stink 2.4s ease-in-out .5s infinite; } .pet.fxs-stink .st3 { animation: stink 2.4s ease-in-out 1s infinite; }
+.pet.fxs-drool .fx-drool { display: inline; } .pet.fxs-drool .dr { animation: drip 1.8s ease-in infinite; }
+.pet.fxs-tear .fx-tear { display: inline; } .pet.fxs-tear .tr1, .pet.fxs-tear .tr2 { animation: drip 2.2s ease-in infinite; }
+.pet.fxs-zzz .fx-zzz { display: inline; }
+.pet.fxs-zzz .z1 { animation: zzz 3s ease-in-out infinite; } .pet.fxs-zzz .z2 { animation: zzz 3s ease-in-out .6s infinite; } .pet.fxs-zzz .z3 { animation: zzz 3s ease-in-out 1.2s infinite; }
+.pet.fxs-growl .fx-growl { display: inline; animation: growl .6s ease-in-out infinite; transform-origin: 200px 330px; }
+
+/* --- chuyển động nền (nhún nhẹ như nhân vật hoạt hình) --- */
+.pet:not(.static) .body-g { animation: breathe 2.8s ease-in-out infinite; transform-origin: 200px 392px; }
+.pet:not(.static) .head-g { animation: headbob 2.8s ease-in-out infinite; }
+.pet:not(.static) .tail-g { animation: wag 2.4s ease-in-out infinite; transform-origin: 250px 384px; }
+.pet:not(.static) .eye-open { animation: blink 4.6s infinite; }
+.pet:not(.static) .prop { animation: spin .5s linear infinite; }
+.pet.ex-happy:not(.static) .tail-g, .pet.ex-love:not(.static) .tail-g, .pet.ex-eat:not(.static) .tail-g { animation-duration: .5s; }
+.pet.ex-sad:not(.static) .tail-g, .pet.ex-sleep:not(.static) .tail-g, .pet.ex-sick:not(.static) .tail-g { animation: none; }
+.pet.ex-sleep:not(.static) .body-g { animation-duration: 4.8s; }
+.pet.ex-sleep .head-g { transform: translateY(10px) rotate(4deg); animation: none !important; }
+.pet.ex-sad:not(.static) .head-g, .pet.ex-sick:not(.static) .head-g { transform: translateY(6px); animation: none; }
+
+/* --- hành động --- */
+.pet.act-eat .head-g { animation: eatbob .5s ease-in-out infinite !important; }
+.pet.act-play .pet-all, .pet.act-walk .pet-all { animation: hop .42s ease-in-out infinite; }
+.pet.act-bath .pet-all { animation: shake .25s linear infinite; }
+.pet.act-pet .head-g { animation: nuzzle 1.1s ease-in-out infinite !important; }
+.pet.act-drink .head-g { animation: eatbob .7s ease-in-out infinite !important; }
+
+@keyframes breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.018, .985); } }
+@keyframes headbob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(3px) rotate(1.4deg); } }
+@keyframes wag { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes blink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes munch { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(1.1); } }
+@keyframes stink { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .95; } 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 10px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
+@keyframes growl { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes eatbob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(24px) rotate(2deg); } }
+@keyframes hop { 0%,100% { transform: translateY(0) scale(1, .96); } 50% { transform: translateY(-28px) scale(.97, 1.04); } }
+@keyframes shake { 0%,100% { transform: translateX(-3px) rotate(-1deg); } 50% { transform: translateX(3px) rotate(1deg); } }
+@keyframes nuzzle { 0%,100% { transform: translateY(3px) rotate(-3deg); } 50% { transform: translateY(3px) rotate(3deg); } }
+@keyframes spin { to { transform: scaleX(-1); } }
+@media (prefers-reduced-motion: reduce) { .pet * { animation: none !important; } }
+
+/* ===== chuyển động mới (Stage) ===== */
+.pet .arm, .pet .foot { transform-box: fill-box; transform-origin: 50% 8%; } .pet .foot { transform-origin: 50% 50%; }
+.pet.walking:not(.static) .pet-all { animation: waddle .36s ease-in-out infinite; }
+.pet.walking:not(.static) .foot.f1 { animation: stepA .36s ease-in-out infinite; } .pet.walking:not(.static) .foot.f2 { animation: stepA .36s ease-in-out .18s infinite; }
+.pet.walking:not(.static) .arm.a1 { animation: armSwing .36s ease-in-out infinite; } .pet.walking:not(.static) .arm.a2 { animation: armSwing .36s ease-in-out .18s infinite reverse; }
+.pet.walking:not(.static) .tail-g { animation-duration: .5s; }
+.pet.running:not(.static) .pet-all, .pet.running:not(.static) .foot, .pet.running:not(.static) .arm { animation-duration: .22s !important; }
+@keyframes waddle { 0%,100% { transform: rotate(calc(var(--lean, 0deg) - 3deg)) translateY(0); } 50% { transform: rotate(calc(var(--lean, 0deg) + 3deg)) translateY(-9px); } }
+@keyframes stepA { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-8deg); } }
+@keyframes armSwing { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-22deg); } }
+/* làm nũng: giơ hai tay, nghiêng đầu */
+.pet.begging:not(.static) .arm.a1 { animation: begL .55s ease-in-out infinite alternate; } .pet.begging:not(.static) .arm.a2 { animation: begR .55s ease-in-out .1s infinite alternate; }
+.pet.begging:not(.static) .head-g { animation: tilt 1.1s ease-in-out infinite !important; } .pet.begging:not(.static) .pet-all { animation: hop2 .55s ease-in-out infinite; }
+@keyframes begL { from { transform: rotate(125deg); } to { transform: rotate(158deg); } } @keyframes begR { from { transform: rotate(-125deg); } to { transform: rotate(-158deg); } }
+@keyframes tilt { 0%,100% { transform: rotate(-8deg) translateY(2px); } 50% { transform: rotate(8deg) translateY(2px); } }
+@keyframes hop2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.pet.lookl .head-g { transform: rotate(-8deg) translateX(-8px); animation: none !important; } .pet.lookr .head-g { transform: rotate(8deg) translateX(8px); animation: none !important; }
+.pet.stretch:not(.static) .pet-all { animation: stretchy 1.6s ease-in-out; }
+@keyframes stretchy { 0%,100% { transform: scale(1,1); } 35% { transform: scale(.9,1.14) translateY(-6px); } 65% { transform: scale(1.1,.9); } }
+.pet.curled .pet-all { transform: scale(.94,.86); animation: none !important; } .pet.curled .arm.a1, .pet.curled .arm.a2 { animation: none !important; transform: rotate(60deg); }
+.pet.act-shake:not(.static) .pet-all { animation: shake .12s linear infinite !important; }
+.pet.act-bath:not(.static) .pet-all { animation: shake .22s linear infinite; }
+
+/* dụng cụ chăm bé trong cảnh (tay chủ nhân, túi hạt, bình nước, lược, vòi sen…) */
+.fxe { position: absolute; z-index: 6; pointer-events: none; } .fxe.arm { z-index: 7; }
+.fxe .hnd { width: 100%; } .fxe .hnd .dc { width: 100%; }
+.fxe .itm { position: absolute; left: 50%; bottom: 4%; width: 78%; transform: translateX(-50%); } .fxe .itm .dc { width: 100%; }
+.prop.bowl-food .food { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; } .prop.bowl-food.full .food { opacity: 1; }
+.prop.bowl-water .water { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; } .prop.bowl-water.full .water { opacity: 1; }
+
+/* bàn tay: xòe (không cầm gì / sau khi thả) hoặc nắm quanh đồ vật (ngón tay che phía trước đồ) */
+.fxe .hnd.gf, .fxe .hnd.ho { position: absolute; left: 0; top: 0; }
+.fxe .hnd.ho:not(.solo) { display: none; } .fxe.open .hnd.ho { display: block; } .fxe.open .gb, .fxe.open .gf, .fxe.open .itm { display: none; }
+.fxe .itm { bottom: 7%; width: 66%; z-index: 1; } .fxe .hnd.gb { z-index: 0; } .fxe .hnd.gf, .fxe .hnd.ho { z-index: 2; }
+.fxe .hnd .dc { filter: none; }
+.fxe .hnd.ho.solo { position: static; display: block; }
+.fxe .itm { bottom: 7%; width: 96%; left: 50%; }
+.fxe .itm .dc { width: 100%; height: auto; }
+.fxe .itm.comb { bottom: -20%; width: 120%; } .fxe .itm.small { bottom: 24%; width: 70%; }
+
+/* bị nhấc lên: tay chân đung đưa theo hướng kéo (--vx, --vy do Stage cập nhật) */
+.pet.held:not(.static) .pet-all { animation: none !important; transform: translateY(-4px); }
+.pet.held:not(.static) .arm.a1 { animation: dangle .5s ease-in-out infinite alternate; transform-origin: 50% 4%; }
+.pet.held:not(.static) .arm.a2 { animation: dangle .5s ease-in-out .12s infinite alternate-reverse; transform-origin: 50% 4%; }
+.pet.held:not(.static) .foot.f1 { animation: dangleF .55s ease-in-out infinite alternate; } .pet.held:not(.static) .foot.f2 { animation: dangleF .55s ease-in-out .15s infinite alternate-reverse; }
+.pet.held:not(.static) .tail-g { animation: none !important; transform: rotate(calc(var(--vx, 0) * -30deg)); transition: transform .12s linear; }
+.pet.held:not(.static) .head-g { animation: none !important; transform: rotate(calc(var(--vx, 0) * 7deg)); }
+@keyframes dangle { from { transform: rotate(calc(var(--vx, 0) * 48deg - 12deg - var(--vy, 0) * 18deg)); } to { transform: rotate(calc(var(--vx, 0) * 48deg + 14deg + var(--vy, 0) * 10deg)); } }
+@keyframes dangleF { from { transform: translateY(calc(var(--vy, 0) * -6px + 5px)) rotate(calc(var(--vx, 0) * 26deg - 6deg)); } to { transform: translateY(calc(var(--vy, 0) * -6px + 11px)) rotate(calc(var(--vx, 0) * 26deg + 8deg)); } }
+/* nhấc bé lên: chân đung đưa nên tự có viền riêng (viền tĩnh ở dưới không đi theo) */
+.pet.held:not(.static) .foot { stroke: #4a2c2a; stroke-width: 12px; stroke-linejoin: round; paint-order: stroke fill; }

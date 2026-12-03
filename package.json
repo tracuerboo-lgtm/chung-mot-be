@@ -1,0 +1,8 @@
+{
+  "name": "pet-duo",
+  "version": "0.1.0",
+  "description": "Hai người nuôi chung một bé thú cưng - real time",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
