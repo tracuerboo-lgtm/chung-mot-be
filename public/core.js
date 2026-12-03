@@ -36,7 +36,7 @@
       code: o.code, born: t, t, pet: o.pet, sleeping: false, forcedSleep: false,
       stats: { satiety: 58, water: 62, hygiene: 85, mood: 62, energy: 85, affection: 55 },
       trait: { tummy: 0, heart: 0 }, bond: 0, cd: {}, lastAct: [0, 0], log: [], chat: [],
-      coins: C.START_COINS, inv: {}, equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, food: 'bowl_red', water: 'water_blue', toy: 'toy_ball', bed: 'bed_round' },
+      coins: C.START_COINS, inv: {}, equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, food: 'bowl_red', water: 'water_blue', toy: 'toy_ball', bed: 'bed_round', kb: 'kb_paw' },
       home: defaultHome(), day: null, stage: 0,
       players: [{ name: o.name, role: o.role, token: o.token, lastSeen: t }, null],
     };
@@ -308,6 +308,9 @@
     } else if (b.kind === 'bed') {
       const it = C.BY_ID[id]; if (!it || it.cat !== 'bed' || !owned(room, id)) return { error: 'Giường này chưa có.' };
       room.equip.bed = id; pushLog(room, ctx.now, { who, slot, text: `${who} đổi giường cho bé: ${it.name}` });
+    } else if (b.kind === 'kb') {
+      const it = C.BY_ID[id]; if (!it || it.cat !== 'kbd' || !owned(room, id)) return { error: 'Nền bàn phím này chưa có.' };
+      room.equip.kb = id; pushLog(room, ctx.now, { who, slot, text: `${who} đổi nền bàn phím: ${it.name}` });
     } else if (b.kind === 'toy') {
       const it = C.BY_ID[id]; if (!it || it.cat !== 'toy' || !owned(room, id)) return { error: 'Đồ chơi này chưa có.' };
       room.equip.toy = id; pushLog(room, ctx.now, { who, slot, text: `${who} lấy ${it.name} cho bé chơi` });

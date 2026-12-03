@@ -15,7 +15,7 @@ html = read(pub / 'index.html')
 fonts = re.search(r'<link href="(https://fonts\.googleapis\.com[^"]+)" rel="stylesheet">', html).group(1)
 body = html[html.index('<svg width="0"'):html.index('<script src=')]
 css = ''.join(read(pub / f) for f in ('pet.css', 'style.css', 'scene.css', 'ui2.css', 'book.css', 'games.css'))
-order = [pub / 'icons.js', pub / 'avatars.js', pub / 'music.js', pub / 'catalog.js', pub / 'core.js', root / 'demo' / shim, pub / 'pets.js', pub / 'decor.js', pub / 'stage.js', pub / 'shop.js', pub / 'games.js', pub / 'app.js', pub / 'scenes.js', pub / 'book.js']
+order = [pub / 'icons.js', pub / 'avatars.js', pub / 'music.js', pub / 'catalog.js', pub / 'core.js', root / 'demo' / shim, pub / 'pets.js', pub / 'decor.js', pub / 'stage.js', pub / 'shop.js', pub / 'games.js', pub / 'kbd.js', pub / 'app.js', pub / 'scenes.js', pub / 'book.js']
 if public:
     import json
     order.insert(order.index(root / 'demo' / shim), root / 'demo' / 'firebase-shim.js')

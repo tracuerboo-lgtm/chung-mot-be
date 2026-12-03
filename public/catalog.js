@@ -35,7 +35,7 @@
 
   const items = [];
   const PRICE_MULT = 2; // giá cửa hàng nhân đôi (riêng chủ đề quốc gia giữ nguyên)
-  const add = (cat, slot, id, name, price, extra) => items.push(Object.assign({ id, cat, slot, name, price: slot === 'theme' ? price : price * PRICE_MULT, free: price === 0 && !(extra && extra.drop) }, extra || {}));
+  const add = (cat, slot, id, name, price, extra) => items.push(Object.assign({ id, cat, slot, name, price: (slot === 'theme' || cat === 'kbd') ? price : price * PRICE_MULT, free: price === 0 && !(extra && extra.drop) }, extra || {}));
   // trang trí nhà
   [['frame_flower', 'wallL', 'Tranh hoa', 0], ['mirror', 'wallR', 'Gương tròn', 0], ['lantern', 'ceil', 'Đèn lồng giấy', 0], ['basket', 'floorL', 'Giỏ mây', 0], ['cushion', 'floorR', 'Gối tựa', 0], ['rug_stripe', 'rug', 'Thảm sọc', 0],
     ['frame_sun', 'wallL', 'Tranh hoàng hôn', 0], ['frame_cat', 'wallL', 'Tranh mèo', 60], ['clock', 'wallL', 'Đồng hồ treo tường', 80], ['pennants', 'wallL', 'Cờ đuôi nheo', 70],
@@ -68,6 +68,8 @@
   [['water_blue', 'Bát nước xanh', 0], ['water_glass', 'Bát nước thủy tinh', 60], ['water_mug', 'Cốc nước', 80], ['water_pink', 'Bát nước hồng', 70], ['water_fountain', 'Đài phun nước', 180], ['water_mint', 'Cốc bạc hà', 70], ['water_heart', 'Bát nước trái tim', 110], ['water_star', 'Bát nước ngôi sao', 120], ['water_dots', 'Bát nước chấm bi', 80], ['water_orange', 'Bát nước cam', 60]].forEach(([id, name, price]) => add('bowl', 'water', id, name, price));
   // chủ đề quốc gia: mua cả bộ 3 lựa chọn màu, 2.000 xu / quốc gia
   THEME_GROUPS.forEach(g => add('decor', 'theme', 'th_' + g.id, 'Chủ đề ' + g.name, 2000, { group: g.id, desc: g.desc }));
+  // nền bàn phím trong game: dấu chân tặng sẵn, 8 nền còn lại 888 xu
+  [['kb_paw', 'Dấu chân thú cưng', 0], ['kb_dots', 'Chấm bi & sao nhỏ', 888], ['kb_gingham', 'Ca-rô & trái tim', 888], ['kb_cloud', 'Mây & cầu vồng', 888], ['kb_flower', 'Hoa cúc nhỏ', 888], ['kb_candy', 'Kẹo & bánh quy', 888], ['kb_sea', 'Biển & cá nhỏ', 888], ['kb_leaf', 'Lá xanh rừng', 888], ['kb_star', 'Sao đêm', 888]].forEach(([id, name, price]) => add('kbd', 'kbd', id, name, price));
   // giường mèo
   [['bed_round', 'Giường tròn hồng', 0], ['bed_box', 'Hộp carton', 50], ['bed_basket', 'Giỏ mây', 90], ['bed_heart', 'Giường trái tim', 120], ['bed_cloud', 'Giường đám mây', 140], ['bed_donut', 'Giường bánh donut', 160], ['bed_wood', 'Giường gỗ có gối', 200], ['bed_sofa', 'Sofa mini', 220]].forEach(([id, name, price]) => add('bed', 'bed', id, name, price));
   // đồ chơi (bonus = số điểm vui thêm mỗi lần chơi)

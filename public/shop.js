@@ -53,6 +53,7 @@
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;
     if (it.cat === 'wear') return wearPreview(it.slot, it.id, '#e0524d');
     if (it.cat === 'bowl') return `<div class="thumb">${H.bowlSvg(it.id, it.slot === 'water')}</div>`;
+    if (it.cat === 'kbd') return window.KBD.thumb(it.id);
     if (it.cat === 'bed') return `<div class="thumb decor">${H.bedSvg(it.id)}</div>`;
     if (it.cat === 'toy') return `<div class="thumb">${H.toySvg(it.id)}</div>`;
     if (it.cat === 'food') return `<div class="thumb">${H.foodSvg(it)}</div>`;
@@ -66,6 +67,7 @@
     ['decor', '🏠', 'Nội thất', [['wallL', 'Tường trái', '🖼️'], ['wallR', 'Tường phải', '🪞'], ['ceil', 'Trần nhà', '💡'], ['floorL', 'Góc trái', '🪴'], ['floorR', 'Góc phải', '🛋️'], ['rug', 'Thảm', '🟫'], ['theme', 'Chủ đề', '🎌']]],
     ['bowl', '🥣', 'Bát', [['food', 'Bát ăn', '🍖'], ['water', 'Bát uống', '💧']]],
     ['bed', '🛏️', 'Giường mèo', null],
+    ['kbd', '⌨️', 'Bàn phím', null],
     ['toy', '🧸', 'Đồ chơi', null],
     ['food', '🍗', 'Đồ ăn', [['treat', 'Thanh thưởng', '🍢'], ['feed', 'Pate & túi hạt', '🥫']]],
     ['gift', '🎁', 'Quà', null],
@@ -131,7 +133,7 @@
     }, 'shop');
   }
 
-  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? (it.slot === 'theme' ? 'Gồm 3 lựa chọn màu' : 'Ô: ' + f(C.DECOR_SLOTS)) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : it.cat === 'bed' ? 'Giường mèo' : ''; }
+  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? (it.slot === 'theme' ? 'Gồm 3 lựa chọn màu' : 'Ô: ' + f(C.DECOR_SLOTS)) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : it.cat === 'bed' ? 'Giường mèo' : it.cat === 'kbd' ? 'Nền bàn phím chat' : ''; }
 
   /* ---------- TỦ ĐỒ ---------- */
   function openWardrobe(tab) {
@@ -149,15 +151,16 @@
         }).join('');
         else if (tab === 'bowl') inner = ['food', 'water'].map(k => `<section><h4>${k === 'food' ? 'Bát ăn' : 'Bát uống nước'}</h4><div class="row-items">${C.items.filter(i => i.cat === 'bowl' && i.slot === k && owned(i.id)).map(i => `<button class="chipi ${eq[k] === i.id ? 'on' : ''}" data-eq="${k}" data-id="${i.id}"><div class="thumb">${H.bowlSvg(i.id, k === 'water')}</div><span>${esc(i.name)}</span></button>`).join('')}</div></section>`).join('');
         else if (tab === 'bed') inner = `<section><h4>Giường của bé</h4><div class="row-items">${C.items.filter(i => i.cat === 'bed' && owned(i.id)).map(i => `<button class="chipi ${(eq.bed || 'bed_round') === i.id ? 'on' : ''}" data-eq="bed" data-id="${i.id}"><div class="thumb decor">${H.bedSvg(i.id)}</div><span>${esc(i.name)}</span></button>`).join('')}</div></section>`;
+        else if (tab === 'kbd') inner = `<section><h4>Nền bàn phím chat</h4><div class="row-items">${C.items.filter(i => i.cat === 'kbd' && owned(i.id)).map(i => `<button class="chipi ${(eq.kb || 'kb_paw') === i.id ? 'on' : ''}" data-eq="kb" data-id="${i.id}">${window.KBD.thumb(i.id)}<span>${esc(i.name)}</span></button>`).join('')}</div></section>`;
         else inner = `<section><h4>Đồ chơi đang dùng</h4><div class="row-items">${C.items.filter(i => i.cat === 'toy' && owned(i.id)).map(i => `<button class="chipi ${eq.toy === i.id ? 'on' : ''}" data-eq="toy" data-id="${i.id}"><div class="thumb">${H.toySvg(i.id)}</div><span>${esc(i.name)}${i.bonus ? ` (+${i.bonus} vui)` : ''}</span></button>`).join('')}</div></section>`;
         body.innerHTML = `<div class="wardrobe-top"><div class="prev">${P.renderPet(petCfg(), { anim: false })}</div></div>
-          <div class="tabs2">${[['wear', '👕 Mặc đồ'], ['bowl', '🥣 Bát'], ['bed', '🛏️ Giường'], ['toy', '🧸 Đồ chơi']].map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>${inner}
+          <div class="tabs2">${[['wear', '👕 Mặc đồ'], ['bowl', '🥣 Bát'], ['bed', '🛏️ Giường'], ['kbd', '⌨️ Bàn phím'], ['toy', '🧸 Đồ chơi']].map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>${inner}
           <p class="hint">Chưa có món? Ghé <a href="#" id="toShop">cửa hàng</a> nhé.</p>`;
         $$('[data-t]', body).forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
         $$('[data-wear]', body).forEach(b => b.onclick = async () => { const sl = b.dataset.wear; await act('equip', { kind: 'wear', slot: sl, id: b.dataset.id || null, color: colors[sl] }); });
         $$('[data-sw] i', body).forEach(i => i.onclick = async () => { const sl = i.parentNode.dataset.sw; colors[sl] = i.dataset.c; const cur = S.equip.wear[sl]; if (cur) await act('equip', { kind: 'wear', slot: sl, id: cur.id, color: colors[sl] }); else draw(); });
         $$('[data-eq]', body).forEach(b => b.onclick = async () => { await act('equip', { kind: b.dataset.eq, id: b.dataset.id }); });
-        const ts = $('#toShop', body); if (ts) ts.onclick = (e) => { e.preventDefault(); openShop(tab === 'bowl' ? 'bowl' : tab === 'bed' ? 'bed' : tab === 'toy' ? 'toy' : 'wear'); };
+        const ts = $('#toShop', body); if (ts) ts.onclick = (e) => { e.preventDefault(); openShop(tab === 'bowl' ? 'bowl' : tab === 'bed' ? 'bed' : tab === 'toy' ? 'toy' : tab === 'kbd' ? 'kbd' : 'wear'); };
       };
       api.redraw = draw; draw();
     }, 'wardrobe');
