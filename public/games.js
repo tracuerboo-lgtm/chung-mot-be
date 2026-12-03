@@ -44,6 +44,28 @@
   function countdown(sec, onEnd) { let t = sec; const e = $('#gTime', ov); const tick = () => { if (!ov || over) return; if (e) e.textContent = t; if (t > 0 && t <= 3) { sfx('tick'); e && e.parentNode.classList.add('warn'); } if (t <= 0) { onEnd(); return; } t--; later(tick, 1000); }; tick(); }
   const pop = (st, x, y, txt, cls) => { const d = document.createElement('span'); d.className = 'gx-pop ' + (cls || ''); d.textContent = txt; d.style.cssText = `left:${x}px;top:${y}px`; st.appendChild(d); setTimeout(() => d.remove(), 800); };
 
+
+  /* 3 sao kiểu khối: sao giữa to, hai sao bên nhỏ hơn nghiêng ra, mỗi cánh sao tách hai mảng sáng/tối + bóng dưới chân (vẫn viền nâu theo phong cách game) */
+  function starsSvg(n) {
+    const OL = '#4a2c2a';
+    const pts = (cx, cy, R, r, rot) => Array.from({ length: 10 }, (_, k) => { const a = (rot + k * 36 - 90) * Math.PI / 180, d = k % 2 ? r : R; return [cx + d * Math.cos(a), cy + d * Math.sin(a)]; });
+    const f1 = (v) => v.toFixed(1);
+    const star = (cx, cy, R, rot, on, i, big) => {
+      const P = pts(cx, cy, R, R * 0.43, rot), L = on ? '#fff0a0' : '#e4dfdc', D = on ? '#f2a91c' : '#bcb5b1', M = on ? '#ffd24d' : '#d0cac6';
+      let facets = '';
+      for (let a = 0; a < 5; a++) {
+        const T = P[a * 2], Ip = P[(a * 2 + 9) % 10], In = P[(a * 2 + 1) % 10];
+        facets += `<path d="M${f1(cx)} ${f1(cy)} L${f1(Ip[0])} ${f1(Ip[1])} L${f1(T[0])} ${f1(T[1])}Z" fill="${a === 0 || a === 4 ? L : M}"/><path d="M${f1(cx)} ${f1(cy)} L${f1(T[0])} ${f1(T[1])} L${f1(In[0])} ${f1(In[1])}Z" fill="${D}"/>`;
+      }
+      const outline = 'M' + P.map(q => f1(q[0]) + ' ' + f1(q[1])).join(' L') + 'Z';
+      const gloss = on ? `<path d="M${f1(cx - R * 0.1)} ${f1(cy - R * 0.55)} L${f1(cx - R * 0.2)} ${f1(cy - R * 0.28)}" stroke="#fff" stroke-width="${big ? 5 : 4}" stroke-linecap="round" opacity=".85" fill="none"/>` : '';
+      return `<g class="gst${on ? ' on' : ''}" style="--i:${i}">${facets}<path d="${outline}" fill="none" stroke="${OL}" stroke-width="${big ? 5 : 4}" stroke-linejoin="round"/>${gloss}</g>`;
+    };
+    return `<svg class="gx-st3" viewBox="0 0 300 160" role="img" aria-label="${n} sao">
+      <ellipse cx="150" cy="148" rx="100" ry="7" fill="#4a2c2a" opacity=".16"/>
+      ${star(80, 96, 46, -14, n >= 1, 0, false)}${star(220, 96, 46, 14, n >= 3, 2, false)}${star(150, 74, 62, 0, n >= 2, 1, true)}</svg>`;
+  }
+
   /* màn kết quả */
   function finish(meta, score, opt) {
     cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; over = true; if (!ov) return;
@@ -52,7 +74,7 @@
     const note = gain < raw ? 'Hôm nay bé đã nhận gần đủ xu mini game rồi, mai chơi tiếp nhé!' : ['Cố lên, lần sau sẽ nhiều hơn!', 'Khá lắm! Gần được 3 sao rồi.', 'Giỏi quá, bé tự hào về bạn!', 'Tuyệt đỉnh! Ba sao trọn vẹn!'][stars];
     const card = $('.gx-card', ov); card.classList.add('done');
     card.innerHTML = `<div class="gx-conf" id="gConf"></div><div class="gx-res"><div class="gx-ribbon big"><span>Hết giờ!</span></div>
-      <div class="gx-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}" style="--i:${i}">${IC.svg('star')}</span>`).join('')}</div>
+      <div class="gx-stars">${starsSvg(stars)}</div>
       <div class="gx-score"><small>Điểm của bạn</small><b>${score}</b></div>
       <div class="gx-reward">${IC.svg('coin')}<span>+${gain} xu</span></div>${gotToy ? `<div class="gx-toy"><span class="gx-toyi">${toyIcon(gotToy)}</span><span><small>Đồ chơi mới đã vào kho!</small><b>${toyName(gotToy)}</b></span></div>` : ''}<p class="gx-note">${note}</p>
       <button class="btn" id="gOk">Nhận xu</button></div>`;

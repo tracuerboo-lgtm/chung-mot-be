@@ -73,11 +73,10 @@
 .gx-pill.bump { animation: pillbump .25s; } .gx-pill.warn { background: #ffd6dd; } @keyframes pillbump { 40% { transform: scale(1.18); } }
 /* màn kết quả */
 .gx-card.done { padding: 14px 14px 16px; } .gx-res { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-top: 4px; }
-.gx-stars { display: flex; gap: 6px; margin: 2px 0; } .gx-stars span { transform: translateY(var(--y, 0)); } .gx-stars span:nth-child(2) { --y: -8px; } .gx-stars .ico { display: block; width: 58px; height: 58px; }
-/* sao nét: không dùng filter trên phần tử đang animate (filter + scale(0) làm sao bị rasterize nhỏ rồi vỡ/mờ) */
-.gx-stars span:not(.on) .ico { filter: grayscale(1); opacity: .32; }
-.gx-stars .on { animation: starin .6s cubic-bezier(.3,1.7,.5,1) backwards; animation-delay: calc(var(--i) * .22s + .15s); }
-@keyframes starin { from { transform: translateY(var(--y, 0)) scale(.01) rotate(-80deg); } }
+.gx-stars { display: block; width: min(300px, 92%); margin: 0 auto; } .gx-st3 { display: block; width: 100%; height: auto; overflow: visible; }
+/* sao vector: animate scale trên phần tử SVG nên luôn nét, không dùng filter */
+.gx-st3 .gst { transform-box: fill-box; transform-origin: 50% 55%; } .gx-st3 .gst.on { animation: starin .6s cubic-bezier(.3,1.7,.5,1) backwards; animation-delay: calc(var(--i) * .2s + .15s); }
+@keyframes starin { from { transform: scale(.01) rotate(-60deg); } }
 .gx-score { display: flex; flex-direction: column; align-items: center; min-width: 170px; padding: 4px 22px 6px; background: #fff; border: 2px solid var(--brown); border-radius: 22px; box-shadow: 0 3px 0 var(--brown), inset 0 3px 0 #fff; } .gx-score small { font-weight: 800; font-size: 13px; color: var(--muted); } .gx-score b { font-family: var(--font-h); font-weight: 800; font-size: 64px; line-height: 1.05; color: #e8731f; -webkit-text-stroke: 3px var(--brown); paint-order: stroke fill; }
 .gx-reward { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 16px 2px 8px; border: 2px solid var(--brown); border-radius: 999px; background: linear-gradient(180deg, #fff3b8, #ffd24d); box-shadow: 0 2.5px 0 var(--brown); font-family: var(--font-h); font-weight: 800; font-size: 26px; color: var(--brown); } .gx-reward .ico { width: 34px; height: 34px; animation: coinbob 1.4s ease-in-out infinite; } @keyframes coinbob { 50% { transform: translateY(-3px) rotate(-8deg); } }
 .gx-note { margin: 2px 0 4px; max-width: 28ch; font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--muted); }
