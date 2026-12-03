@@ -32,7 +32,7 @@
   /* ---------- xem trước ---------- */
   // góc nhìn gần theo từng hạng mục: mũ → đỉnh đầu, kính → mắt, đồ cổ → cổ, quần áo/lưng → cả bé
   const WEAR_VIEW = { head: '82 66 236 166', face: '120 186 160 110', neck: '95 266 210 144', body: '25 268 350 195', back: '-25 236 450 250' };
-  function wearPreview(slot, id, color) { const w = Object.assign({}, S.equip.wear); if (id) w[slot] = { id, c: color || '#e0524d' }; else delete w[slot]; return `<div class="thumb wv-${slot}">${wearArt(w, slot)}</div>`; }
+  function wearPreview(slot, id, color) { const w = Object.assign({}, S.equip.wear); if (id) w[slot] = { id, c: id === 'butterfly' ? '#7a5fd0' : (color || '#e0524d') }; else delete w[slot]; return `<div class="thumb wv-${slot}">${wearArt(w, slot)}</div>`; }
   // ảnh phóng to: lớp ảnh nét mờ dần ở mép (feather, không blur) → mép chuyển mềm, không cắt cứng
   // canh phụ kiện vào chính giữa khung xem trước (đo hộp bao của món rồi đặt viewBox quanh nó)
   function fitWear(root) {
@@ -47,7 +47,7 @@
       const mate = wv.querySelectorAll('svg'); mate.forEach(x => x.setAttribute('viewBox', val));
     });
   }
-  function wearArt(w, slot) { const v = (slot === 'back' && w.back && w.back.id === 'wings') ? '-25 40 450 440' : (WEAR_VIEW[slot] || WEAR_VIEW.body), mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
+  function wearArt(w, slot) { const wing = slot === 'back' && w.back && (w.back.id === 'wings' || w.back.id === 'butterfly'), v = wing ? '-25 214 450 250' : (WEAR_VIEW[slot] || WEAR_VIEW.body), mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
   function itemArt(it) {
     if (it.cat === 'decor' && it.slot === 'theme') return `<div class="thumb tthumbwrap">${H.themeThumb(it.group + '1')}</div>`;
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;
@@ -81,7 +81,7 @@
       const drawRail = () => { rail.innerHTML = SHOP_CATS.map(([k, ic, nm]) => `<button data-c="${k}" class="${k === cat ? 'on' : ''}"><i>${ic}</i><span>${nm}</span></button>`).join(''); };
       const drawTry = () => {
         if (cat !== 'wear') { tryEl.hidden = true; return; } tryEl.hidden = false;
-        const w = Object.assign({}, S.equip.wear); Object.keys(tryOn).forEach(sl => { w[sl] = { id: tryOn[sl], c: '#e0524d' }; });
+        const w = Object.assign({}, S.equip.wear); Object.keys(tryOn).forEach(sl => { w[sl] = { id: tryOn[sl], c: tryOn[sl] === 'butterfly' ? '#7a5fd0' : '#e0524d' }; });
         const n = Object.keys(tryOn).length;
         tryEl.innerHTML = `<div class="pv">${P.renderPet(petCfg(w), { anim: false })}</div><div class="pvi"><b>Phòng thử đồ</b><small>Chạm vào món để mặc thử lên bé${n ? ` · đang thử ${n} món` : ''}.</small>${n ? '<button class="btn mini alt" id="tryClear">Bỏ đồ thử</button>' : ''}</div>`;
       };
