@@ -388,3 +388,66 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .poopl .poopfx.spark { opacity: 0; filter: drop-shadow(0 0 4px rgba(255,236,150,.9)); z-index: 4; }
 .poopl .poop.old::after { content: ""; position: absolute; left: 20%; right: 20%; top: -34%; height: 34%; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'><g fill='none' stroke='%237ea35a' stroke-width='2.6' stroke-linecap='round'><path d='M8 18 q-5 -5 0 -9 t0 -8'/><path d='M20 18 q-5 -5 0 -9 t0 -8'/><path d='M32 18 q-5 -5 0 -9 t0 -8'/></g></svg>") center/contain no-repeat; animation: stinkup 1.6s ease-in-out infinite; }
 @keyframes stinkup { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-4px); opacity: .45; } }
+
+/* chuỗi ngày + album */
+.tpanel #streakRow .sdots { display: flex; gap: 3px; margin-left: auto; } .tpanel #streakRow .sdots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--brown); background: #fff; } .tpanel #streakRow .sdots i.ok { background: #ffb347; }
+.tpanel #streakRow.cold .ti { filter: grayscale(1); opacity: .55; }
+.tpanel #albCount { font-weight: 800; font-size: 12px; opacity: .6; }
+.albbody .btn { width: 100%; margin: 4px 0 12px; }
+.albgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pola { position: relative; margin: 0; padding: 8px 8px 8px; background: #fffdf6; border: 2px solid var(--brown); border-radius: 6px; box-shadow: 0 3px 0 var(--brown), 0 8px 12px rgba(58,31,58,.15); }
+.pola:nth-child(odd) { transform: rotate(-1.2deg); } .pola:nth-child(even) { transform: rotate(1deg); }
+.pola .pic { aspect-ratio: 1; overflow: hidden; border: 1.5px solid rgba(74,44,42,.4); display: grid; place-items: end center; }
+.pola .pic svg.pet { width: 150%; max-width: none; height: auto; margin: 0 -25% -9% -25%; }
+.pola figcaption { padding-top: 6px; line-height: 1.25; color: var(--brown); } .pola figcaption b { display: block; font-size: 12.5px; } .pola figcaption small { font-weight: 700; opacity: .65; font-size: 11px; }
+.pola .pdel { position: absolute; top: 3px; right: 3px; border: 0; background: rgba(255,255,255,.85); border-radius: 8px; font-size: 11px; padding: 2px 5px; opacity: .7; cursor: pointer; } .pola .pdel.arm { background: #ff8fa3; opacity: 1; font-weight: 800; }
+/* thanh trên: nút thoát + menu nhỏ lại ~20% (bằng chiều cao hộp tiền), tên bé dịch sang phải khỏi ô cấp */
+.in-game .game-top .icon-btn { width: 34px; height: 34px; min-width: 0; font-size: 22px; border-radius: 12px; }
+.in-game .game-top .menu-btn svg { width: 21px; height: 21px; }
+.in-game .game-top .who { margin-left: 10px; }
+
+/* thanh trên: ava + tên sát góc trái, chuỗi ngày căn giữa màn hình, tiền + menu sát phải */
+.in-game .game-top { justify-content: flex-start; }
+.in-game .game-top .who { margin-left: 4px; }
+.in-game .game-top .chip.coins { margin-left: auto; }
+.game-top .menu-btn { margin-left: 4px; }
+.streakpill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; align-items: center; gap: 3px; padding: 2px 8px 2px 5px; border: 2.5px solid var(--brown); border-radius: 999px; background: linear-gradient(180deg, #ffb347, #ff7a3d); box-shadow: 0 2.5px 0 var(--brown), inset 0 2px 0 rgba(255,255,255,.5); cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.streakpill .sf { position: relative; width: 27px; height: 27px; flex: none; display: block; }
+.streakpill .flk { position: absolute; inset: 0; display: block; filter: drop-shadow(0 1px 0 rgba(74,44,42,.4)); animation: flick 1.3s ease-in-out infinite; transform-origin: 50% 90%; }
+.streakpill .flk .ico { width: 100%; height: 100%; }
+.streakpill .sf b { position: absolute; right: -3px; bottom: -3px; min-width: 10px; text-align: center; font: 800 10.5px/1 var(--font-h); color: #fff; -webkit-text-stroke: 2px var(--brown); paint-order: stroke fill; letter-spacing: 0; }
+.streakpill .svs { display: flex; gap: 6px; margin-left: 8px; }
+.streakpill .sav { position: relative; display: block; width: 19px; height: 19px; flex: none; }
+.streakpill .sav .avt { display: block; width: 19px; height: 19px; }
+.streakpill .sav .tk { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; border: 1.7px solid var(--brown); background: #fff; display: grid; place-items: center; font: 800 7.5px sans-serif; color: #2b5d1f; font-style: normal; }
+.streakpill .sav.ok .tk { background: #7bd66a; }
+.streakpill .ghost { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1.7px dashed var(--brown); background: rgba(255,255,255,.6); font: 800 12px sans-serif; color: var(--brown); font-style: normal; }
+.streakpill.cold { filter: grayscale(.75) brightness(1.05); }
+.streakpill:active { transform: translate(-50%, calc(-50% + 2px)); }
+@keyframes flick { 0%, 100% { transform: scale(1, 1) rotate(-1.5deg); } 25% { transform: scale(1.05, .96) rotate(1.5deg); } 50% { transform: scale(.97, 1.06) rotate(-1deg); } 75% { transform: scale(1.04, .98) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .streakpill .flk { animation: none; } }
+/* bảng menu thu nhỏ ~40% */
+.streakpill .sf b { right: -1px; bottom: 3px; }
+.tpanel { min-width: 106px; padding: 2px; border-width: 1.5px; border-radius: 8px; top: calc(100% + 4px); box-shadow: 0 2px 0 var(--brown), 0 6px 10px rgba(58,31,58,.22); }
+.tpanel .trow, .tpanel #btnMusic, .tpanel #btnCode { padding: 2px 4px; gap: 4px; font-size: 7.5px; border-radius: 5px; line-height: 1.2; }
+.tpanel .ti { width: 12px; height: 12px; font-size: 10px; } .tpanel .ti .ico, .tpanel .ti svg { width: 11px; height: 11px; }
+.tpanel .sw { width: 19px; height: 11px; border-width: 1.2px; } .tpanel .sw i { top: .5px; left: .5px; width: 7px; height: 7px; border-width: 1.2px; } .tpanel .trow.on .sw i { left: 8.5px; }
+.tpanel .cp svg { width: 8px; height: 8px; }
+.tpanel #persRow { border-bottom-width: 1px; border-radius: 5px 5px 0 0; margin-bottom: 1px; }
+.tpanel .tlink { margin: 1px 2px 2px; padding: 2px 5px; font-size: 6.5px; border-radius: 6px; border-width: 1px; }
+.tpanel #albCount { font-size: 7px; }
+
+.streakpill.wait .flk { filter: grayscale(1) brightness(1.15); opacity: .55; animation: none; } .streakpill.wait .sf b { opacity: .5; }
+.streakpill .spk { position: absolute; left: 50%; top: 45%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; border: 1px solid var(--brown); pointer-events: none; z-index: 2; opacity: 0; }
+/* bảng menu: tăng ~30% so với bản thu nhỏ */
+.tpanel { min-width: 138px; padding: 2.6px; border-width: 2px; border-radius: 10px; top: calc(100% + 5px); box-shadow: 0 2.6px 0 var(--brown), 0 8px 13px rgba(58,31,58,.22); }
+.tpanel .trow, .tpanel #btnMusic, .tpanel #btnCode { padding: 2.6px 5px; gap: 5px; font-size: 9.8px; border-radius: 6.5px; }
+.tpanel .ti { width: 16px; height: 16px; font-size: 13px; } .tpanel .ti .ico, .tpanel .ti svg { width: 14px; height: 14px; }
+.tpanel .sw { width: 25px; height: 14px; border-width: 1.5px; } .tpanel .sw i { top: .5px; left: .5px; width: 9px; height: 9px; border-width: 1.5px; } .tpanel .trow.on .sw i { left: 11px; }
+.tpanel .cp svg { width: 10px; height: 10px; }
+.tpanel #persRow { border-bottom-width: 1.3px; border-radius: 6.5px 6.5px 0 0; margin-bottom: 1.3px; }
+.tpanel .tlink { margin: 1.3px 2.6px 2.6px; padding: 2.6px 6.5px; font-size: 8.5px; border-radius: 8px; border-width: 1.3px; }
+.tpanel #albCount { font-size: 9px; }
+
+.streakpill .spk.big { width: 7px; height: 7px; margin: -3.5px; }
+.streakpill .ring { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2.5px solid #ffd24d; pointer-events: none; opacity: 0; z-index: 1; }

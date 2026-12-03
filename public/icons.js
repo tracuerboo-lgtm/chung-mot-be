@@ -14,6 +14,8 @@
 
   const I = {
     broom: () => sh('M14 44 L14 30 C8 28 8 22 12 22 C14 22 15 24 16 26 L16 10 C16 6 21 6 21 10 L21 22 L22 6 C22 2 27 2 27 6 L27 22 L29 9 C29 5 34 6 34 10 L32 24 L35 16 C37 13 41 15 40 19 L36 36 L36 44Z', '#ffd24d') + `<path d="M14 40 H36" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><path d="M6 8 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#fff" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`,
+    flame: () => sh('M24 4 C27 12 38 17 38 29 C38 38 31 44 24 44 C17 44 10 38 10 29 C10 23 14 19 17 15 C17 20 20 22 22 22 C20 15 21 9 24 4Z', '#ff8a3d') + sh('M24 22 C26 27 31 29 31 34 C31 39 27 42 24 42 C21 42 17 39 17 34 C17 30 21 27 24 22Z', '#ffd24d', 2.4),
+    camera: () => rect(5, 14, 38, 28, 7, '#9fc9d9') + sh('M15 14 L18 8 H30 L33 14Z', '#7bb8e8', 2.6) + circ(24, 28, 9, '#fff6e0') + circ(24, 28, 5, '#6aa6c8', 2.4) + circ(37, 20, 2, '#ff8fa3', 1.6),
     drop: () => sh('M24 5 C24 5 9 22 9 31 A15 15 0 0 0 39 31 C39 22 24 5 24 5Z', '#5fb3e8') + hl('M16 31 q0 -7 6 -12'),
     heart: () => sh('M24 42 C6 30 6 12 17 10 C21 9.5 24 12 24 15 C24 12 27 9.5 31 10 C42 12 42 30 24 42Z', '#f4607e') + hl('M13 17 q2 -4 6 -4'),
     star: () => sh('M24 5 L29.5 17.5 L43 18.5 L32.8 27.5 L36 41 L24 34 L12 41 L15.2 27.5 L5 18.5 L18.5 17.5Z', '#ffd24d') + hl('M20 16 l4 -7', '#fff'),
@@ -76,7 +78,7 @@
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
     '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear', '👗': 'dress', '🛏': 'bed', '⌨': 'keyboard',
     '💡': 'bulb', '🔒': 'lock', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
-    '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🧹': 'broom', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
+    '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🔥': 'flame', '📸': 'camera', '📷': 'camera', '🧹': 'broom', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };
   const RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
   const key = (m) => m.replace(/[️‍]/g, '');

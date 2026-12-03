@@ -45,7 +45,7 @@
   /* ---------- fetch giả ---------- */
   const realFetch = window.fetch ? window.fetch.bind(window) : null;
   const reply = (o) => Promise.resolve({ ok: true, json: () => Promise.resolve(o) });
-  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game'];
+  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album'];
   function api(path, opt) {
     const url = new URL(path, 'http://x'); let b = {}; try { b = opt && opt.body ? JSON.parse(opt.body) : {}; } catch (e) { b = {}; }
     const name = url.pathname.replace('/api/', '');

@@ -876,6 +876,69 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .poopl .poopfx.spark { opacity: 0; filter: drop-shadow(0 0 4px rgba(255,236,150,.9)); z-index: 4; }
 .poopl .poop.old::after { content: ""; position: absolute; left: 20%; right: 20%; top: -34%; height: 34%; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'><g fill='none' stroke='%237ea35a' stroke-width='2.6' stroke-linecap='round'><path d='M8 18 q-5 -5 0 -9 t0 -8'/><path d='M20 18 q-5 -5 0 -9 t0 -8'/><path d='M32 18 q-5 -5 0 -9 t0 -8'/></g></svg>") center/contain no-repeat; animation: stinkup 1.6s ease-in-out infinite; }
 @keyframes stinkup { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-4px); opacity: .45; } }
+
+/* chuỗi ngày + album */
+.tpanel #streakRow .sdots { display: flex; gap: 3px; margin-left: auto; } .tpanel #streakRow .sdots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--brown); background: #fff; } .tpanel #streakRow .sdots i.ok { background: #ffb347; }
+.tpanel #streakRow.cold .ti { filter: grayscale(1); opacity: .55; }
+.tpanel #albCount { font-weight: 800; font-size: 12px; opacity: .6; }
+.albbody .btn { width: 100%; margin: 4px 0 12px; }
+.albgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pola { position: relative; margin: 0; padding: 8px 8px 8px; background: #fffdf6; border: 2px solid var(--brown); border-radius: 6px; box-shadow: 0 3px 0 var(--brown), 0 8px 12px rgba(58,31,58,.15); }
+.pola:nth-child(odd) { transform: rotate(-1.2deg); } .pola:nth-child(even) { transform: rotate(1deg); }
+.pola .pic { aspect-ratio: 1; overflow: hidden; border: 1.5px solid rgba(74,44,42,.4); display: grid; place-items: end center; }
+.pola .pic svg.pet { width: 150%; max-width: none; height: auto; margin: 0 -25% -9% -25%; }
+.pola figcaption { padding-top: 6px; line-height: 1.25; color: var(--brown); } .pola figcaption b { display: block; font-size: 12.5px; } .pola figcaption small { font-weight: 700; opacity: .65; font-size: 11px; }
+.pola .pdel { position: absolute; top: 3px; right: 3px; border: 0; background: rgba(255,255,255,.85); border-radius: 8px; font-size: 11px; padding: 2px 5px; opacity: .7; cursor: pointer; } .pola .pdel.arm { background: #ff8fa3; opacity: 1; font-weight: 800; }
+/* thanh trên: nút thoát + menu nhỏ lại ~20% (bằng chiều cao hộp tiền), tên bé dịch sang phải khỏi ô cấp */
+.in-game .game-top .icon-btn { width: 34px; height: 34px; min-width: 0; font-size: 22px; border-radius: 12px; }
+.in-game .game-top .menu-btn svg { width: 21px; height: 21px; }
+.in-game .game-top .who { margin-left: 10px; }
+
+/* thanh trên: ava + tên sát góc trái, chuỗi ngày căn giữa màn hình, tiền + menu sát phải */
+.in-game .game-top { justify-content: flex-start; }
+.in-game .game-top .who { margin-left: 4px; }
+.in-game .game-top .chip.coins { margin-left: auto; }
+.game-top .menu-btn { margin-left: 4px; }
+.streakpill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; align-items: center; gap: 3px; padding: 2px 8px 2px 5px; border: 2.5px solid var(--brown); border-radius: 999px; background: linear-gradient(180deg, #ffb347, #ff7a3d); box-shadow: 0 2.5px 0 var(--brown), inset 0 2px 0 rgba(255,255,255,.5); cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.streakpill .sf { position: relative; width: 27px; height: 27px; flex: none; display: block; }
+.streakpill .flk { position: absolute; inset: 0; display: block; filter: drop-shadow(0 1px 0 rgba(74,44,42,.4)); animation: flick 1.3s ease-in-out infinite; transform-origin: 50% 90%; }
+.streakpill .flk .ico { width: 100%; height: 100%; }
+.streakpill .sf b { position: absolute; right: -3px; bottom: -3px; min-width: 10px; text-align: center; font: 800 10.5px/1 var(--font-h); color: #fff; -webkit-text-stroke: 2px var(--brown); paint-order: stroke fill; letter-spacing: 0; }
+.streakpill .svs { display: flex; gap: 6px; margin-left: 8px; }
+.streakpill .sav { position: relative; display: block; width: 19px; height: 19px; flex: none; }
+.streakpill .sav .avt { display: block; width: 19px; height: 19px; }
+.streakpill .sav .tk { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; border: 1.7px solid var(--brown); background: #fff; display: grid; place-items: center; font: 800 7.5px sans-serif; color: #2b5d1f; font-style: normal; }
+.streakpill .sav.ok .tk { background: #7bd66a; }
+.streakpill .ghost { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1.7px dashed var(--brown); background: rgba(255,255,255,.6); font: 800 12px sans-serif; color: var(--brown); font-style: normal; }
+.streakpill.cold { filter: grayscale(.75) brightness(1.05); }
+.streakpill:active { transform: translate(-50%, calc(-50% + 2px)); }
+@keyframes flick { 0%, 100% { transform: scale(1, 1) rotate(-1.5deg); } 25% { transform: scale(1.05, .96) rotate(1.5deg); } 50% { transform: scale(.97, 1.06) rotate(-1deg); } 75% { transform: scale(1.04, .98) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .streakpill .flk { animation: none; } }
+/* bảng menu thu nhỏ ~40% */
+.streakpill .sf b { right: -1px; bottom: 3px; }
+.tpanel { min-width: 106px; padding: 2px; border-width: 1.5px; border-radius: 8px; top: calc(100% + 4px); box-shadow: 0 2px 0 var(--brown), 0 6px 10px rgba(58,31,58,.22); }
+.tpanel .trow, .tpanel #btnMusic, .tpanel #btnCode { padding: 2px 4px; gap: 4px; font-size: 7.5px; border-radius: 5px; line-height: 1.2; }
+.tpanel .ti { width: 12px; height: 12px; font-size: 10px; } .tpanel .ti .ico, .tpanel .ti svg { width: 11px; height: 11px; }
+.tpanel .sw { width: 19px; height: 11px; border-width: 1.2px; } .tpanel .sw i { top: .5px; left: .5px; width: 7px; height: 7px; border-width: 1.2px; } .tpanel .trow.on .sw i { left: 8.5px; }
+.tpanel .cp svg { width: 8px; height: 8px; }
+.tpanel #persRow { border-bottom-width: 1px; border-radius: 5px 5px 0 0; margin-bottom: 1px; }
+.tpanel .tlink { margin: 1px 2px 2px; padding: 2px 5px; font-size: 6.5px; border-radius: 6px; border-width: 1px; }
+.tpanel #albCount { font-size: 7px; }
+
+.streakpill.wait .flk { filter: grayscale(1) brightness(1.15); opacity: .55; animation: none; } .streakpill.wait .sf b { opacity: .5; }
+.streakpill .spk { position: absolute; left: 50%; top: 45%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; border: 1px solid var(--brown); pointer-events: none; z-index: 2; opacity: 0; }
+/* bảng menu: tăng ~30% so với bản thu nhỏ */
+.tpanel { min-width: 138px; padding: 2.6px; border-width: 2px; border-radius: 10px; top: calc(100% + 5px); box-shadow: 0 2.6px 0 var(--brown), 0 8px 13px rgba(58,31,58,.22); }
+.tpanel .trow, .tpanel #btnMusic, .tpanel #btnCode { padding: 2.6px 5px; gap: 5px; font-size: 9.8px; border-radius: 6.5px; }
+.tpanel .ti { width: 16px; height: 16px; font-size: 13px; } .tpanel .ti .ico, .tpanel .ti svg { width: 14px; height: 14px; }
+.tpanel .sw { width: 25px; height: 14px; border-width: 1.5px; } .tpanel .sw i { top: .5px; left: .5px; width: 9px; height: 9px; border-width: 1.5px; } .tpanel .trow.on .sw i { left: 11px; }
+.tpanel .cp svg { width: 10px; height: 10px; }
+.tpanel #persRow { border-bottom-width: 1.3px; border-radius: 6.5px 6.5px 0 0; margin-bottom: 1.3px; }
+.tpanel .tlink { margin: 1.3px 2.6px 2.6px; padding: 2.6px 6.5px; font-size: 8.5px; border-radius: 8px; border-width: 1.3px; }
+.tpanel #albCount { font-size: 9px; }
+
+.streakpill .spk.big { width: 7px; height: 7px; margin: -3.5px; }
+.streakpill .ring { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2.5px solid #ffd24d; pointer-events: none; opacity: 0; z-index: 1; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1402,9 +1465,9 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   <!-- ============ TRONG GAME ============ -->
   <section id="s-game" class="screen">
     <header class="game-top">
-      <button class="icon-btn" id="btnLeave" title="Thoát ra">‹</button>
       <button class="avbtn" id="btnProfile" aria-label="Hồ sơ của bạn"></button>
       <div class="who" id="petHead"></div>
+      <button class="streakpill" id="streakPill" title="Chuỗi ngày cả hai cùng chăm bé"></button>
       <span class="chip coins" id="coinChip"></span>
       <button class="icon-btn menu-btn" id="btnMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 48 48" width="26" height="26"><g stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"><path d="M9 14h30M9 24h30M9 34h30"/></g></svg></button>
       <div class="tpanel" id="tPanel" hidden>
@@ -1412,9 +1475,11 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 <button class="trow" id="btnMusic" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Nhạc nền</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
+<button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
 <div class="tlink" id="tLink" hidden></div>
+<button class="trow" id="btnLeave" title="Thoát ra"><span class="ti"><svg viewBox="0 0 48 48" width="20" height="20"><path d="M20 8H10a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h10" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 24h22M33 15l9 9-9 9" fill="none" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tl">Thoát ra</span></button>
       </div>
     </header>
 
@@ -1468,6 +1533,8 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
   const I = {
     broom: () => sh('M14 44 L14 30 C8 28 8 22 12 22 C14 22 15 24 16 26 L16 10 C16 6 21 6 21 10 L21 22 L22 6 C22 2 27 2 27 6 L27 22 L29 9 C29 5 34 6 34 10 L32 24 L35 16 C37 13 41 15 40 19 L36 36 L36 44Z', '#ffd24d') + `<path d="M14 40 H36" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><path d="M6 8 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#fff" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`,
+    flame: () => sh('M24 4 C27 12 38 17 38 29 C38 38 31 44 24 44 C17 44 10 38 10 29 C10 23 14 19 17 15 C17 20 20 22 22 22 C20 15 21 9 24 4Z', '#ff8a3d') + sh('M24 22 C26 27 31 29 31 34 C31 39 27 42 24 42 C21 42 17 39 17 34 C17 30 21 27 24 22Z', '#ffd24d', 2.4),
+    camera: () => rect(5, 14, 38, 28, 7, '#9fc9d9') + sh('M15 14 L18 8 H30 L33 14Z', '#7bb8e8', 2.6) + circ(24, 28, 9, '#fff6e0') + circ(24, 28, 5, '#6aa6c8', 2.4) + circ(37, 20, 2, '#ff8fa3', 1.6),
     drop: () => sh('M24 5 C24 5 9 22 9 31 A15 15 0 0 0 39 31 C39 22 24 5 24 5Z', '#5fb3e8') + hl('M16 31 q0 -7 6 -12'),
     heart: () => sh('M24 42 C6 30 6 12 17 10 C21 9.5 24 12 24 15 C24 12 27 9.5 31 10 C42 12 42 30 24 42Z', '#f4607e') + hl('M13 17 q2 -4 6 -4'),
     star: () => sh('M24 5 L29.5 17.5 L43 18.5 L32.8 27.5 L36 41 L24 34 L12 41 L15.2 27.5 L5 18.5 L18.5 17.5Z', '#ffd24d') + hl('M20 16 l4 -7', '#fff'),
@@ -1530,7 +1597,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
     '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear', '👗': 'dress', '🛏': 'bed', '⌨': 'keyboard',
     '💡': 'bulb', '🔒': 'lock', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
-    '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🧹': 'broom', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
+    '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🔥': 'flame', '📸': 'camera', '📷': 'camera', '🧹': 'broom', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };
   const RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
   const key = (m) => m.replace(/[️‍]/g, '');
@@ -2048,8 +2115,9 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   /* ---------- mô phỏng theo thời gian thật ---------- */
   function advance(room, t, speed, gspeed) {
     const gr = growthOf(room, t, gspeed || speed);
-    if (room.stage != null && gr.idx > room.stage) pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id });
+    if (room.stage != null && gr.idx > room.stage) { pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id }); room.stage = gr.idx; addAlbum(room, t, gr.g, { auto: true, cap: `${room.pet.name} lớn thành ${gr.name}` }); }
     room.stage = gr.idx;
+    if (room.stage != null && gr.idx > room.stage) { /* ảnh kỷ niệm khi bé lớn */ }
     let mins = ((t - room.t) / 60000) * speed; if (mins <= 0) return;
     room.t = t; mins = Math.min(mins, 60 * 48);
     const s = room.stats; let left = mins;
@@ -2196,7 +2264,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
       stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
-      coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [],
+      coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
       goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
@@ -2286,7 +2354,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     const both = room.lastAct[0] && room.lastAct[1] && Math.abs(room.lastAct[0] - room.lastAct[1]) < 10 * 60e3;
     room.bond += both ? 1.5 : 0.4;
     // nhiệm vụ + xu
-    const d = ensureDay(room, t); d.counts[base] = (d.counts[base] || 0) + 1; d.actors[slot] = true; bump(room, base); addXp(room, slot, ({ feed: 6, water: 4, treat: 5, bath: 10, brush: 8, play: 8, cuddle: 5, walk: 14, sleep: 3 })[base] || 3, ctx);
+    const d = ensureDay(room, t); d.counts[base] = (d.counts[base] || 0) + 1; d.actors[slot] = true; streakTick(room, t, d, ctx); bump(room, base); addXp(room, slot, ({ feed: 6, water: 4, treat: 5, bath: 10, brush: 8, play: 8, cuddle: 5, walk: 14, sleep: 3 })[base] || 3, ctx);
     const gain = C.REWARD[id] || 0; room.coins += gain;
     pushLog(room, t, { who: dn(me), slot, role: me.role, action: id, text: `${dn(me)} ${msg}` });
     if (fxmsg) pushLog(room, t, { who: '', slot: -1, text: fxmsg, system: true });
@@ -2373,6 +2441,39 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   }
 
   /* ---------- một cửa vào cho server và bản chơi thử ---------- */
+  /* ---------- chuỗi ngày cả hai cùng chăm + album khoảnh khắc ---------- */
+  const STREAK_BONUS = { 3: 20, 7: 50, 14: 100, 30: 250 };
+  function addAlbum(room, t, growth, o) {
+    const al = room.album || (room.album = []), stg = C.GROW.stages[room.stage || 0] || C.GROW.stages[0], lk = look(room);
+    al.push({ id: Math.floor(t) + '' + Math.floor(Math.random() * 1000), t, slot: o.slot == null ? -1 : o.slot, who: o.who || '', cap: String(o.cap || '').slice(0, 60), auto: !!o.auto,
+      pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: growth == null ? 1 : Math.round(growth * 100) / 100 }), face: lk.face, stage: stg[1], icon: stg[2], wall: room.home.wall, floor: room.home.floor });
+    if (al.length > 80) al.splice(0, al.length - 80);
+  }
+  function streakTick(room, t, d, ctx) {
+    if (!room.players[1] || !(d.actors[0] && d.actors[1])) return;
+    const st = room.streak || (room.streak = { count: 0, best: 0, last: null, claimed: {} });
+    if (st.last === d.key) return;
+    st.count = st.last === dayKey(t - 864e5) ? st.count + 1 : 1; st.last = d.key; st.best = Math.max(st.best, st.count);
+    const bonus = STREAK_BONUS[st.count] || (st.count > 30 && st.count % 30 === 0 ? 250 : 0);
+    if (bonus && !st.claimed[st.count]) { st.claimed[st.count] = 1; room.coins += bonus; pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Hai bạn đã cùng chăm bé ${st.count} ngày liền! Thưởng ${bonus} xu` }); addAlbum(room, t, growthOf(room, t, ctx.gspeed || ctx.speed).g, { auto: true, cap: `${st.count} ngày cùng chăm bé liền` }); }
+    else pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Chuỗi cùng chăm bé: ${st.count} ngày` });
+  }
+  function streakView(room, slot, t) {
+    const st = room.streak || { count: 0, best: 0, last: null }, k = dayKey(t), d = room.day || { actors: [false, false] };
+    const alive = st.last === k || st.last === dayKey(t - 864e5), n = alive ? st.count : 0;
+    const nexts = [3, 7, 14, 30].find(x => x > n) || (Math.floor(n / 30) + 1) * 30;
+    return { count: n, best: st.best || 0, doneToday: st.last === k, me: !!d.actors[slot], partner: !!d.actors[1 - slot], next: nexts, nextBonus: STREAK_BONUS[nexts] || 250, atRisk: alive && st.last !== k };
+  }
+  function albumRoute(room, slot, b, ctx) {
+    const me = room.players[slot];
+    if (b.act === 'del') { const i = (room.album || []).findIndex(e => e.id === String(b.id)); if (i < 0) return { error: 'Không thấy ảnh này.' }; room.album.splice(i, 1); return { ok: true }; }
+    const cap = String(b.cap || '').trim().slice(0, 60), manual = (room.album || []).filter(e => !e.auto && e.slot === slot).length;
+    if (manual >= 40) return { error: 'Album của bạn đầy rồi, hãy xóa bớt ảnh cũ nhé.' };
+    advance(room, ctx.now, ctx.speed, ctx.gspeed);
+    addAlbum(room, ctx.now, growthOf(room, ctx.now, ctx.gspeed || ctx.speed).g, { slot, who: dn(me), cap });
+    room.bond += .5; return { ok: true };
+  }
+
   function handle(room, slot, route, b, ctx) {
     room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed);
     const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy }, event: ev, save: true });
@@ -2392,6 +2493,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       case 'profile': { const r = setProfile(room, slot, b, ctx); return done(r, { type: 'profile', slot }); }
       case 'goal': { const r = claimGoal(room, slot, String(b.goal), ctx); return done(r, { type: 'claim', slot }); }
       case 'claim': { const r = claim(room, slot, String(b.mission), ctx); return done(r, { type: 'claim', slot }); }
+      case 'album': { const r = albumRoute(room, slot, b, ctx); return done(r, { type: 'album', slot }); }
       case 'game': { const r = gameResult(room, slot, b, ctx); return done(r, { type: 'game', slot }); }
     }
     return { json: { error: 'Không hỗ trợ.' } };
@@ -2627,7 +2729,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   /* ---------- fetch giả ---------- */
   const realFetch = window.fetch ? window.fetch.bind(window) : null;
   const reply = (o) => ({ ok: true, json: () => Promise.resolve(o) });
-  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game'];
+  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album'];
   const cleanName = (n) => (typeof n === 'string' ? n.trim().slice(0, 14) : '') || 'Bạn';
   // đếm số phòng đã tạo (dùng khi bộ đếm chung chưa có): thử get() của collection, không có thì đọc 1 lần qua onSnapshot
   async function countRooms() {
@@ -4235,6 +4337,38 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
 
 </script>
 <script>
+/* Album kỷ niệm chung: ảnh "polaroid" dựng lại từ dữ liệu lúc chụp (bé, đồ đang mặc, biểu cảm, giai đoạn). */
+(function (root) {
+  'use strict';
+  const FLOOR = { wood: '#e9b86b', tile: '#e6dcc8', carpet: '#d9a9b8', grass: '#9bd08a' };
+  const dt = (t) => { const d = new Date(t + 7 * 3600e3); return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`; };
+  function open(S, H) {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = '<div class="modal-card"><header><h2>Album kỷ niệm</h2><button class="icon-btn" id="alClose" aria-label="Đóng">✕</button></header><div class="modal-body albbody"><button class="btn" id="alSnap">📸 Lưu khoảnh khắc này</button><div class="albgrid" id="alGrid"></div></div></div>';
+    document.body.appendChild(m);
+    const close = () => m.remove(), grid = m.querySelector('#alGrid'); let armed = null;
+    m.querySelector('#alClose').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); });
+    const draw = () => {
+      const list = (root.PD && root.PD.state ? root.PD.state.album : S.album) || [];
+      if (!list.length) { grid.innerHTML = '<p class="hint">Chưa có ảnh nào. Bấm "Lưu khoảnh khắc" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.</p>'; return; }
+      grid.innerHTML = [...list].reverse().map(e => `<figure class="pola" data-id="${e.id}"><div class="pic" style="background:linear-gradient(180deg,${e.wall || '#cdeaf0'} 0 66%,${FLOOR[e.floor] || '#e9b86b'} 66%)">${H.petSvg(e.pet, { anim: false })}</div><figcaption><b>${H.esc(e.cap || e.stage + ' ' + e.icon)}</b><small>${dt(e.t)}${e.who ? ' · ' + H.esc(e.who) : ''}</small></figcaption><button class="pdel" title="Xóa ảnh">🗑</button></figure>`).join('');
+      grid.querySelectorAll('.pola').forEach(f => { const e = list.find(x => x.id === f.dataset.id), sv = f.querySelector('svg.pet'); if (sv && e) sv.classList.add('ex-' + (e.face || 'normal')); });
+    };
+    grid.addEventListener('click', async ev => {
+      const b = ev.target.closest('.pdel'); if (!b) return; const f = b.closest('.pola');
+      if (armed !== f.dataset.id) { armed = f.dataset.id; grid.querySelectorAll('.pdel').forEach(x => x.classList.remove('arm')); b.classList.add('arm'); b.textContent = 'Xóa?'; return; }
+      await H.call('album', { act: 'del', id: f.dataset.id }); armed = null; setTimeout(draw, 250);
+    });
+    m.querySelector('#alSnap').onclick = () => root.KBD.open({ title: 'Ghi chú cho khoảnh khắc', text: '', bg: root.KBD.bgFn(), max: 60, sendLabel: 'Lưu ảnh', closeOnSend: true, onSend: async (t) => { const r = await H.call('album', { act: 'add', cap: (t || '').trim() }); if (r.error) H.toast(r.error, 'bad'); else { H.toast('Đã lưu vào album 📸', 'good'); setTimeout(draw, 300); } } });
+    draw();
+    // làm mới khi dữ liệu phòng đổi (bạn kia cũng chụp)
+    const iv = setInterval(() => { if (!document.body.contains(m)) clearInterval(iv); else draw(); }, 4000);
+  }
+  root.Album = { open };
+})(window);
+
+</script>
+<script>
 /* Cửa hàng · Tủ đồ · Chỉnh nhà · Nhiệm vụ · Mini game (giao diện) */
 (function (root) {
   'use strict';
@@ -5102,15 +5236,17 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const sceneEl = $('#scene');
 
   function enterGame(m) { window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
-  function leaveGame() { window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
+  function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
   $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+  $('#streakPill').onclick = () => { const st = S.streak || {}; toast(st.count ? `🔥 ${st.count} ngày liền (kỷ lục ${st.best}). Hôm nay: bạn ${st.me ? '✔' : '✖'} · bạn ấy ${st.partner ? '✔' : '✖'}. Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.` : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
+  $('#btnAlbum').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false); if (S) window.Album.open(S, { call, toast, petSvg, esc }); };
   $('#btnHelp').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false);
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="modal-card"><header><h2>Hướng dẫn chơi</h2><button class="icon-btn" id="hpClose" aria-label="Đóng">✕</button></header><div class="modal-body helpbody"><p><b>🐾 Nuôi chung một bé</b><br>Hai người cùng chăm một bé thú cưng<br>Mỗi người giữ một nửa thanh trạng thái</p><p><b>🍖 Quản gia bụng</b> lo ăn, uống, tắm<br><b>💗 Bạn đồng hành</b> lo vui chơi, năng lượng, âu yếm</p><p><b>👆 Bấm vào icon trên thanh trạng thái</b><br>để biết bé đang cần gì</p><p><b>💤 Ru bé ngủ</b> để hồi năng lượng<br><b>🎮 Mini game</b> để kiếm xu<br><b>🛍️ Cửa hàng</b> để mua đồ cho bé<br>và trang trí không gian sống</p><p><b>🧹 Dọn vệ sinh</b> khi bé đi bậy<br>để nhà luôn sạch thơm</p><p><b>👥 Mời bạn bè</b> trong menu ☰<br>để gửi link vào phòng</p></div></div>';
     document.body.appendChild(m); const close = () => m.remove(); m.querySelector('#hpClose').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); }); };
-  $('#btnLeave').onclick = () => { leaveGame(); show('home'); renderHome(); };
+  $('#btnLeave').onclick = () => { $('#tPanel').hidden = true; leaveGame(); show('home'); renderHome(); };
   $('#btnCode').onclick = () => {
     const url = location.origin + location.pathname + '#' + (S ? S.code : ''), text = `Vào nuôi ${S ? S.pet.name : 'bé'} cùng mình nhé! Mã phòng: ${S ? S.code : ''}\n${url}`;
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Đã chép mã phòng + link, gửi cho bạn đồng hành nhé!', 'good')).catch(() => toast('Mã phòng: ' + (S ? S.code : ''), 'good'));
@@ -5174,7 +5310,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   // bong bóng nói: chỉ hiện thi thoảng (~15 giây một lần, vài giây rồi ẩn)
   const IDLE_SAY = ['Hôm nay trời đẹp ghê!', 'Bé muốn được cưng nựng~', 'Ơ, ai đang nhìn bé đó?', 'Bé thích ở cùng hai bạn lắm!', 'Gâu gâu… à nhầm, meo meo!', 'Chơi cùng bé một lát nhé?', 'Bé vừa mơ thấy một bữa tiệc to bự!'];
-  let sayLast = -1, sayT = null;
+  let sayLast = -1, sayT = null, lastStreak = null, lastBoth = null;
   function bubbleCycle() {
     const bb = $('#bubble'); if (!bb || !S) return;
     const h = S.hints && S.hints[0]; let t;
@@ -5182,6 +5318,25 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     bb.textContent = t; placeBubble(); bb.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => bb.classList.remove('show'), 4500);
   }
   setTimeout(bubbleCycle, 3000); setInterval(bubbleCycle, 15000);
+  /* đủ 2 người online: ngọn lửa bùng lên mạnh (nảy, sóng xung kích, tia lửa bay), rồi số ngày bật ra */
+  function igniteStreak() {
+    const pill = $('#streakPill'); if (!pill || pill.dataset.ign) return; const fl = pill.querySelector('.flk'), nb = pill.querySelector('.sf b'), sf = pill.querySelector('.sf'); if (!fl || !nb) return;
+    pill.dataset.ign = '1'; pill.classList.remove('wait'); fl.style.animation = 'none'; nb.style.opacity = '0';
+    const DUR = 1050, K = (o, s, r, b, g, ey) => ({ offset: o, transform: `scale(${s}) rotate(${r}deg)`, filter: `brightness(${b}) saturate(${1 + (b - 1) * .6}) drop-shadow(0 0 ${g}px #ffb347)`, easing: ey || 'ease-out' });
+    fl.animate([K(0, .15, 0, 1.2, 0, 'ease-in'), K(.22, .55, -6, 1.5, 5, 'ease-in'), K(.42, 1.85, 5, 2.4, 18, 'cubic-bezier(.2,.8,.3,1)'), K(.58, 1.2, -5, 1.7, 11), K(.72, 1.38, 3, 1.5, 9), K(.86, 1.06, -2, 1.2, 4), K(1, 1, 0, 1, 0)], { duration: DUR, fill: 'forwards' });
+    pill.animate([{ transform: 'translate(-50%,-50%) scale(1)', boxShadow: '0 2.5px 0 #4a2c2a, 0 0 0 0 rgba(255,179,71,0)', offset: 0, easing: 'ease-in' }, { transform: 'translate(-50%,-50%) scale(1.02)', offset: .3, easing: 'ease-out' }, { transform: 'translate(-50%,-50%) scale(1.1)', boxShadow: '0 2.5px 0 #4a2c2a, 0 0 22px 8px rgba(255,170,60,.9)', offset: .42, easing: 'ease-out' }, { transform: 'translate(-50%,-50%) scale(.98)', offset: .6 }, { transform: 'translate(-50%,-50%) scale(1.03)', offset: .75 }, { transform: 'translate(-50%,-50%) scale(1)', boxShadow: '0 2.5px 0 #4a2c2a, 0 0 0 0 rgba(255,179,71,0)', offset: 1 }], { duration: DUR + 250 });
+    const ring = (delay, big, col) => { const r = document.createElement('i'); r.className = 'ring'; r.style.borderColor = col; sf.appendChild(r); r.animate([{ transform: 'scale(.3)', opacity: .95 }, { transform: `scale(${big})`, opacity: 0 }], { duration: 620, delay, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).finished.then(() => r.remove()).catch(() => {}); };
+    ring(DUR * .38, 3.4, '#ffd24d'); ring(DUR * .46, 2.4, '#fff');
+    const cols = ['#ffd24d', '#fff', '#ff9d3d', '#ffe9a0', '#ff6a3d'];
+    for (let k = 0; k < 16; k++) {
+      const s = document.createElement('i'); s.className = 'spk'; s.style.background = cols[k % 5]; if (k % 4 === 0) s.classList.add('big'); sf.appendChild(s);
+      const ang = (k / 16) * Math.PI * 2 + (k % 2) * .25, d = 20 + (k % 4) * 8, dx = Math.cos(ang) * d, dy = Math.sin(ang) * d - 8;
+      s.animate([{ transform: 'translate(0,0) scale(0)', opacity: 0, offset: 0 }, { transform: 'translate(0,0) scale(1.4)', opacity: 1, offset: .12 }, { transform: `translate(${dx * .75}px,${dy * .75}px) scale(1)`, opacity: 1, offset: .6, easing: 'ease-in' }, { transform: `translate(${dx}px,${dy + 14}px) scale(0)`, opacity: 0 }], { duration: 640 + (k % 3) * 80, delay: DUR * .4, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' }).finished.then(() => s.remove()).catch(() => {});
+    }
+    setTimeout(() => { nb.style.opacity = '1'; nb.animate([{ transform: 'scale(0) translateY(8px)', offset: 0 }, { transform: 'scale(2.3) translateY(-3px)', offset: .5, easing: 'ease-in' }, { transform: 'scale(.85)', offset: .78 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.2,.9,.3,1)' }); }, DUR - 120);
+    setTimeout(() => { fl.style.animation = ''; fl.getAnimations().forEach(x => x.cancel()); delete pill.dataset.ign; }, DUR + 520);
+  }
+  window.__igniteStreak = igniteStreak;
   function render() {
     if (!S) return;
     if (!refs || !sceneEl.querySelector('.statics')) mountScene();
@@ -5204,6 +5359,13 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="stBadge">${S.stage.icon} ${esc(S.stage.name)}</small>`;
     $('#persRow').innerHTML = `<span class="ti">${S.personality.icon}</span><span class="tl">${esc(S.personality.title)}</span>`;
     const stTip = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}.`, '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
+    { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk">${ok ? '✓' : ''}</i></span>`;
+      $('#streakPill').innerHTML = `<span class="sf"><span class="flk">${window.ICON.svg('flame')}</span><b>${st.count}</b></span><span class="svs">${pv(S.you, st.me)}${pv(S.partner, st.partner)}</span>`;
+      $('#streakPill').classList.toggle('cold', !st.count); $('#albCount').textContent = (S.album || []).length || '';
+      if (lastStreak != null && st.count > lastStreak) toast(`🔥 Hai bạn cùng chăm bé ${st.count} ngày liền rồi!`, 'good', 4200);
+      if (lastStreak == null && st.atRisk) setTimeout(() => toast(`🔥 Hôm nay hai bạn chưa cùng chăm bé — giữ chuỗi ${st.count} ngày nhé!`, '', 5200), 2500);
+      { const both = !!(S.partner && S.partner.online), pl = $('#streakPill'); if (lastBoth === false && both) { pl.classList.add('wait'); igniteStreak(); } else if (!pl.dataset.ign) pl.classList.toggle('wait', !both); lastBoth = both; }
+      lastStreak = st.count; }
     $('#petNameB').onclick = renamePet; $('#stBadge').onclick = stTip; $('#persRow').onclick = persTip;
     placeBubble();
     $('#mateDot').className = 'ond' + (S.partner && S.partner.online ? ' on' : '');

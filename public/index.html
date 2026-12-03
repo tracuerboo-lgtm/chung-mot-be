@@ -90,9 +90,9 @@
   <!-- ============ TRONG GAME ============ -->
   <section id="s-game" class="screen">
     <header class="game-top">
-      <button class="icon-btn" id="btnLeave" title="Thoát ra">‹</button>
       <button class="avbtn" id="btnProfile" aria-label="Hồ sơ của bạn"></button>
       <div class="who" id="petHead"></div>
+      <button class="streakpill" id="streakPill" title="Chuỗi ngày cả hai cùng chăm bé"></button>
       <span class="chip coins" id="coinChip"></span>
       <button class="icon-btn menu-btn" id="btnMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 48 48" width="26" height="26"><g stroke="#4a2c2a" stroke-width="5.5" stroke-linecap="round"><path d="M9 14h30M9 24h30M9 34h30"/></g></svg></button>
       <div class="tpanel" id="tPanel" hidden>
@@ -100,9 +100,11 @@
 <button class="trow" id="btnMusic" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Nhạc nền</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
+<button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
 <div class="tlink" id="tLink" hidden></div>
+<button class="trow" id="btnLeave" title="Thoát ra"><span class="ti"><svg viewBox="0 0 48 48" width="20" height="20"><path d="M20 8H10a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h10" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 24h22M33 15l9 9-9 9" fill="none" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tl">Thoát ra</span></button>
       </div>
     </header>
 
@@ -147,6 +149,7 @@
 <script src="bathfx.js"></script>
 <script src="stage.js"></script>
 <script src="poop.js"></script>
+<script src="album.js"></script>
 <script src="shop.js"></script>
 <script src="games.js"></script>
 <style>.fit1 span{display:block;white-space:nowrap}</style>

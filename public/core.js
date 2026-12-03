@@ -62,8 +62,9 @@
   /* ---------- mô phỏng theo thời gian thật ---------- */
   function advance(room, t, speed, gspeed) {
     const gr = growthOf(room, t, gspeed || speed);
-    if (room.stage != null && gr.idx > room.stage) pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id });
+    if (room.stage != null && gr.idx > room.stage) { pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id }); room.stage = gr.idx; addAlbum(room, t, gr.g, { auto: true, cap: `${room.pet.name} lớn thành ${gr.name}` }); }
     room.stage = gr.idx;
+    if (room.stage != null && gr.idx > room.stage) { /* ảnh kỷ niệm khi bé lớn */ }
     let mins = ((t - room.t) / 60000) * speed; if (mins <= 0) return;
     room.t = t; mins = Math.min(mins, 60 * 48);
     const s = room.stats; let left = mins;
@@ -210,7 +211,7 @@
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
       stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
-      coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [],
+      coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
       goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
@@ -300,7 +301,7 @@
     const both = room.lastAct[0] && room.lastAct[1] && Math.abs(room.lastAct[0] - room.lastAct[1]) < 10 * 60e3;
     room.bond += both ? 1.5 : 0.4;
     // nhiệm vụ + xu
-    const d = ensureDay(room, t); d.counts[base] = (d.counts[base] || 0) + 1; d.actors[slot] = true; bump(room, base); addXp(room, slot, ({ feed: 6, water: 4, treat: 5, bath: 10, brush: 8, play: 8, cuddle: 5, walk: 14, sleep: 3 })[base] || 3, ctx);
+    const d = ensureDay(room, t); d.counts[base] = (d.counts[base] || 0) + 1; d.actors[slot] = true; streakTick(room, t, d, ctx); bump(room, base); addXp(room, slot, ({ feed: 6, water: 4, treat: 5, bath: 10, brush: 8, play: 8, cuddle: 5, walk: 14, sleep: 3 })[base] || 3, ctx);
     const gain = C.REWARD[id] || 0; room.coins += gain;
     pushLog(room, t, { who: dn(me), slot, role: me.role, action: id, text: `${dn(me)} ${msg}` });
     if (fxmsg) pushLog(room, t, { who: '', slot: -1, text: fxmsg, system: true });
@@ -387,6 +388,39 @@
   }
 
   /* ---------- một cửa vào cho server và bản chơi thử ---------- */
+  /* ---------- chuỗi ngày cả hai cùng chăm + album khoảnh khắc ---------- */
+  const STREAK_BONUS = { 3: 20, 7: 50, 14: 100, 30: 250 };
+  function addAlbum(room, t, growth, o) {
+    const al = room.album || (room.album = []), stg = C.GROW.stages[room.stage || 0] || C.GROW.stages[0], lk = look(room);
+    al.push({ id: Math.floor(t) + '' + Math.floor(Math.random() * 1000), t, slot: o.slot == null ? -1 : o.slot, who: o.who || '', cap: String(o.cap || '').slice(0, 60), auto: !!o.auto,
+      pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: growth == null ? 1 : Math.round(growth * 100) / 100 }), face: lk.face, stage: stg[1], icon: stg[2], wall: room.home.wall, floor: room.home.floor });
+    if (al.length > 80) al.splice(0, al.length - 80);
+  }
+  function streakTick(room, t, d, ctx) {
+    if (!room.players[1] || !(d.actors[0] && d.actors[1])) return;
+    const st = room.streak || (room.streak = { count: 0, best: 0, last: null, claimed: {} });
+    if (st.last === d.key) return;
+    st.count = st.last === dayKey(t - 864e5) ? st.count + 1 : 1; st.last = d.key; st.best = Math.max(st.best, st.count);
+    const bonus = STREAK_BONUS[st.count] || (st.count > 30 && st.count % 30 === 0 ? 250 : 0);
+    if (bonus && !st.claimed[st.count]) { st.claimed[st.count] = 1; room.coins += bonus; pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Hai bạn đã cùng chăm bé ${st.count} ngày liền! Thưởng ${bonus} xu` }); addAlbum(room, t, growthOf(room, t, ctx.gspeed || ctx.speed).g, { auto: true, cap: `${st.count} ngày cùng chăm bé liền` }); }
+    else pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Chuỗi cùng chăm bé: ${st.count} ngày` });
+  }
+  function streakView(room, slot, t) {
+    const st = room.streak || { count: 0, best: 0, last: null }, k = dayKey(t), d = room.day || { actors: [false, false] };
+    const alive = st.last === k || st.last === dayKey(t - 864e5), n = alive ? st.count : 0;
+    const nexts = [3, 7, 14, 30].find(x => x > n) || (Math.floor(n / 30) + 1) * 30;
+    return { count: n, best: st.best || 0, doneToday: st.last === k, me: !!d.actors[slot], partner: !!d.actors[1 - slot], next: nexts, nextBonus: STREAK_BONUS[nexts] || 250, atRisk: alive && st.last !== k };
+  }
+  function albumRoute(room, slot, b, ctx) {
+    const me = room.players[slot];
+    if (b.act === 'del') { const i = (room.album || []).findIndex(e => e.id === String(b.id)); if (i < 0) return { error: 'Không thấy ảnh này.' }; room.album.splice(i, 1); return { ok: true }; }
+    const cap = String(b.cap || '').trim().slice(0, 60), manual = (room.album || []).filter(e => !e.auto && e.slot === slot).length;
+    if (manual >= 40) return { error: 'Album của bạn đầy rồi, hãy xóa bớt ảnh cũ nhé.' };
+    advance(room, ctx.now, ctx.speed, ctx.gspeed);
+    addAlbum(room, ctx.now, growthOf(room, ctx.now, ctx.gspeed || ctx.speed).g, { slot, who: dn(me), cap });
+    room.bond += .5; return { ok: true };
+  }
+
   function handle(room, slot, route, b, ctx) {
     room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed);
     const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy }, event: ev, save: true });
@@ -406,6 +440,7 @@
       case 'profile': { const r = setProfile(room, slot, b, ctx); return done(r, { type: 'profile', slot }); }
       case 'goal': { const r = claimGoal(room, slot, String(b.goal), ctx); return done(r, { type: 'claim', slot }); }
       case 'claim': { const r = claim(room, slot, String(b.mission), ctx); return done(r, { type: 'claim', slot }); }
+      case 'album': { const r = albumRoute(room, slot, b, ctx); return done(r, { type: 'album', slot }); }
       case 'game': { const r = gameResult(room, slot, b, ctx); return done(r, { type: 'game', slot }); }
     }
     return { json: { error: 'Không hỗ trợ.' } };
