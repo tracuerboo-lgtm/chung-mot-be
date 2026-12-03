@@ -67,7 +67,34 @@
     bookcase: () => svg('0 0 100 150', shp('rect', 'x="6" y="6" width="88" height="140" rx="5"', '#c97f45') + `<rect x="14" y="14" width="72" height="124" fill="#8a5a3a" stroke="${OL}" stroke-width="1.8"/>` + [0, 1, 2].map(r => `<path d="M14 ${52 + r * 42} h72" stroke="${OL}" stroke-width="2.4"/>` + [0, 1, 2, 3, 4].map(c => shp('rect', `x="${18 + c * 14}" y="${r * 42 + 22}" width="11" height="${26 - (c % 2) * 4}" rx="2"`, ['#e0524d', '#3b9bb5', '#ffc94a', '#6cc57a', '#8a6fd6'][(c + r) % 5], 2.5)).join('')).join('')),
     toybox: () => svg('0 0 100 90', shp('circle', 'cx="30" cy="26" r="14"', '#e0524d', 3.5) + shp('circle', 'cx="64" cy="22" r="12"', '#c9976a', 3.5) + shp('circle', 'cx="58" cy="12" r="5"', '#c9976a', 3) + shp('rect', 'x="6" y="34" width="88" height="52" rx="7"', '#8fd6f5') + `<path d="M6 48 H94" stroke="${OL}" stroke-width="2.4"/>` + shp('circle', 'cx="50" cy="62" r="8"', '#ffd24d', 3.5)),
     lamp_floor: () => svg('0 0 70 170', `<defs><linearGradient id="lfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient><radialGradient id="lfp"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><filter id="lfb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M20 58 L50 58 L68 152 L2 152Z" fill="url(#lfg)" filter="url(#lfb)"/><ellipse cx="35" cy="156" rx="34" ry="9" fill="url(#lfp)"/>` + shp('path', 'd="M14 56 L24 12 H46 L56 56Z"', '#f4a6b8') + shp('rect', 'x="31" y="56" width="8" height="98"', '#c97f45', 3) + shp('ellipse', 'cx="35" cy="156" rx="24" ry="8"', '#c97f45', 4) + `<ellipse cx="35" cy="57" rx="16" ry="4" fill="#fff6c4" opacity=".55"/>`, 'glow'),
-    fishtank: () => svg('0 0 110 110', shp('rect', 'x="10" y="76" width="90" height="30" rx="4"', '#c97f45') + shp('rect', 'x="8" y="12" width="94" height="66" rx="8"', '#8fd6f5') + `<rect x="8" y="12" width="94" height="66" rx="8" fill="#4aa3c8" opacity=".45"/>` + shp('ellipse', 'cx="42" cy="46" rx="12" ry="7"', '#f28c3c', 3) + shp('path', 'd="M54 46 l10 -7 v14Z"', '#f28c3c', 3) + shp('ellipse', 'cx="74" cy="32" rx="8" ry="5"', '#ffd24d', 3) + `<circle cx="22" cy="30" r="3" fill="#fff" opacity=".8"/><circle cx="28" cy="20" r="2" fill="#fff" opacity=".8"/>` + shp('path', 'd="M16 78 q4 -14 8 0 q4 -18 8 0Z"', '#6cc57a', 3)),
+    fishtank: () => {
+      const fish = (cls, y, sc, c1, c2, tail) => `<g transform="translate(55 ${y}) scale(${sc})"><g class="ft-s ${cls}">` +
+        `<g class="ft-tail"><path d="M-8 0 L-19 -8 Q-16 0 -19 8Z" fill="${c2}" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/></g>` +
+        `<path d="M-3 -6 Q2 -13 7 -6Z" fill="${c2}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>` +
+        `<ellipse cx="0" cy="0" rx="12" ry="7.5" fill="${c1}" stroke="${OL}" stroke-width="2.8"/><ellipse cx="0" cy="0" rx="12" ry="7.5" fill="url(#dcOv)"/>` +
+        `<path d="M-2 -6.6 Q-5 0 -2 6.6" fill="none" stroke="${c2}" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>` +
+        `<circle cx="6.5" cy="-1.6" r="2.4" fill="#fff" stroke="${OL}" stroke-width="1.4"/><circle cx="7.1" cy="-1.5" r="1.2" fill="${OL}"/>` +
+        `<path d="M10.5 2.2 q-1.6 1 -3 .2" fill="none" stroke="${OL}" stroke-width="1.3" stroke-linecap="round"/>` +
+        `<path d="M-1 5.5 q3 4 6 2" fill="${c2}" stroke="${OL}" stroke-width="1.6" stroke-linecap="round" class="ft-fin"/></g></g>`;
+      const bub = [[26, 74, 2.6, 0], [31, 74, 1.8, 1.1], [27, 74, 2.1, 2.2], [78, 74, 2.4, .6], [83, 74, 1.6, 1.7], [80, 74, 2, 2.7]]
+        .map(([x, y, r, d]) => `<circle class="ft-b" cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".9" stroke-width=".9" style="animation-delay:${d}s"/>`).join('');
+      return svg('0 0 110 110',
+        `<defs><clipPath id="ftClip"><rect x="10" y="14" width="90" height="62" rx="6"/></clipPath><linearGradient id="ftW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ecff"/><stop offset="1" stop-color="#4aa3c8"/></linearGradient></defs>` +
+        shp('rect', 'x="10" y="76" width="90" height="30" rx="4"', '#c97f45') +
+        `<rect x="8" y="12" width="94" height="66" rx="8" fill="url(#ftW)"/>` +
+        `<g clip-path="url(#ftClip)">` +
+        `<path class="ft-ray" d="M30 14 L48 14 L38 76 L14 76Z" fill="#fff" opacity=".16"/><path class="ft-ray r2" d="M62 14 L72 14 L80 76 L58 76Z" fill="#fff" opacity=".12"/>` +
+        `<path d="M10 66 Q30 62 55 67 Q80 62 100 66 V78 H10Z" fill="#f1d49a" stroke="${OL}" stroke-width="2.4"/>` +
+        `<ellipse cx="86" cy="68" rx="7" ry="4.6" fill="#a9a1b8" stroke="${OL}" stroke-width="2.4"/>` +
+        `<g class="ft-plant"><path d="M20 70 q-6 -14 0 -26 q4 14 5 26Z" fill="#6cc57a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 70 q4 -18 12 -28 q-1 16 -7 28Z" fill="#58b366" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/></g>` +
+        `<g class="ft-plant p2"><path d="M92 70 q-2 -16 5 -28 q1 16 -1 28Z" fill="#6cc57a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/></g>` +
+        fish('f1', 36, 1, '#f28c3c', '#e5702a') + fish('f2', 50, .72, '#ffd24d', '#f0b020') + fish('f3', 28, .6, '#7fb8ff', '#4f8de0') +
+        bub +
+        `<path class="ft-wave" d="M-10 19 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 V12 H-10Z" fill="#fff" opacity=".35"/>` +
+        `</g>` +
+        `<rect x="8" y="12" width="94" height="66" rx="8" fill="none" stroke="${OL}" stroke-width="4"/>` +
+        `<path d="M15 24 V58" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M15 64 V67" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`, 'ft');
+    },
     armchair: () => svg('0 0 110 100', shp('rect', 'x="14" y="8" width="82" height="62" rx="16"', '#8a6fd6') + shp('rect', 'x="4" y="40" width="26" height="46" rx="10"', '#7358c0') + shp('rect', 'x="80" y="40" width="26" height="46" rx="10"', '#7358c0') + shp('rect', 'x="22" y="52" width="66" height="34" rx="10"', '#a58ae8') + shp('path', 'd="M20 86 v10 M90 86 v10"', 'none', 6)),
     scratcher: () => svg('0 0 80 130', shp('rect', 'x="4" y="112" width="72" height="14" rx="5"', '#d9a56e') + shp('rect', 'x="28" y="22" width="24" height="92"', '#e9d29a') + `<path d="M28 34 h24 M28 50 h24 M28 66 h24 M28 82 h24 M28 98 h24" stroke="${OL}" stroke-width="1.8" opacity=".55"/>` + shp('ellipse', 'cx="40" cy="20" rx="26" ry="9"', '#d9a56e', 4) + shp('circle', 'cx="62" cy="10" r="7"', '#e0524d', 3)),
     rug_round: () => svg('0 0 200 80', shp('ellipse', 'cx="100" cy="40" rx="96" ry="36"', '#f2a64d') + shp('ellipse', 'cx="100" cy="40" rx="76" ry="27"', '#ffe9a8', 3) + `<ellipse cx="100" cy="40" rx="62" ry="20" fill="none" stroke="#4a2c2a" stroke-width="1.5" stroke-dasharray="6 6" opacity=".5"/>`, 'rug'),
