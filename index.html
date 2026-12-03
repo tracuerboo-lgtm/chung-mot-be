@@ -758,6 +758,8 @@ body.kbd-open .sheet.open{bottom:var(--kbh,0px);height:auto;max-height:calc(var(
 
 #chatForm{display:none!important}
 #tabChat:empty,#chatList:empty{display:none}
+
+body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -4704,11 +4706,11 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 .kbd .kf:empty:before{content:attr(data-ph);color:#4a2c2a88}.kbd .kf .cur{display:inline-block;width:2px;height:1em;background:#4a2c2a;vertical-align:-2px;animation:kbbl 1s steps(2) infinite}@keyframes kbbl{50%{opacity:0}}
 .kbd .ks{min-width:44px;height:40px;border-radius:20px;background:#ff8fb3;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:14px;padding:0 10px;font-family:inherit}
 .kbd .kx{height:40px;border-radius:20px;background:#fff;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:13px;padding:0 10px;font-family:inherit}
-.kbd .kr{display:flex;gap:5px;justify-content:center;margin-top:6px}.kbd .kk{flex:1;max-width:38px;height:44px;border-radius:11px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.kbd .kr{display:flex;gap:5px;justify-content:center;margin-top:6px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{flex:1;max-width:38px;height:44px;border-radius:11px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
 .kbd .kk:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2c2a}.kbd .kk.o{background:#ffcf4d}.kbd .kk.p{background:#ffb3c9}.kbd .kk.w{flex:1.6;max-width:58px;font-size:15px}.kbd .kk.sp{flex:5;max-width:none;font-size:15px}.kbd .kk.on{background:#ffb3c9}`;
   function ensureCss() { if (document.getElementById('kbdCss')) return; const s = document.createElement('style'); s.id = 'kbdCss'; s.textContent = CSS; document.head.append(s); }
   const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  function close() { if (el) { el.remove(); el = null; document.body.classList.remove('kbd-open'); document.documentElement.style.removeProperty('--kbh'); } st = null; }
+  function close() { const ap = document.getElementById('app'); if (ap && ap.style.transform) ap.style.transform = ''; if (el) { el.remove(); el = null; document.body.classList.remove('kbd-open'); document.documentElement.style.removeProperty('--kbh'); } st = null; }
   function open(o) {   // o: {text, bg, placeholder, onChange(text), onSend(text) -> Promise|void, max}
     ensureCss(); close(); st = { text: o.text || '', caps: false, num: false, o };
     el = document.createElement('div'); el.className = 'kbd'; el.style.cssText = bgCss(o.bg).replace(/;$/, '') + ';';
@@ -4719,25 +4721,47 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   function draw() {
     if (!el) return; const o = st.o;
-    const rows = st.num ? NUM : ROWS, L = (c) => st.caps && !st.num ? c.toUpperCase() : c;
+    const rows = st.num ? NUM : ROWS, L = (c) => (st.caps || o.upper) && !st.num ? c.toUpperCase() : c, SL = esc(o.sendLabel || 'Gửi'), shown = o.mask ? '•'.repeat([...st.text].length) : st.text;
     const row = (r) => `<div class="kr">${[...r].map(c => `<button type="button" class="kk" data-k="${esc(L(c))}">${esc(L(c))}</button>`).join('')}</div>`;
-    el.innerHTML = `<div class="kin"><div class="kf" data-ph="${esc(o.placeholder || 'Nhắn tin…')}">${esc(st.text)}<span class="cur"></span></div><button type="button" class="ks" data-a="send">Gửi</button><button type="button" class="kx" data-a="close">Đóng</button></div>
+    el.innerHTML = `${o.title ? `<div class="kt">${esc(o.title)}</div>` : ''}<div class="kin"><div class="kf" data-ph="${esc(o.placeholder || 'Nhắn tin…')}">${esc(shown)}<span class="cur"></span></div><button type="button" class="ks" data-a="send">${SL}</button><button type="button" class="kx" data-a="close">Đóng</button></div>
       ${row(rows[0])}${row(rows[1])}<div class="kr"><button type="button" class="kk p w ${st.caps ? 'on' : ''}" data-a="shift">${st.num ? '#+=' : 'Hoa'}</button>${[...rows[2]].map(c => `<button type="button" class="kk" data-k="${esc(L(c))}">${esc(L(c))}</button>`).join('')}<button type="button" class="kk p w" data-a="del">Xóa</button></div>
-      <div class="kr"><button type="button" class="kk o w" data-a="num">${st.num ? 'ABC' : '123'}</button><button type="button" class="kk sp" data-a="space">${st.num ? 'dấu cách' : 'Tiếng Việt · Telex'}</button><button type="button" class="kk o w" data-a="send">Gửi</button></div>`;
+      <div class="kr"><button type="button" class="kk o w" data-a="num">${st.num ? 'ABC' : '123'}</button><button type="button" class="kk sp" data-a="space">${st.num ? 'dấu cách' : 'Tiếng Việt · Telex'}</button><button type="button" class="kk o w" data-a="send">${SL}</button></div>`;
     const f = el.querySelector('.kf'); f.scrollTop = f.scrollHeight;
   }
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }
   document.addEventListener('pointerdown', (e) => {
     if (!el) return; const b = e.target.closest('.kbd button'); if (!b) return; e.preventDefault();
-    if (b.dataset.k != null) { set(st.num ? st.text + b.dataset.k : telexAppend(st.text, b.dataset.k)); if (st.caps) { st.caps = false; draw(); } return; }
+    if (b.dataset.k != null) { set(st.num || st.o.plain ? st.text + b.dataset.k : telexAppend(st.text, b.dataset.k)); if (st.caps) { st.caps = false; draw(); } return; }
     const a = b.dataset.a;
     if (a === 'space') set(st.text + ' ');
     else if (a === 'del') set([...st.text].slice(0, -1).join(''));
     else if (a === 'shift') { if (!st.num) { st.caps = !st.caps; draw(); } }
     else if (a === 'num') { st.num = !st.num; st.caps = false; draw(); }
     else if (a === 'close') close();
-    else if (a === 'send') { const t = st.text.trim(), cb = st.o.onSend; if (t && cb) { set(''); cb(t); } }
+    else if (a === 'send') { const o = st.o, t = st.text.trim(), cb = o.onSend; if (o.allowEmpty ? !!cb : (t && cb)) { if (!o.keep) set(''); cb(o.allowEmpty ? st.text : t); if (o.closeOnSend) close(); } }
   }, true);
+
+  /* mọi ô nhập chữ trong game dùng bàn phím riêng */
+  const TXT = 'input:not([type]),input[type=text],input[type=password],input[type=search]';
+  const pick = (e) => { const t = e.target; const i = t && t.closest ? t.closest(TXT) : null; return i && !i.dataset.nokb ? i : null; };
+  const prep = (e) => { const i = pick(e); if (i) { i.readOnly = true; i.setAttribute('inputmode', 'none'); } };
+  document.addEventListener('pointerdown', prep, true); document.addEventListener('touchstart', prep, true); document.addEventListener('mousedown', prep, true);
+  function lift(i) {   // đẩy cả màn hình lên nếu bàn phím che ô đang nhập
+    const app = document.getElementById('app'); if (!app || !el) return;
+    app.style.transition = 'transform .25s'; app.style.transform = '';
+    const r = i.getBoundingClientRect(), top = el.getBoundingClientRect().top, d = r.bottom + 18 - top;
+    if (d > 0) app.style.transform = 'translateY(' + -Math.min(d, Math.max(0, r.top - 70)) + 'px)';
+  }
+  function openFor(i) {
+    const code = i.classList.contains('code-in'), pw = i.type === 'password';
+    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', mask: pw, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, title: i.dataset.kbtitle || (i.closest('label') && i.closest('label').textContent.trim().slice(0, 40)) || '',
+      onChange: (v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); },
+      onSend: () => { i.dispatchEvent(new Event('change', { bubbles: true })); } });
+    setTimeout(() => lift(i), 60);
+  }
+  document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
+  document.addEventListener('click', (e) => { const i = pick(e); if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
+  document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
   window.KBD = { BGS, bgCss, open, close, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();
 
@@ -5007,7 +5031,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   let dragY = null; sheet.addEventListener('pointerdown', e => { if (e.target.closest('.grab, .tabs')) dragY = e.clientY; });
   document.addEventListener('pointerup', e => { if (dragY == null) return; const dy = e.clientY - dragY; dragY = null; if (dy < -28) setOpen(true); else if (dy > 28) setOpen(false); });
   $('.playframe').addEventListener('pointerdown', () => { if (sheet.classList.contains('open')) setOpen(false); });
-  const chatIn = $('#chatIn'); chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none');
+  const chatIn = $('#chatIn'); chatIn.dataset.nokb = '1'; window.KBD.bgFn = () => (S && S.equip && S.equip.kb) || 'kb_paw'; chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none');
   const sendChat = async (t) => { t = (t || '').trim(); if (!t) return; chatIn.value = ''; await call('chat', { text: t }); };
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
   const openKb = () => { chatIn.blur(); window.KBD.open({ text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); const sh = $('#sheet'); if (!sh.classList.contains('open')) sh.classList.add('open'); setTimeout(() => { const f = $$('.pp')[2]; f && (f.scrollTop = f.scrollHeight); }, 80); };
@@ -5015,7 +5039,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#tabChat').addEventListener('click', () => { if (!window.KBD.isOpen()) openKb(); });
   $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'chat') setTimeout(openKb, 60); else window.KBD.close(); }));
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
-  async function renamePet() { const n = prompt('Đổi tên bé:', S.pet.name); if (n && n.trim()) await call('rename', { name: n.trim() }); }
+  async function renamePet() { window.KBD.open({ title: 'Đổi tên bé', text: S.pet.name, bg: window.KBD.bgFn(), max: 16, sendLabel: 'Lưu', closeOnSend: true, onSend: async (n) => { if (n && n.trim()) await call('rename', { name: n.trim() }); } }); }
 
   /* ----- thanh công cụ: cửa hàng · tủ đồ · nhiệm vụ · mini game · nhà ----- */
   const withState = (f) => () => { if (S) { window.Shop.init(PD, S); f(); } };

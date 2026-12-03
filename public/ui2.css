@@ -282,3 +282,5 @@ body.kbd-open .sheet.open{bottom:var(--kbh,0px);height:auto;max-height:calc(var(
 
 #chatForm{display:none!important}
 #tabChat:empty,#chatList:empty{display:none}
+
+body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
