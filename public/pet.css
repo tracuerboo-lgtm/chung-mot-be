@@ -121,3 +121,9 @@
 @keyframes dangleF { from { transform: translateY(calc(var(--vy, 0) * -6px + 5px)) rotate(calc(var(--vx, 0) * 26deg - 6deg)); } to { transform: translateY(calc(var(--vy, 0) * -6px + 11px)) rotate(calc(var(--vx, 0) * 26deg + 8deg)); } }
 /* nhấc bé lên: chân đung đưa nên tự có viền riêng (viền tĩnh ở dưới không đi theo) */
 .pet.held:not(.static) .foot { stroke: #4a2c2a; stroke-width: 12px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* cánh đập chậm (cánh thiên thần, cánh bướm) — cả trên bé lẫn icon trong cửa hàng */
+.wing{transform-box:fill-box;animation:wflap 2.6s ease-in-out infinite}
+.wing.wr{transform-origin:0% 85%;animation-name:wflapR}
+@keyframes wflap{0%,100%{transform:rotate(6deg) scaleX(1)}50%{transform:rotate(-14deg) scaleX(.82)}}
+@keyframes wflapR{0%,100%{transform:rotate(-6deg) scaleX(1)}50%{transform:rotate(14deg) scaleX(.82)}}

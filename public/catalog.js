@@ -60,8 +60,8 @@
     ['beret', 'head', 'Mũ nồi', 80], ['cowboy', 'head', 'Mũ cao bồi', 110], ['witch', 'head', 'Mũ phù thủy', 120], ['tophat', 'head', 'Mũ chóp cao', 130], ['bunnyears', 'head', 'Bờm tai thỏ', 90], ['halo', 'head', 'Vòng thiên thần', 140], ['strawhat', 'head', 'Nón rơm', 70], ['wreathhead', 'head', 'Vòng hoa đội đầu', 100],
     ['monocle', 'face', 'Kính một mắt', 110], ['starglasses', 'face', 'Kính ngôi sao', 100], ['mustache', 'face', 'Râu ria', 80],
     ['tie', 'neck', 'Cà vạt', 60], ['pearls', 'neck', 'Chuỗi ngọc trai', 130], ['medal', 'neck', 'Huy chương', 100], ['lei', 'neck', 'Vòng hoa cổ', 90], ['tag', 'neck', 'Thẻ tên hình xương', 50],
-    ['sweater', 'body', 'Áo len', 130], ['raincoat', 'body', 'Áo mưa', 120], ['tuxedo', 'body', 'Vest lịch lãm', 180], ['jersey', 'body', 'Áo bóng đá', 110], ['pajama', 'body', 'Đồ ngủ ngôi sao', 120],
-    ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['turtle', 'back', 'Mai rùa', 170],
+    ['sweater', 'body', 'Áo len', 130], ['raincoat', 'body', 'Áo mưa', 120], ['tuxedo', 'body', 'Vest lịch lãm', 180], ['hero', 'body', 'Áo siêu nhân', 110], ['pajama', 'body', 'Đồ ngủ ngôi sao', 120],
+    ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['sword', 'back', 'Kiếm ninja', 170],
   ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
   // bát ăn / bát uống
   [['bowl_red', 'Bát đỏ', 0], ['bowl_blue', 'Bát sứ xanh', 60], ['bowl_gold', 'Bát vàng', 160], ['bowl_fish', 'Bát hình cá', 120], ['bowl_paw', 'Bát dấu chân', 100], ['bowl_green', 'Bát xanh lá', 50], ['bowl_purple', 'Bát tím', 60], ['bowl_heart', 'Bát trái tim', 110], ['bowl_star', 'Bát ngôi sao', 120], ['bowl_dots', 'Bát chấm bi', 80]].forEach(([id, name, price]) => add('bowl', 'food', id, name, price));

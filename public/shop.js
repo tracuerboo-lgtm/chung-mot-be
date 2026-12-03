@@ -47,7 +47,7 @@
       const mate = wv.querySelectorAll('svg'); mate.forEach(x => x.setAttribute('viewBox', val));
     });
   }
-  function wearArt(w, slot) { const v = WEAR_VIEW[slot] || WEAR_VIEW.body, mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
+  function wearArt(w, slot) { const v = (slot === 'back' && w.back && w.back.id === 'wings') ? '-25 40 450 440' : (WEAR_VIEW[slot] || WEAR_VIEW.body), mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
   function itemArt(it) {
     if (it.cat === 'decor' && it.slot === 'theme') return `<div class="thumb tthumbwrap">${H.themeThumb(it.group + '1')}</div>`;
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;
