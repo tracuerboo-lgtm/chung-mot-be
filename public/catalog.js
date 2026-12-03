@@ -65,6 +65,8 @@
   // bát ăn / bát uống
   [['bowl_red', 'Bát đỏ', 0], ['bowl_blue', 'Bát sứ xanh', 60], ['bowl_gold', 'Bát vàng', 160], ['bowl_fish', 'Bát hình cá', 120], ['bowl_paw', 'Bát dấu chân', 100], ['bowl_green', 'Bát xanh lá', 50], ['bowl_purple', 'Bát tím', 60], ['bowl_heart', 'Bát trái tim', 110], ['bowl_star', 'Bát ngôi sao', 120], ['bowl_dots', 'Bát chấm bi', 80]].forEach(([id, name, price]) => add('bowl', 'food', id, name, price));
   [['water_blue', 'Bát nước xanh', 0], ['water_glass', 'Bát nước thủy tinh', 60], ['water_mug', 'Cốc nước', 80], ['water_pink', 'Bát nước hồng', 70], ['water_fountain', 'Đài phun nước', 180], ['water_mint', 'Cốc bạc hà', 70], ['water_heart', 'Bát nước trái tim', 110], ['water_star', 'Bát nước ngôi sao', 120], ['water_dots', 'Bát nước chấm bi', 80], ['water_orange', 'Bát nước cam', 60]].forEach(([id, name, price]) => add('bowl', 'water', id, name, price));
+  // chủ đề quốc gia: mua cả bộ 3 lựa chọn màu, 2.000 xu / quốc gia
+  THEME_GROUPS.forEach(g => add('decor', 'theme', 'th_' + g.id, 'Chủ đề ' + g.name, 2000, { group: g.id, desc: g.desc }));
   // giường mèo
   [['bed_round', 'Giường tròn hồng', 0], ['bed_box', 'Hộp carton', 50], ['bed_basket', 'Giỏ mây', 90], ['bed_heart', 'Giường trái tim', 120], ['bed_cloud', 'Giường đám mây', 140], ['bed_donut', 'Giường bánh donut', 160], ['bed_wood', 'Giường gỗ có gối', 200], ['bed_sofa', 'Sofa mini', 220]].forEach(([id, name, price]) => add('bed', 'bed', id, name, price));
   // đồ chơi (bonus = số điểm vui thêm mỗi lần chơi)

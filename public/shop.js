@@ -49,6 +49,7 @@
   }
   function wearArt(w, slot) { const v = WEAR_VIEW[slot] || WEAR_VIEW.body, mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
   function itemArt(it) {
+    if (it.cat === 'decor' && it.slot === 'theme') return `<div class="thumb tthumbwrap">${H.themeThumb(it.group + '1')}</div>`;
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;
     if (it.cat === 'wear') return wearPreview(it.slot, it.id, '#e0524d');
     if (it.cat === 'bowl') return `<div class="thumb">${H.bowlSvg(it.id, it.slot === 'water')}</div>`;
@@ -62,7 +63,7 @@
   /* ---- CỬA HÀNG kiểu Audition: thanh danh mục bên trái, hạng mục nhỏ ở trên, có mặc thử ---- */
   const SHOP_CATS = [
     ['wear', '👗', 'Thời trang', [['head', 'Mũ', '🎩'], ['face', 'Kính', '🕶️'], ['body', 'Quần áo', '👕'], ['neck', 'Đồ đeo cổ', '🎀'], ['back', 'Phụ kiện lưng', '🎒']]],
-    ['decor', '🏠', 'Nội thất', [['wallL', 'Tường trái', '🖼️'], ['wallR', 'Tường phải', '🪞'], ['ceil', 'Trần nhà', '💡'], ['floorL', 'Góc trái', '🪴'], ['floorR', 'Góc phải', '🛋️'], ['rug', 'Thảm', '🟫']]],
+    ['decor', '🏠', 'Nội thất', [['wallL', 'Tường trái', '🖼️'], ['wallR', 'Tường phải', '🪞'], ['ceil', 'Trần nhà', '💡'], ['floorL', 'Góc trái', '🪴'], ['floorR', 'Góc phải', '🛋️'], ['rug', 'Thảm', '🟫'], ['theme', 'Chủ đề', '🎌']]],
     ['bowl', '🥣', 'Bát', [['food', 'Bát ăn', '🍖'], ['water', 'Bát uống', '💧']]],
     ['bed', '🛏️', 'Giường mèo', null],
     ['toy', '🧸', 'Đồ chơi', null],
@@ -130,7 +131,7 @@
     }, 'shop');
   }
 
-  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? 'Ô: ' + f(C.DECOR_SLOTS) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : it.cat === 'bed' ? 'Giường mèo' : ''; }
+  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? (it.slot === 'theme' ? 'Gồm 3 lựa chọn màu' : 'Ô: ' + f(C.DECOR_SLOTS)) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : it.cat === 'bed' ? 'Giường mèo' : ''; }
 
   /* ---------- TỦ ĐỒ ---------- */
   function openWardrobe(tab) {
@@ -170,10 +171,11 @@
     el.innerHTML = `<div class="hprev"><div class="scene" data-phase="day" id="hpScene"></div></div>
       <div class="hpopts">
       <section><h4>Chủ đề</h4><div class="theme-grid">${C.THEMES.filter(t => !t.hidden).map(t => `<button data-theme="${t.id}"><span class="tdots">${['fl1', 'base', 'curtain'].map(k => `<i style="background:${H.THEME[t.id][k]}"></i>`).join('')}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div></section>
-      <section><h4>Chủ đề quốc gia <span class="newtag">mới</span></h4><div class="tgroups">${C.THEME_GROUPS.map(g => `<div class="tg"><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><div class="tg-opts">${g.ids.map((id, i) => `<button data-theme="${id}" title="${esc(g.opts[i])}"><span class="tdots">${['wall', 'fl1', 'curtain'].map(k => `<i style="background:${H.THEME[id][k]}"></i>`).join('')}</span><em>${esc(g.opts[i])}</em></button>`).join('')}</div></div>`).join('')}</div></section>
+      <section class="tgsec"><h4>Chủ đề quốc gia</h4><div class="tgroups">${C.THEME_GROUPS.filter(g => own('th_' + g.id)).map(g => `<div class="tg"><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><div class="tg-opts">${g.ids.map((id, i) => `<button data-theme="${id}" title="${esc(g.opts[i])}"><span class="tdots">${['wall', 'fl1', 'curtain'].map(k => `<i style="background:${H.THEME[id][k]}"></i>`).join('')}</span><em>${esc(g.opts[i])}</em></button>`).join('')}</div></div>`).join('')}</div></section>
       <section><h4>Màu tường</h4><div class="swatches" id="hpWall">${C.WALL_COLORS.map(c => `<i style="background:${c}" data-c="${c}"></i>`).join('')}</div></section>
       <section><h4>Sàn nhà</h4><div class="row-items" id="hpFloor">${C.FLOORS.map(([k, n]) => `<button class="chipi" data-fl="${k}">${n}</button>`).join('')}</div></section>
       <section><h4>Đồ trang trí</h4><div class="slots" id="hpSlots">${C.DECOR_SLOTS.map(([sl, name]) => `<label><span>${name}</span><select data-slot="${sl}"><option value="">Để trống</option>${C.items.filter(i => i.cat === 'decor' && i.slot === sl && own(i.id)).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>`).join('')}</div></section></div>`;
+    if (!$('.tg', el)) { const ts = $('.tgsec', el); ts && ts.remove(); }
     const scene = $('#hpScene', el);
     const render = () => {
       if (!scene.dataset.m) { const r = H.mount(scene, h, opts.equip); scene.dataset.m = 1; r.art.innerHTML = P.renderPet(opts.pet, { anim: false }); r.art.querySelector('svg').setAttribute('class', 'pet static ex-happy'); const bub = scene.querySelector('#bubble'); bub && bub.remove(); const c = scene.querySelector('#conn'); c && c.remove(); }

@@ -316,7 +316,8 @@
   }
   function setHome(room, slot, h, silent, ctx) {
     h = h || {};
-    if (!C.THEMES.some(x => x.id === h.theme)) return { error: 'Chủ đề nhà không hợp lệ.' };
+    const thd = C.THEMES.find(x => x.id === h.theme); if (!thd) return { error: 'Chủ đề nhà không hợp lệ.' };
+    if (thd.group && (silent || !owned(room, 'th_' + thd.group))) return { error: 'Bạn chưa mua chủ đề này trong cửa hàng.' };
     if (!HEX.test(h.wall || '')) return { error: 'Màu tường không hợp lệ.' };
     if (!C.FLOORS.some(x => x[0] === h.floor)) return { error: 'Kiểu sàn không hợp lệ.' };
     const slots = {};
