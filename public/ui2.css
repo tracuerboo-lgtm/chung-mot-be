@@ -223,9 +223,9 @@ body[data-layout="combo"].in-game .menufab svg { width: 21px; height: 21px; }
 body[data-layout="combo"].in-game .menufab .dotn { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--brown); }
 body[data-layout="combo"].in-game .menufab .mf-x { display: none; } body[data-layout="combo"].in-game .playframe.menu-open .menufab .mf-grid { display: none; } body[data-layout="combo"].in-game .playframe.menu-open .menufab .mf-x { display: block; }
 body[data-layout="combo"].in-game .playframe .tools { position: absolute; right: 10px; bottom: 10px; top: auto; left: auto; width: 38px; height: 38px; display: block; z-index: 13; pointer-events: none; }
-body[data-layout="combo"].in-game .playframe .tools button { position: absolute; left: 3px; top: 3px; width: 32px; height: 32px; border-radius: 11px; font-size: 20px; opacity: 0; transform: scale(.3); pointer-events: none; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+body[data-layout="combo"].in-game .playframe .tools button { position: absolute; left: -2px; top: -2px; width: 42px; height: 42px; border-radius: 14px; font-size: 26px; opacity: 0; transform: translate(0, 0); pointer-events: none; transition: transform .28s ease-out, opacity .2s; }
 body[data-layout="combo"].in-game .playframe .tools button .dotn { top: -4px; right: -4px; width: 11px; height: 11px; }
-body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 1; transform: translate(var(--dx, 0), var(--dy, 0)) scale(1); pointer-events: auto; }
+body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 1; transform: translate(var(--dx, 0), var(--dy, 0)); pointer-events: auto; }
 .newtag { font-size: 10px; background: var(--yellow, #ffd24d); border: 1.5px solid var(--brown); border-radius: 8px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
 .tgroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 .tg { border: 2px solid var(--brown); border-radius: 16px; background: #fff; padding: 7px 8px; } .tg b { display: block; font-size: 14px; } .tg small { display: block; font-size: 11px; opacity: .7; margin-bottom: 5px; }
@@ -233,3 +233,5 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
 .tg-opts button.on { background: var(--yellow, #ffd24d); box-shadow: 0 2px 0 var(--brown); } .tg-opts em { display: block; font-style: normal; font-size: 10.5px; line-height: 1.15; margin-top: 2px; }
 .tg-opts .tdots { display: flex; gap: 2px; justify-content: center; } .tg-opts .tdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--brown); }
 .thumb.tthumbwrap { height: auto; background: none; padding: 0; display: block; overflow: visible; } .tthumbwrap .tth { width: 100%; }
+
+body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layout="combo"].in-game .playframe .tools button svg { width: 1em; height: 1em; }

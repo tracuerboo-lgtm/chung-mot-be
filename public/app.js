@@ -278,10 +278,10 @@
     document.body.dataset.layout = L;
     if (L === 'combo') pf.after(bar);
     const fan = () => {
-      /* một vòng cung gọn, các nút được phép chồng nhẹ lên nhau */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 86;
+      /* một vòng cung, các nút tách nhau một chút */
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 148;
       bs.forEach((b, i) => {
-        const th = (n > 1 ? 3 + 84 * i / (n - 1) : 45) * Math.PI / 180;
+        const th = (n > 1 ? 2 + 86 * i / (n - 1) : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
         b.style.zIndex = String(i + 1); b.style.transitionDelay = (i * 0.03) + 's';
       });
