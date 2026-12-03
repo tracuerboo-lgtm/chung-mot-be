@@ -740,6 +740,14 @@ body[data-layout="combo"].in-game .actbar .act, body[data-layout="combo"].in-gam
 body[data-layout="combo"].in-game .actbar .act em { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; font-size: 0; line-height: 1; }
 body[data-layout="combo"].in-game .actbar .act .ic { display: grid; place-items: center; width: 100%; height: 100%; }
 body[data-layout="combo"].in-game .actbar .act svg, body[data-layout="combo"].in-game .actbar .xt svg, body[data-layout="combo"].in-game .actbar .xt .ico { width: 26px; height: 26px; display: block; margin: 0; }
+
+/* khung dưới: lấp đầy đúng phần còn lại của màn hình (không dùng công thức chiều cao -> không còn khoảng trống) */
+body[data-layout="combo"].in-game .sheet { position: relative; left: auto; right: auto; bottom: auto; height: auto; flex: 1 1 0; min-height: 0; margin-top: 8px; }
+body[data-layout="combo"].in-game .sheet.open { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; flex: none; height: calc(var(--appH, 100dvh) * .7); }
+
+/* giữ ngón tay trên màn hình không bôi đen chữ, không hiện menu Sao chép / Tra cứu / phóng to */
+html, body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, [contenteditable="true"], .selectable, .selectable * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
