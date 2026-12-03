@@ -4152,7 +4152,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
         if (cat !== 'wear') { tryEl.hidden = true; return; } tryEl.hidden = false;
         const w = Object.assign({}, S.equip.wear); Object.keys(tryOn).forEach(sl => { w[sl] = { id: tryOn[sl], c: tryOn[sl] === 'butterfly' ? '#7a5fd0' : '#e0524d' }; });
         const n = Object.keys(tryOn).length;
-        tryEl.innerHTML = `<div class="pv">${P.renderPet(petCfg(w), { anim: false })}</div><div class="pvi"><b>Phòng thử đồ</b><small>Chạm vào món để mặc thử lên bé${n ? ` · đang thử ${n} món` : ''}.</small>${n ? '<button class="btn mini alt" id="tryClear">Bỏ đồ thử</button>' : ''}</div>`;
+        tryEl.innerHTML = `<div class="pv">${P.renderPet(petCfg(w), { anim: true })}</div><div class="pvi"><b>Phòng thử đồ</b><small>Chạm vào món để mặc thử lên bé${n ? ` · đang thử ${n} món` : ''}.</small>${n ? '<button class="btn mini alt" id="tryClear">Bỏ đồ thử</button>' : ''}</div>`;
       };
       const drawSub = () => {
         const c = SHOP_CATS.find(x => x[0] === cat), list = c[3];
