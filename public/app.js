@@ -151,7 +151,7 @@
   }
   function mountScene() {
     refs = window.HOME.mount(sceneEl, S.home, S.equip); window.Stage.onChange = applyPetClasses; window.Stage.onVoice = petSound; window.Stage.mount(refs, sceneEl, S.equip, S);
-    refs.art.innerHTML = petSvg(S.pet); placeBubble(); petKey = JSON.stringify(S.pet); homeKey = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy]);
+    refs.art.innerHTML = petSvg(S.pet); placeBubble(); petKey = JSON.stringify(S.pet); homeKey = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy, S.equip.bed]);
   }
   // bong bóng nói nằm ngay trên đầu bé (cao thấp theo tuổi/cỡ của bé)
   function placeBubble() {
@@ -173,7 +173,7 @@
     if (!S) return;
     if (!refs || !sceneEl.querySelector('.statics')) mountScene();
     else {
-      const hk = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy]);
+      const hk = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy, S.equip.bed]);
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
@@ -269,16 +269,27 @@
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
-  /* bố cục nút: side (cột hai bên) | dock (hai hàng dưới sàn) | fab (một nút, bấm mới xổ menu) */
+  /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
-    const pf = $('.playframe'), fab = $('#menuFab');
+    const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
     const q = new URLSearchParams(location.search).get('layout');
-    let L = ['side', 'dock', 'fab'].includes(q) ? q : store.get('petduo.layout', 'side');
-    if (['side', 'dock', 'fab'].includes(q)) store.set('petduo.layout', q);
-    pf.dataset.layout = L;
-    const setOpen = (o) => { pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
+    const L = ['side', 'combo'].includes(q) ? q : store.get('petduo.layout', 'combo');
+    if (['side', 'combo'].includes(q)) store.set('petduo.layout', q);
+    document.body.dataset.layout = L;
+    if (L === 'combo') pf.after(bar);
+    const fan = () => {
+      /* một vòng cung gọn, các nút được phép chồng nhẹ lên nhau */
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 86;
+      bs.forEach((b, i) => {
+        const th = (n > 1 ? 3 + 84 * i / (n - 1) : 45) * Math.PI / 180;
+        b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
+        b.style.zIndex = String(i + 1); b.style.transitionDelay = (i * 0.03) + 's';
+      });
+    };
+    const setOpen = (o) => { if (o) fan(); pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
     fab.onclick = (e) => { e.stopPropagation(); setOpen(!pf.classList.contains('menu-open')); };
     pf.addEventListener('click', (e) => { if (pf.classList.contains('menu-open') && !e.target.closest('#menuFab')) setOpen(false); }, true);
+    const dm = $('#dotMission'); if (dm) { const sync = () => { $('#fabDot').hidden = dm.hidden; }; sync(); new MutationObserver(sync).observe(dm, { attributes: true, attributeFilter: ['hidden'] }); }
   }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 

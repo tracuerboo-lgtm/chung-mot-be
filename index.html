@@ -639,24 +639,29 @@ body.modal-open #s-game .scene { visibility: hidden; }
 
 .stry .pv { width: 130px; } .stry .pv svg { background: none; border-radius: 0; }
 
-/* ---- Bố cục nút trong phòng ---- */
-.menufab { display: none; }
-.in-game .playframe[data-layout="dock"] .actbar { top: auto; bottom: 56px; left: 8px; right: 8px; width: auto; flex-direction: row; justify-content: center; overflow: visible; gap: 7px; }
-.in-game .playframe[data-layout="dock"] .tools { top: auto; right: 8px; left: 8px; bottom: 8px; flex-direction: row; justify-content: center; gap: 7px; }
-.in-game .playframe[data-layout="dock"] .tools button { width: 44px; height: 44px; }
-.in-game .playframe[data-layout="fab"] .menufab { display: grid; place-items: center; position: absolute; right: 10px; bottom: 10px; z-index: 14; width: 54px; height: 54px; padding: 0; border-radius: 18px; border: 2px solid var(--brown); background: linear-gradient(180deg, #ffe08a, #ffc94a); box-shadow: 0 3px 0 var(--brown), 0 8px 12px rgba(58,31,58,.25); cursor: pointer; }
-.in-game .playframe[data-layout="fab"] .menufab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--brown); }
-.in-game .playframe[data-layout="fab"] .actbar, .in-game .playframe[data-layout="fab"] .tools { display: none; }
-.in-game .playframe[data-layout="fab"].menu-open .actbar, .in-game .playframe[data-layout="fab"].menu-open .tools { display: flex; position: absolute; z-index: 13; top: auto; left: 10px; right: 10px; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-radius: 20px; box-shadow: 0 4px 0 var(--brown), 0 12px 18px rgba(58,31,58,.3); overflow: visible; animation: fabIn .22s ease-out; }
-.in-game .playframe[data-layout="fab"].menu-open .tools { bottom: 74px; }
-.in-game .playframe[data-layout="fab"].menu-open .actbar { bottom: 152px; }
-.in-game .playframe[data-layout="fab"].menu-open .tools button { width: 44px; height: 44px; }
-@keyframes fabIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
 
 /* ---- Khóa mini game theo cấp ---- */
 .gl-lock { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 10px 8px; } .gl-lock .gl-ico { font-size: 44px; line-height: 1; } .gl-lock b { font-size: 20px; } .gl-lock p { margin: 0; font-weight: 700; } .gl-lock small { color: var(--muted); font-weight: 700; }
 .gl-bar { width: min(260px, 80%); height: 14px; border: 2px solid var(--brown); border-radius: 999px; background: #fff; overflow: hidden; } .gl-bar i { display: block; height: 100%; background: linear-gradient(180deg, #ffe08a, #ffc94a); }
 .gamecard.locked { filter: grayscale(.85); opacity: .62; } .gamecard.locked > span { color: var(--rose); font-weight: 800; }
+
+/* ---- Bố cục "kết hợp": dải nút chăm bé dưới khung phòng + nút tròn xổ vòng cung cho các nút còn lại ---- */
+.menufab { display: none; }
+body[data-layout="combo"].in-game .playframe { height: calc(66dvh - 14px); min-height: 330px; }
+body[data-layout="combo"].in-game .actbar { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin: 8px auto 0; padding: 5px 10px; flex-direction: row; justify-content: center; gap: 9px; overflow: visible; background: linear-gradient(180deg, #fff6e6, #f5d9ac); border: 2px solid var(--brown); border-radius: 18px; box-shadow: 0 2.5px 0 var(--brown); width: max-content; max-width: 100%; }
+body[data-layout="combo"].in-game .actbar .act { width: 34px; height: 34px; border-radius: 11px; } body[data-layout="combo"].in-game .actbar .act em { font-size: 21px; }
+body[data-layout="combo"].in-game .actbar .act .cnt { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 10px; }
+body[data-layout="combo"].in-game .sheet { height: calc(34dvh - 128px); min-height: 120px; }
+@media (max-height: 760px) { body[data-layout="combo"].in-game .playframe { height: calc(60dvh - 14px); } body[data-layout="combo"].in-game .sheet { height: calc(40dvh - 128px); } }
+body[data-layout="combo"].in-game .sheet.open { height: 70dvh; }
+body[data-layout="combo"].in-game .menufab { display: grid; place-items: center; position: absolute; right: 10px; bottom: 10px; z-index: 14; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 2px solid var(--brown); background: linear-gradient(180deg, #ffe08a, #ffc94a); box-shadow: 0 2.5px 0 var(--brown), 0 6px 10px rgba(58,31,58,.25); cursor: pointer; }
+body[data-layout="combo"].in-game .menufab svg { width: 21px; height: 21px; }
+body[data-layout="combo"].in-game .menufab .dotn { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--brown); }
+body[data-layout="combo"].in-game .menufab .mf-x { display: none; } body[data-layout="combo"].in-game .playframe.menu-open .menufab .mf-grid { display: none; } body[data-layout="combo"].in-game .playframe.menu-open .menufab .mf-x { display: block; }
+body[data-layout="combo"].in-game .playframe .tools { position: absolute; right: 10px; bottom: 10px; top: auto; left: auto; width: 38px; height: 38px; display: block; z-index: 13; pointer-events: none; }
+body[data-layout="combo"].in-game .playframe .tools button { position: absolute; left: 3px; top: 3px; width: 32px; height: 32px; border-radius: 11px; font-size: 20px; opacity: 0; transform: scale(.3); pointer-events: none; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+body[data-layout="combo"].in-game .playframe .tools button .dotn { top: -4px; right: -4px; width: 11px; height: 11px; }
+body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 1; transform: translate(var(--dx, 0), var(--dy, 0)) scale(1); pointer-events: auto; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1181,7 +1186,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
       <div class="scene" id="scene" data-phase="day"></div>
       <div class="hud" id="hud"></div>
       <div class="actbar" id="actbar"></div>
-      <button class="menufab" id="menuFab" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 48 48" width="30" height="30"><g fill="#fff" stroke="#4a2c2a" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="15" height="15" rx="4.5"/><rect x="26" y="7" width="15" height="15" rx="4.5"/><rect x="7" y="26" width="15" height="15" rx="4.5"/><rect x="26" y="26" width="15" height="15" rx="4.5" fill="#ffd24d"/></g></svg></button>
+      <button class="menufab" id="menuFab" aria-label="Menu" aria-expanded="false"><svg class="mf-grid" viewBox="0 0 48 48" width="30" height="30"><g fill="#fff" stroke="#4a2c2a" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="15" height="15" rx="4.5"/><rect x="26" y="7" width="15" height="15" rx="4.5"/><rect x="7" y="26" width="15" height="15" rx="4.5"/><rect x="26" y="26" width="15" height="15" rx="4.5" fill="#f28c3c"/></g></svg><svg class="mf-x" viewBox="0 0 48 48" width="28" height="28"><path d="M12 12L36 36M36 12L12 36" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/></svg><i class="dotn" id="fabDot" hidden></i></button>
       <div class="tools">
         <button id="tbShop" title="Cửa hàng" aria-label="Cửa hàng">🛍️</button>
         <button id="tbWear" title="Tủ đồ" aria-label="Tủ đồ">👕</button>
@@ -1625,6 +1630,8 @@ body.modal-open #s-game .scene { visibility: hidden; }
   // bát ăn / bát uống
   [['bowl_red', 'Bát đỏ', 0], ['bowl_blue', 'Bát sứ xanh', 60], ['bowl_gold', 'Bát vàng', 160], ['bowl_fish', 'Bát hình cá', 120], ['bowl_paw', 'Bát dấu chân', 100], ['bowl_green', 'Bát xanh lá', 50], ['bowl_purple', 'Bát tím', 60], ['bowl_heart', 'Bát trái tim', 110], ['bowl_star', 'Bát ngôi sao', 120], ['bowl_dots', 'Bát chấm bi', 80]].forEach(([id, name, price]) => add('bowl', 'food', id, name, price));
   [['water_blue', 'Bát nước xanh', 0], ['water_glass', 'Bát nước thủy tinh', 60], ['water_mug', 'Cốc nước', 80], ['water_pink', 'Bát nước hồng', 70], ['water_fountain', 'Đài phun nước', 180], ['water_mint', 'Cốc bạc hà', 70], ['water_heart', 'Bát nước trái tim', 110], ['water_star', 'Bát nước ngôi sao', 120], ['water_dots', 'Bát nước chấm bi', 80], ['water_orange', 'Bát nước cam', 60]].forEach(([id, name, price]) => add('bowl', 'water', id, name, price));
+  // giường mèo
+  [['bed_round', 'Giường tròn hồng', 0], ['bed_box', 'Hộp carton', 50], ['bed_basket', 'Giỏ mây', 90], ['bed_heart', 'Giường trái tim', 120], ['bed_cloud', 'Giường đám mây', 140], ['bed_donut', 'Giường bánh donut', 160], ['bed_wood', 'Giường gỗ có gối', 200], ['bed_sofa', 'Sofa mini', 220]].forEach(([id, name, price]) => add('bed', 'bed', id, name, price));
   // đồ chơi (bonus = số điểm vui thêm mỗi lần chơi)
   [['toy_ball', 'Quả bóng', 0, 0], ['toy_yarn', 'Cuộn len', 40, 2], ['toy_mouse', 'Chuột bông', 60, 3], ['toy_duck', 'Vịt cao su', 80, 4], ['toy_bone', 'Xương cao su', 70, 4], ['toy_wand', 'Cần câu lông vũ', 120, 6], ['toy_feather', 'Lông vũ bay', 50, 3], ['toy_rope', 'Dây thừng kéo co', 70, 4], ['toy_frisbee', 'Đĩa bay', 90, 4], ['toy_chicken', 'Gà cao su', 100, 5], ['toy_cube', 'Khối xếp hình', 110, 5], ['toy_robot', 'Robot đồ chơi', 140, 6]].forEach(([id, name, price, bonus]) => add('toy', 'toy', id, name, price, { bonus }));
   [['toy_fish', 'Cá bông', 4], ['toy_bear', 'Gấu bông', 5], ['toy_cheese', 'Miếng phô mai', 4], ['toy_star', 'Ngôi sao nhún', 5], ['toy_bell', 'Chuông vàng', 4], ['toy_carrot', 'Cà rốt vải', 5]].forEach(([id, name, bonus]) => add('toy', 'toy', id, name, 0, { bonus, drop: true })); // đồ chơi sưu tầm: chỉ nhận được từ mini game
@@ -1754,7 +1761,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
       code: o.code, born: t, t, pet: o.pet, sleeping: false, forcedSleep: false,
       stats: { satiety: 58, water: 62, hygiene: 85, mood: 62, energy: 85, affection: 55 },
       trait: { tummy: 0, heart: 0 }, bond: 0, cd: {}, lastAct: [0, 0], log: [], chat: [],
-      coins: C.START_COINS, inv: {}, equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, food: 'bowl_red', water: 'water_blue', toy: 'toy_ball' },
+      coins: C.START_COINS, inv: {}, equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, food: 'bowl_red', water: 'water_blue', toy: 'toy_ball', bed: 'bed_round' },
       home: defaultHome(), day: null, stage: 0,
       players: [{ name: o.name, role: o.role, token: o.token, lastSeen: t }, null],
     };
@@ -2023,6 +2030,9 @@ body.modal-open #s-game .scene { visibility: hidden; }
     } else if (b.kind === 'food' || b.kind === 'water') {
       const it = C.BY_ID[id]; if (!it || it.cat !== 'bowl' || it.slot !== b.kind || !owned(room, id)) return { error: 'Bát này chưa có.' };
       room.equip[b.kind] = id; pushLog(room, ctx.now, { who, slot, text: `${who} đổi sang ${it.name}` });
+    } else if (b.kind === 'bed') {
+      const it = C.BY_ID[id]; if (!it || it.cat !== 'bed' || !owned(room, id)) return { error: 'Giường này chưa có.' };
+      room.equip.bed = id; pushLog(room, ctx.now, { who, slot, text: `${who} đổi giường cho bé: ${it.name}` });
     } else if (b.kind === 'toy') {
       const it = C.BY_ID[id]; if (!it || it.cat !== 'toy' || !owned(room, id)) return { error: 'Đồ chơi này chưa có.' };
       room.equip.toy = id; pushLog(room, ctx.now, { who, slot, text: `${who} lấy ${it.name} cho bé chơi` });
@@ -3172,7 +3182,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     cat_tree: () => svg('0 0 100 180', shp('rect', 'x="6" y="150" width="88" height="26" rx="6"', '#d9a56e') + shp('rect', 'x="40" y="56" width="20" height="98"', '#e9d29a') + `<path d="M40 70 h20 M40 90 h20 M40 110 h20 M40 130 h20" stroke="${OL}" stroke-width="1.8" opacity=".5"/>` + shp('rect', 'x="4" y="96" width="62" height="14" rx="6"', '#d9a56e') + shp('rect', 'x="26" y="44" width="68" height="14" rx="6"', '#d9a56e') + shp('path', 'd="M58 44 V18 Q58 6 72 6 Q86 6 86 18 V44Z"', '#f4a6b8') + shp('ellipse', 'cx="72" cy="30" rx="8" ry="10"', '#4a2c2a', 3)),
     bookcase: () => svg('0 0 100 150', shp('rect', 'x="6" y="6" width="88" height="140" rx="5"', '#c97f45') + `<rect x="14" y="14" width="72" height="124" fill="#8a5a3a" stroke="${OL}" stroke-width="1.8"/>` + [0, 1, 2].map(r => `<path d="M14 ${52 + r * 42} h72" stroke="${OL}" stroke-width="2.4"/>` + [0, 1, 2, 3, 4].map(c => shp('rect', `x="${18 + c * 14}" y="${r * 42 + 22}" width="11" height="${26 - (c % 2) * 4}" rx="2"`, ['#e0524d', '#3b9bb5', '#ffc94a', '#6cc57a', '#8a6fd6'][(c + r) % 5], 2.5)).join('')).join('')),
     toybox: () => svg('0 0 100 90', shp('circle', 'cx="30" cy="26" r="14"', '#e0524d', 3.5) + shp('circle', 'cx="64" cy="22" r="12"', '#c9976a', 3.5) + shp('circle', 'cx="58" cy="12" r="5"', '#c9976a', 3) + shp('rect', 'x="6" y="34" width="88" height="52" rx="7"', '#8fd6f5') + `<path d="M6 48 H94" stroke="${OL}" stroke-width="2.4"/>` + shp('circle', 'cx="50" cy="62" r="8"', '#ffd24d', 3.5)),
-    lamp_floor: () => svg('0 0 100 240', `<defs><linearGradient id="lfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient><radialGradient id="lfp"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><radialGradient id="lfs" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#f6b8c6"/></radialGradient><filter id="lfb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="M22 84 L78 84 L98 226 L2 226Z" fill="url(#lfg)" filter="url(#lfb)"/><ellipse cx="50" cy="228" rx="48" ry="10" fill="url(#lfp)"/>` + shp('ellipse', 'cx="50" cy="228" rx="30" ry="9"', '#a8683a', 4) + shp('ellipse', 'cx="50" cy="224" rx="30" ry="9"', '#c97f45', 4) + shp('rect', 'x="45" y="82" width="10" height="140" rx="3"', '#d9a56e', 3.5) + `<path d="M48 86 V220" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>` + shp('rect', 'x="41" y="140" width="18" height="7" rx="3"', '#ffc94a', 3) + shp('rect', 'x="41" y="190" width="18" height="7" rx="3"', '#ffc94a', 3) + shp('path', 'd="M16 84 L28 22 H72 L84 84Z"', '#f4a6b8') + `<path d="M16 84 L28 22 H72 L84 84Z" fill="url(#lfs)" opacity=".55"/><path d="M34 24 L28 82 M50 22 V84 M66 24 L72 82" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><path d="M18 76 H82" stroke="#ffc94a" stroke-width="5" stroke-linecap="round"/>` + shp('ellipse', 'cx="50" cy="22" rx="22" ry="5"', '#ffd9e1', 3.5) + shp('circle', 'cx="50" cy="14" r="4"', '#ffc94a', 3) + `<ellipse cx="50" cy="85" rx="34" ry="5" fill="#fff6c4" opacity=".7"/>`, 'glow'),
+    lamp_floor: () => svg('0 0 100 240', `<defs><linearGradient id="lfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient><radialGradient id="lfp"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><radialGradient id="lfs" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#f6b8c6"/></radialGradient><filter id="lfb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M20 92 L80 92 L98 226 L2 226Z" fill="url(#lfg)" filter="url(#lfb)"/><ellipse cx="50" cy="228" rx="48" ry="10" fill="url(#lfp)"/>` + shp('ellipse', 'cx="50" cy="228" rx="30" ry="9"', '#a8683a', 4) + shp('ellipse', 'cx="50" cy="224" rx="30" ry="9"', '#c97f45', 4) + shp('rect', 'x="45" y="82" width="10" height="140" rx="3"', '#d9a56e', 3.5) + `<path d="M48 86 V220" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>` + shp('rect', 'x="41" y="140" width="18" height="7" rx="3"', '#ffc94a', 3) + shp('rect', 'x="41" y="190" width="18" height="7" rx="3"', '#ffc94a', 3) + shp('path', 'd="M16 84 L28 22 H72 L84 84Z"', '#f4a6b8') + `<path d="M16 84 L28 22 H72 L84 84Z" fill="url(#lfs)" opacity=".55"/><path d="M34 24 L28 82 M50 22 V84 M66 24 L72 82" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>` + shp('ellipse', 'cx="50" cy="22" rx="22" ry="5"', '#ffd9e1', 3.5) + shp('circle', 'cx="50" cy="14" r="4"', '#ffc94a', 3), 'glow'),
     fishtank: () => {
       const fish = (cls, y, sc, c1, c2, tail) => `<g transform="translate(55 ${y}) scale(${sc})"><g class="ft-s ${cls}">` +
         `<g class="ft-tail"><path d="M-8 0 L-19 -8 Q-16 0 -19 8Z" fill="${c2}" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/></g>` +
@@ -3239,7 +3249,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
   };
   // vị trí mặc định theo ô; từng món có thể ghi đè
   const SLOT_STYLE = { wallL: 'left:3%;top:21%;width:17%', wallR: 'right:3%;top:21%;width:17%', ceil: 'left:6%;top:0;width:14%', floorL: 'left:1%;bottom:31%;width:22%', floorR: 'right:1%;bottom:31%;width:21%', rug: 'left:16%;bottom:14%;width:68%' };
-  const ITEM_STYLE = { frame_flower: 'left:3%;top:21%;width:17%', mirror: 'right:4%;top:20%;width:13%', lantern: 'left:44%;top:0;width:11%', basket: 'left:1%;bottom:30%;width:20%', cushion: 'right:2%;bottom:30%;width:19%', pennants: 'left:1%;top:6%;width:34%', calendar: 'right:3%;top:20%;width:13%', surfboard: 'left:5%;top:19%;width:8%', shelf_books: 'left:2%;top:24%;width:20%', wreath: 'left:4%;top:20%;width:15%', mirror_heart: 'right:3%;top:20%;width:14%', shelf_cups: 'right:2%;top:25%;width:20%', poster_dino: 'right:4%;top:19%;width:13%', sock_xmas: 'right:5%;top:20%;width:10%', chandelier: 'left:42%;top:0;width:16%', cloud_lamp: 'left:42%;top:0;width:16%', paper_stars: 'right:6%;top:0;width:16%', balloons_ceil: 'left:6%;top:0;width:12%', dog_house: 'left:1%;bottom:30%;width:22%', cactus: 'left:2%;bottom:30%;width:15%', globe: 'left:2%;bottom:30%;width:15%', tent: 'left:1%;bottom:30%;width:22%', chest: 'left:2%;bottom:30%;width:20%', beanbag: 'right:1%;bottom:29%;width:22%', xmas_tree: 'right:2%;bottom:30%;width:17%', vase_flower: 'right:3%;bottom:30%;width:14%', trophy: 'right:3%;bottom:30%;width:14%', rocking_horse: 'right:1%;bottom:30%;width:22%', shelf_plant: 'right:2%;top:23%;width:17%', bunting: 'left:0;top:0;width:100%', star_mobile: 'right:8%;top:0;width:15%', lamp_pendant: 'left:44%;top:0;width:11%', cat_tree: 'left:1%;bottom:31%;width:19%', bookcase: 'left:1%;bottom:31%;width:18%', toybox: 'left:2%;bottom:30%;width:17%', plant_pot: 'left:1%;bottom:30%;width:17%', lamp_floor: 'right:17%;bottom:30%;width:17%', fishtank: 'right:1%;bottom:30%;width:19%', armchair: 'right:1%;bottom:30%;width:21%', scratcher: 'right:3%;bottom:30%;width:14%', neon_heart: 'right:5%;top:22%;width:14%', clock: 'left:4%;top:21%;width:14%' };
+  const ITEM_STYLE = { frame_flower: 'left:3%;top:21%;width:17%', mirror: 'right:4%;top:20%;width:13%', lantern: 'left:44%;top:0;width:11%', basket: 'left:1%;bottom:30%;width:20%', cushion: 'right:2%;bottom:30%;width:19%', pennants: 'left:1%;top:6%;width:34%', calendar: 'right:3%;top:20%;width:13%', surfboard: 'left:5%;top:19%;width:8%', shelf_books: 'left:2%;top:24%;width:20%', wreath: 'left:4%;top:20%;width:15%', mirror_heart: 'right:3%;top:20%;width:14%', shelf_cups: 'right:2%;top:25%;width:20%', poster_dino: 'right:4%;top:19%;width:13%', sock_xmas: 'right:5%;top:20%;width:10%', chandelier: 'left:42%;top:0;width:16%', cloud_lamp: 'left:42%;top:0;width:16%', paper_stars: 'right:6%;top:0;width:16%', balloons_ceil: 'left:6%;top:0;width:12%', dog_house: 'left:1%;bottom:30%;width:22%', cactus: 'left:2%;bottom:30%;width:15%', globe: 'left:2%;bottom:30%;width:15%', tent: 'left:1%;bottom:30%;width:22%', chest: 'left:2%;bottom:30%;width:20%', beanbag: 'right:1%;bottom:29%;width:22%', xmas_tree: 'right:2%;bottom:30%;width:17%', vase_flower: 'right:3%;bottom:30%;width:14%', trophy: 'right:3%;bottom:30%;width:14%', rocking_horse: 'right:1%;bottom:30%;width:22%', shelf_plant: 'right:2%;top:23%;width:17%', bunting: 'left:0;top:0;width:100%', star_mobile: 'right:8%;top:0;width:15%', lamp_pendant: 'left:44%;top:0;width:11%', cat_tree: 'left:1%;bottom:31%;width:19%', bookcase: 'left:1%;bottom:31%;width:18%', toybox: 'left:2%;bottom:30%;width:17%', plant_pot: 'left:1%;bottom:30%;width:17%', lamp_floor: 'right:3%;bottom:30%;width:13%', fishtank: 'right:1%;bottom:30%;width:19%', armchair: 'right:1%;bottom:30%;width:21%', scratcher: 'right:3%;bottom:30%;width:14%', neon_heart: 'right:5%;top:22%;width:14%', clock: 'left:4%;top:21%;width:14%' };
 
   /* ---------------- bát ăn / bát nước / đồ chơi / giường ---------------- */
   const BOWL = { // [màu thân, màu viền trong, hình]
@@ -3282,7 +3292,20 @@ body.modal-open #s-game .scene { visibility: hidden; }
     toy_cube: () => svg('0 0 44 44', shp('rect', 'x="6" y="10" width="32" height="30" rx="5"', '#ffa63d') + shp('path', 'd="M6 15 Q22 4 38 15 L38 10 Q22 0 6 10Z"', '#ffd24d', 3) + `<path d="M6 25 H38 M22 10 V40" stroke="${OL}" stroke-width="1.6" opacity=".4"/><text x="22" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" stroke="${OL}" stroke-width="2.4" paint-order="stroke">A</text>`, 'toy'),
     toy_robot: () => svg('0 0 44 50', shp('rect', 'x="8" y="16" width="28" height="26" rx="6"', '#9aa8c0') + shp('rect', 'x="12" y="4" width="20" height="16" rx="5"', '#b9c6dc') + `<circle cx="18" cy="12" r="3" fill="#ffd24d" stroke="${OL}" stroke-width="2"/><circle cx="26" cy="12" r="3" fill="#ffd24d" stroke="${OL}" stroke-width="2"/><path d="M22 4 V-1" stroke="${OL}" stroke-width="1.6"/><circle cx="22" cy="0" r="2.4" fill="#e0524d" stroke="${OL}" stroke-width="2"/><rect x="14" y="24" width="16" height="10" rx="3" fill="#5fb3d8" stroke="${OL}" stroke-width="2.4"/>` + shp('path', 'd="M10 42 v6 M34 42 v6"', 'none', 5), 'toy'),
   };
-  const bedSvg = (col) => svg('0 0 120 60', `<ellipse cx="60" cy="54" rx="54" ry="6" fill="#3a1f3a" opacity=".25"/>` + shp('path', 'd="M6 26 Q6 52 60 54 Q114 52 114 26Z"', '#d9a56e') + `<path d="M14 36 H106 M18 44 H102" stroke="${OL}" stroke-width="1.5" opacity=".35"/>` + shp('ellipse', 'cx="60" cy="26" rx="54" ry="14"', col, 4) + shp('ellipse', 'cx="60" cy="27" rx="38" ry="8"', '#fff6e0', 3), 'bed');
+  /* giường mèo: khung 140x80, lòng giường là elip tâm (70,42) rộng ~92x28, có thành dày + lòng giường lõm để bé nằm gọn bên trong */
+  const SH = `<ellipse cx="70" cy="73" rx="66" ry="6" fill="#3a1f3a" opacity=".28"/>`, ST = (d, o) => `<path d="${d}" stroke="${OL}" stroke-width="1.6" fill="none" opacity="${o || .35}" stroke-linecap="round"/>`;
+  const dish = (side, rim, wall, floor, deco) => SH + shp('path', 'd="M4 40 Q4 72 70 73 Q136 72 136 40Z"', side) + `<path d="M8 58 Q70 84 132 58 Q128 71 70 73 Q12 71 8 58Z" fill="#3a1f3a" opacity=".16"/>` + (deco && deco.side || '') + shp('ellipse', 'cx="70" cy="40" rx="66" ry="27"', rim) + `<path d="M16 32 Q70 6 124 32" stroke="#fff" stroke-width="3.4" opacity=".4" fill="none" stroke-linecap="round"/>` + shp('ellipse', 'cx="70" cy="42" rx="51" ry="19"', wall, 3) + `<ellipse cx="70" cy="45" rx="46" ry="14.5" fill="${floor}"/><path d="M24 40 Q70 22 116 40 Q70 32 24 40Z" fill="#3a1f3a" opacity=".16"/>` + (deco && deco.top || '');
+  const BED = {
+    bed_round: () => svg('0 0 140 80', dish('#ee93a9', '#f9bccb', '#e07f9a', '#fff0d6', { side: ST('M12 56 Q70 74 128 56', .3) }), 'bed'),
+    bed_basket: () => svg('0 0 140 80', dish('#d9a56e', '#ecc38c', '#a8703f', '#cdeaf0', { side: ST('M10 50 Q70 70 130 50 M12 60 Q70 76 128 60', .4) + ST('M26 44 V66 M44 48 V71 M62 50 V73 M78 50 V73 M96 48 V71 M114 44 V66', .28), top: ST('M10 36 Q70 12 130 36', .3) }), 'bed'),
+    bed_heart: () => svg('0 0 140 80', SH + shp('path', 'd="M70 75 Q4 66 4 36 Q6 10 36 10 Q60 10 70 26 Q80 10 104 10 Q134 10 136 36 Q136 66 70 75Z"', '#e8688f') + shp('path', 'd="M70 66 Q6 58 6 34 Q8 10 38 10 Q62 10 70 26 Q78 10 102 10 Q132 10 134 34 Q134 58 70 66Z"', '#ff8fb0') + `<path d="M16 24 Q22 14 36 14" stroke="#fff" stroke-width="3.4" opacity=".45" fill="none" stroke-linecap="round"/>` + shp('path', 'd="M70 58 Q22 52 22 38 Q24 24 40 24 Q60 24 70 36 Q80 24 100 24 Q116 24 118 38 Q118 52 70 58Z"', '#d9577e', 3) + `<path d="M70 55 Q28 50 28 40 Q30 31 42 31 Q60 31 70 41 Q80 31 98 31 Q110 31 112 40 Q112 50 70 55Z" fill="#ffe3ec"/>`, 'bed'),
+    bed_cloud: () => svg('0 0 140 80', SH + shp('path', 'd="M12 52 Q0 42 12 32 Q16 14 36 18 Q46 4 64 12 Q80 2 96 12 Q116 8 122 26 Q140 32 128 52 Q126 72 70 73 Q16 72 12 52Z"', '#9fd0ec') + shp('path', 'd="M14 46 Q4 38 14 30 Q18 14 36 18 Q46 6 64 14 Q80 4 96 14 Q114 10 120 26 Q136 32 126 46 Q122 64 70 64 Q18 64 14 46Z"', '#cfeafa') + `<path d="M22 34 Q28 24 40 26" stroke="#fff" stroke-width="3" opacity=".7" fill="none" stroke-linecap="round"/>` + shp('ellipse', 'cx="70" cy="42" rx="48" ry="17"', '#8fc6e6', 3) + `<ellipse cx="70" cy="45" rx="43" ry="13" fill="#f3fbff"/><path d="M26 41 Q70 24 114 41 Q70 33 26 41Z" fill="#8fc6e6" opacity=".4"/>`, 'bed'),
+    bed_donut: () => svg('0 0 140 80', dish('#d99250', '#f4a6c8', '#f0b878', '#f7d9a6', { top: [[20,34,'#6cc57a'],[34,20,'#ffd24d'],[58,12,'#fff'],[88,13,'#8fd6f5'],[108,20,'#ffd24d'],[124,36,'#6cc57a'],[114,56,'#fff'],[24,54,'#8fd6f5'],[70,64,'#ffd24d'],[48,62,'#6cc57a']].map(([x,y,c],k)=>`<rect x="${x}" y="${y}" width="9" height="3.6" rx="1.8" fill="${c}" stroke="${OL}" stroke-width="1.2" transform="rotate(${k*37} ${x+4} ${y+2})"/>`).join('') }), 'bed'),
+    bed_box: () => svg('0 0 140 80', SH + shp('path', 'd="M14 8 H126 L136 42 H4Z"', '#a8703f') + shp('path', 'd="M4 42 H136 L130 72 H10Z"', '#d9a56e') + shp('path', 'd="M4 42 L-2 26 L14 8Z"', '#c4925c', 3) + shp('path', 'd="M136 42 L142 26 L126 8Z"', '#c4925c', 3) + shp('path', 'd="M8 42 Q70 62 132 42 L136 42 H4Z"', '#b98450', 3) + shp('ellipse', 'cx="70" cy="44" rx="50" ry="13"', '#ffe3a8', 3) + `<rect x="54" y="52" width="32" height="12" rx="6" fill="#fff0d6" stroke="${OL}" stroke-width="2.6"/><path d="M62 58 H78" stroke="${OL}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M4 56 H136" stroke="#fff" stroke-width="3" opacity=".15"/>`, 'bed'),
+    bed_wood: () => svg('0 0 140 80', SH + shp('rect', 'x="4" y="4" width="16" height="68" rx="6"', '#b86f3a') + shp('rect', 'x="120" y="22" width="16" height="50" rx="6"', '#b86f3a') + shp('path', 'd="M14 44 H126 V68 Q70 76 14 68Z"', '#d9a56e') + shp('path', 'd="M12 38 Q70 20 128 38 Q128 56 70 58 Q12 56 12 38Z"', '#6cb7e6') + `<path d="M24 44 Q70 34 120 44" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>` + shp('ellipse', 'cx="38" cy="36" rx="17" ry="8"', '#fff6e0', 3) + ST('M26 60 H114', .3), 'bed'),
+    bed_sofa: () => svg('0 0 140 80', SH + shp('rect', 'x="10" y="6" width="120" height="48" rx="16"', '#7b5fc8') + shp('rect', 'x="2" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('rect', 'x="114" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('path', 'd="M22 46 H118 V68 Q70 76 22 68Z"', '#a58ae8') + shp('ellipse', 'cx="70" cy="46" rx="46" ry="12"', '#e6dcff', 3) + `<circle cx="38" cy="26" r="2.2" fill="#fff" opacity=".5"/><circle cx="70" cy="22" r="2.2" fill="#fff" opacity=".5"/><circle cx="102" cy="26" r="2.2" fill="#fff" opacity=".5"/>`, 'bed'),
+  };
+  const bedSvg = (id) => (BED[id] || BED.bed_round)();
 
 
   /* ---------------- đồ ăn cao cấp (thanh thưởng, pate, túi hạt, hộp quà) ---------------- */
@@ -3333,7 +3356,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
       <div class="layer floor"><div class="floor-plane fl-${home.floor}"></div></div>
       <div class="layer rugl">${rug}</div>
       <div class="layer props">${floorItems}
-        <div class="prop bed" style="left:27%;bottom:34%;width:20%">${bedSvg(th.bed)}</div>
+        <div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>
         ${toy}</div>
       <div class="layer props propsF"><div class="prop bowl-food" style="left:6%;bottom:14%;width:15%">${bowlSvg(equip.food, false)}</div>
         <div class="prop bowl-water" style="left:79%;bottom:14%;width:15%">${bowlSvg(equip.water, true)}</div></div>`;
@@ -3515,7 +3538,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     R.petBox.style.left = POS.outL + '%'; cur = POS.outL; await wait(100); await walkTo(POS.center, { run: true });
     const q2 = petRect(); emoji(['🍃', '✨'], q2.cx, q2.top, 3); await wait(400); setEx('');
   }
-  const bedPose = (on) => { R.petBox.style.bottom = on ? '33%' : ''; R.petBox.style.width = on ? '38%' : ''; };
+  const bedPose = (on) => { R.petBox.style.bottom = on ? '36%' : ''; R.petBox.style.width = on ? '30%' : ''; };
   async function sSleep() {
     await walkTo(POS.bed); bedPose(true); await wait(500); setExt('curled', true); await wait(500);
   }
@@ -3683,6 +3706,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;
     if (it.cat === 'wear') return wearPreview(it.slot, it.id, '#e0524d');
     if (it.cat === 'bowl') return `<div class="thumb">${H.bowlSvg(it.id, it.slot === 'water')}</div>`;
+    if (it.cat === 'bed') return `<div class="thumb decor">${H.bedSvg(it.id)}</div>`;
     if (it.cat === 'toy') return `<div class="thumb">${H.toySvg(it.id)}</div>`;
     if (it.cat === 'food') return `<div class="thumb">${H.foodSvg(it)}</div>`;
     return `<div class="thumb big">${{ pate: '🐟', snack_bone: '🦴', milk: '🥛', tuna: '🥫', cake: '🧁', coconut: '🥥' }[it.id] || '🎁'}</div>`;
@@ -3694,6 +3718,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     ['wear', '👗', 'Thời trang', [['head', 'Mũ', '🎩'], ['face', 'Kính', '🕶️'], ['body', 'Quần áo', '👕'], ['neck', 'Đồ đeo cổ', '🎀'], ['back', 'Phụ kiện lưng', '🎒']]],
     ['decor', '🏠', 'Nội thất', [['wallL', 'Tường trái', '🖼️'], ['wallR', 'Tường phải', '🪞'], ['ceil', 'Trần nhà', '💡'], ['floorL', 'Góc trái', '🪴'], ['floorR', 'Góc phải', '🛋️'], ['rug', 'Thảm', '🟫']]],
     ['bowl', '🥣', 'Bát', [['food', 'Bát ăn', '🍖'], ['water', 'Bát uống', '💧']]],
+    ['bed', '🛏️', 'Giường mèo', null],
     ['toy', '🧸', 'Đồ chơi', null],
     ['food', '🍗', 'Đồ ăn', [['treat', 'Thanh thưởng', '🍢'], ['feed', 'Pate & túi hạt', '🥫']]],
     ['gift', '🎁', 'Quà', null],
@@ -3759,7 +3784,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     }, 'shop');
   }
 
-  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? 'Ô: ' + f(C.DECOR_SLOTS) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : ''; }
+  function slotName(it) { const f = (arr) => (arr.find(x => x[0] === it.slot) || [0, ''])[1]; return it.cat === 'decor' ? 'Ô: ' + f(C.DECOR_SLOTS) : it.cat === 'wear' ? 'Đeo: ' + f(C.WEAR_SLOTS) : it.cat === 'bowl' ? (it.slot === 'food' ? 'Bát ăn' : 'Bát nước') : it.cat === 'bed' ? 'Giường mèo' : ''; }
 
   /* ---------- TỦ ĐỒ ---------- */
   function openWardrobe(tab) {
@@ -3776,15 +3801,16 @@ body.modal-open #s-game .scene { visibility: hidden; }
             <div class="swatches" data-sw="${sl}">${COLORS.map(c => `<i style="background:${c}" data-c="${c}" class="${colors[sl] === c ? 'on' : ''}"></i>`).join('')}</div></section>`;
         }).join('');
         else if (tab === 'bowl') inner = ['food', 'water'].map(k => `<section><h4>${k === 'food' ? 'Bát ăn' : 'Bát uống nước'}</h4><div class="row-items">${C.items.filter(i => i.cat === 'bowl' && i.slot === k && owned(i.id)).map(i => `<button class="chipi ${eq[k] === i.id ? 'on' : ''}" data-eq="${k}" data-id="${i.id}"><div class="thumb">${H.bowlSvg(i.id, k === 'water')}</div><span>${esc(i.name)}</span></button>`).join('')}</div></section>`).join('');
+        else if (tab === 'bed') inner = `<section><h4>Giường của bé</h4><div class="row-items">${C.items.filter(i => i.cat === 'bed' && owned(i.id)).map(i => `<button class="chipi ${(eq.bed || 'bed_round') === i.id ? 'on' : ''}" data-eq="bed" data-id="${i.id}"><div class="thumb decor">${H.bedSvg(i.id)}</div><span>${esc(i.name)}</span></button>`).join('')}</div></section>`;
         else inner = `<section><h4>Đồ chơi đang dùng</h4><div class="row-items">${C.items.filter(i => i.cat === 'toy' && owned(i.id)).map(i => `<button class="chipi ${eq.toy === i.id ? 'on' : ''}" data-eq="toy" data-id="${i.id}"><div class="thumb">${H.toySvg(i.id)}</div><span>${esc(i.name)}${i.bonus ? ` (+${i.bonus} vui)` : ''}</span></button>`).join('')}</div></section>`;
         body.innerHTML = `<div class="wardrobe-top"><div class="prev">${P.renderPet(petCfg(), { anim: false })}</div></div>
-          <div class="tabs2">${[['wear', '👕 Mặc đồ'], ['bowl', '🥣 Bát'], ['toy', '🧸 Đồ chơi']].map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>${inner}
+          <div class="tabs2">${[['wear', '👕 Mặc đồ'], ['bowl', '🥣 Bát'], ['bed', '🛏️ Giường'], ['toy', '🧸 Đồ chơi']].map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>${inner}
           <p class="hint">Chưa có món? Ghé <a href="#" id="toShop">cửa hàng</a> nhé.</p>`;
         $$('[data-t]', body).forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
         $$('[data-wear]', body).forEach(b => b.onclick = async () => { const sl = b.dataset.wear; await act('equip', { kind: 'wear', slot: sl, id: b.dataset.id || null, color: colors[sl] }); });
         $$('[data-sw] i', body).forEach(i => i.onclick = async () => { const sl = i.parentNode.dataset.sw; colors[sl] = i.dataset.c; const cur = S.equip.wear[sl]; if (cur) await act('equip', { kind: 'wear', slot: sl, id: cur.id, color: colors[sl] }); else draw(); });
         $$('[data-eq]', body).forEach(b => b.onclick = async () => { await act('equip', { kind: b.dataset.eq, id: b.dataset.id }); });
-        const ts = $('#toShop', body); if (ts) ts.onclick = (e) => { e.preventDefault(); openShop(tab === 'bowl' ? 'bowl' : tab === 'toy' ? 'toy' : 'wear'); };
+        const ts = $('#toShop', body); if (ts) ts.onclick = (e) => { e.preventDefault(); openShop(tab === 'bowl' ? 'bowl' : tab === 'bed' ? 'bed' : tab === 'toy' ? 'toy' : 'wear'); };
       };
       api.redraw = draw; draw();
     }, 'wardrobe');
@@ -4395,7 +4421,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   function mountScene() {
     refs = window.HOME.mount(sceneEl, S.home, S.equip); window.Stage.onChange = applyPetClasses; window.Stage.onVoice = petSound; window.Stage.mount(refs, sceneEl, S.equip, S);
-    refs.art.innerHTML = petSvg(S.pet); placeBubble(); petKey = JSON.stringify(S.pet); homeKey = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy]);
+    refs.art.innerHTML = petSvg(S.pet); placeBubble(); petKey = JSON.stringify(S.pet); homeKey = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy, S.equip.bed]);
   }
   // bong bóng nói nằm ngay trên đầu bé (cao thấp theo tuổi/cỡ của bé)
   function placeBubble() {
@@ -4417,7 +4443,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     if (!S) return;
     if (!refs || !sceneEl.querySelector('.statics')) mountScene();
     else {
-      const hk = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy]);
+      const hk = JSON.stringify([S.home, S.equip.food, S.equip.water, S.equip.toy, S.equip.bed]);
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
@@ -4513,16 +4539,27 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
-  /* bố cục nút: side (cột hai bên) | dock (hai hàng dưới sàn) | fab (một nút, bấm mới xổ menu) */
+  /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
-    const pf = $('.playframe'), fab = $('#menuFab');
+    const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
     const q = new URLSearchParams(location.search).get('layout');
-    let L = ['side', 'dock', 'fab'].includes(q) ? q : store.get('petduo.layout', 'side');
-    if (['side', 'dock', 'fab'].includes(q)) store.set('petduo.layout', q);
-    pf.dataset.layout = L;
-    const setOpen = (o) => { pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
+    const L = ['side', 'combo'].includes(q) ? q : store.get('petduo.layout', 'combo');
+    if (['side', 'combo'].includes(q)) store.set('petduo.layout', q);
+    document.body.dataset.layout = L;
+    if (L === 'combo') pf.after(bar);
+    const fan = () => {
+      /* một vòng cung gọn, các nút được phép chồng nhẹ lên nhau */
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 86;
+      bs.forEach((b, i) => {
+        const th = (n > 1 ? 3 + 84 * i / (n - 1) : 45) * Math.PI / 180;
+        b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
+        b.style.zIndex = String(i + 1); b.style.transitionDelay = (i * 0.03) + 's';
+      });
+    };
+    const setOpen = (o) => { if (o) fan(); pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
     fab.onclick = (e) => { e.stopPropagation(); setOpen(!pf.classList.contains('menu-open')); };
     pf.addEventListener('click', (e) => { if (pf.classList.contains('menu-open') && !e.target.closest('#menuFab')) setOpen(false); }, true);
+    const dm = $('#dotMission'); if (dm) { const sync = () => { $('#fabDot').hidden = dm.hidden; }; sync(); new MutationObserver(sync).observe(dm, { attributes: true, attributeFilter: ['hidden'] }); }
   }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 

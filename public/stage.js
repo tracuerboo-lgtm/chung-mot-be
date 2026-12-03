@@ -153,7 +153,7 @@
     R.petBox.style.left = POS.outL + '%'; cur = POS.outL; await wait(100); await walkTo(POS.center, { run: true });
     const q2 = petRect(); emoji(['🍃', '✨'], q2.cx, q2.top, 3); await wait(400); setEx('');
   }
-  const bedPose = (on) => { R.petBox.style.bottom = on ? '33%' : ''; R.petBox.style.width = on ? '38%' : ''; };
+  const bedPose = (on) => { R.petBox.style.bottom = on ? '36%' : ''; R.petBox.style.width = on ? '30%' : ''; };
   async function sSleep() {
     await walkTo(POS.bed); bedPose(true); await wait(500); setExt('curled', true); await wait(500);
   }
