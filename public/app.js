@@ -290,7 +290,7 @@
     if (L === 'combo') { pf.after(bar); window.__barExtra = [$('#tbLight')]; window.__barExtra.forEach(b => b.classList.add('xt')); }
     const fan = () => {
       /* một vòng cung, các nút tách nhau một chút */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(33, 90 / Math.max(1, n - 1)), R = n <= 4 ? 66 : 84;
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(33, 90 / Math.max(1, n - 1)), R0 = n <= 4 ? 66 : 84, R = Math.max(R0, n > 1 ? 48 / (2 * Math.sin(step * Math.PI / 360)) : R0);
       bs.forEach((b, i) => {
         const th = (n > 1 ? i * step : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');

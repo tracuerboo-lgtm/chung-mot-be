@@ -359,7 +359,7 @@
 
   /* ---------------- dựng cảnh ---------------- */
   const hasItem = (id) => !!C.BY_ID[id];
-  function placeStyle(id, slot) { return ITEM_STYLE[id] || SLOT_STYLE[slot]; }
+  function placeStyle(id, slot) { return (ITEM_STYLE[id] || SLOT_STYLE[slot] || '').replace(/width:([\d.]+)%/, (m, n) => `width:min(${n}%,calc(${n}*var(--u,1%)))`); }
   function staticLayers(home, equip) {
     const th = THEME[home.theme] || THEME.cozy, slots = home.slots || {};
     const deco = ['wallL', 'wallR', 'ceil'].map(sl => slots[sl] && DECOR[slots[sl]] ? `<div class="dec ${slots[sl]}" style="${placeStyle(slots[sl], sl)}">${DECOR[slots[sl]]()}</div>` : '').join('');

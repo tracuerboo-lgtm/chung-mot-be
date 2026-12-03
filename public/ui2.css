@@ -284,3 +284,9 @@ body.kbd-open .sheet.open{bottom:var(--kbh,0px);height:auto;max-height:calc(var(
 #tabChat:empty,#chatList:empty{display:none}
 
 body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
+
+/* khung rộng (iPad ngang): cỡ đồ vật tính theo chiều cao khung để không phình to, chồng lên nhau */
+.in-game .playframe .scene { container-type: size; --u: .9cqh; }
+/* sticky chỉ hoạt động khi tổ tiên không phải vùng cuộn: dùng clip thay hidden cho shop2/spane (iPad/Safari) */
+.shop2, .shop2 .spane { overflow-x: clip; overflow-y: visible; }
+.stry { top: -5px; }
