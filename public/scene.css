@@ -175,3 +175,7 @@
 .tth { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; border-radius: 12px; border: 2px solid var(--brown); background: var(--wallc); isolation: isolate; }
 .tth .wall { position: absolute; inset: 0; background-color: var(--wallc); } .tth .tw { position: absolute; left: 20%; top: 2%; width: 60%; } .tth .tw svg { width: 100%; display: block; } .tth .tp { position: absolute; inset: 0; }
 .tth .floor-plane { z-index: 0; }
+
+/* thumbnail chủ đề: cảnh thật thu nhỏ */
+.tscene { border-radius: 14px; border-width: 2px; box-shadow: none; pointer-events: none; touch-action: auto; }
+.tscene .sh-light { opacity: .35; }

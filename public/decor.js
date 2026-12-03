@@ -128,7 +128,12 @@
     vn: (t) => ['#e0262a', '#ffc94a', '#2fb3a8', '#ff5fa8', '#8a6fd6', '#e0262a', '#ffc94a'].map((c, i) => LAN(46 + i * 51, 4 + (i % 2) * 10, 16, c, true)).join('') + shp('path', 'd="M258 322 L264 296 H304 L310 322Z"', '#c9a06a', 3) + `<path d="M268 306H306" stroke="${OL}" stroke-width="2" opacity=".5"/>` + shp('ellipse', 'cx="284" cy="292" rx="22" ry="6"', '#d9b57a', 3) + shp('rect', 'x="274" y="272" width="20" height="18" rx="4"', '#fff', 2.6) + `<path d="M274 280H294" stroke="#2a5ab0" stroke-width="2.4"/>`,
   };
   const themeProps = (t) => (t && t.group && TP[t.group] ? `<svg class="tpsvg" viewBox="0 0 400 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${TP[t.group](t)}</svg>` : '');
-  const themeThumb = (id) => { const t = THEME[id]; if (!t) return ''; return `<div class="tth" style="--wallc:${t.wall};--p1:${t.p1};--p2:${t.p2};--fl1:${t.fl1};--fl2:${t.fl2};--base:${t.base};--sky1:#8fd6f5;--sky2:#cdeefb;--hill:#7fcf7a;--hill2:#5cb464"><div class="wall pat-${t.pat}"></div><div class="tw">${windowSvg(id)}</div><div class="floor-plane fl-${t.floor}"></div><div class="tp">${themeProps(t)}</div></div>`; };
+  /* ảnh xem trước chủ đề = chính cảnh phòng thu nhỏ (cùng lớp tường, cửa sổ, sàn, đồ đặc trưng, shader như trong game) */
+  const themeThumb = (id) => {
+    const t = THEME[id]; if (!t) return '';
+    const st = `--wallc:${t.wall};--fl1:${t.fl1};--fl2:${t.fl2};--base:${t.base};--curtain:${t.curtain};--p1:${t.p1 || 'transparent'};--p2:${t.p2 || 'transparent'}`;
+    return `<div class="scene tscene theme-${id}" data-phase="day" style="${st}"><div class="statics">${staticLayers({ theme: id, floor: t.floor, wall: t.wall, slots: { wallL: 'frame_sun', wallR: 'shelf_plant', ceil: 'lamp_pendant', floorL: 'plant_pot', floorR: 'lamp_floor', rug: 'rug_round' } }, { bed: 'bed_round', food: 'bowl_red', water: 'water_blue', toy: 'toy_ball' })}</div></div>`;
+  };
 
   /* ---------------- đồ trang trí ---------------- */
   const petInFrame = (breed, ci) => { const inner = P.renderPet(P.defaultConfig(breed, ci), { view: 'head', anim: false }).replace(/^<svg class="pet[^"]*"/, '<svg class="pet static ex-happy" x="9" y="6" width="50" height="40"'); return `<svg x="11" y="11" width="68" height="48" viewBox="0 0 68 48" overflow="hidden" style="overflow:hidden">${inner}</svg>`; };   // thú cưng nằm gọn trong ô tranh (cắt phần tai/viền thừa)
@@ -330,10 +335,10 @@
       ${th.group ? `<div class="layer tprops">${themeProps(th)}</div>` : ''}
       <div class="layer rugl">${rug}</div>
       <div class="layer props">${floorItems}
-        <div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>
+        ${equip.bed === null ? '' : `<div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>`}
         ${toy}</div>
-      <div class="layer props propsF"><div class="prop bowl-food" style="left:6%;bottom:14%;width:15%">${bowlSvg(equip.food, false)}</div>
-        <div class="prop bowl-water" style="left:79%;bottom:14%;width:15%">${bowlSvg(equip.water, true)}</div></div>`;
+      <div class="layer props propsF">${equip.bed === null ? '' : `<div class="prop bowl-food" style="left:6%;bottom:14%;width:15%">${bowlSvg(equip.food, false)}</div>
+        <div class="prop bowl-water" style="left:79%;bottom:14%;width:15%">${bowlSvg(equip.water, true)}</div>`}</div>`;
   }
   function applyTheme(el, home) {
     const th = THEME[home.theme] || THEME.cozy;

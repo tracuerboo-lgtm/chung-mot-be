@@ -468,6 +468,10 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .tth { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; border-radius: 12px; border: 2px solid var(--brown); background: var(--wallc); isolation: isolate; }
 .tth .wall { position: absolute; inset: 0; background-color: var(--wallc); } .tth .tw { position: absolute; left: 20%; top: 2%; width: 60%; } .tth .tw svg { width: 100%; display: block; } .tth .tp { position: absolute; inset: 0; }
 .tth .floor-plane { z-index: 0; }
+
+/* thumbnail chủ đề: cảnh thật thu nhỏ */
+.tscene { border-radius: 14px; border-width: 2px; box-shadow: none; pointer-events: none; touch-action: auto; }
+.tscene .sh-light { opacity: .35; }
 /* ===== Giao diện có chiều khối (đổ bóng, chuyển sắc) + cửa hàng, tủ đồ, nhà, nhiệm vụ, mini game ===== */
 .card { background: linear-gradient(180deg, #fffaf0, #fbe9cf); box-shadow: 0 4px 0 var(--brown), 0 16px 22px rgba(58,31,58,.28), inset 0 3px 0 rgba(255,255,255,.85), inset 0 -8px 14px rgba(201,151,106,.22); }
 .btn { background: linear-gradient(180deg, #ffb066, var(--orange) 55%, #e07a2a); box-shadow: 0 3.5px 0 var(--brown), 0 12px 16px rgba(58,31,58,.3), inset 0 3px 0 rgba(255,255,255,.45); }
@@ -649,7 +653,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
 .shop2 { display: flex; gap: 8px; align-items: flex-start; } .srail { width: 66px; flex: none; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; }
 .srail button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; border: 1.5px solid var(--brown); border-radius: 16px; background: #fff; color: var(--brown); font: 800 11px var(--font-b, inherit); box-shadow: 0 2px 0 var(--brown); cursor: pointer; touch-action: manipulation; } .srail button i { font-style: normal; font-size: 24px; line-height: 1.1; }
 .srail button.on { background: linear-gradient(180deg, #ffe08a, #ffc94a); transform: translateY(2px); box-shadow: 0 1.5px 0 var(--brown); }
-.spane { flex: 1; min-width: 0; } .ssub { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; } .ssub::-webkit-scrollbar { display: none; } .ssub[hidden], .stry[hidden] { display: none; }
+.spane { flex: 1; min-width: 0; } .ssub { display: flex; gap: 6px; overflow-x: auto; padding: 2px 30px 8px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%); scrollbar-width: none; } .ssub::-webkit-scrollbar { display: none; } .ssub[hidden], .stry[hidden] { display: none; }
 .ssub button { flex: none; padding: 6px 12px; border: 1.5px solid var(--brown); border-radius: 99px; background: #fff; color: var(--brown); font: 800 13px var(--font-b, inherit); cursor: pointer; touch-action: manipulation; } .ssub button.on { background: var(--teal, #3b9bb5); color: #fff; }
 .sgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .sgrid .item { margin: 0; cursor: pointer; } .sgrid .item.try { outline: 4px solid #ffc94a; outline-offset: -2px; background: #fff8de; }
 .stry { display: flex; gap: 10px; align-items: center; background: #fff; border: 2px solid var(--brown); border-radius: 18px; padding: 6px 10px; margin-bottom: 8px; } .stry .pv { width: 120px; flex: none; } .stry .pv svg { width: 100%; display: block; } .stry .pvi { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } .stry .pvi small { color: var(--muted); font-weight: 700; font-size: 12px; }
@@ -701,7 +705,7 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
 .tg-opts { display: flex; gap: 5px; } .tg-opts button { flex: 1; min-width: 0; border: 2px solid var(--brown); border-radius: 12px; background: #fff8ec; padding: 4px 2px; text-align: center; cursor: pointer; font: inherit; }
 .tg-opts button.on { background: var(--yellow, #ffd24d); box-shadow: 0 2px 0 var(--brown); } .tg-opts em { display: block; font-style: normal; font-size: 10.5px; line-height: 1.15; margin-top: 2px; }
 .tg-opts .tdots { display: flex; gap: 2px; justify-content: center; } .tg-opts .tdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--brown); }
-.thumb.tthumbwrap { height: auto; background: none; padding: 0; display: block; overflow: visible; } .tthumbwrap .tth { width: 100%; }
+.thumb.tthumbwrap { height: auto; background: none; padding: 0; display: block; overflow: visible; } .tthumbwrap .tscene { width: 100%; }
 
 body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layout="combo"].in-game .playframe .tools button svg { width: 1em; height: 1em; }
 
@@ -3310,7 +3314,12 @@ body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { over
     vn: (t) => ['#e0262a', '#ffc94a', '#2fb3a8', '#ff5fa8', '#8a6fd6', '#e0262a', '#ffc94a'].map((c, i) => LAN(46 + i * 51, 4 + (i % 2) * 10, 16, c, true)).join('') + shp('path', 'd="M258 322 L264 296 H304 L310 322Z"', '#c9a06a', 3) + `<path d="M268 306H306" stroke="${OL}" stroke-width="2" opacity=".5"/>` + shp('ellipse', 'cx="284" cy="292" rx="22" ry="6"', '#d9b57a', 3) + shp('rect', 'x="274" y="272" width="20" height="18" rx="4"', '#fff', 2.6) + `<path d="M274 280H294" stroke="#2a5ab0" stroke-width="2.4"/>`,
   };
   const themeProps = (t) => (t && t.group && TP[t.group] ? `<svg class="tpsvg" viewBox="0 0 400 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${TP[t.group](t)}</svg>` : '');
-  const themeThumb = (id) => { const t = THEME[id]; if (!t) return ''; return `<div class="tth" style="--wallc:${t.wall};--p1:${t.p1};--p2:${t.p2};--fl1:${t.fl1};--fl2:${t.fl2};--base:${t.base};--sky1:#8fd6f5;--sky2:#cdeefb;--hill:#7fcf7a;--hill2:#5cb464"><div class="wall pat-${t.pat}"></div><div class="tw">${windowSvg(id)}</div><div class="floor-plane fl-${t.floor}"></div><div class="tp">${themeProps(t)}</div></div>`; };
+  /* ảnh xem trước chủ đề = chính cảnh phòng thu nhỏ (cùng lớp tường, cửa sổ, sàn, đồ đặc trưng, shader như trong game) */
+  const themeThumb = (id) => {
+    const t = THEME[id]; if (!t) return '';
+    const st = `--wallc:${t.wall};--fl1:${t.fl1};--fl2:${t.fl2};--base:${t.base};--curtain:${t.curtain};--p1:${t.p1 || 'transparent'};--p2:${t.p2 || 'transparent'}`;
+    return `<div class="scene tscene theme-${id}" data-phase="day" style="${st}"><div class="statics">${staticLayers({ theme: id, floor: t.floor, wall: t.wall, slots: { wallL: 'frame_sun', wallR: 'shelf_plant', ceil: 'lamp_pendant', floorL: 'plant_pot', floorR: 'lamp_floor', rug: 'rug_round' } }, { bed: 'bed_round', food: 'bowl_red', water: 'water_blue', toy: 'toy_ball' })}</div></div>`;
+  };
 
   /* ---------------- đồ trang trí ---------------- */
   const petInFrame = (breed, ci) => { const inner = P.renderPet(P.defaultConfig(breed, ci), { view: 'head', anim: false }).replace(/^<svg class="pet[^"]*"/, '<svg class="pet static ex-happy" x="9" y="6" width="50" height="40"'); return `<svg x="11" y="11" width="68" height="48" viewBox="0 0 68 48" overflow="hidden" style="overflow:hidden">${inner}</svg>`; };   // thú cưng nằm gọn trong ô tranh (cắt phần tai/viền thừa)
@@ -3512,10 +3521,10 @@ body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { over
       ${th.group ? `<div class="layer tprops">${themeProps(th)}</div>` : ''}
       <div class="layer rugl">${rug}</div>
       <div class="layer props">${floorItems}
-        <div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>
+        ${equip.bed === null ? '' : `<div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>`}
         ${toy}</div>
-      <div class="layer props propsF"><div class="prop bowl-food" style="left:6%;bottom:14%;width:15%">${bowlSvg(equip.food, false)}</div>
-        <div class="prop bowl-water" style="left:79%;bottom:14%;width:15%">${bowlSvg(equip.water, true)}</div></div>`;
+      <div class="layer props propsF">${equip.bed === null ? '' : `<div class="prop bowl-food" style="left:6%;bottom:14%;width:15%">${bowlSvg(equip.food, false)}</div>
+        <div class="prop bowl-water" style="left:79%;bottom:14%;width:15%">${bowlSvg(equip.water, true)}</div>`}</div>`;
   }
   function applyTheme(el, home) {
     const th = THEME[home.theme] || THEME.cozy;
