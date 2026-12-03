@@ -65,7 +65,7 @@
   const SHOP_CATS = [
     ['wear', '👗', 'Thời trang', [['head', 'Mũ', '🎩'], ['face', 'Kính', '🕶️'], ['body', 'Quần áo', '👕'], ['neck', 'Đồ đeo cổ', '🎀'], ['back', 'Phụ kiện lưng', '🎒']]],
     ['decor', '🏠', 'Nội thất', [['wallL', 'Tường trái', '🖼️'], ['wallR', 'Tường phải', '🪞'], ['ceil', 'Trần nhà', '💡'], ['floorL', 'Góc trái', '🪴'], ['floorR', 'Góc phải', '🛋️'], ['rug', 'Thảm', '🟫'], ['theme', 'Chủ đề', '🎌']]],
-    ['bowl', '🥣', 'Bát', [['food', 'Bát ăn', '🍖'], ['water', 'Bát uống', '💧']]],
+    ['bowl', '🥣', 'Bát ăn', [['food', 'Bát ăn', '🍖'], ['water', 'Bát uống', '💧']]],
     ['bed', '🛏️', 'Giường mèo', null],
     ['kbd', '⌨️', 'Bàn phím', null],
     ['toy', '🧸', 'Đồ chơi', null],

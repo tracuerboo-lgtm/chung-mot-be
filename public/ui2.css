@@ -298,3 +298,9 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 /* chữ nút/giá tiền: nét viền mỏng lại cho dễ đọc */
 .btn.mini, .modal-card .btn, .sgrid .btn { -webkit-text-stroke: 1px var(--brown); letter-spacing: .2px; text-shadow: 0 1px 0 rgba(74,44,42,.55); }
 .btn.mini { font-size: 16.5px; }
+
+.srail button span { line-height: 1.02; text-align: center; }
+.srail button { padding-top: 6px; padding-bottom: 6px; }
+
+/* shader: nổi khối + viền sáng + đổ bóng cho đồ vật (bát, giường, đồ ăn, nội thất, đồ chơi, bàn phím) — không áp lên ảnh có thú cưng */
+.sgrid .item .thumb:not([class*="wv-"]) svg, .scene .prop svg, .scene .dec svg { filter: url(#shade); }
