@@ -1978,7 +1978,7 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
     const frozen = new Set(room.players[1] ? [] : ROLES[room.players[0].role === 'tummy' ? 'heart' : 'tummy'].stats);
     while (left > 0) {
       const dt = Math.min(1, left); left -= dt; const i = room.sleeping ? 1 : 0;
-      for (const k of Object.keys(DECAY)) if (!frozen.has(k)) s[k] -= DECAY[k][i] * dt;
+      for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
       if (!frozen.has('mood')) for (const k of ['satiety', 'water', 'hygiene']) if (s[k] < 20) s.mood -= 0.09 * dt;
       for (const k of Object.keys(s)) s[k] = clamp(s[k]);
       if (!room.sleeping && s.energy <= 0) { room.sleeping = true; room.forcedSleep = true; }
@@ -2107,7 +2107,7 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
   function doAction(room, slot, id, ctx) {
     const a = ACTIONS[id], me = room.players[slot];
     if (!a) return { error: 'Hành động không tồn tại.' };
-    if (a.role !== me.role) return { error: `Việc này thuộc vai "${ROLES[a.role].name}" — hãy nhờ bạn đồng hành.` };
+    if (a.role !== me.role && !(id === 'sleep' && !room.players[1])) return { error: `Việc này thuộc vai "${ROLES[a.role].name}" — hãy nhờ bạn đồng hành.` };
     const t = ctx.now; advance(room, t, ctx.speed, ctx.gspeed); ensureDay(room, t);
     const base = a.base || id, s = room.stats, left = (room.cd[base] || 0) - t;
     if (left > 0) return { error: 'Chờ chút nhé, chưa dùng lại được.', wait: left };
