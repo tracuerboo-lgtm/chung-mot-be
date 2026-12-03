@@ -147,3 +147,4 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 @keyframes earTwitchR { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } 95% { transform: rotate(4deg); } }
 
 .home-card { position: relative; } .snd-home { position: absolute; top: 10px; right: 10px; z-index: 4; width: 40px; height: 40px; }
+#btnNew { white-space: nowrap; font-size: clamp(14px, 5vw, 22px); padding-left: 8px; padding-right: 8px; }
