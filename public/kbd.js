@@ -132,7 +132,7 @@
   }
   function openFor(i) {
     const code = i.classList.contains('code-in'), pw = i.type === 'password';
-    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', mask: pw, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, title: i.dataset.kbtitle || (i.closest('label') && i.closest('label').textContent.trim().slice(0, 40)) || '',
+    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', mask: pw, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, 
       onChange: (v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); },
       onSend: () => { i.dispatchEvent(new Event('change', { bubbles: true })); } });
     setTimeout(() => lift(i), 60);
