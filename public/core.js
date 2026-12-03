@@ -78,7 +78,7 @@
         let oldest = 0; for (const p of room.poops) { p.age = (p.age || 0) + dt; if (p.age > oldest) oldest = p.age; }
         if (!frozen.has('hygiene')) s.hygiene -= 0.05 * np * dt;
         if (np >= 2 && !frozen.has('mood')) s.mood -= 0.03 * dt;
-        if (oldest >= 12) {
+        if (oldest >= 180) {   // để phân quá 3 tiếng bé mới bị ốm
           if (!room.unwell) { room.unwell = true; pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} thấy khó chịu vì nhà bẩn lâu quá, bé bắt đầu ốm… 🤒` }); }
           if (!room.sleeping && !frozen.has('energy')) s.energy -= 0.16 * dt;   // ốm thì mệt nhanh hơn
           if (!frozen.has('hygiene')) s.hygiene -= 0.08 * dt;

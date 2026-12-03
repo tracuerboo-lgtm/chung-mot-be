@@ -52,7 +52,7 @@
     if (known === null) known = new Map();
     // đã có trong danh sách nhưng chưa vẽ
     cur.forEach((p, id) => { if (known.has(id)) return; const el = document.createElement('div'); el.className = 'poop'; el.innerHTML = POOP; el.style.cssText = spot(p); layer.appendChild(el); known.set(id, el); if (first) el.style.transform = 'translate(-50%,-100%)'; else { if (root.PDMusic) root.PDMusic.sfx('pop', .8); plop(el); } });
-    cur.forEach((p, id) => { const el = known.get(id); if (el) el.classList.toggle('old', (p.age || 0) >= 6); });
+    cur.forEach((p, id) => { const el = known.get(id); if (el) el.classList.toggle('old', (p.age || 0) >= 180); });
     // bị dọn đi
     let i = 0; known.forEach((el, id) => { if (cur.has(id)) return; known.delete(id); const p = { x: parseFloat(el.style.left), y: parseFloat(el.style.top) }; cleanUp(layer, p, el, (i++) * 450); });
   }

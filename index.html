@@ -2064,7 +2064,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
         let oldest = 0; for (const p of room.poops) { p.age = (p.age || 0) + dt; if (p.age > oldest) oldest = p.age; }
         if (!frozen.has('hygiene')) s.hygiene -= 0.05 * np * dt;
         if (np >= 2 && !frozen.has('mood')) s.mood -= 0.03 * dt;
-        if (oldest >= 12) {
+        if (oldest >= 180) {   // để phân quá 3 tiếng bé mới bị ốm
           if (!room.unwell) { room.unwell = true; pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} thấy khó chịu vì nhà bẩn lâu quá, bé bắt đầu ốm… 🤒` }); }
           if (!room.sleeping && !frozen.has('energy')) s.energy -= 0.16 * dt;   // ốm thì mệt nhanh hơn
           if (!frozen.has('hygiene')) s.hygiene -= 0.08 * dt;
@@ -4226,7 +4226,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     if (known === null) known = new Map();
     // đã có trong danh sách nhưng chưa vẽ
     cur.forEach((p, id) => { if (known.has(id)) return; const el = document.createElement('div'); el.className = 'poop'; el.innerHTML = POOP; el.style.cssText = spot(p); layer.appendChild(el); known.set(id, el); if (first) el.style.transform = 'translate(-50%,-100%)'; else { if (root.PDMusic) root.PDMusic.sfx('pop', .8); plop(el); } });
-    cur.forEach((p, id) => { const el = known.get(id); if (el) el.classList.toggle('old', (p.age || 0) >= 6); });
+    cur.forEach((p, id) => { const el = known.get(id); if (el) el.classList.toggle('old', (p.age || 0) >= 180); });
     // bị dọn đi
     let i = 0; known.forEach((el, id) => { if (cur.has(id)) return; known.delete(id); const p = { x: parseFloat(el.style.left), y: parseFloat(el.style.top) }; cleanUp(layer, p, el, (i++) * 450); });
   }
