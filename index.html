@@ -4720,14 +4720,18 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   /* ---------- Bàn phím ---------- */
   const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], NUM = ['1234567890', '-/:;()&@"', '.,?!\'#%+=*'];
   let el = null, st = null;
-  const CSS = `.kbd{position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:8px 6px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;border-top:3px solid #4a2c2a;border-radius:22px 22px 0 0;font-family:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;animation:kbup .18s ease-out}
+  const CSS = `.kbd{position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:8px 6px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;border-top:3px solid #4a2c2a;border-radius:22px 22px 0 0;font-family:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain;animation:kbup .18s ease-out}
 @keyframes kbup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .kbd .kin{display:flex;gap:6px;align-items:center;margin-bottom:6px}.kbd .kf{flex:1;min-height:38px;max-height:76px;overflow-y:auto;border-radius:19px;background:#fff;border:2.5px solid #4a2c2a;color:#4a2c2a;padding:7px 14px;font-size:16px;line-height:1.25;word-break:break-word}
 .kbd .kf:empty:before{content:attr(data-ph);color:#4a2c2a88}.kbd .kf .cur{display:inline-block;width:2px;height:1em;background:#4a2c2a;vertical-align:-2px;animation:kbbl 1s steps(2) infinite}@keyframes kbbl{50%{opacity:0}}
 .kbd .ks{min-width:44px;height:40px;border-radius:20px;background:#ff8fb3;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:14px;padding:0 10px;font-family:inherit}
 .kbd .kx{height:40px;border-radius:20px;background:#fff;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:13px;padding:0 10px;font-family:inherit}
-.kbd .kr{display:flex;gap:5px;justify-content:center;margin-top:6px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{flex:1;max-width:38px;height:44px;border-radius:11px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.kbd .kr{display:flex;gap:5px;justify-content:center;margin-top:6px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex:1;max-width:38px;height:44px;border-radius:11px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
 .kbd .kk:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2c2a}.kbd .kk.o{background:#ffcf4d}.kbd .kk.p{background:#ffb3c9}.kbd .kk.w{flex:1.6;max-width:58px;font-size:15px}.kbd .kk.sp{flex:5;max-width:none;font-size:15px}.kbd .kk.on{background:#ffb3c9}`;
+  /* Android: nếu bàn phím hệ thống vẫn bật (một số bộ gõ bỏ qua inputmode=none) thì giữ bàn phím game nằm TRÊN nó, không bị che */
+  function sync() { if (!el) return; const v = window.visualViewport; if (!v) return; const gap = Math.max(0, Math.round(window.innerHeight - (v.offsetTop + v.height))); el.style.bottom = gap > 60 ? gap + 'px' : '0'; document.documentElement.style.setProperty('--kbh', (el.offsetHeight + (gap > 60 ? gap : 0)) + 'px'); }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', sync); visualViewport.addEventListener('scroll', sync); }
+  document.addEventListener('contextmenu', (e) => { if (el && e.target.closest && (e.target.closest('.kbd') || e.target.closest('input'))) e.preventDefault(); }, true);
   function ensureCss() { if (document.getElementById('kbdCss')) return; const s = document.createElement('style'); s.id = 'kbdCss'; s.textContent = CSS; document.head.append(s); }
   const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   function close() { const ap = document.getElementById('app'); if (ap && ap.style.transform) ap.style.transform = ''; if (el) { el.remove(); el = null; document.body.classList.remove('kbd-open'); document.documentElement.style.removeProperty('--kbh'); } st = null; }
@@ -4736,7 +4740,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     el = document.createElement('div'); el.className = 'kbd'; el.style.cssText = bgCss(o.bg).replace(/;$/, '') + ';';
     document.body.append(el); document.body.classList.add('kbd-open'); draw();
     const bump = () => { if (el) document.documentElement.style.setProperty('--kbh', el.offsetHeight + 'px'); };
-    bump(); setTimeout(bump, 220);
+    bump(); setTimeout(() => { bump(); sync(); }, 220);
     return { close, set: (t) => { if (st) { st.text = t; draw(); } } };
   }
   function draw() {
