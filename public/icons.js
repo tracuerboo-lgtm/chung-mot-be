@@ -35,6 +35,7 @@
     walk: () => ell(24, 31, 10.5, 9, '#f28c3c') + [[10, 21, 4.8], [18.5, 12, 4.8], [29.5, 12, 4.8], [38, 21, 4.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f28c3c" ${S(2.6)}/>`).join(''),
     bulb: () => `<g stroke="${O}" stroke-width="2.4" stroke-linecap="round"><path d="M24 3 v4 M8 9 l3 3 M40 9 l-3 3 M3 22 h4 M41 22 h4"/></g>` + sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#ffe27a') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#c9c2b8') + hl('M17 16 q2 -4 6 -4'),
     bulboff: () => sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#cfd3dc') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#a8a2b4') + hl('M17 16 q2 -4 6 -4', '#fff'),
+    lock: () => `<path d="M16 21 V15 A8 8 0 0 1 32 15 V21" fill="none" stroke="${O}" stroke-width="3.4" stroke-linecap="round"/>` + sh('M10 21 H38 V40 Q38 43 35 43 H13 Q10 43 10 40Z', '#ffc94a') + `<circle cx="24" cy="31" r="3.2" fill="${O}"/><path d="M24 33 V37" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`,
     sleep: () => sh('M31 5 A19 19 0 1 0 43 32 A15 15 0 0 1 31 5Z', '#ffd24d') + `<path d="M33 10 h8 l-8 8 h8" stroke="${O}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
     wake: () => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="${O}" stroke-width="4.2" stroke-linecap="round"/><path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="#f2a03d" stroke-width="2" stroke-linecap="round"/>`).join('') + circ(24, 24, 11, '#ffd24d'),
     shop: () => sh('M8 16 H40 L38 43 H10Z', '#f4a6b8') + `<path d="M17 17 V13 A7 7 0 0 1 31 13 V17" stroke="${O}" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#fff6e0"><ellipse cx="24" cy="32" rx="6" ry="4.6"/><circle cx="16.5" cy="26" r="2.4"/><circle cx="21.5" cy="22.5" r="2.4"/><circle cx="26.5" cy="22.5" r="2.4"/><circle cx="31.5" cy="26" r="2.4"/></g>`,
@@ -70,7 +71,7 @@
     '🍖': 'feed', '🥩': 'feed', '🍗': 'feed', '🥣': 'bowl', '🍪': 'treat', '💧': 'water', '💦': 'water', '🛁': 'bath', '🪮': 'brush', '🐟': 'pate', '🦴': 'bone', '🥛': 'milk', '🥫': 'tuna', '🍱': 'pantry', '🧁': 'cake', '🥥': 'coconut',
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
     '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear',
-    '💡': 'bulb', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
+    '💡': 'bulb', '🔒': 'lock', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
     '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };
   const RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;

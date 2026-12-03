@@ -120,6 +120,7 @@
   const dn = (p) => (p && (p.nick || p.name)) || 'Bạn';
   const prof = (room, slot) => { const p = room.players[slot]; if (!p) return null; if (p.xp == null) p.xp = 0; if (!p.avatar) p.avatar = slot ? 'bunny' : 'bear'; if (!p.frame) p.frame = 'plain'; if (p.nick == null) p.nick = ''; return p; };
   const profView = (room, slot) => { const p = prof(room, slot); if (!p) return null; const lv = PF.levelOf(p.xp), a = PF.xpTotal(lv), b = lv >= PF.MAX_LEVEL ? a : PF.xpTotal(lv + 1); return { nick: dn(p), avatar: p.avatar, frame: p.frame, level: lv, xp: p.xp, xpFrom: a, xpTo: b, title: PF.titleOf(lv) }; };
+  const maxLevelOf = (room) => Math.max(...[0, 1].map(i => { const p = prof(room, i); return p ? PF.levelOf(p.xp) : 1; }));
   function addXp(room, slot, amount, ctx) {
     const p = prof(room, slot); if (!p || !(amount > 0)) return;
     const before = PF.levelOf(p.xp); p.xp += Math.round(amount); const after = PF.levelOf(p.xp);
@@ -182,6 +183,7 @@
     return Object.assign({
       code: room.code, serverNow: t, speed: ctx.speed,
       pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: Math.round(growthOf(room, t, ctx.gspeed || ctx.speed).g * 100) / 100 }), stage: (({ id, name, icon, pct, nextName, g, daysLeft }) => ({ id, name, icon, pct, nextName, g, daysLeft }))(growthOf(room, t, ctx.gspeed || ctx.speed)), born: room.born, sleeping: room.sleeping, forcedSleep: !!room.forcedSleep,
+      maxLevel: maxLevelOf(room),
       you: Object.assign({ slot, name: me.name, role: me.role }, profView(room, slot)),
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
       stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
@@ -340,6 +342,7 @@
   }
   function gameResult(room, slot, b, ctx) {
     const g = C.GAMES[b.game]; if (!g) return { error: 'Mini game không có.' }; if (g.only && room.pet.form !== g.only) return { error: 'Mini game này không dành cho bé nhà mình.' };
+    const mlv = maxLevelOf(room); if (mlv < C.GAME_SYSTEM_LV) return { error: `Mini game mở khi một trong hai người đạt cấp ${C.GAME_SYSTEM_LV}.` }; if (mlv < (g.lv || 0)) return { error: `${g.name} mở khóa ở cấp ${g.lv}.` };
     const d = ensureDay(room, ctx.now), score = Math.max(0, Math.min(1000, Math.floor(+b.score || 0)));
     let gain = Math.min(g.max, Math.round(score * g.rate));
     gain = Math.max(0, Math.min(gain, C.GAME_DAILY_CAP - d.gameCoins));

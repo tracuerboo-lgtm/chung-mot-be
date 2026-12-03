@@ -269,6 +269,17 @@
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
+  /* bố cục nút: side (cột hai bên) | dock (hai hàng dưới sàn) | fab (một nút, bấm mới xổ menu) */
+  {
+    const pf = $('.playframe'), fab = $('#menuFab');
+    const q = new URLSearchParams(location.search).get('layout');
+    let L = ['side', 'dock', 'fab'].includes(q) ? q : store.get('petduo.layout', 'side');
+    if (['side', 'dock', 'fab'].includes(q)) store.set('petduo.layout', q);
+    pf.dataset.layout = L;
+    const setOpen = (o) => { pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
+    fab.onclick = (e) => { e.stopPropagation(); setOpen(!pf.classList.contains('menu-open')); };
+    pf.addEventListener('click', (e) => { if (pf.classList.contains('menu-open') && !e.target.closest('#menuFab')) setOpen(false); }, true);
+  }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
   /* hiệu ứng thị sai nhẹ */

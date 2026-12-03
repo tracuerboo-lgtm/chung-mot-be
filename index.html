@@ -638,6 +638,25 @@ body.modal-open #s-game .scene { visibility: hidden; }
 .thumb .zf .pet, .stry .pv .zf svg { height: 100%; width: 100%; }
 
 .stry .pv { width: 130px; } .stry .pv svg { background: none; border-radius: 0; }
+
+/* ---- Bố cục nút trong phòng ---- */
+.menufab { display: none; }
+.in-game .playframe[data-layout="dock"] .actbar { top: auto; bottom: 56px; left: 8px; right: 8px; width: auto; flex-direction: row; justify-content: center; overflow: visible; gap: 7px; }
+.in-game .playframe[data-layout="dock"] .tools { top: auto; right: 8px; left: 8px; bottom: 8px; flex-direction: row; justify-content: center; gap: 7px; }
+.in-game .playframe[data-layout="dock"] .tools button { width: 44px; height: 44px; }
+.in-game .playframe[data-layout="fab"] .menufab { display: grid; place-items: center; position: absolute; right: 10px; bottom: 10px; z-index: 14; width: 54px; height: 54px; padding: 0; border-radius: 18px; border: 2px solid var(--brown); background: linear-gradient(180deg, #ffe08a, #ffc94a); box-shadow: 0 3px 0 var(--brown), 0 8px 12px rgba(58,31,58,.25); cursor: pointer; }
+.in-game .playframe[data-layout="fab"] .menufab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--brown); }
+.in-game .playframe[data-layout="fab"] .actbar, .in-game .playframe[data-layout="fab"] .tools { display: none; }
+.in-game .playframe[data-layout="fab"].menu-open .actbar, .in-game .playframe[data-layout="fab"].menu-open .tools { display: flex; position: absolute; z-index: 13; top: auto; left: 10px; right: 10px; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-radius: 20px; box-shadow: 0 4px 0 var(--brown), 0 12px 18px rgba(58,31,58,.3); overflow: visible; animation: fabIn .22s ease-out; }
+.in-game .playframe[data-layout="fab"].menu-open .tools { bottom: 74px; }
+.in-game .playframe[data-layout="fab"].menu-open .actbar { bottom: 152px; }
+.in-game .playframe[data-layout="fab"].menu-open .tools button { width: 44px; height: 44px; }
+@keyframes fabIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* ---- Khóa mini game theo cấp ---- */
+.gl-lock { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 10px 8px; } .gl-lock .gl-ico { font-size: 44px; line-height: 1; } .gl-lock b { font-size: 20px; } .gl-lock p { margin: 0; font-weight: 700; } .gl-lock small { color: var(--muted); font-weight: 700; }
+.gl-bar { width: min(260px, 80%); height: 14px; border: 2px solid var(--brown); border-radius: 999px; background: #fff; overflow: hidden; } .gl-bar i { display: block; height: 100%; background: linear-gradient(180deg, #ffe08a, #ffc94a); }
+.gamecard.locked { filter: grayscale(.85); opacity: .62; } .gamecard.locked > span { color: var(--rose); font-weight: 800; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1002,8 +1021,11 @@ body.modal-open #s-game .scene { visibility: hidden; }
 .gx-pill.bump { animation: pillbump .25s; } .gx-pill.warn { background: #ffd6dd; } @keyframes pillbump { 40% { transform: scale(1.18); } }
 /* màn kết quả */
 .gx-card.done { padding: 14px 14px 16px; } .gx-res { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-top: 4px; }
-.gx-stars { display: flex; gap: 6px; margin: 2px 0; } .gx-stars span { transform: translateY(var(--y, 0)); } .gx-stars span:nth-child(2) { --y: -8px; } .gx-stars .ico { width: 58px; height: 58px; filter: grayscale(1) opacity(.32); transition: .3s; } .gx-stars .on .ico { filter: drop-shadow(0 3px 0 rgba(74,44,42,.25)); animation: starin .6s cubic-bezier(.3,1.7,.5,1) both; animation-delay: calc(var(--i) * .22s + .15s); }
-@keyframes starin { from { transform: scale(0) rotate(-80deg); } }
+.gx-stars { display: flex; gap: 6px; margin: 2px 0; } .gx-stars span { transform: translateY(var(--y, 0)); } .gx-stars span:nth-child(2) { --y: -8px; } .gx-stars .ico { display: block; width: 58px; height: 58px; }
+/* sao nét: không dùng filter trên phần tử đang animate (filter + scale(0) làm sao bị rasterize nhỏ rồi vỡ/mờ) */
+.gx-stars span:not(.on) .ico { filter: grayscale(1); opacity: .32; }
+.gx-stars .on { animation: starin .6s cubic-bezier(.3,1.7,.5,1) backwards; animation-delay: calc(var(--i) * .22s + .15s); }
+@keyframes starin { from { transform: translateY(var(--y, 0)) scale(.01) rotate(-80deg); } }
 .gx-score { display: flex; flex-direction: column; align-items: center; min-width: 170px; padding: 4px 22px 6px; background: #fff; border: 2px solid var(--brown); border-radius: 22px; box-shadow: 0 3px 0 var(--brown), inset 0 3px 0 #fff; } .gx-score small { font-weight: 800; font-size: 13px; color: var(--muted); } .gx-score b { font-family: var(--font-h); font-weight: 800; font-size: 64px; line-height: 1.05; color: #e8731f; -webkit-text-stroke: 3px var(--brown); paint-order: stroke fill; }
 .gx-reward { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 16px 2px 8px; border: 2px solid var(--brown); border-radius: 999px; background: linear-gradient(180deg, #fff3b8, #ffd24d); box-shadow: 0 2.5px 0 var(--brown); font-family: var(--font-h); font-weight: 800; font-size: 26px; color: var(--brown); } .gx-reward .ico { width: 34px; height: 34px; animation: coinbob 1.4s ease-in-out infinite; } @keyframes coinbob { 50% { transform: translateY(-3px) rotate(-8deg); } }
 .gx-note { margin: 2px 0 4px; max-width: 28ch; font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--muted); }
@@ -1160,6 +1182,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
       <div class="scene" id="scene" data-phase="day"></div>
       <div class="hud" id="hud"></div>
       <div class="actbar" id="actbar"></div>
+      <button class="menufab" id="menuFab" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 48 48" width="30" height="30"><g fill="#fff" stroke="#4a2c2a" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="15" height="15" rx="4.5"/><rect x="26" y="7" width="15" height="15" rx="4.5"/><rect x="7" y="26" width="15" height="15" rx="4.5"/><rect x="26" y="26" width="15" height="15" rx="4.5" fill="#ffd24d"/></g></svg></button>
       <div class="tools">
         <button id="tbShop" title="Cửa hàng" aria-label="Cửa hàng">🛍️</button>
         <button id="tbWear" title="Tủ đồ" aria-label="Tủ đồ">👕</button>
@@ -1226,6 +1249,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     walk: () => ell(24, 31, 10.5, 9, '#f28c3c') + [[10, 21, 4.8], [18.5, 12, 4.8], [29.5, 12, 4.8], [38, 21, 4.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f28c3c" ${S(2.6)}/>`).join(''),
     bulb: () => `<g stroke="${O}" stroke-width="2.4" stroke-linecap="round"><path d="M24 3 v4 M8 9 l3 3 M40 9 l-3 3 M3 22 h4 M41 22 h4"/></g>` + sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#ffe27a') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#c9c2b8') + hl('M17 16 q2 -4 6 -4'),
     bulboff: () => sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#cfd3dc') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#a8a2b4') + hl('M17 16 q2 -4 6 -4', '#fff'),
+    lock: () => `<path d="M16 21 V15 A8 8 0 0 1 32 15 V21" fill="none" stroke="${O}" stroke-width="3.4" stroke-linecap="round"/>` + sh('M10 21 H38 V40 Q38 43 35 43 H13 Q10 43 10 40Z', '#ffc94a') + `<circle cx="24" cy="31" r="3.2" fill="${O}"/><path d="M24 33 V37" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`,
     sleep: () => sh('M31 5 A19 19 0 1 0 43 32 A15 15 0 0 1 31 5Z', '#ffd24d') + `<path d="M33 10 h8 l-8 8 h8" stroke="${O}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
     wake: () => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="${O}" stroke-width="4.2" stroke-linecap="round"/><path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="#f2a03d" stroke-width="2" stroke-linecap="round"/>`).join('') + circ(24, 24, 11, '#ffd24d'),
     shop: () => sh('M8 16 H40 L38 43 H10Z', '#f4a6b8') + `<path d="M17 17 V13 A7 7 0 0 1 31 13 V17" stroke="${O}" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#fff6e0"><ellipse cx="24" cy="32" rx="6" ry="4.6"/><circle cx="16.5" cy="26" r="2.4"/><circle cx="21.5" cy="22.5" r="2.4"/><circle cx="26.5" cy="22.5" r="2.4"/><circle cx="31.5" cy="26" r="2.4"/></g>`,
@@ -1261,7 +1285,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     '🍖': 'feed', '🥩': 'feed', '🍗': 'feed', '🥣': 'bowl', '🍪': 'treat', '💧': 'water', '💦': 'water', '🛁': 'bath', '🪮': 'brush', '🐟': 'pate', '🦴': 'bone', '🥛': 'milk', '🥫': 'tuna', '🍱': 'pantry', '🧁': 'cake', '🥥': 'coconut',
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
     '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear',
-    '💡': 'bulb', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
+    '💡': 'bulb', '🔒': 'lock', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
     '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };
   const RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
@@ -1669,7 +1693,8 @@ body.modal-open #s-game .scene { visibility: hidden; }
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
   // mini game: xu tối đa mỗi ván, hệ số điểm → xu, trần mỗi ngày
-  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat' }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog' }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40 } };
+  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 15 } };
+  const GAME_SYSTEM_LV = 5; // hệ thống mini game mở khi một trong hai người chăm đạt cấp này
   const GAME_DAILY_CAP = 150;
   const START_COINS = 120;
   // lớn lên theo thời gian thật: g = tuổi / days; mỗi mốc [id, tên, icon, g bắt đầu]
@@ -1687,7 +1712,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
 });
 
 </script>
@@ -1814,6 +1839,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
   const dn = (p) => (p && (p.nick || p.name)) || 'Bạn';
   const prof = (room, slot) => { const p = room.players[slot]; if (!p) return null; if (p.xp == null) p.xp = 0; if (!p.avatar) p.avatar = slot ? 'bunny' : 'bear'; if (!p.frame) p.frame = 'plain'; if (p.nick == null) p.nick = ''; return p; };
   const profView = (room, slot) => { const p = prof(room, slot); if (!p) return null; const lv = PF.levelOf(p.xp), a = PF.xpTotal(lv), b = lv >= PF.MAX_LEVEL ? a : PF.xpTotal(lv + 1); return { nick: dn(p), avatar: p.avatar, frame: p.frame, level: lv, xp: p.xp, xpFrom: a, xpTo: b, title: PF.titleOf(lv) }; };
+  const maxLevelOf = (room) => Math.max(...[0, 1].map(i => { const p = prof(room, i); return p ? PF.levelOf(p.xp) : 1; }));
   function addXp(room, slot, amount, ctx) {
     const p = prof(room, slot); if (!p || !(amount > 0)) return;
     const before = PF.levelOf(p.xp); p.xp += Math.round(amount); const after = PF.levelOf(p.xp);
@@ -1876,6 +1902,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     return Object.assign({
       code: room.code, serverNow: t, speed: ctx.speed,
       pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: Math.round(growthOf(room, t, ctx.gspeed || ctx.speed).g * 100) / 100 }), stage: (({ id, name, icon, pct, nextName, g, daysLeft }) => ({ id, name, icon, pct, nextName, g, daysLeft }))(growthOf(room, t, ctx.gspeed || ctx.speed)), born: room.born, sleeping: room.sleeping, forcedSleep: !!room.forcedSleep,
+      maxLevel: maxLevelOf(room),
       you: Object.assign({ slot, name: me.name, role: me.role }, profView(room, slot)),
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
       stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
@@ -2034,6 +2061,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
   }
   function gameResult(room, slot, b, ctx) {
     const g = C.GAMES[b.game]; if (!g) return { error: 'Mini game không có.' }; if (g.only && room.pet.form !== g.only) return { error: 'Mini game này không dành cho bé nhà mình.' };
+    const mlv = maxLevelOf(room); if (mlv < C.GAME_SYSTEM_LV) return { error: `Mini game mở khi một trong hai người đạt cấp ${C.GAME_SYSTEM_LV}.` }; if (mlv < (g.lv || 0)) return { error: `${g.name} mở khóa ở cấp ${g.lv}.` };
     const d = ensureDay(room, ctx.now), score = Math.max(0, Math.min(1000, Math.floor(+b.score || 0)));
     let gain = Math.min(g.max, Math.round(score * g.rate));
     gain = Math.max(0, Math.min(gain, C.GAME_DAILY_CAP - d.gameCoins));
@@ -3870,9 +3898,14 @@ body.modal-open #s-game .scene { visibility: hidden; }
   function openGames() {
     openPanel('Mini game kiếm xu', body => {
       const left = S.gameCap - S.gameCoins;
+      const mlv = S.maxLevel || 1, SYS = C.GAME_SYSTEM_LV;
+      if (mlv < SYS) {
+        body.innerHTML = `<div class="gl-lock"><div class="gl-ico">🔒</div><b>Mini game chưa mở</b><p>Hệ thống mini game sẽ mở khi <b>một trong hai người</b> chăm bé đạt <b>cấp ${SYS}</b>.</p><div class="gl-bar"><i style="width:${Math.min(100, Math.round(mlv / SYS * 100))}%"></i></div><small>Cấp cao nhất trong hai người hiện tại: <b>${mlv}/${SYS}</b>. Cho bé ăn, tắm, chơi và làm nhiệm vụ để lên cấp nhé!</small></div>`;
+        return;
+      }
       body.innerHTML = `<p class="hint">Xu mini game hôm nay: <b>${S.gameCoins}/${S.gameCap}</b>${left <= 0 ? ' — đã đủ cho hôm nay, vẫn chơi vui được nhé!' : ''}</p>` +
-        Object.entries(C.GAMES).filter(([id, g]) => !g.only || g.only === S.pet.form).map(([id, g]) => `<button class="gamecard" data-g="${id}"><b>${{ catch: '🍪', memory: '🃏', whack: '🐭', squirrel: '🐿️', cook: '🥫' }[id]} ${esc(g.name)}</b><small>${{ catch: 'Kéo ngang để bé hứng bánh quy rơi, tránh ớt cay. 30 giây.', memory: 'Lật thẻ tìm các đôi thú cưng giống nhau. Càng nhanh càng nhiều xu.', whack: 'Chạm vào chuột nghịch ngợm trước khi nó chạy mất. 30 giây.', squirrel: 'Chạm vào sóc nghịch ngợm trước khi nó chạy mất. 30 giây.', cook: S.pet.form === 'dog' ? 'Nấu món cho khách chó theo thực đơn: chọn nguyên liệu, nấu, rồi phục vụ kịp giờ.' : 'Nấu pate theo thực đơn của khách mèo: chọn nguyên liệu, xay, rồi phục vụ kịp giờ.' }[id]}</small><span>Tối đa ${g.max} xu/ván</span></button>`).join('');
-      $$('[data-g]', body).forEach(b => b.onclick = () => { const id = b.dataset.g; closePanel(); root.Games.start(id, { pet: petCfg(), drops: C.items.filter(i => i.drop && !owned(i.id)).map(i => i.id), left: Math.max(0, S.gameCap - S.gameCoins), onDone: async (score, toy) => { const r = await call('game', { game: id, score, toy }); if (r.error) PD.toast(r.error, 'bad'); else PD.toast(`Được ${score} điểm → +${r.coins} xu! 🎮${r.capped ? ' (đủ trần hôm nay)' : ''}${toy ? ' Có thêm đồ chơi mới trong kho!' : ''}`, 'good', 4200); } }); });
+        Object.entries(C.GAMES).filter(([id, g]) => !g.only || g.only === S.pet.form).sort((a, b) => (a[1].lv || 0) - (b[1].lv || 0)).map(([id, g]) => { const lock = mlv < (g.lv || 0); return `<button class="gamecard${lock ? ' locked' : ''}" data-g="${id}"${lock ? ' data-lock="1"' : ''}><b>${{ catch: '🍪', memory: '🃏', whack: '🐭', squirrel: '🐿️', cook: '🥫' }[id]} ${esc(g.name)}</b><small>${{ catch: 'Kéo ngang để bé hứng bánh quy rơi, tránh ớt cay. 30 giây.', memory: 'Lật thẻ tìm các đôi thú cưng giống nhau. Càng nhanh càng nhiều xu.', whack: 'Chạm vào chuột nghịch ngợm trước khi nó chạy mất. 30 giây.', squirrel: 'Chạm vào sóc nghịch ngợm trước khi nó chạy mất. 30 giây.', cook: S.pet.form === 'dog' ? 'Nấu món cho khách chó theo thực đơn: chọn nguyên liệu, nấu, rồi phục vụ kịp giờ.' : 'Nấu pate theo thực đơn của khách mèo: chọn nguyên liệu, xay, rồi phục vụ kịp giờ.' }[id]}</small><span>${lock ? `🔒 Mở khóa ở cấp ${g.lv} (hiện cấp ${mlv})` : `Tối đa ${g.max} xu/ván`}</span></button>`; }).join('');
+      $$('[data-g]', body).forEach(b => b.onclick = () => { const id = b.dataset.g; if (b.dataset.lock) { PD.toast(`${C.GAMES[id].name} mở khóa ở cấp ${C.GAMES[id].lv}.`, 'bad', 3000); return; } closePanel(); root.Games.start(id, { pet: petCfg(), drops: C.items.filter(i => i.drop && !owned(i.id)).map(i => i.id), left: Math.max(0, S.gameCap - S.gameCoins), onDone: async (score, toy) => { const r = await call('game', { game: id, score, toy }); if (r.error) PD.toast(r.error, 'bad'); else PD.toast(`Được ${score} điểm → +${r.coins} xu! 🎮${r.capped ? ' (đủ trần hôm nay)' : ''}${toy ? ' Có thêm đồ chơi mới trong kho!' : ''}`, 'good', 4200); } }); });
     }, 'games');
   }
 
@@ -4459,6 +4492,17 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
+  /* bố cục nút: side (cột hai bên) | dock (hai hàng dưới sàn) | fab (một nút, bấm mới xổ menu) */
+  {
+    const pf = $('.playframe'), fab = $('#menuFab');
+    const q = new URLSearchParams(location.search).get('layout');
+    let L = ['side', 'dock', 'fab'].includes(q) ? q : store.get('petduo.layout', 'side');
+    if (['side', 'dock', 'fab'].includes(q)) store.set('petduo.layout', q);
+    pf.dataset.layout = L;
+    const setOpen = (o) => { pf.classList.toggle('menu-open', o); fab.setAttribute('aria-expanded', String(o)); };
+    fab.onclick = (e) => { e.stopPropagation(); setOpen(!pf.classList.contains('menu-open')); };
+    pf.addEventListener('click', (e) => { if (pf.classList.contains('menu-open') && !e.target.closest('#menuFab')) setOpen(false); }, true);
+  }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
   /* hiệu ứng thị sai nhẹ */
