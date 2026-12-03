@@ -1257,7 +1257,7 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
       <button class="icon-btn snd-home" id="homeSnd" aria-label="Nhạc"></button>
       <div class="logo-pets" id="homePets"></div>
       <h1>Chung Một Bé</h1>
-      <p class="sub">Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm.<br>Bé lớn lên theo cách hai bạn chăm.</p>
+      <p class="sub fit1"><span>Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm.</span><span>Bé lớn lên theo cách hai bạn chăm.</span></p>
       <p class="adopt" id="adoptInfo" hidden></p>
       <label class="field"><span>Tên của bạn</span><input id="myName" maxlength="14" placeholder="Ví dụ: Mochi" autocomplete="off"></label>
       <label class="field pwrow"><span>🔒 Mật khẩu phòng</span><input id="myPass" type="password" maxlength="40" placeholder="Đặt hoặc nhập mật khẩu" autocomplete="off"></label>
@@ -4726,7 +4726,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 .kbd .kf:empty:before{content:attr(data-ph);color:#4a2c2a88}.kbd .kf .cur{display:inline-block;width:2px;height:1em;background:#4a2c2a;vertical-align:-2px;animation:kbbl 1s steps(2) infinite}@keyframes kbbl{50%{opacity:0}}
 .kbd .ks{min-width:44px;height:40px;border-radius:20px;background:#ff8fb3;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:14px;padding:0 10px;font-family:inherit}
 .kbd .kx{height:40px;border-radius:20px;background:#fff;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:13px;padding:0 10px;font-family:inherit}
-.kbd .kr{display:flex;gap:5px;justify-content:center;margin-top:6px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex:1;max-width:38px;height:44px;border-radius:11px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.kbd .kr{display:flex;gap:4px;justify-content:center;margin-top:6px;padding:0 2px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex:1;max-width:44px;height:clamp(38px,calc((100vw - 8px) / 10 * 1.3),46px);border-radius:10px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
 .kbd .kk:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2c2a}.kbd .kk.o{background:#ffcf4d}.kbd .kk.p{background:#ffb3c9}.kbd .kk.w{flex:1.6;max-width:58px;font-size:15px}.kbd .kk.sp{flex:5;max-width:none;font-size:15px}.kbd .kk.on{background:#ffb3c9}`;
   /* Android: nếu bàn phím hệ thống vẫn bật (một số bộ gõ bỏ qua inputmode=none) thì giữ bàn phím game nằm TRÊN nó, không bị che */
   function sync() { if (!el) return; const v = window.visualViewport; if (!v) return; const gap = Math.max(0, Math.round(window.innerHeight - (v.offsetTop + v.height))); el.style.bottom = gap > 60 ? gap + 'px' : '0'; document.documentElement.style.setProperty('--kbh', (el.offsetHeight + (gap > 60 ? gap : 0)) + 'px'); }

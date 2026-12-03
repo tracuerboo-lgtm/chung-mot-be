@@ -53,7 +53,7 @@
       <button class="icon-btn snd-home" id="homeSnd" aria-label="Nhạc"></button>
       <div class="logo-pets" id="homePets"></div>
       <h1>Chung Một Bé</h1>
-      <p class="sub">Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm.<br>Bé lớn lên theo cách hai bạn chăm.</p>
+      <p class="sub fit1"><span>Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm.</span><span>Bé lớn lên theo cách hai bạn chăm.</span></p>
       <p class="adopt" id="adoptInfo" hidden></p>
       <label class="field"><span>Tên của bạn</span><input id="myName" maxlength="14" placeholder="Ví dụ: Mochi" autocomplete="off"></label>
       <label class="field pwrow"><span>🔒 Mật khẩu phòng</span><input id="myPass" type="password" maxlength="40" placeholder="Đặt hoặc nhập mật khẩu" autocomplete="off"></label>
@@ -138,6 +138,9 @@
 <script src="stage.js"></script>
 <script src="shop.js"></script>
 <script src="games.js"></script>
+<style>.fit1 span{display:block;white-space:nowrap}</style>
+<script>(function(){function fit(){document.querySelectorAll('.fit1').forEach(function(p){if(!p.offsetParent)return;p.style.fontSize='';var f=parseFloat(getComputedStyle(p).fontSize),w=p.clientWidth,sp=p.querySelectorAll('span');if(!w)return;for(var i=0;i<24;i++){var ov=false;sp.forEach(function(x){if(x.scrollWidth>w+0.5)ov=true});if(!ov||f<=10)break;f-=.5;p.style.fontSize=f+'px'}var ov2=false;sp.forEach(function(x){x.style.whiteSpace='';if(x.scrollWidth>w+0.5)ov2=true});if(ov2)sp.forEach(function(x){x.style.whiteSpace='normal'})})}
+window.__fit1=fit;addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1200);new MutationObserver(function(){clearTimeout(window.__f1t);window.__f1t=setTimeout(fit,60)}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']})})();</script>
 <script src="kbd.js"></script>
 <script src="app.js"></script>
 <script src="scenes.js"></script>
