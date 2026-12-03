@@ -248,7 +248,7 @@
     $$('.pokes button', card).forEach(b => b.onclick = async () => { await call('poke', { text: POKES[pr][+b.dataset.i] }); toast('Đã nhắc ' + (S.partner.nick || S.partner.name) + ' 📣', 'good', 1800); b.disabled = true; setTimeout(() => b.disabled = false, 8000); });
   }
   function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(e.text)}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
-  function renderChat() { const c = $('#chatList'), p = c.parentElement, stick = p.scrollTop + p.clientHeight >= p.scrollHeight - 40; c.innerHTML = S.chat.map(m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`).join('') || '<p class="sub">Nhắn cho bạn đồng hành để phối hợp chăm bé nhé.</p>'; if (stick) p.scrollTop = p.scrollHeight; }
+  function renderChat() { const c = $('#chatList'), p = c.parentElement, stick = p.scrollTop + p.clientHeight >= p.scrollHeight - 40; c.innerHTML = S.chat.map(m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`).join('') ; if (stick) p.scrollTop = p.scrollHeight; }
   const TABS = ['mate', 'log', 'chat'], pager = $('#pager'); let scrollT = null;
   function setTab(t, instant) {
     tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
@@ -266,7 +266,9 @@
   const sendChat = async (t) => { t = (t || '').trim(); if (!t) return; chatIn.value = ''; await call('chat', { text: t }); };
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
   const openKb = () => { chatIn.blur(); window.KBD.open({ text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); const sh = $('#sheet'); if (!sh.classList.contains('open')) sh.classList.add('open'); setTimeout(() => { const f = $$('.pp')[2]; f && (f.scrollTop = f.scrollHeight); }, 80); };
-  chatIn.addEventListener('pointerdown', e => { e.preventDefault(); openKb(); }); chatIn.addEventListener('focus', openKb);
+  chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
+  $('#tabChat').addEventListener('click', () => { if (!window.KBD.isOpen()) openKb(); });
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'chat') setTimeout(openKb, 60); else window.KBD.close(); }));
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
   async function renamePet() { const n = prompt('Đổi tên bé:', S.pet.name); if (n && n.trim()) await call('rename', { name: n.trim() }); }
 

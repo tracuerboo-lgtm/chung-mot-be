@@ -279,4 +279,6 @@ input, textarea, [contenteditable="true"], .selectable, .selectable * { -webkit-
 .kbthumb i{flex:1;height:16px;border-radius:5px;background:#fff;border:2px solid #4a2c2a;box-shadow:0 2px 0 #4a2c2a}
 .chipi .kbthumb{width:78px}
 body.kbd-open .sheet.open{bottom:var(--kbh,0px);height:auto;max-height:calc(var(--appH,100dvh) - var(--kbh,0px) - 56px)}
-body.kbd-open #chatForm{display:none}
+
+#chatForm{display:none!important}
+#tabChat:empty,#chatList:empty{display:none}

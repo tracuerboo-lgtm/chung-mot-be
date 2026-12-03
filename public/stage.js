@@ -100,18 +100,30 @@
   }
   async function sBath() {
     await walkTo(POS.center);
-    const W = sceneRect().width, w = W * .2, p = petRect();
-    const sh = fxAdd(H.FX.shower(), w, p.cx - w * .5, p.top - w * .9, 'shw');
-    await anim(sh, [{ transform: 'translateY(-220px)' }, { transform: 'translateY(0)' }], { duration: 420 });
-    setEx('sad'); const foams = [];
-    for (let i = 0; i < 22; i++) { const d = fxAdd(H.FX.foam(), rnd(14, 28), p.left + p.width * rnd(.22, .78), p.top + p.height * rnd(.12, .85)); d.style.opacity = 0; foams.push(d); anim(d, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, delay: i * 90 }); }
-    for (let i = 0; i < 26; i++) { const d = fxAdd(`<svg class="dc" viewBox="0 0 8 14"><ellipse cx="4" cy="7" rx="2.6" ry="5.6" fill="#8fd6f5" stroke="#4aa3c8" stroke-width="1"/></svg>`, 7, p.cx + rnd(-w * .4, w * .4), p.top - 4); anim(d, [{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(${p.height * 1.0}px)`, opacity: .2 }], { duration: 520, delay: i * 80 }).then(() => d.remove()); }
-    setExt('act-bath', true); await wait(2400); setExt('act-bath', false);
-    await anim(sh, [{ transform: 'translateY(0)' }, { transform: 'translateY(-240px)' }], { duration: 380 }); sh.remove();
+    const pa = R.art.querySelector('.pet-all') || R.petBox, a = rel(pa), P = { x: a.left, y: a.top, w: a.width, h: a.height }, S = sceneRect();
+    const f = root.BathFX.frame(P, Math.floor(rnd(1, 1e6)));
+    const lay = (html) => { const d = document.createElement('div'); d.className = 'bathl'; d.style.cssText = 'position:absolute;inset:0;pointer-events:none'; d.innerHTML = `<svg viewBox="0 0 ${S.width} ${S.height}" width="${S.width}" height="${S.height}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">${html}</svg>`; return d; };
+    const g = (h, cls) => `<g class="${cls}" style="transform-box:fill-box;transform-origin:center">${h}</g>`;
+    const back = lay(f.back); back.style.zIndex = 1; el.insertBefore(back, el.querySelector('.layer.petwrap'));
+    const front = lay(g(f.tubF, 'bt-f') + f.foams.map(h => g(h, 'bt-foam')).join('') + g(f.sponge, 'bt-sp') + f.bubs.map(h => g(h, 'bt-bub')).join('') + f.sparks.map(h => g(h, 'bt-spk')).join('')); front.style.zIndex = 30; R.fx.appendChild(front);
+    const q$ = (c) => [...front.querySelectorAll('.' + c)], tubB = back.querySelector('.bt-tub'), tubF = front.querySelector('.bt-f');
+    [tubB, tubF].forEach(t => { t.style.opacity = 0; });
+    q$('bt-foam').concat(q$('bt-sp'), q$('bt-bub'), q$('bt-spk')).forEach(n => { n.style.opacity = 0; });
+    const pop = (n, d) => anim(n, [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.12)', offset: .7 }, { opacity: 1, transform: 'scale(1)' }], { duration: 320, delay: d });
+    await Promise.all([tubB, tubF].map(t => anim(t, [{ opacity: 0, transform: 'translateY(16px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 380 })));
+    setEx('sad');
+    q$('bt-foam').forEach((n, i) => pop(n, i * 220)); pop(q$('bt-sp')[0], 300);
+    q$('bt-bub').forEach((n, i) => { anim(n, [{ opacity: 0, transform: 'translateY(8px) scale(.4)' }, { opacity: 1, transform: 'translateY(-4px) scale(1)', offset: .3 }, { opacity: .85, transform: 'translateY(-26px) scale(1.05)' }], { duration: 1800, delay: 400 + i * 220, iterations: 1 }); });
+    q$('bt-spk').forEach((n, i) => anim(n, [{ opacity: 0, transform: 'scale(.2) rotate(0)' }, { opacity: 1, transform: 'scale(1.2) rotate(40deg)', offset: .5 }, { opacity: 0, transform: 'scale(.2) rotate(80deg)' }], { duration: 900, delay: 900 + i * 380 }));
+    setExt('act-bath', true);
+    await wait(400); anim(q$('bt-sp')[0], [{ transform: 'translate(-16px,3px) rotate(-7deg)' }, { transform: 'translate(16px,-3px) rotate(7deg)' }], { duration: 380, iterations: 6, direction: 'alternate', easing: 'ease-in-out' }); await wait(2300);
+    setExt('act-bath', false);
     setExt('act-shake', true); setEx('happy');
-    foams.forEach((d, i) => anim(d, [{ transform: 'scale(1)', opacity: 1 }, { transform: `translate(${(d.offsetLeft - p.cx) * .9}px, ${rnd(-30, 40)}px) scale(1.5)`, opacity: 0 }], { duration: 700, delay: i * 25 }).then(() => d.remove()));
-    for (let i = 0; i < 14; i++) { const d = fxAdd(`<svg class="dc" viewBox="0 0 8 14"><ellipse cx="4" cy="7" rx="2.6" ry="5.6" fill="#8fd6f5" stroke="#4aa3c8" stroke-width="1"/></svg>`, 7, p.cx, p.cy); const a = i / 14 * Math.PI * 2; anim(d, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * p.width * .8}px, ${Math.sin(a) * p.height * .7}px)`, opacity: 0 }], { duration: 700 }).then(() => d.remove()); }
-    await wait(1000); setExt('act-shake', false); emoji(['✨'], p.cx, p.top, 3); await wait(400); setEx('');
+    q$('bt-foam').concat(q$('bt-sp'), q$('bt-bub')).forEach((n, i) => anim(n, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.35) translateY(-12px)' }], { duration: 520, delay: i * 40 }));
+    await wait(700);
+    await Promise.all([tubB, tubF].map(t => anim(t, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(14px) scale(.92)' }], { duration: 380 })));
+    back.remove(); front.remove();
+    const p = petRect(); await wait(500); setExt('act-shake', false); emoji(['✨'], p.cx, p.top, 3); await wait(400); setEx('');
   }
   async function sPlay() {
     const toy = equip.toy || 'toy_ball', W = sceneRect().width, w = W * .09;
