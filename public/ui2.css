@@ -226,3 +226,9 @@ body[data-layout="combo"].in-game .playframe .tools { position: absolute; right:
 body[data-layout="combo"].in-game .playframe .tools button { position: absolute; left: 3px; top: 3px; width: 32px; height: 32px; border-radius: 11px; font-size: 20px; opacity: 0; transform: scale(.3); pointer-events: none; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
 body[data-layout="combo"].in-game .playframe .tools button .dotn { top: -4px; right: -4px; width: 11px; height: 11px; }
 body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 1; transform: translate(var(--dx, 0), var(--dy, 0)) scale(1); pointer-events: auto; }
+.newtag { font-size: 10px; background: var(--yellow, #ffd24d); border: 1.5px solid var(--brown); border-radius: 8px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
+.tgroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.tg { border: 2px solid var(--brown); border-radius: 16px; background: #fff; padding: 7px 8px; } .tg b { display: block; font-size: 14px; } .tg small { display: block; font-size: 11px; opacity: .7; margin-bottom: 5px; }
+.tg-opts { display: flex; gap: 5px; } .tg-opts button { flex: 1; min-width: 0; border: 2px solid var(--brown); border-radius: 12px; background: #fff8ec; padding: 4px 2px; text-align: center; cursor: pointer; font: inherit; }
+.tg-opts button.on { background: var(--yellow, #ffd24d); box-shadow: 0 2px 0 var(--brown); } .tg-opts em { display: block; font-style: normal; font-size: 10.5px; line-height: 1.15; margin-top: 2px; }
+.tg-opts .tdots { display: flex; gap: 2px; justify-content: center; } .tg-opts .tdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--brown); }

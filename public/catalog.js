@@ -13,8 +13,22 @@
     { id: 'space', name: 'Phòng sao đêm', desc: 'Tím chàm, đầy sao' },
     { id: 'garden', name: 'Sân vườn nhỏ', desc: 'Cỏ xanh, hàng rào trắng' },
   ];
+  // 10 chủ đề quốc gia mới: mỗi chủ đề 3 lựa chọn (id = nhóm + 1..3). Sau này sẽ bán trong shop (price).
+  const THEME_GROUPS = [
+    { id: 'jp', name: 'Nhật Bản', desc: 'Tatami · cửa shoji · hoa anh đào', opts: ['Sakura', 'Fuji', 'Trúc xanh'] },
+    { id: 'kr', name: 'Hàn Quốc', desc: 'Hanok · chấn song gỗ · trăng', opts: ['Hanok gỗ', 'Trăng thanh', 'Thu phong'] },
+    { id: 'nd', name: 'Bắc Âu', desc: 'Hygge · gỗ sáng · hình học', opts: ['Hygge sáng', 'Aurora', 'Cabin đỏ'] },
+    { id: 'gr', name: 'Hy Lạp', desc: 'Vôi trắng · vòm cung · biển xanh', opts: ['Santorini', 'Biển Aegean', 'Ô-liu'] },
+    { id: 'ma', name: 'Ma-rốc', desc: 'Gạch zellige · vòm · đèn đồng', opts: ['Zellige xanh', 'Hoàng thổ', 'Đêm sa mạc'] },
+    { id: 'in', name: 'Ấn Độ', desc: 'Mandala · cung điện · hoa vạn thọ', opts: ['Rajasthan', 'Hoa sen', 'Vạn thọ'] },
+    { id: 'mx', name: 'Mexico', desc: 'Papel picado · talavera · xương rồng', opts: ['Fiesta', 'Xương rồng', 'Hoàng hôn'] },
+    { id: 'fr', name: 'Pháp', desc: 'Phào chỉ · sàn xương cá · Paris', opts: ['Paris kem', 'Xanh pastel', 'Lavender'] },
+    { id: 'cn', name: 'Trung Hoa', desc: 'Sóng vàng · lồng đèn · xanh trắng', opts: ['Đỏ vàng', 'Xanh trắng', 'Ngọc bích'] },
+    { id: 'vn', name: 'Việt Nam xưa', desc: 'Phố cổ · gạch bông · cửa chớp xanh', opts: ['Phố cổ', 'Đồng lúa', 'Hạ Long'] },
+  ];
+  THEME_GROUPS.forEach(g => { g.price = 0; g.ids = g.opts.map((_, i) => g.id + (i + 1)); g.ids.forEach((id, i) => THEMES.push({ id, name: g.name + ' · ' + g.opts[i], desc: g.desc, group: g.id, hidden: true })); });
   const WALL_COLORS = ['#cdeaf0', '#f7d6e0', '#d9efc9', '#ffe7b0', '#e2d6f5', '#ffffff', '#3b4a8a', '#5b4a9a'];
-  const FLOORS = [['wood', 'Sàn gỗ'], ['tile', 'Gạch ca-rô'], ['carpet', 'Thảm len'], ['grass', 'Cỏ xanh']];
+  const FLOORS = [['wood', 'Sàn gỗ'], ['tile', 'Gạch ca-rô'], ['carpet', 'Thảm len'], ['grass', 'Cỏ xanh'], ['tatami', 'Chiếu tatami'], ['marble', 'Đá cẩm thạch'], ['mosaic', 'Gạch hoa'], ['herring', 'Sàn xương cá'], ['checker', 'Gạch ca-rô lớn']];
 
   const DECOR_SLOTS = [['wallL', 'Tường trái'], ['wallR', 'Tường phải'], ['ceil', 'Trần nhà'], ['floorL', 'Góc trái'], ['floorR', 'Góc phải'], ['rug', 'Thảm']];
   const WEAR_SLOTS = [['head', 'Mũ'], ['face', 'Kính'], ['neck', 'Cổ'], ['body', 'Áo'], ['back', 'Lưng']];
@@ -139,5 +153,5 @@
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
 });

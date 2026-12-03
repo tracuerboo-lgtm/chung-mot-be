@@ -434,6 +434,36 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .scene[data-phase="night"].lights-off .lightfx .spot-lamp { opacity: .55 !important; }
 .scene[data-phase="night"]:not(.lights-off) .tint { background: rgba(214,196,232,.24); }
 .scene[data-phase="night"]:not(.lights-off)::after { background: radial-gradient(75% 60% at 50% 40%, rgba(255,232,176,.2), transparent 75%); }
+
+/* ===== họa tiết tường cho 10 chủ đề quốc gia (màu qua --p1/--p2) ===== */
+.wall.pat-shoji { background-image: repeating-linear-gradient(90deg, var(--p1) 0 2.5px, transparent 2.5px 58px), repeating-linear-gradient(0deg, var(--p1) 0 2.5px, transparent 2.5px 58px), linear-gradient(var(--p2), var(--p2)); }
+.wall.pat-vline { background-image: repeating-linear-gradient(90deg, var(--p1) 0 2px, transparent 2px 34px), repeating-linear-gradient(90deg, var(--p2) 0 10px, transparent 10px 34px); }
+.wall.pat-panel { background-image: linear-gradient(90deg, var(--p1) 3px, transparent 3px) 0 0 / 96px 100%, linear-gradient(0deg, var(--p1) 3px, transparent 3px) 0 0 / 100% 110px, linear-gradient(90deg, var(--p2) 12px, transparent 12px) 12px 0 / 96px 100%; }
+.wall.pat-tri { background-image: linear-gradient(135deg, var(--p1) 25%, transparent 25%) -22px 0 / 44px 44px, linear-gradient(225deg, var(--p1) 25%, transparent 25%) -22px 0 / 44px 44px, linear-gradient(315deg, var(--p2) 25%, transparent 25%) 0 0 / 44px 44px; }
+.wall.pat-plaster { background-image: radial-gradient(circle at 20% 30%, var(--p2) 0 14px, transparent 15px), radial-gradient(circle at 70% 60%, var(--p2) 0 18px, transparent 19px), linear-gradient(0deg, var(--p1) 0 3.5%, transparent 3.5% 100%); background-size: 120px 90px, 150px 110px, 100% 100%; }
+.wall.pat-zel { background-image: linear-gradient(45deg, var(--p1) 25%, transparent 25% 75%, var(--p1) 75%), linear-gradient(45deg, var(--p1) 25%, transparent 25% 75%, var(--p1) 75%), radial-gradient(circle, var(--p2) 0 3px, transparent 3.5px); background-size: 44px 44px, 44px 44px, 44px 44px; background-position: 0 0, 22px 22px, 11px 11px; }
+.wall.pat-mand { background-image: radial-gradient(circle at 50% 50%, var(--p1) 0 3px, transparent 3.5px 9px, var(--p1) 9.5px 11px, transparent 11.5px 17px, var(--p2) 17.5px 19px, transparent 19.5px), radial-gradient(circle at 0 0, var(--p1) 0 3px, transparent 3.5px), radial-gradient(circle at 100% 100%, var(--p1) 0 3px, transparent 3.5px); background-size: 58px 58px; }
+.wall.pat-tal { background-image: radial-gradient(circle at 0 0, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 100% 0, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 0 100%, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 100% 100%, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 50% 50%, var(--p2) 0 7px, transparent 8px); background-size: 52px 52px; }
+.wall.pat-wave { background-image: radial-gradient(circle at 50% 100%, transparent 11px, var(--p1) 12px 14px, transparent 15px 20px, var(--p1) 21px 22.5px, transparent 23.5px); background-size: 40px 22px; }
+.wall.pat-bonus { background-image: conic-gradient(from 45deg at 50% 50%, var(--p1) 0 25%, transparent 0 50%, var(--p1) 0 75%, transparent 0), radial-gradient(circle, var(--p2) 0 4px, transparent 5px); background-size: 40px 40px, 40px 40px; }
+
+/* sàn mới */
+.fl-tatami::before { background: repeating-linear-gradient(90deg, rgba(50,42,16,.32) 0 3px, transparent 3px 118px), repeating-linear-gradient(0deg, rgba(50,42,16,.28) 0 3px, transparent 3px 62px), repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0 2px, transparent 2px 6px); }
+.fl-marble::before { background: linear-gradient(118deg, transparent 38%, rgba(110,100,92,.2) 39% 40.2%, transparent 41.4%) 0 0 / 190px 110px, repeating-linear-gradient(90deg, rgba(74,44,42,.2) 0 2px, transparent 2px 80px), repeating-linear-gradient(0deg, rgba(74,44,42,.14) 0 2px, transparent 2px 46px); }
+.fl-mosaic::before { background: conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.3) 0 25%, transparent 0 50%, rgba(40,20,20,.16) 0 75%, transparent 0) 0 0 / 52px 30px, radial-gradient(circle, rgba(255,255,255,.28) 0 2.4px, transparent 3px) 0 0 / 26px 15px; }
+.fl-herring::before { background: repeating-linear-gradient(45deg, rgba(74,44,42,.3) 0 2px, transparent 2px 26px), repeating-linear-gradient(-45deg, rgba(74,44,42,.3) 0 2px, transparent 2px 26px), repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 13px, transparent 13px 26px); }
+.fl-checker { background: conic-gradient(var(--fl1) 25%, var(--fl2) 0 50%, var(--fl1) 0 75%, var(--fl2) 0) 0 0 / 88px 48px; }
+.fl-checker::before { background: linear-gradient(180deg, rgba(58,31,58,.22), transparent 30%, rgba(255,255,255,.08)); }
+
+/* ===== shader nhẹ cho mọi nền: bóng góc, vệt sáng cửa sổ, sàn bóng, vignette, hạt ===== */
+.layer.shader { overflow: hidden; }
+.shader i { position: absolute; display: block; inset: 0; }
+.sh-ao { background: radial-gradient(130% 100% at 50% 38%, transparent 52%, rgba(40,18,48,.34) 100%), linear-gradient(180deg, transparent 52%, rgba(40,18,48,.34) 58%, transparent 70%), linear-gradient(90deg, rgba(40,18,48,.22), transparent 14% 86%, rgba(40,18,48,.22)); mix-blend-mode: multiply; }
+.sh-light { background: linear-gradient(115deg, transparent 18%, rgba(255,246,200,.5) 30%, transparent 46%), linear-gradient(115deg, transparent 38%, rgba(255,246,200,.3) 50%, transparent 62%), radial-gradient(70% 45% at 50% 22%, rgba(255,250,215,.55), transparent 70%); mix-blend-mode: soft-light; opacity: .85; }
+.sh-gloss { top: 58%; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent 28%, transparent 70%, rgba(40,18,48,.2)), radial-gradient(60% 40% at 38% 30%, rgba(255,255,255,.3), transparent 70%); mix-blend-mode: soft-light; }
+.scene[data-phase="dusk"] .sh-light { opacity: .55; filter: sepia(.8) saturate(2); } .scene[data-phase="night"] .sh-light { opacity: .12; } .scene[data-phase="night"] .sh-gloss { opacity: .5; }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+.scene[data-phase="day"] .lightfx .glow-win { opacity: .5; } .sh-light { opacity: .6; }
 /* ===== Giao diện có chiều khối (đổ bóng, chuyển sắc) + cửa hàng, tủ đồ, nhà, nhiệm vụ, mini game ===== */
 .card { background: linear-gradient(180deg, #fffaf0, #fbe9cf); box-shadow: 0 4px 0 var(--brown), 0 16px 22px rgba(58,31,58,.28), inset 0 3px 0 rgba(255,255,255,.85), inset 0 -8px 14px rgba(201,151,106,.22); }
 .btn { background: linear-gradient(180deg, #ffb066, var(--orange) 55%, #e07a2a); box-shadow: 0 3.5px 0 var(--brown), 0 12px 16px rgba(58,31,58,.3), inset 0 3px 0 rgba(255,255,255,.45); }
@@ -662,6 +692,12 @@ body[data-layout="combo"].in-game .playframe .tools { position: absolute; right:
 body[data-layout="combo"].in-game .playframe .tools button { position: absolute; left: 3px; top: 3px; width: 32px; height: 32px; border-radius: 11px; font-size: 20px; opacity: 0; transform: scale(.3); pointer-events: none; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
 body[data-layout="combo"].in-game .playframe .tools button .dotn { top: -4px; right: -4px; width: 11px; height: 11px; }
 body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 1; transform: translate(var(--dx, 0), var(--dy, 0)) scale(1); pointer-events: auto; }
+.newtag { font-size: 10px; background: var(--yellow, #ffd24d); border: 1.5px solid var(--brown); border-radius: 8px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
+.tgroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.tg { border: 2px solid var(--brown); border-radius: 16px; background: #fff; padding: 7px 8px; } .tg b { display: block; font-size: 14px; } .tg small { display: block; font-size: 11px; opacity: .7; margin-bottom: 5px; }
+.tg-opts { display: flex; gap: 5px; } .tg-opts button { flex: 1; min-width: 0; border: 2px solid var(--brown); border-radius: 12px; background: #fff8ec; padding: 4px 2px; text-align: center; cursor: pointer; font: inherit; }
+.tg-opts button.on { background: var(--yellow, #ffd24d); box-shadow: 0 2px 0 var(--brown); } .tg-opts em { display: block; font-style: normal; font-size: 10.5px; line-height: 1.15; margin-top: 2px; }
+.tg-opts .tdots { display: flex; gap: 2px; justify-content: center; } .tg-opts .tdots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--brown); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1592,8 +1628,22 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
     { id: 'space', name: 'Phòng sao đêm', desc: 'Tím chàm, đầy sao' },
     { id: 'garden', name: 'Sân vườn nhỏ', desc: 'Cỏ xanh, hàng rào trắng' },
   ];
+  // 10 chủ đề quốc gia mới: mỗi chủ đề 3 lựa chọn (id = nhóm + 1..3). Sau này sẽ bán trong shop (price).
+  const THEME_GROUPS = [
+    { id: 'jp', name: 'Nhật Bản', desc: 'Tatami · cửa shoji · hoa anh đào', opts: ['Sakura', 'Fuji', 'Trúc xanh'] },
+    { id: 'kr', name: 'Hàn Quốc', desc: 'Hanok · chấn song gỗ · trăng', opts: ['Hanok gỗ', 'Trăng thanh', 'Thu phong'] },
+    { id: 'nd', name: 'Bắc Âu', desc: 'Hygge · gỗ sáng · hình học', opts: ['Hygge sáng', 'Aurora', 'Cabin đỏ'] },
+    { id: 'gr', name: 'Hy Lạp', desc: 'Vôi trắng · vòm cung · biển xanh', opts: ['Santorini', 'Biển Aegean', 'Ô-liu'] },
+    { id: 'ma', name: 'Ma-rốc', desc: 'Gạch zellige · vòm · đèn đồng', opts: ['Zellige xanh', 'Hoàng thổ', 'Đêm sa mạc'] },
+    { id: 'in', name: 'Ấn Độ', desc: 'Mandala · cung điện · hoa vạn thọ', opts: ['Rajasthan', 'Hoa sen', 'Vạn thọ'] },
+    { id: 'mx', name: 'Mexico', desc: 'Papel picado · talavera · xương rồng', opts: ['Fiesta', 'Xương rồng', 'Hoàng hôn'] },
+    { id: 'fr', name: 'Pháp', desc: 'Phào chỉ · sàn xương cá · Paris', opts: ['Paris kem', 'Xanh pastel', 'Lavender'] },
+    { id: 'cn', name: 'Trung Hoa', desc: 'Sóng vàng · lồng đèn · xanh trắng', opts: ['Đỏ vàng', 'Xanh trắng', 'Ngọc bích'] },
+    { id: 'vn', name: 'Việt Nam xưa', desc: 'Phố cổ · gạch bông · cửa chớp xanh', opts: ['Phố cổ', 'Đồng lúa', 'Hạ Long'] },
+  ];
+  THEME_GROUPS.forEach(g => { g.price = 0; g.ids = g.opts.map((_, i) => g.id + (i + 1)); g.ids.forEach((id, i) => THEMES.push({ id, name: g.name + ' · ' + g.opts[i], desc: g.desc, group: g.id, hidden: true })); });
   const WALL_COLORS = ['#cdeaf0', '#f7d6e0', '#d9efc9', '#ffe7b0', '#e2d6f5', '#ffffff', '#3b4a8a', '#5b4a9a'];
-  const FLOORS = [['wood', 'Sàn gỗ'], ['tile', 'Gạch ca-rô'], ['carpet', 'Thảm len'], ['grass', 'Cỏ xanh']];
+  const FLOORS = [['wood', 'Sàn gỗ'], ['tile', 'Gạch ca-rô'], ['carpet', 'Thảm len'], ['grass', 'Cỏ xanh'], ['tatami', 'Chiếu tatami'], ['marble', 'Đá cẩm thạch'], ['mosaic', 'Gạch hoa'], ['herring', 'Sàn xương cá'], ['checker', 'Gạch ca-rô lớn']];
 
   const DECOR_SLOTS = [['wallL', 'Tường trái'], ['wallR', 'Tường phải'], ['ceil', 'Trần nhà'], ['floorL', 'Góc trái'], ['floorR', 'Góc phải'], ['rug', 'Thảm']];
   const WEAR_SLOTS = [['head', 'Mũ'], ['face', 'Kính'], ['neck', 'Cổ'], ['body', 'Áo'], ['back', 'Lưng']];
@@ -1718,7 +1768,7 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
 });
 
 </script>
@@ -3134,6 +3184,56 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
     garden: { pat: 'fence', fl1: '#8fd16a', fl2: '#6cb84e', base: '#ffffff', curtain: '#f4a6b8', accent: '#6cc57a', bed: '#f2c76a' },
   };
 
+  /* ---------------- 10 chủ đề quốc gia × 3 lựa chọn (id: jp1..jp3, kr1.. ) ---------------- */
+  const NEWPAL = { // [tên, màu tường, sàn1, sàn2, chân tường, rèm, hoạ tiết, p1, p2, kiểu sàn]
+    jp: [['Sakura', '#f6e4e6', '#cdc687', '#b8b172', '#8a5a3a', '#f7b6c8', 'shoji', 'rgba(120,80,50,.55)', 'rgba(255,255,255,.4)', 'tatami'], ['Fuji', '#e6eef7', '#c9c58a', '#b6b276', '#5a6e8e', '#6e86b8', 'shoji', 'rgba(80,100,140,.5)', 'rgba(255,255,255,.4)', 'tatami'], ['Trúc xanh', '#dcead0', '#bcc98a', '#a8b676', '#6b4a2a', '#7fb87a', 'vline', 'rgba(90,120,70,.45)', 'rgba(255,255,255,.3)', 'tatami']],
+    kr: [['Hanok gỗ', '#f3e6cc', '#d6a45e', '#bd8a42', '#7a4a2a', '#e0524d', 'panel', 'rgba(122,74,42,.6)', 'rgba(255,255,255,.3)', 'wood'], ['Trăng thanh', '#e8ecf4', '#c9a870', '#b28f58', '#4a5a8a', '#8ea8e8', 'panel', 'rgba(74,90,138,.5)', 'rgba(255,255,255,.35)', 'wood'], ['Thu phong', '#f6e0c0', '#c99a62', '#a87a48', '#8a4a2a', '#e88a3c', 'vline', 'rgba(138,74,42,.45)', 'rgba(255,255,255,.3)', 'wood']],
+    nd: [['Hygge sáng', '#f4f1ec', '#e6c79a', '#d2b184', '#ffffff', '#f2b134', 'tri', 'rgba(142,168,184,.38)', 'rgba(255,255,255,.4)', 'wood'], ['Aurora', '#dfe7ea', '#e0d3b8', '#cdbf9f', '#ffffff', '#8ea8b8', 'tri', 'rgba(100,150,170,.38)', 'rgba(255,255,255,.4)', 'wood'], ['Cabin đỏ', '#f1e6dc', '#d8b88a', '#c2a070', '#ffffff', '#c8503f', 'tri', 'rgba(200,80,63,.3)', 'rgba(255,255,255,.4)', 'wood']],
+    gr: [['Santorini', '#fbfbf8', '#e8e4dc', '#d6d0c4', '#3b7fd0', '#4a9be0', 'plaster', '#4aa3d8', 'rgba(255,255,255,.5)', 'marble'], ['Biển Aegean', '#e6f3fa', '#e2ddd0', '#cfc8b8', '#2a6fc0', '#8fd6f5', 'plaster', '#2a6fc0', 'rgba(255,255,255,.5)', 'marble'], ['Ô-liu', '#f4f1e0', '#e0d8c0', '#ccc3a6', '#6b8a4a', '#9ab870', 'plaster', '#7a9a5a', 'rgba(255,255,255,.5)', 'marble']],
+    ma: [['Zellige xanh', '#2a9a98', '#b8472f', '#9c3a26', '#f3d27a', '#e0a83a', 'zel', 'rgba(255,255,255,.3)', 'rgba(243,210,122,.55)', 'mosaic'], ['Hoàng thổ', '#e8b878', '#c9774a', '#b3623a', '#7a3a22', '#d9534a', 'zel', 'rgba(122,58,34,.38)', 'rgba(255,240,200,.4)', 'mosaic'], ['Đêm sa mạc', '#2a2f6b', '#7a3a6a', '#642e56', '#e0a83a', '#e0a83a', 'zel', 'rgba(243,210,122,.38)', 'rgba(255,255,255,.2)', 'mosaic']],
+    in: [['Rajasthan', '#d83a7a', '#e8b24a', '#d09a32', '#f3d27a', '#ff8a3d', 'mand', 'rgba(255,214,120,.55)', 'rgba(255,255,255,.3)', 'carpet'], ['Hoa sen', '#f4c0d8', '#e8c9a0', '#d4b184', '#c0407a', '#e0568a', 'mand', 'rgba(192,64,122,.4)', 'rgba(255,255,255,.4)', 'carpet'], ['Vạn thọ', '#f6b13a', '#c9744a', '#b3613a', '#e0524d', '#e0524d', 'mand', 'rgba(224,82,77,.45)', 'rgba(255,255,255,.35)', 'carpet']],
+    mx: [['Fiesta', '#f7c84a', '#f4ecdc', '#3b7fd0', '#e0524d', '#e0524d', 'tal', 'rgba(224,82,77,.5)', 'rgba(59,127,208,.45)', 'checker'], ['Xương rồng', '#9ad8ac', '#f4ecdc', '#6cb36e', '#e0524d', '#ff8a3d', 'tal', 'rgba(224,82,77,.45)', 'rgba(255,255,255,.4)', 'checker'], ['Hoàng hôn', '#f08a5a', '#f6e0c0', '#c9504a', '#7a2a4a', '#8a3fd0', 'tal', 'rgba(122,42,74,.4)', 'rgba(255,230,180,.4)', 'checker']],
+    fr: [['Paris kem', '#efe6d6', '#c9a06a', '#b08650', '#ffffff', '#d8a0b0', 'panel', 'rgba(150,120,90,.45)', 'rgba(255,255,255,.55)', 'herring'], ['Xanh pastel', '#cfe3e6', '#d2b484', '#bb9b6c', '#ffffff', '#8fb8d8', 'panel', 'rgba(90,130,150,.45)', 'rgba(255,255,255,.55)', 'herring'], ['Lavender', '#e4d9f0', '#cdb28a', '#b69a72', '#ffffff', '#a58ae8', 'panel', 'rgba(130,100,180,.4)', 'rgba(255,255,255,.55)', 'herring']],
+    cn: [['Đỏ vàng', '#c8392f', '#8a5a3a', '#6e4528', '#f3c84a', '#f3c84a', 'wave', 'rgba(243,200,74,.55)', 'rgba(255,255,255,.2)', 'wood'], ['Xanh trắng', '#e8f0f8', '#c9a46e', '#b08a56', '#2a5ab0', '#2a5ab0', 'wave', 'rgba(42,90,176,.42)', 'rgba(255,255,255,.4)', 'wood'], ['Ngọc bích', '#cfe6d6', '#b88a5a', '#9e7444', '#2a8a5a', '#2a8a5a', 'wave', 'rgba(42,138,90,.42)', 'rgba(255,255,255,.4)', 'wood']],
+    vn: [['Phố cổ', '#f2d27a', '#d9c8a0', '#a8483a', '#2a8a5a', '#2a8a5a', 'bonus', 'rgba(42,138,90,.35)', 'rgba(255,255,255,.4)', 'mosaic'], ['Đồng lúa', '#cfe6a8', '#d8d0a8', '#7aa05a', '#8a6a3a', '#6cb36e', 'bonus', 'rgba(90,130,60,.38)', 'rgba(255,255,255,.4)', 'mosaic'], ['Hạ Long', '#bfe3ee', '#d8cfa8', '#4aa3c8', '#2a7aa0', '#3b9bb5', 'bonus', 'rgba(42,122,160,.35)', 'rgba(255,255,255,.45)', 'mosaic']],
+  };
+  Object.keys(NEWPAL).forEach(g => NEWPAL[g].forEach((a, i) => { THEME[g + (i + 1)] = { group: g, view: i, label: a[0], wall: a[1], fl1: a[2], fl2: a[3], base: a[4], curtain: a[5], pat: a[6], p1: a[7], p2: a[8], floor: a[9], accent: a[5], bed: '#f4a6b8' }; }));
+
+  /* cảnh ngoài cửa sổ cho 10 chủ đề mới: NV[nhóm][0..2] */
+  const pp = (d, f, w) => shp('path', `d="${d}"`, f, w || 2.2), rr = (x, y, w, h, f, rx) => shp('rect', `x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx || 0}"`, f, 2.2), cc = (cx, cy, r, f) => shp('circle', `cx="${cx}" cy="${cy}" r="${r}"`, f, 2.2);
+  const NV = {
+    jp: [(h) => `${h.stars}${h.sun}${h.hills}<path d="M208 64 Q160 78 122 62 Q98 52 76 58" stroke="#6b4328" stroke-width="5" fill="none" stroke-linecap="round"/>${[[200,66],[176,74],[150,70],[128,62],[104,54],[84,58],[160,58],[116,76],[190,52]].map(([x,y])=>cc(x,y,7,'#f7b6c8')).join('')}${[[140,120],[100,136],[180,128]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f7b6c8"/>`).join('')}`,
+      (h) => `${h.stars}${cc(150,92,17,'#e0524d')}${pp('M52 190 L118 92 L184 190Z','#6e86b8')}${pp('M101 118 L118 92 L135 118 L126 110 L118 120 L110 110Z','#fff',2)}${h.cloud}`,
+      (h) => `${h.stars}${h.sun}${[70,96,124,152,184].map((x,i)=>rr(x,40,9,150,'#6cc57a',3)+`<path d="M${x} ${70+i*9} h9 M${x} ${110+i*5} h9 M${x} ${150-i*6} h9" stroke="${OL}" stroke-width="1.6"/>`).join('')}${pp('M96 70 q16 -8 28 2 q-12 8 -28 -2Z','#8fe08a',1.8)}${pp('M152 100 q16 -8 28 2 q-12 8 -28 -2Z','#8fe08a',1.8)}`],
+    kr: [(h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 158 Q100 130 130 140 Q160 130 208 158 L196 168 H64Z','#4a4a5a')}${rr(70,168,120,22,'#fff6e0')}${[80,110,150,178].map(x=>rr(x,168,6,22,'#8a4a2a',1)).join('')}${pp('M64 168 Q130 150 196 168','none',2)}`,
+      (h) => `${h.stars}${cc(160,86,24,'#fff3c4')}${rr(92,120,10,70,'#6b4328',2)}${pp('M60 130 L97 80 L134 130Z','#3f9a5a')}${pp('M70 148 L97 104 L124 148Z','#4aa860')}${h.hills}`,
+      (h) => `${h.stars}${h.sun}${h.hills}<path d="M208 60 Q150 70 100 56" stroke="#6b4328" stroke-width="4.5" fill="none" stroke-linecap="round"/>${[[190,64],[160,66],[130,60],[110,58],[170,90],[120,104],[90,120],[150,132]].map(([x,y],i)=>pp(`M${x} ${y} l7 -6 l7 6 l-3 8 h-8Z`,i%2?'#e88a3c':'#e0524d',1.8)).join('')}`],
+    nd: [(h) => `${h.stars}${h.sun}${pp('M52 170 Q100 148 140 164 Q180 148 208 166 V190 H52Z','#fff')}${[70,104,150,184].map((x,i)=>pp(`M${x} ${172-i%2*8} l-18 0 l12 -24 l-9 0 l15 -28 l15 28 l-9 0 l12 24Z`,'#2f7a5a',2.1)+`<path d="M${x-8} ${124-i%2*8} l8 -10 l8 10Z" fill="#fff"/>`).join('')}`,
+      (h) => `<rect x="52" y="40" width="156" height="150" fill="#0f1d4a"/><path d="M52 90 Q100 50 150 80 T208 70 V110 Q150 120 100 100 T52 120Z" fill="#6cf0a0" opacity=".55"/><path d="M52 112 Q110 78 160 104 T208 96 V128 Q150 140 100 124 T52 140Z" fill="#a070f0" opacity=".45"/>${h.stars}${pp('M52 170 Q100 150 140 166 Q180 150 208 168 V190 H52Z','#e8f0f8')}`,
+      (h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 150 H208 V190 H52Z','#6ab4d8')}${rr(96,126,44,28,'#c8503f',2)}${pp('M92 128 L118 108 L144 128Z','#6b4328')}${rr(106,138,10,16,'#ffd98a',1)}${[64,176,196].map((x,i)=>pp(`M${x} ${160-i*4} l-12 0 l8 -20 l-7 0 l11 -20 l11 20 l-7 0 l8 20Z`,'#2f7a5a',1.9)).join('')}`],
+    gr: [(h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 138 H208 V190 H52Z','#4aa3d8')}${rr(84,112,92,38,'#fff')}${pp('M104 112 Q130 76 156 112Z','#3b7fd0')}<path d="M130 76 V66" stroke="${OL}" stroke-width="2.4"/>${rr(120,128,20,22,'#9fd8f0',2)}`,
+      (h) => `${h.stars}${h.sun}${pp('M52 128 H208 V190 H52Z','#2a8fd0')}<path d="M52 142 q13 -7 26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>${pp('M100 124 V80 L128 124Z','#fff')}${pp('M130 124 V92 L150 124Z','#ffd24d')}${pp('M90 126 H154 L146 136 H98Z','#e0524d')}`,
+      (h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 150 H208 V190 H52Z','#4aa3d8')}${rr(150,92,12,58,'#fff6e0',2)}${rr(146,88,20,8,'#fff',2)}${rr(70,128,9,24,'#8a5a3a',2)}${cc(74,116,16,'#7a9a5a')}${cc(60,124,11,'#8aac6a')}${cc(88,122,11,'#8aac6a')}`],
+    ma: [(h) => `${h.stars}${h.sun}${pp('M52 164 Q110 140 160 160 Q190 150 208 158 V190 H52Z','#e8c07a')}${[84,170].map((x,i)=>`<path d="M${x} 170 Q${x+4} 130 ${x-2} ${96+i*6}" stroke="#6b4328" stroke-width="5" fill="none" stroke-linecap="round"/>`+pp(`M${x-2} ${96+i*6} q-22 -6 -30 8 q16 -10 30 -2 q-12 -14 -2 -24 q6 10 2 18 q12 -14 26 -8 q-14 4 -18 14 q18 -6 24 6 q-16 -8 -30 -6Z`,'#3f9a5a',1.8)).join('')}`,
+      (h) => `${h.stars}${h.sun}${pp('M52 170 V120 Q52 108 66 108 Q80 108 80 120 V170Z','#f3d27a')}${rr(100,80,16,96,'#fff6e0',2)}${pp('M98 80 L108 58 L118 80Z','#2fb3a8')}${pp('M130 170 V126 Q150 96 170 126 V170Z','#f3d27a')}${pp('M178 170 V132 L194 112 L208 132 V170Z','#fff6e0')}${rr(52,170,156,20,'#e8c07a')}`,
+      (h) => `${h.stars}${cc(150,98,26,'#f9a640')}${pp('M52 150 Q100 120 150 148 Q190 126 208 140 V190 H52Z','#e8b86a')}${pp('M52 174 Q110 152 170 172 Q196 164 208 170 V190 H52Z','#d9a050')}${pp('M92 158 L112 132 L132 158Z','#c8503f',2)}${pp('M108 158 L112 148 L116 158Z','#6b4328',1.5)}`],
+    in: [(h) => `${h.stars}${h.sun}${rr(78,128,104,38,'#fff6e0')}${pp('M96 128 Q130 80 164 128Z','#fff')}<path d="M130 82 V70" stroke="${OL}" stroke-width="2.4"/>${cc(130,68,4,'#ffc94a')}${[82,178].map(x=>rr(x-6,100,12,28,'#fff6e0',2)+pp(`M${x-8} 100 Q${x} 84 ${x+8} 100Z`,'#fff',2)).join('')}${[100,126,152].map(x=>pp(`M${x-6} 166 V146 Q${x} 134 ${x+6} 146 V166Z`,'#e8a0a8',1.8)).join('')}`,
+      (h) => `${h.stars}${h.sun}${pp('M52 138 H208 V190 H52Z','#5fb3d8')}${[[84,160],[130,172],[176,156],[110,150]].map(([x,y])=>pp(`M${x-14} ${y} q14 -8 28 0 q-14 6 -28 0Z`,'#4aa060',1.8)).join('')}${[[84,152],[176,148],[126,164]].map(([x,y])=>pp(`M${x} ${y} q-8 -4 -10 -14 q10 2 10 8 q0 -10 8 -12 q2 10 -8 18Z`,'#ff8fb0',1.8)).join('')}${h.hills}`,
+      (h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 150 Q100 128 150 148 Q190 132 208 142 V190 H52Z','#7fcf7a')}${Array.from({length:30},(_,i)=>`<circle cx="${60+(i*37)%140}" cy="${156+(i*23)%30}" r="4.2" fill="${i%2?'#ffb02e':'#ff8a3d'}" stroke="${OL}" stroke-width="1.2"/>`).join('')}`],
+    mx: [(h) => `${h.stars}${h.sun}${pp('M52 158 L84 124 L116 158Z','#d9825a')}${pp('M130 158 L156 130 L190 158Z','#c8704a')}${rr(100,110,12,70,'#4aa860',5)}${rr(86,126,8,24,'#4aa860',4)}${rr(114,120,8,24,'#4aa860',4)}${pp('M52 176 Q110 160 208 178 V190 H52Z','#e8c07a')}`,
+      (h) => `${h.stars}${h.sun}${pp('M80 190 L96 164 H164 L180 190Z','#c9a070')}${pp('M100 164 L110 140 H150 L160 164Z','#d8b080')}${pp('M116 140 L124 118 H136 L144 140Z','#e8c090')}${rr(122,104,16,14,'#c9a070',2)}${rr(122,172,16,18,'#6b4328',2)}`,
+      (h) => `${h.stars}${h.sun}${h.hills}<path d="M52 60 Q130 84 208 58" stroke="#6b4328" stroke-width="2" fill="none"/>${['#e0524d','#ffd24d','#6cc57a','#3b9bb5','#f4a6b8','#e8734a','#8a6fd6'].map((c,i)=>`<path d="M${64+i*20} ${68+Math.sin(i*0.9)*6} h14 v16 l-3 -3 l-4 4 l-4 -4 l-3 3Z" fill="${c}" stroke="${OL}" stroke-width="1.6"/>`).join('')}`],
+    fr: [(h) => `${h.stars}${h.sun}${h.cloud}${pp('M130 48 L116 190 H144Z','#4a4a5a')}<path d="M122 110 H138 M120 130 H140 M118 152 H142 M124 90 H136" stroke="#fff" stroke-width="1.4" opacity=".6"/>${pp('M52 176 Q110 164 208 176 V190 H52Z','#7fcf7a')}`,
+      (h) => `${h.stars}${h.sun}${[[52,150],[100,138],[152,146]].map(([x,y],i)=>pp(`M${x} 190 V${y} L${x+10} ${y-18} H${x+38} L${x+48} ${y} V190Z`,i%2?'#aab4c4':'#8a96aa')+rr(x+34,y-34,8,16,'#c8503f',1)+rr(x+14,y+8,12,12,'#ffd98a',1)).join('')}`,
+      (h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 150 Q110 132 208 148 V190 H52Z','#a58ae8')}${[0,1,2,3,4,5].map(i=>`<path d="M${52+i*0} ${150+i*7} Q130 ${134+i*8} 208 ${150+i*7}" stroke="${i%2?'#8a6fd6':'#c8b4f4'}" stroke-width="5" fill="none"/>`).join('')}${rr(150,118,28,24,'#fff6e0',2)}${pp('M146 120 L164 104 L182 120Z','#c8503f')}`],
+    cn: [(h) => `${h.stars}${h.sun}${[0,1,2,3,4].map(i=>pp(`M${100+i*3} ${70+i*24} h${60-i*6} l6 8 h-${72-i*6}Z`,'#c8392f')+rr(110+i*3,78+i*24,40-i*6,14,'#fff6e0',1)).join('')}`,
+      (h) => `${h.stars}${h.sun}${pp('M52 150 Q80 100 110 140 Q140 90 170 138 Q190 112 208 130 V190 H52Z','#7aa8c8')}${pp('M52 172 Q90 134 130 166 Q170 140 208 164 V190 H52Z','#5a8aa8')}<path d="M52 160 Q130 150 208 158" stroke="#fff" stroke-width="6" opacity=".45" fill="none"/>${[76,98].map(x=>rr(x,100,6,70,'#6cc57a',2)).join('')}`,
+      (h) => `${h.stars}${cc(148,86,22,'#fff3c4')}${[72,104,170].map((x,i)=>`<path d="M${x} 40 V${58+i*6}" stroke="${OL}" stroke-width="1.8"/>`+pp(`M${x-11} ${58+i*6} h22 l-3 22 h-16Z`,'#e0262a')+`<path d="M${x} ${80+i*6} v10" stroke="#ffc94a" stroke-width="2.4"/>`).join('')}${pp('M52 176 Q100 150 150 174 Q180 158 208 170 V190 H52Z','#4a6a8a')}`],
+    vn: [(h) => `${h.stars}${h.sun}${[[56,150,'#f2d27a'],[100,134,'#f6a85a'],[144,142,'#f2d27a'],[184,130,'#e8c07a']].map(([x,y,c])=>rr(x,y,40,190-y,c)+pp(`M${x-2} ${y} h44 l-4 -8 h-36Z`,'#a8483a',1.8)+rr(x+6,y+14,12,24,'#2a8a5a',1)+rr(x+22,y+14,12,24,'#2a8a5a',1)).join('')}`,
+      (h) => `${h.stars}${h.sun}${h.cloud}${pp('M52 150 Q130 128 208 144 V190 H52Z','#7fcf7a')}${[0,1,2,3].map(i=>`<path d="M52 ${158+i*8} Q130 ${140+i*8} 208 ${156+i*8}" stroke="${i%2?'#5cb464':'#a8e08a'}" stroke-width="7" fill="none"/>`).join('')}${pp('M150 122 q10 -22 20 0 q-10 6 -20 0Z','#e8c07a',1.6)}`,
+      (h) => `${h.stars}${h.sun}${pp('M52 140 H208 V190 H52Z','#3b9bb5')}${pp('M60 140 Q84 80 108 140Z','#6a9a7a')}${pp('M120 140 Q150 60 180 140Z','#5a8a6a')}${pp('M92 140 Q104 108 116 140Z','#7aaa8a')}${pp('M90 168 h40 l-8 10 h-26Z','#c8503f',1.8)}${pp('M110 168 V148 L126 168Z','#fff6e0',1.8)}<path d="M52 150 q13 -7 26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`],
+  };
+
   /* ---------------- cửa sổ (đổi cảnh ngoài theo chủ đề) ---------------- */
   function windowSvg(theme) {
     const w = (v) => `<rect x="42" y="30" width="176" height="170" rx="10" fill="#e8a95e" stroke="${OL}" stroke-width="3.6"/><rect x="52" y="40" width="156" height="150" fill="var(--sky1)"/><rect x="52" y="112" width="156" height="78" fill="var(--sky2)"/>${v}
@@ -3147,7 +3247,8 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
     const hills = `<path d="M52 170 Q90 130 130 160 Q170 132 208 164 V190 H52Z" fill="var(--hill)" stroke="${OL}" stroke-width="2.4"/><path d="M52 184 Q80 162 112 180 Q150 158 208 184 V190 H52Z" fill="var(--hill2)" stroke="${OL}" stroke-width="2.4"/>`;
     const cloud = `<path class="cloud" d="M70 100 q0 -14 16 -14 q8 -12 24 -4 q18 -4 18 14Z" fill="#fff" stroke="${OL}" stroke-width="2.1"/>`;
     let view;
-    switch (theme) {
+    if (THEME[theme] && THEME[theme].group) view = NV[THEME[theme].group][THEME[theme].view]({ sun, stars, cloud, hills });
+    else switch (theme) {
       case 'pastel': view = `${stars}${sun}${cloud}<path d="M62 150 Q130 70 198 150" stroke="#f4a6b8" stroke-width="3.6" fill="none"/><path d="M70 150 Q130 82 190 150" stroke="#ffd98a" stroke-width="3.6" fill="none"/><path d="M78 150 Q130 94 182 150" stroke="#a9e0b8" stroke-width="3.6" fill="none"/>${hills}`; break;
       case 'forest': view = `${stars}${sun}${[70, 100, 150, 182].map((x, i) => `<path d="M${x} ${178 - i % 2 * 10} l-18 0 l12 -22 l-10 0 l16 -26 l16 26 l-10 0 l12 22Z" fill="#3f9a5a" stroke="${OL}" stroke-width="2.1"/>`).join('')}${hills}`; break;
       case 'ocean': view = `${stars}${sun}${cloud}<path d="M52 128 H208 V190 H52Z" fill="#4aa3c8"/><path d="M52 140 q13 -8 26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/><path d="M52 162 q13 -8 26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6"/><path d="M96 150 h40 l-8 14 h-24Z" fill="#e8734a" stroke="${OL}" stroke-width="2.1"/><path d="M116 150 V108 L142 148Z" fill="#fff" stroke="${OL}" stroke-width="2.1"/>`; break;
@@ -3354,6 +3455,7 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
     return `<div class="layer wall pat-${th.pat}"></div>
       <div class="layer deco"><div class="win-wrap">${windowSvg(home.theme)}</div>${deco}<div class="lamp"></div></div>
       <div class="layer floor"><div class="floor-plane fl-${home.floor}"></div></div>
+      <div class="layer shader"><i class="sh-ao"></i><i class="sh-light"></i><i class="sh-gloss"></i></div>
       <div class="layer rugl">${rug}</div>
       <div class="layer props">${floorItems}
         <div class="prop bed" style="left:19%;bottom:33%;width:36%">${bedSvg(equip.bed)}</div>
@@ -3364,7 +3466,7 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
   function applyTheme(el, home) {
     const th = THEME[home.theme] || THEME.cozy;
     el.className = el.className.replace(/\btheme-\w+/g, '').trim() + ' theme-' + home.theme;
-    el.style.setProperty('--wallc', home.wall); el.style.setProperty('--fl1', th.fl1); el.style.setProperty('--fl2', th.fl2); el.style.setProperty('--base', th.base); el.style.setProperty('--curtain', th.curtain);
+    el.style.setProperty('--wallc', home.wall); el.style.setProperty('--fl1', th.fl1); el.style.setProperty('--fl2', th.fl2); el.style.setProperty('--base', th.base); el.style.setProperty('--curtain', th.curtain); el.style.setProperty('--p1', th.p1 || 'transparent'); el.style.setProperty('--p2', th.p2 || 'transparent');
   }
   /* mount: dựng khung cảnh; trả về các phần tử để Stage điều khiển */
   function mount(el, home, equip) {
@@ -3823,7 +3925,8 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
     const el = document.createElement('div'); el.className = 'home-editor';
     el.innerHTML = `<div class="hprev"><div class="scene" data-phase="day" id="hpScene"></div></div>
       <div class="hpopts">
-      <section><h4>Chủ đề</h4><div class="theme-grid">${C.THEMES.map(t => `<button data-theme="${t.id}"><span class="tdots">${['fl1', 'base', 'curtain'].map(k => `<i style="background:${H.THEME[t.id][k]}"></i>`).join('')}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div></section>
+      <section><h4>Chủ đề</h4><div class="theme-grid">${C.THEMES.filter(t => !t.hidden).map(t => `<button data-theme="${t.id}"><span class="tdots">${['fl1', 'base', 'curtain'].map(k => `<i style="background:${H.THEME[t.id][k]}"></i>`).join('')}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div></section>
+      <section><h4>Chủ đề quốc gia <span class="newtag">mới</span></h4><div class="tgroups">${C.THEME_GROUPS.map(g => `<div class="tg"><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><div class="tg-opts">${g.ids.map((id, i) => `<button data-theme="${id}" title="${esc(g.opts[i])}"><span class="tdots">${['wall', 'fl1', 'curtain'].map(k => `<i style="background:${H.THEME[id][k]}"></i>`).join('')}</span><em>${esc(g.opts[i])}</em></button>`).join('')}</div></div>`).join('')}</div></section>
       <section><h4>Màu tường</h4><div class="swatches" id="hpWall">${C.WALL_COLORS.map(c => `<i style="background:${c}" data-c="${c}"></i>`).join('')}</div></section>
       <section><h4>Sàn nhà</h4><div class="row-items" id="hpFloor">${C.FLOORS.map(([k, n]) => `<button class="chipi" data-fl="${k}">${n}</button>`).join('')}</div></section>
       <section><h4>Đồ trang trí</h4><div class="slots" id="hpSlots">${C.DECOR_SLOTS.map(([sl, name]) => `<label><span>${name}</span><select data-slot="${sl}"><option value="">Để trống</option>${C.items.filter(i => i.cat === 'decor' && i.slot === sl && own(i.id)).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>`).join('')}</div></section></div>`;
@@ -3837,7 +3940,7 @@ body[data-layout="combo"].in-game .playframe.menu-open .tools button { opacity: 
       $$('[data-slot]', el).forEach(s => { s.value = h.slots[s.dataset.slot] || ''; });
       opts.onChange && opts.onChange(h);
     };
-    $$('[data-theme]', el).forEach(b => b.onclick = () => { h.theme = b.dataset.theme; render(); });
+    $$('[data-theme]', el).forEach(b => b.onclick = () => { h.theme = b.dataset.theme; const nt = H.THEME[h.theme]; if (nt && nt.group) { h.wall = nt.wall; h.floor = nt.floor; } render(); });
     $$('#hpWall i', el).forEach(i => i.onclick = () => { h.wall = i.dataset.c; render(); });
     $$('[data-fl]', el).forEach(b => b.onclick = () => { h.floor = b.dataset.fl; render(); });
     $$('[data-slot]', el).forEach(s => s.onchange = () => { h.slots[s.dataset.slot] = s.value || null; render(); });

@@ -169,7 +169,8 @@
     const el = document.createElement('div'); el.className = 'home-editor';
     el.innerHTML = `<div class="hprev"><div class="scene" data-phase="day" id="hpScene"></div></div>
       <div class="hpopts">
-      <section><h4>Chủ đề</h4><div class="theme-grid">${C.THEMES.map(t => `<button data-theme="${t.id}"><span class="tdots">${['fl1', 'base', 'curtain'].map(k => `<i style="background:${H.THEME[t.id][k]}"></i>`).join('')}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div></section>
+      <section><h4>Chủ đề</h4><div class="theme-grid">${C.THEMES.filter(t => !t.hidden).map(t => `<button data-theme="${t.id}"><span class="tdots">${['fl1', 'base', 'curtain'].map(k => `<i style="background:${H.THEME[t.id][k]}"></i>`).join('')}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div></section>
+      <section><h4>Chủ đề quốc gia <span class="newtag">mới</span></h4><div class="tgroups">${C.THEME_GROUPS.map(g => `<div class="tg"><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><div class="tg-opts">${g.ids.map((id, i) => `<button data-theme="${id}" title="${esc(g.opts[i])}"><span class="tdots">${['wall', 'fl1', 'curtain'].map(k => `<i style="background:${H.THEME[id][k]}"></i>`).join('')}</span><em>${esc(g.opts[i])}</em></button>`).join('')}</div></div>`).join('')}</div></section>
       <section><h4>Màu tường</h4><div class="swatches" id="hpWall">${C.WALL_COLORS.map(c => `<i style="background:${c}" data-c="${c}"></i>`).join('')}</div></section>
       <section><h4>Sàn nhà</h4><div class="row-items" id="hpFloor">${C.FLOORS.map(([k, n]) => `<button class="chipi" data-fl="${k}">${n}</button>`).join('')}</div></section>
       <section><h4>Đồ trang trí</h4><div class="slots" id="hpSlots">${C.DECOR_SLOTS.map(([sl, name]) => `<label><span>${name}</span><select data-slot="${sl}"><option value="">Để trống</option>${C.items.filter(i => i.cat === 'decor' && i.slot === sl && own(i.id)).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>`).join('')}</div></section></div>`;
@@ -183,7 +184,7 @@
       $$('[data-slot]', el).forEach(s => { s.value = h.slots[s.dataset.slot] || ''; });
       opts.onChange && opts.onChange(h);
     };
-    $$('[data-theme]', el).forEach(b => b.onclick = () => { h.theme = b.dataset.theme; render(); });
+    $$('[data-theme]', el).forEach(b => b.onclick = () => { h.theme = b.dataset.theme; const nt = H.THEME[h.theme]; if (nt && nt.group) { h.wall = nt.wall; h.floor = nt.floor; } render(); });
     $$('#hpWall i', el).forEach(i => i.onclick = () => { h.wall = i.dataset.c; render(); });
     $$('[data-fl]', el).forEach(b => b.onclick = () => { h.floor = b.dataset.fl; render(); });
     $$('[data-slot]', el).forEach(s => s.onchange = () => { h.slots[s.dataset.slot] = s.value || null; render(); });

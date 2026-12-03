@@ -141,3 +141,33 @@
 .scene[data-phase="night"].lights-off .lightfx .spot-lamp { opacity: .55 !important; }
 .scene[data-phase="night"]:not(.lights-off) .tint { background: rgba(214,196,232,.24); }
 .scene[data-phase="night"]:not(.lights-off)::after { background: radial-gradient(75% 60% at 50% 40%, rgba(255,232,176,.2), transparent 75%); }
+
+/* ===== họa tiết tường cho 10 chủ đề quốc gia (màu qua --p1/--p2) ===== */
+.wall.pat-shoji { background-image: repeating-linear-gradient(90deg, var(--p1) 0 2.5px, transparent 2.5px 58px), repeating-linear-gradient(0deg, var(--p1) 0 2.5px, transparent 2.5px 58px), linear-gradient(var(--p2), var(--p2)); }
+.wall.pat-vline { background-image: repeating-linear-gradient(90deg, var(--p1) 0 2px, transparent 2px 34px), repeating-linear-gradient(90deg, var(--p2) 0 10px, transparent 10px 34px); }
+.wall.pat-panel { background-image: linear-gradient(90deg, var(--p1) 3px, transparent 3px) 0 0 / 96px 100%, linear-gradient(0deg, var(--p1) 3px, transparent 3px) 0 0 / 100% 110px, linear-gradient(90deg, var(--p2) 12px, transparent 12px) 12px 0 / 96px 100%; }
+.wall.pat-tri { background-image: linear-gradient(135deg, var(--p1) 25%, transparent 25%) -22px 0 / 44px 44px, linear-gradient(225deg, var(--p1) 25%, transparent 25%) -22px 0 / 44px 44px, linear-gradient(315deg, var(--p2) 25%, transparent 25%) 0 0 / 44px 44px; }
+.wall.pat-plaster { background-image: radial-gradient(circle at 20% 30%, var(--p2) 0 14px, transparent 15px), radial-gradient(circle at 70% 60%, var(--p2) 0 18px, transparent 19px), linear-gradient(0deg, var(--p1) 0 3.5%, transparent 3.5% 100%); background-size: 120px 90px, 150px 110px, 100% 100%; }
+.wall.pat-zel { background-image: linear-gradient(45deg, var(--p1) 25%, transparent 25% 75%, var(--p1) 75%), linear-gradient(45deg, var(--p1) 25%, transparent 25% 75%, var(--p1) 75%), radial-gradient(circle, var(--p2) 0 3px, transparent 3.5px); background-size: 44px 44px, 44px 44px, 44px 44px; background-position: 0 0, 22px 22px, 11px 11px; }
+.wall.pat-mand { background-image: radial-gradient(circle at 50% 50%, var(--p1) 0 3px, transparent 3.5px 9px, var(--p1) 9.5px 11px, transparent 11.5px 17px, var(--p2) 17.5px 19px, transparent 19.5px), radial-gradient(circle at 0 0, var(--p1) 0 3px, transparent 3.5px), radial-gradient(circle at 100% 100%, var(--p1) 0 3px, transparent 3.5px); background-size: 58px 58px; }
+.wall.pat-tal { background-image: radial-gradient(circle at 0 0, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 100% 0, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 0 100%, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 100% 100%, var(--p1) 0 9px, transparent 10px), radial-gradient(circle at 50% 50%, var(--p2) 0 7px, transparent 8px); background-size: 52px 52px; }
+.wall.pat-wave { background-image: radial-gradient(circle at 50% 100%, transparent 11px, var(--p1) 12px 14px, transparent 15px 20px, var(--p1) 21px 22.5px, transparent 23.5px); background-size: 40px 22px; }
+.wall.pat-bonus { background-image: conic-gradient(from 45deg at 50% 50%, var(--p1) 0 25%, transparent 0 50%, var(--p1) 0 75%, transparent 0), radial-gradient(circle, var(--p2) 0 4px, transparent 5px); background-size: 40px 40px, 40px 40px; }
+
+/* sàn mới */
+.fl-tatami::before { background: repeating-linear-gradient(90deg, rgba(50,42,16,.32) 0 3px, transparent 3px 118px), repeating-linear-gradient(0deg, rgba(50,42,16,.28) 0 3px, transparent 3px 62px), repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0 2px, transparent 2px 6px); }
+.fl-marble::before { background: linear-gradient(118deg, transparent 38%, rgba(110,100,92,.2) 39% 40.2%, transparent 41.4%) 0 0 / 190px 110px, repeating-linear-gradient(90deg, rgba(74,44,42,.2) 0 2px, transparent 2px 80px), repeating-linear-gradient(0deg, rgba(74,44,42,.14) 0 2px, transparent 2px 46px); }
+.fl-mosaic::before { background: conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.3) 0 25%, transparent 0 50%, rgba(40,20,20,.16) 0 75%, transparent 0) 0 0 / 52px 30px, radial-gradient(circle, rgba(255,255,255,.28) 0 2.4px, transparent 3px) 0 0 / 26px 15px; }
+.fl-herring::before { background: repeating-linear-gradient(45deg, rgba(74,44,42,.3) 0 2px, transparent 2px 26px), repeating-linear-gradient(-45deg, rgba(74,44,42,.3) 0 2px, transparent 2px 26px), repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 13px, transparent 13px 26px); }
+.fl-checker { background: conic-gradient(var(--fl1) 25%, var(--fl2) 0 50%, var(--fl1) 0 75%, var(--fl2) 0) 0 0 / 88px 48px; }
+.fl-checker::before { background: linear-gradient(180deg, rgba(58,31,58,.22), transparent 30%, rgba(255,255,255,.08)); }
+
+/* ===== shader nhẹ cho mọi nền: bóng góc, vệt sáng cửa sổ, sàn bóng, vignette, hạt ===== */
+.layer.shader { overflow: hidden; }
+.shader i { position: absolute; display: block; inset: 0; }
+.sh-ao { background: radial-gradient(130% 100% at 50% 38%, transparent 52%, rgba(40,18,48,.34) 100%), linear-gradient(180deg, transparent 52%, rgba(40,18,48,.34) 58%, transparent 70%), linear-gradient(90deg, rgba(40,18,48,.22), transparent 14% 86%, rgba(40,18,48,.22)); mix-blend-mode: multiply; }
+.sh-light { background: linear-gradient(115deg, transparent 18%, rgba(255,246,200,.5) 30%, transparent 46%), linear-gradient(115deg, transparent 38%, rgba(255,246,200,.3) 50%, transparent 62%), radial-gradient(70% 45% at 50% 22%, rgba(255,250,215,.55), transparent 70%); mix-blend-mode: soft-light; opacity: .85; }
+.sh-gloss { top: 58%; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent 28%, transparent 70%, rgba(40,18,48,.2)), radial-gradient(60% 40% at 38% 30%, rgba(255,255,255,.3), transparent 70%); mix-blend-mode: soft-light; }
+.scene[data-phase="dusk"] .sh-light { opacity: .55; filter: sepia(.8) saturate(2); } .scene[data-phase="night"] .sh-light { opacity: .12; } .scene[data-phase="night"] .sh-gloss { opacity: .5; }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+.scene[data-phase="day"] .lightfx .glow-win { opacity: .5; } .sh-light { opacity: .6; }
