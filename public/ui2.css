@@ -304,3 +304,6 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 
 /* shader: nổi khối + viền sáng + đổ bóng cho đồ vật (bát, giường, đồ ăn, nội thất, đồ chơi, bàn phím) — không áp lên ảnh có thú cưng */
 .sgrid .item .thumb:not([class*="wv-"]) svg, .scene .prop svg, .scene .dec svg { filter: url(#shade); }
+
+/* shader nhẹ cho ảnh phụ kiện (có thú cưng) trong shop; không đổi lớp fade kem ở rìa */
+.sgrid .item .thumb[class*="wv-"] svg { filter: url(#shadeW); }

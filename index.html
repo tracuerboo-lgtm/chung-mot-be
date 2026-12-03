@@ -789,6 +789,9 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 
 /* shader: nổi khối + viền sáng + đổ bóng cho đồ vật (bát, giường, đồ ăn, nội thất, đồ chơi, bàn phím) — không áp lên ảnh có thú cưng */
 .sgrid .item .thumb:not([class*="wv-"]) svg, .scene .prop svg, .scene .dec svg { filter: url(#shade); }
+
+/* shader nhẹ cho ảnh phụ kiện (có thú cưng) trong shop; không đổi lớp fade kem ở rìa */
+.sgrid .item .thumb[class*="wv-"] svg { filter: url(#shadeW); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1242,6 +1245,7 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shadeW" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".3" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".25"/></filter></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shade" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".25"/></filter></defs></svg>
 
 <!-- lớp đổ bóng dùng chung cho đồ vật trong nhà -->
