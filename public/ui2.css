@@ -250,3 +250,6 @@ html, body { overflow-x: hidden; max-width: 100%; touch-action: pan-x pan-y; }
 body[data-layout="combo"].in-game .playframe .tools button { display: grid; place-items: center; line-height: 1; }
 body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layout="combo"].in-game .playframe .tools button svg { display: block; margin: 0; }
 body[data-layout="combo"].in-game .playframe .tools button .ico { width: 1em; height: 1em; }
+/* ảnh chủ đề trong shop: các svg bên trong cảnh không bị giới hạn kích thước như ảnh món đồ thường (từng làm thanh/đồ bị nén một nửa) */
+.thumb .tscene svg, .thumb .tscene .tpsvg { max-width: none; max-height: none; }
+.thumb .tscene .win-wrap svg { width: 100%; height: auto; }
