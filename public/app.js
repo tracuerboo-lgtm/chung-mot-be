@@ -219,6 +219,7 @@
         const b = document.createElement('button'); b.className = 'act'; b.dataset.id = id; b.title = label; b.setAttribute('aria-label', label);
         b.innerHTML = `<em>${icon}</em>${item ? '<i class="cnt"></i>' : ''}<div class="cd"></div>`; b.onclick = () => (id === 'pantry' ? window.Shop.openPantry() : doAct(id)); bar.appendChild(b);
       });
+      (window.__barExtra || []).forEach(b => bar.appendChild(b));
       hud.innerHTML = R.stats.map(k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`).join('');
     }
     updateBars();
@@ -279,10 +280,10 @@
     const L = ['side', 'combo'].includes(q) ? q : store.get('petduo.layout', 'combo');
     if (['side', 'combo'].includes(q)) store.set('petduo.layout', q);
     document.body.dataset.layout = L;
-    if (L === 'combo') pf.after(bar);
+    if (L === 'combo') { pf.after(bar); window.__barExtra = [$('#tbLight')]; window.__barExtra.forEach(b => b.classList.add('xt')); }
     const fan = () => {
       /* một vòng cung, các nút tách nhau một chút */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(23, 90 / Math.max(1, n - 1)), R = Math.max(96, 38 / (step * Math.PI / 180));
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(33, 90 / Math.max(1, n - 1)), R = n <= 4 ? 66 : 84;
       bs.forEach((b, i) => {
         const th = (n > 1 ? i * step : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
