@@ -222,6 +222,7 @@
       (window.__barExtra || []).forEach(b => bar.appendChild(b));
       const row = k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`, oth = Object.keys(STATS).filter(k => !R.stats.includes(k));
       document.body.dataset.hud = 'b';
+      if (!hud.dataset.tip) { hud.dataset.tip = '1'; hud.addEventListener('click', e => { const row = e.target.closest('.stat'); if (!row || !S) return; const k = row.dataset.k, mineK = ROLE[S.you.role].stats.includes(k), who = S.partner ? S.partner.name : 'bạn ấy', TIP = { satiety: 'Bé cần ăn — cho bé ăn nhé', water: 'Bé cần uống nước — đổ đầy bát nước nhé', hygiene: 'Bé cần đi tắm — tắm và chải lông cho bé nhé', mood: 'Bé cần được chơi cùng — chơi đùa với bé nhé', energy: 'Bé cần đi ngủ — ru bé ngủ để hồi năng lượng', affection: 'Bé cần được âu yếm — vuốt ve ôm ấp bé nhé' }; let tip = hud.querySelector('.hudtip'); if (!tip) { tip = document.createElement('div'); tip.className = 'hudtip'; hud.appendChild(tip); } tip.textContent = TIP[k] + (mineK ? '' : ` · nhờ ${who} nhé`); tip.classList.add('on'); clearTimeout(tip._t); tip._t = setTimeout(() => tip.classList.remove('on'), 3000); }); }
       hud.innerHTML = `<div class="hg mine">${R.stats.map(row).join('')}</div><div class="hg oth">${oth.map(row).join('')}</div>`;
     }
     updateBars();

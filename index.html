@@ -817,6 +817,21 @@ body[data-hud="b"].in-game .hud .hg.oth { margin-left: 9px; padding-left: 9px; b
 body[data-hud="b"].in-game .hud .stat { grid-template-columns: 1fr; grid-template-rows: 22px 10px; gap: 2px; justify-items: center; width: 38px; }
 body[data-hud="b"].in-game .hud .stat > span { filter: drop-shadow(0 1.5px 0 rgba(74,44,42,.55)) drop-shadow(0 0 2px rgba(255,246,230,.9)); }
 body[data-hud="b"].in-game .hud .stat .bar { width: 100%; height: 10px; border-width: 2.5px; box-shadow: 0 1.5px 0 rgba(74,44,42,.45); }
+
+/* bấm icon trạng thái → chữ gợi ý cách làm đầy thanh */
+.hud .stat { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud .hudtip { position: absolute; top: calc(100% + 3px); left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 94vw; padding: 3px 6px; border-radius: 6px; box-sizing: border-box; background: rgba(74,44,42,.53); color: #fff6e6; font-size: 7.6px !important; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 1.5s ease; z-index: 30; }
+.hud .hudtip.on { opacity: 1; }
+/* icon trạng thái cùng một cỡ nhìn (theo tia sét / mặt cười) */
+body[data-hud="b"].in-game .hud .stat > span { width: 26px; height: 26px; display: grid; place-items: center; font-size: 22px; }
+body[data-hud="b"].in-game .hud .stat > span .ic { display: grid; place-items: center; }
+body[data-hud="b"].in-game .hud .stat .ico { width: 22px; height: 22px; margin: 0; vertical-align: 0; }
+body[data-hud="b"].in-game .hud .stat[data-k="hygiene"] .ico { transform: scale(1.19); }
+body[data-hud="b"].in-game .hud .stat[data-k="affection"] .ico { transform: scale(1.17); }
+body[data-hud="b"].in-game .hud .stat[data-k="water"] .ico { transform: scale(.93); }
+body[data-hud="b"].in-game .hud .stat[data-k="energy"] .ico { transform: scale(.95); }
+body[data-hud="b"].in-game .hud .stat[data-k="mood"] .ico { transform: scale(1.04); }
+body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -5069,6 +5084,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
       (window.__barExtra || []).forEach(b => bar.appendChild(b));
       const row = k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`, oth = Object.keys(STATS).filter(k => !R.stats.includes(k));
       document.body.dataset.hud = 'b';
+      if (!hud.dataset.tip) { hud.dataset.tip = '1'; hud.addEventListener('click', e => { const row = e.target.closest('.stat'); if (!row || !S) return; const k = row.dataset.k, mineK = ROLE[S.you.role].stats.includes(k), who = S.partner ? S.partner.name : 'bạn ấy', TIP = { satiety: 'Bé cần ăn — cho bé ăn nhé', water: 'Bé cần uống nước — đổ đầy bát nước nhé', hygiene: 'Bé cần đi tắm — tắm và chải lông cho bé nhé', mood: 'Bé cần được chơi cùng — chơi đùa với bé nhé', energy: 'Bé cần đi ngủ — ru bé ngủ để hồi năng lượng', affection: 'Bé cần được âu yếm — vuốt ve ôm ấp bé nhé' }; let tip = hud.querySelector('.hudtip'); if (!tip) { tip = document.createElement('div'); tip.className = 'hudtip'; hud.appendChild(tip); } tip.textContent = TIP[k] + (mineK ? '' : ` · nhờ ${who} nhé`); tip.classList.add('on'); clearTimeout(tip._t); tip._t = setTimeout(() => tip.classList.remove('on'), 3000); }); }
       hud.innerHTML = `<div class="hg mine">${R.stats.map(row).join('')}</div><div class="hg oth">${oth.map(row).join('')}</div>`;
     }
     updateBars();
