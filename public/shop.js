@@ -31,23 +31,23 @@
 
   /* ---------- xem trước ---------- */
   // góc nhìn gần theo từng hạng mục: mũ → đỉnh đầu, kính → mắt, đồ cổ → cổ, quần áo/lưng → cả bé
-  const WEAR_VIEW = { head: '82 66 236 166', face: '120 186 160 110', neck: '95 266 210 144', body: '25 268 350 195', back: '-25 236 450 250' };
+  const WEAR_VIEW = { head: '-25 8 450 250', face: '-25 70 450 250', neck: '-25 160 450 250', body: '-25 212 450 250', back: '-25 128 450 250' };
   function wearPreview(slot, id, color) { const w = Object.assign({}, S.equip.wear); if (id) w[slot] = { id, c: id === 'butterfly' ? '#7a5fd0' : (color || '#e0524d') }; else delete w[slot]; return `<div class="thumb wv-${slot}">${wearArt(w, slot)}</div>`; }
   // ảnh phóng to: lớp ảnh nét mờ dần ở mép (feather, không blur) → mép chuyển mềm, không cắt cứng
   // canh phụ kiện vào chính giữa khung xem trước (đo hộp bao của món rồi đặt viewBox quanh nó)
-  function fitWear(root) {
+  function fitWear(root) { return;
     (root || document).querySelectorAll('.thumb[class*="wv-"] .zs svg, .stry .pv .zs svg').forEach(svg => {
       const wv = svg.closest('[class*="wv-"]'), slot = (wv.className.match(/wv-(\w+)/) || [])[1], g = svg.querySelector('.wacc-' + slot); if (!g) return;
       const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; if (!r.width || !r.height) return;
       let gr; try { gr = g.getBoundingClientRect(); } catch (e) { return; } if (!gr.width || !gr.height) return;
       const m = svg.getScreenCTM(); if (!m) return; const inv = m.inverse(), pt = (x, y) => { const q = svg.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(inv); };
       const a = pt(gr.left, gr.top), b = pt(gr.right, gr.bottom), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, bw = Math.abs(b.x - a.x), bh = Math.abs(b.y - a.y);
-      const asp = r.width / r.height, W = Math.max(bw / .5, bh * asp / .5, 70), H = W / asp;
+      const asp = r.width / r.height, W = 450, H = W / asp;
       const val = `${cx - W / 2} ${cy - H / 2} ${W} ${H}`; svg.setAttribute('viewBox', val);
       const mate = wv.querySelectorAll('svg'); mate.forEach(x => x.setAttribute('viewBox', val));
     });
   }
-  function wearArt(w, slot) { const wing = slot === 'back' && w.back && (w.back.id === 'wings' || w.back.id === 'butterfly'), v = wing ? '-25 214 450 250' : (WEAR_VIEW[slot] || WEAR_VIEW.body), mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
+  function wearArt(w, slot) { const wing = slot === 'back' && w.back && (w.back.id === 'wings' || w.back.id === 'butterfly'), v = WEAR_VIEW[slot] || WEAR_VIEW.body, mk = () => P.renderPet(petCfg(w), { view: v, anim: false }); return (!WEAR_VIEW[slot]) ? mk() : `<div class="zf"><div class="zs">${mk()}</div></div>`; }
   function itemArt(it) {
     if (it.cat === 'decor' && it.slot === 'theme') return `<div class="thumb tthumbwrap">${H.themeThumb(it.group + '1')}</div>`;
     if (it.cat === 'decor') return `<div class="thumb decor">${H.decorSvg(it.id)}</div>`;

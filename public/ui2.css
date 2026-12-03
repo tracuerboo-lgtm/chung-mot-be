@@ -306,3 +306,5 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 .sgrid .item .thumb:not([class*="wv-"]) svg, .scene .prop svg, .scene .dec svg { filter: url(#shade); }
 
 
+
+.zf .zs { -webkit-mask-image: none !important; mask-image: none !important; }
