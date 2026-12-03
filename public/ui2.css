@@ -18,7 +18,7 @@
 
 /* khung nổi */
 .modal { position: fixed; inset: 0; z-index: 80; background: rgba(40,22,34,.6); display: flex; align-items: flex-end; justify-content: center; animation: fadein .2s; }
-.modal-card { width: min(100%, 560px); max-height: 92dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.4); animation: slideup .3s cubic-bezier(.2,1,.4,1); }
+.modal-card { width: min(100%, 560px); max-height: calc(var(--appH, 100dvh) * .92); display: flex; flex-direction: column; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.4); animation: slideup .3s cubic-bezier(.2,1,.4,1); }
 .modal-card header { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; } .modal-card header h2 { flex: 1; font-size: 25px; }
 .wallet { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(180deg, #fff3b8, #ffd24d); border: 2px solid var(--brown); font-weight: 800; box-shadow: 0 2px 0 var(--brown); } .wallet b { font-family: var(--font-h); font-weight: 800; font-size: 19px; }
 .modal-body { overflow: auto; padding: 4px 14px calc(18px + env(safe-area-inset-bottom)); }
@@ -211,12 +211,12 @@ body.modal-open #s-game .scene { visibility: hidden; }
 
 /* ---- Bố cục "kết hợp": dải nút chăm bé dưới khung phòng + nút tròn xổ vòng cung cho các nút còn lại ---- */
 .menufab { display: none; }
-body[data-layout="combo"].in-game .playframe { height: 60dvh; min-height: 0; }
+body[data-layout="combo"].in-game .playframe { height: calc(var(--appH, 100dvh) * .6); min-height: 0; }
 body[data-layout="combo"].in-game .actbar { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin: 8px auto 0; padding: 5px 10px; flex-direction: row; justify-content: center; gap: 9px; overflow: visible; background: linear-gradient(180deg, #fff6e6, #f5d9ac); border: 2px solid var(--brown); border-radius: 18px; box-shadow: 0 2.5px 0 var(--brown); width: max-content; max-width: 100%; }
 body[data-layout="combo"].in-game .actbar .act { width: 34px; height: 34px; border-radius: 11px; } body[data-layout="combo"].in-game .actbar .act em { font-size: 21px; }
 body[data-layout="combo"].in-game .actbar .act .cnt { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 10px; }
-body[data-layout="combo"].in-game .sheet { height: calc(40dvh - 135px); min-height: 0; }
-body[data-layout="combo"].in-game .sheet.open { height: 70dvh; }
+body[data-layout="combo"].in-game .sheet { height: calc(var(--appH, 100dvh) * .4 - 135px); min-height: 0; }
+body[data-layout="combo"].in-game .sheet.open { height: calc(var(--appH, 100dvh) * .7); }
 body[data-layout="combo"].in-game .menufab { display: grid; place-items: center; position: absolute; right: 10px; bottom: 10px; z-index: 14; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 2px solid var(--brown); background: linear-gradient(180deg, #ffe08a, #ffc94a); box-shadow: 0 2.5px 0 var(--brown), 0 6px 10px rgba(58,31,58,.25); cursor: pointer; }
 body[data-layout="combo"].in-game .menufab svg { width: 21px; height: 21px; }
 body[data-layout="combo"].in-game .menufab .dotn { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--brown); }
@@ -237,6 +237,16 @@ body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layou
 
 /* màn chơi: khoá cứng khung hình, không cuộn trang, không co dãn khi thanh địa chỉ Safari ẩn/hiện */
 html:has(body.in-game) { overflow: hidden; height: 100%; overscroll-behavior: none; }
-body.in-game { position: fixed; inset: 0 0 auto 0; height: 100dvh; width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body.in-game { position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body.in-game #app { height: 100%; }
 body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { overscroll-behavior: contain; }
+
+/* chống lệch ngang / phóng to do vuốt: toàn bộ app chỉ cuộn dọc, không zoom */
+html, body { overflow-x: hidden; max-width: 100%; touch-action: pan-x pan-y; }
+.modal-card, .modal-body, .shop2, .spane, .sgrid { min-width: 0; max-width: 100%; overflow-x: hidden; }
+.sgrid > * { min-width: 0; }
+.shop2 .spane { overflow-x: clip; }
+/* icon nút vòng xoay: căn giữa chính xác trong ô */
+body[data-layout="combo"].in-game .playframe .tools button { display: grid; place-items: center; line-height: 1; }
+body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layout="combo"].in-game .playframe .tools button svg { display: block; margin: 0; }
+body[data-layout="combo"].in-game .playframe .tools button .ico { width: 1em; height: 1em; }

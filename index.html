@@ -464,7 +464,7 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .scene[data-phase="dusk"] .sh-light { opacity: .55; filter: sepia(.8) saturate(2); } .scene[data-phase="night"] .sh-light { opacity: .12; } .scene[data-phase="night"] .sh-gloss { opacity: .5; }
 .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
 .scene[data-phase="day"] .lightfx .glow-win { opacity: .5; } .sh-light { opacity: .6; }
-.layer.tprops svg, .tth .tp svg { width: 100%; height: 100%; display: block; overflow: hidden; }
+.layer.tprops svg, .tth .tp svg { width: 100%; height: auto; aspect-ratio: 400 / 450; display: block; overflow: hidden; }
 .tth { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; border-radius: 12px; border: 2px solid var(--brown); background: var(--wallc); isolation: isolate; }
 .tth .wall { position: absolute; inset: 0; background-color: var(--wallc); } .tth .tw { position: absolute; left: 20%; top: 2%; width: 60%; } .tth .tw svg { width: 100%; display: block; } .tth .tp { position: absolute; inset: 0; }
 .tth .floor-plane { z-index: 0; }
@@ -492,7 +492,7 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 
 /* khung nổi */
 .modal { position: fixed; inset: 0; z-index: 80; background: rgba(40,22,34,.6); display: flex; align-items: flex-end; justify-content: center; animation: fadein .2s; }
-.modal-card { width: min(100%, 560px); max-height: 92dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.4); animation: slideup .3s cubic-bezier(.2,1,.4,1); }
+.modal-card { width: min(100%, 560px); max-height: calc(var(--appH, 100dvh) * .92); display: flex; flex-direction: column; background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 2px solid var(--brown); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.4); animation: slideup .3s cubic-bezier(.2,1,.4,1); }
 .modal-card header { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; } .modal-card header h2 { flex: 1; font-size: 25px; }
 .wallet { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(180deg, #fff3b8, #ffd24d); border: 2px solid var(--brown); font-weight: 800; box-shadow: 0 2px 0 var(--brown); } .wallet b { font-family: var(--font-h); font-weight: 800; font-size: 19px; }
 .modal-body { overflow: auto; padding: 4px 14px calc(18px + env(safe-area-inset-bottom)); }
@@ -685,12 +685,12 @@ body.modal-open #s-game .scene { visibility: hidden; }
 
 /* ---- Bố cục "kết hợp": dải nút chăm bé dưới khung phòng + nút tròn xổ vòng cung cho các nút còn lại ---- */
 .menufab { display: none; }
-body[data-layout="combo"].in-game .playframe { height: 60dvh; min-height: 0; }
+body[data-layout="combo"].in-game .playframe { height: calc(var(--appH, 100dvh) * .6); min-height: 0; }
 body[data-layout="combo"].in-game .actbar { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin: 8px auto 0; padding: 5px 10px; flex-direction: row; justify-content: center; gap: 9px; overflow: visible; background: linear-gradient(180deg, #fff6e6, #f5d9ac); border: 2px solid var(--brown); border-radius: 18px; box-shadow: 0 2.5px 0 var(--brown); width: max-content; max-width: 100%; }
 body[data-layout="combo"].in-game .actbar .act { width: 34px; height: 34px; border-radius: 11px; } body[data-layout="combo"].in-game .actbar .act em { font-size: 21px; }
 body[data-layout="combo"].in-game .actbar .act .cnt { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 10px; }
-body[data-layout="combo"].in-game .sheet { height: calc(40dvh - 135px); min-height: 0; }
-body[data-layout="combo"].in-game .sheet.open { height: 70dvh; }
+body[data-layout="combo"].in-game .sheet { height: calc(var(--appH, 100dvh) * .4 - 135px); min-height: 0; }
+body[data-layout="combo"].in-game .sheet.open { height: calc(var(--appH, 100dvh) * .7); }
 body[data-layout="combo"].in-game .menufab { display: grid; place-items: center; position: absolute; right: 10px; bottom: 10px; z-index: 14; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 2px solid var(--brown); background: linear-gradient(180deg, #ffe08a, #ffc94a); box-shadow: 0 2.5px 0 var(--brown), 0 6px 10px rgba(58,31,58,.25); cursor: pointer; }
 body[data-layout="combo"].in-game .menufab svg { width: 21px; height: 21px; }
 body[data-layout="combo"].in-game .menufab .dotn { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); border: 1.5px solid var(--brown); }
@@ -711,9 +711,19 @@ body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layou
 
 /* màn chơi: khoá cứng khung hình, không cuộn trang, không co dãn khi thanh địa chỉ Safari ẩn/hiện */
 html:has(body.in-game) { overflow: hidden; height: 100%; overscroll-behavior: none; }
-body.in-game { position: fixed; inset: 0 0 auto 0; height: 100dvh; width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body.in-game { position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body.in-game #app { height: 100%; }
 body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { overscroll-behavior: contain; }
+
+/* chống lệch ngang / phóng to do vuốt: toàn bộ app chỉ cuộn dọc, không zoom */
+html, body { overflow-x: hidden; max-width: 100%; touch-action: pan-x pan-y; }
+.modal-card, .modal-body, .shop2, .spane, .sgrid { min-width: 0; max-width: 100%; overflow-x: hidden; }
+.sgrid > * { min-width: 0; }
+.shop2 .spane { overflow-x: clip; }
+/* icon nút vòng xoay: căn giữa chính xác trong ô */
+body[data-layout="combo"].in-game .playframe .tools button { display: grid; place-items: center; line-height: 1; }
+body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layout="combo"].in-game .playframe .tools button svg { display: block; margin: 0; }
+body[data-layout="combo"].in-game .playframe .tools button .ico { width: 1em; height: 1em; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1240,12 +1250,12 @@ body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { over
       <div class="actbar" id="actbar"></div>
       <button class="menufab" id="menuFab" aria-label="Menu" aria-expanded="false"><svg class="mf-grid" viewBox="0 0 48 48" width="30" height="30"><g fill="#fff" stroke="#4a2c2a" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="15" height="15" rx="4.5"/><rect x="26" y="7" width="15" height="15" rx="4.5"/><rect x="7" y="26" width="15" height="15" rx="4.5"/><rect x="26" y="26" width="15" height="15" rx="4.5" fill="#f28c3c"/></g></svg><svg class="mf-x" viewBox="0 0 48 48" width="28" height="28"><path d="M12 12L36 36M36 12L12 36" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/></svg><i class="dotn" id="fabDot" hidden></i></button>
       <div class="tools">
+        <button id="tbLight" title="Bật / tắt đèn phòng" aria-label="Bật / tắt đèn phòng" hidden>💡</button>
         <button id="tbShop" title="Cửa hàng" aria-label="Cửa hàng">🛍️</button>
         <button id="tbWear" title="Tủ đồ" aria-label="Tủ đồ">👕</button>
-        <button id="tbMission" title="Nhiệm vụ" aria-label="Nhiệm vụ">📋<i class="dotn" id="dotMission" hidden></i></button>
-        <button id="tbGame" title="Mini game" aria-label="Mini game">🎮</button>
+                <button id="tbGame" title="Mini game" aria-label="Mini game">🎮</button>
         <button id="tbHome" title="Chỉnh nhà" aria-label="Chỉnh nhà">🏠</button>
-        <button id="tbLight" title="Bật / tắt đèn phòng" aria-label="Bật / tắt đèn phòng" hidden>💡</button>
+        <button id="tbMission" title="Nhiệm vụ" aria-label="Nhiệm vụ">📋<i class="dotn" id="dotMission" hidden></i></button>
       </div>
     </div>
 
@@ -4707,6 +4717,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
+  /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
+  { const fit = () => { const vv = window.visualViewport, h = Math.round(vv && vv.height ? vv.height : window.innerHeight); document.documentElement.style.setProperty('--appH', h + 'px'); window.scrollTo(0, 0); };
+    fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
   /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
     const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
@@ -4717,9 +4730,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     if (L === 'combo') pf.after(bar);
     const fan = () => {
       /* một vòng cung, các nút tách nhau một chút */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 148;
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(23, 90 / Math.max(1, n - 1)), R = Math.max(96, 38 / (step * Math.PI / 180));
       bs.forEach((b, i) => {
-        const th = (n > 1 ? 2 + 86 * i / (n - 1) : 45) * Math.PI / 180;
+        const th = (n > 1 ? i * step : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
         b.style.zIndex = String(i + 1); b.style.transitionDelay = (i * 0.03) + 's';
       });

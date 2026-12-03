@@ -269,6 +269,9 @@
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
+  /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
+  { const fit = () => { const vv = window.visualViewport, h = Math.round(vv && vv.height ? vv.height : window.innerHeight); document.documentElement.style.setProperty('--appH', h + 'px'); window.scrollTo(0, 0); };
+    fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
   /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
     const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
@@ -279,9 +282,9 @@
     if (L === 'combo') pf.after(bar);
     const fan = () => {
       /* một vòng cung, các nút tách nhau một chút */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, R = 148;
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(23, 90 / Math.max(1, n - 1)), R = Math.max(96, 38 / (step * Math.PI / 180));
       bs.forEach((b, i) => {
-        const th = (n > 1 ? 2 + 86 * i / (n - 1) : 45) * Math.PI / 180;
+        const th = (n > 1 ? i * step : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
         b.style.zIndex = String(i + 1); b.style.transitionDelay = (i * 0.03) + 's';
       });
