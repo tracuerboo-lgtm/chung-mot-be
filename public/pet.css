@@ -128,8 +128,8 @@
 @keyframes wflap{0%,100%{transform:rotate(6deg) scaleX(1)}50%{transform:rotate(-14deg) scaleX(.82)}}
 @keyframes wflapR{0%,100%{transform:rotate(-6deg) scaleX(1)}50%{transform:rotate(14deg) scaleX(.82)}}
 
-.bln{transform-box:fill-box;transform-origin:0% 100%;animation:bsway 3.6s ease-in-out infinite}
-@keyframes bsway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(3deg)}}
+.bln{transform-box:fill-box;transform-origin:0% 100%;animation:bsway 2.8s ease-in-out infinite}
+@keyframes bsway{0%,100%{transform:rotate(-5deg) translateY(1px)}50%{transform:rotate(6deg) translateY(-5px)}}
 .pet.static .bln{animation:none}
 .hglow{animation:hglow 3.2s ease-in-out infinite}
 @keyframes hglow{0%,100%{opacity:.7}50%{opacity:1}}
