@@ -9,7 +9,7 @@ public = mode == 'public'   # bản công khai (GitHub Pages) nối Firebase
 online = mode in ('online', 'public')
 shim = 'online-shim.js' if online else 'demo-shim.js'
 title = 'Chung Một Bé Online' if online else 'Chung Một Bé'
-FB = {'apiKey': 'AIzaSyDDbNq9to-pEiF-OCx587IAA_up4U74F-I', 'authDomain': 'go-hat-or-go-home.firebaseapp.com', 'projectId': 'go-hat-or-go-home', 'storageBucket': 'go-hat-or-go-home.firebasestorage.app', 'messagingSenderId': '639241676647', 'appId': '1:639241676647:web:dbb305b34fc0a503faf1c2'}
+FB = {'apiKey': 'AIzaSyCHBHRbdyY7lIuH5M2UdwyvXyWz8Azae54', 'authDomain': 'chung-mot-be.firebaseapp.com', 'projectId': 'chung-mot-be', 'storageBucket': 'chung-mot-be.firebasestorage.app', 'messagingSenderId': '123851970484', 'appId': '1:123851970484:web:a5a8af26a49085e0e944e1'}
 read = lambda p: p.read_text(encoding='utf8')
 html = read(pub / 'index.html')
 fonts = re.search(r'<link href="(https://fonts\.googleapis\.com[^"]+)" rel="stylesheet">', html).group(1)
