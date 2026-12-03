@@ -320,3 +320,12 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 .shop2 .stry::after { display: none; }
 .shop2 .ssub { flex: none; }
 .shop2 .sgrid { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; align-content: start; padding: 8px 2px 4px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
+
+/* ===== HUD 6 chỉ số: mình + bạn kia, một hàng gọn, không khung nền ===== */
+.hud .hg { display: flex; gap: 8px; align-items: center; }
+body[data-hud="b"].in-game .hud { gap: 0; padding: 0; flex-direction: row; background: none; border: 0; box-shadow: none; border-radius: 0; }
+body[data-hud="b"].in-game .hud .hg { gap: 7px; }
+body[data-hud="b"].in-game .hud .hg.oth { margin-left: 9px; padding-left: 9px; border-left: 2px solid rgba(255,255,255,.75); }
+body[data-hud="b"].in-game .hud .stat { grid-template-columns: 1fr; grid-template-rows: 22px 10px; gap: 2px; justify-items: center; width: 38px; }
+body[data-hud="b"].in-game .hud .stat > span { filter: drop-shadow(0 1.5px 0 rgba(74,44,42,.55)) drop-shadow(0 0 2px rgba(255,246,230,.9)); }
+body[data-hud="b"].in-game .hud .stat .bar { width: 100%; height: 10px; border-width: 2.5px; box-shadow: 0 1.5px 0 rgba(74,44,42,.45); }

@@ -220,7 +220,9 @@
         b.innerHTML = `<em>${icon}</em>${item ? '<i class="cnt"></i>' : ''}<div class="cd"></div>`; b.onclick = () => (id === 'pantry' ? window.Shop.openPantry() : doAct(id)); bar.appendChild(b);
       });
       (window.__barExtra || []).forEach(b => bar.appendChild(b));
-      hud.innerHTML = R.stats.map(k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`).join('');
+      const row = k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`, oth = Object.keys(STATS).filter(k => !R.stats.includes(k));
+      document.body.dataset.hud = 'b';
+      hud.innerHTML = `<div class="hg mine">${R.stats.map(row).join('')}</div><div class="hg oth">${oth.map(row).join('')}</div>`;
     }
     updateBars();
     $$('.act', bar).forEach(b => {

@@ -808,6 +808,15 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
 .shop2 .stry::after { display: none; }
 .shop2 .ssub { flex: none; }
 .shop2 .sgrid { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; align-content: start; padding: 8px 2px 4px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px); mask-image: linear-gradient(180deg, transparent 0, #000 14px); }
+
+/* ===== HUD 6 chỉ số: mình + bạn kia, một hàng gọn, không khung nền ===== */
+.hud .hg { display: flex; gap: 8px; align-items: center; }
+body[data-hud="b"].in-game .hud { gap: 0; padding: 0; flex-direction: row; background: none; border: 0; box-shadow: none; border-radius: 0; }
+body[data-hud="b"].in-game .hud .hg { gap: 7px; }
+body[data-hud="b"].in-game .hud .hg.oth { margin-left: 9px; padding-left: 9px; border-left: 2px solid rgba(255,255,255,.75); }
+body[data-hud="b"].in-game .hud .stat { grid-template-columns: 1fr; grid-template-rows: 22px 10px; gap: 2px; justify-items: center; width: 38px; }
+body[data-hud="b"].in-game .hud .stat > span { filter: drop-shadow(0 1.5px 0 rgba(74,44,42,.55)) drop-shadow(0 0 2px rgba(255,246,230,.9)); }
+body[data-hud="b"].in-game .hud .stat .bar { width: 100%; height: 10px; border-width: 2.5px; box-shadow: 0 1.5px 0 rgba(74,44,42,.45); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -2085,7 +2094,7 @@ body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
     const me = room.players[slot], other = room.players[1 - slot], t = ctx.now;
     ensureDay(room, t);
     const myStats = {}, cd = {};
-    for (const k of ROLES[me.role].stats) myStats[k] = Math.round(room.stats[k] * 10) / 10;
+    for (const k of Object.keys(room.stats)) myStats[k] = Math.round(room.stats[k] * 10) / 10;   // thấy cả chỉ số của bạn kia để nhắc nhau (chỉ chăm được phần của vai mình)
     for (const [id, a] of Object.entries(ACTIONS)) if (a.role === me.role) cd[id] = Math.max(0, (room.cd[a.base || id] || 0) - t);
     return Object.assign({
       code: room.code, serverNow: t, speed: ctx.speed,
@@ -5058,7 +5067,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
         b.innerHTML = `<em>${icon}</em>${item ? '<i class="cnt"></i>' : ''}<div class="cd"></div>`; b.onclick = () => (id === 'pantry' ? window.Shop.openPantry() : doAct(id)); bar.appendChild(b);
       });
       (window.__barExtra || []).forEach(b => bar.appendChild(b));
-      hud.innerHTML = R.stats.map(k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`).join('');
+      const row = k => `<div class="stat" data-k="${k}" title="${STATS[k][1]}"><span>${STATS[k][0]}</span><div class="bar"><i></i></div></div>`, oth = Object.keys(STATS).filter(k => !R.stats.includes(k));
+      document.body.dataset.hud = 'b';
+      hud.innerHTML = `<div class="hg mine">${R.stats.map(row).join('')}</div><div class="hg oth">${oth.map(row).join('')}</div>`;
     }
     updateBars();
     $$('.act', bar).forEach(b => {

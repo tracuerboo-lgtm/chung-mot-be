@@ -178,7 +178,7 @@
     const me = room.players[slot], other = room.players[1 - slot], t = ctx.now;
     ensureDay(room, t);
     const myStats = {}, cd = {};
-    for (const k of ROLES[me.role].stats) myStats[k] = Math.round(room.stats[k] * 10) / 10;
+    for (const k of Object.keys(room.stats)) myStats[k] = Math.round(room.stats[k] * 10) / 10;   // thấy cả chỉ số của bạn kia để nhắc nhau (chỉ chăm được phần của vai mình)
     for (const [id, a] of Object.entries(ACTIONS)) if (a.role === me.role) cd[id] = Math.max(0, (room.cd[a.base || id] || 0) - t);
     return Object.assign({
       code: room.code, serverNow: t, speed: ctx.speed,
