@@ -22,5 +22,9 @@ if public:
 js = ''.join(f'<script>\n{read(p)}\n</script>\n' for p in order)
 if public:
     js = f'<script>window.PETDUO_FIREBASE = {json.dumps(FB)};</script>\n' + js
-out.write_text(f'<title>{title}</title>\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n</style>\n{body}\n{js}', encoding='utf8')
+if public:
+    # trang đầy đủ (không có bộ khung của artifact): cần doctype + viewport để điện thoại hiển thị đúng cỡ
+    out.write_text(f'<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#fff2dc">\n<title>{title}</title>\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n[hidden]{{display:none!important}}\n</style>\n</head>\n<body>\n{body}\n{js}\n</body>\n</html>\n', encoding='utf8')
+else:
+    out.write_text(f'<title>{title}</title>\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n</style>\n{body}\n{js}', encoding='utf8')
 print(out, round(out.stat().st_size / 1024), 'KB')
