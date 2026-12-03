@@ -179,3 +179,5 @@
 /* thumbnail chủ đề: cảnh thật thu nhỏ */
 .tscene { border-radius: 14px; border-width: 2px; box-shadow: none; pointer-events: none; touch-action: auto; }
 .tscene .sh-light { opacity: .35; }
+/* ánh sáng chiếu xiên (shader) chỉ có ban ngày: tối hẳn thì tắt, chiều tối rất nhẹ */
+.scene[data-phase="night"] .sh-light { opacity: 0 !important; } .scene[data-phase="dusk"] .sh-light { opacity: .22 !important; }
