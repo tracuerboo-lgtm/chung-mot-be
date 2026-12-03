@@ -97,6 +97,13 @@
 
   function enterGame(m) { window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
   function leaveGame() { window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
+  { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
+    mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
+    document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
+  $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+  $('#btnHelp').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false);
+    const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="modal-card"><header><h2>Hướng dẫn chơi</h2><button class="icon-btn" id="hpClose" aria-label="Đóng">✕</button></header><div class="modal-body helpbody"><p><b>🐾 Nuôi chung một bé</b><br>Hai người cùng chăm một bé thú cưng<br>Mỗi người giữ một nửa thanh trạng thái</p><p><b>🍖 Quản gia bụng</b> lo ăn, uống, tắm<br><b>💗 Bạn đồng hành</b> lo vui chơi, năng lượng, âu yếm</p><p><b>👆 Bấm vào icon trên thanh trạng thái</b><br>để biết bé đang cần gì</p><p><b>💤 Ru bé ngủ</b> để hồi năng lượng<br><b>🎮 Mini game</b> để kiếm xu<br><b>🛍️ Cửa hàng</b> để mua đồ cho bé<br>và trang trí không gian sống</p><p><b>🧹 Dọn vệ sinh</b> khi bé đi bậy<br>để nhà luôn sạch thơm</p><p><b>👥 Mời bạn bè</b> trong menu ☰<br>để gửi link vào phòng</p></div></div>';
+    document.body.appendChild(m); const close = () => m.remove(); m.querySelector('#hpClose').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); }); };
   $('#btnLeave').onclick = () => { leaveGame(); show('home'); renderHome(); };
   $('#btnCode').onclick = () => {
     const url = location.origin + location.pathname + '#' + (S ? S.code : ''), text = `Vào nuôi ${S ? S.pet.name : 'bé'} cùng mình nhé! Mã phòng: ${S ? S.code : ''}\n${url}`;
@@ -177,6 +184,7 @@
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
+    if (window.Poop) window.Poop.sync(sceneEl, S.poops || []);
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
     lastStage = S.stage.id;
     window.Stage.setMood(S.face); window.Stage.syncSleep(S.sleeping); applyPetClasses();
@@ -187,8 +195,10 @@
       if (lastLevel != null && S.you.level > lastLevel) { sceneEl.parentElement.insertAdjacentHTML('beforeend', `<div class="lvup">${window.AVATAR.html(S.you.avatar, S.you.frame, 84)}<b>Lên cấp ${S.you.level}!</b></div>`); const el = sceneEl.parentElement.querySelector('.lvup:last-child'); setTimeout(() => el && el.remove(), 2500); window.PDMusic.sfx('win', 3); toast(`🌟 ${S.you.title}! Nhận ${(window.CATALOG.PROFILE.levelReward(S.you.level)).coins} xu`, 'good', 4200); }
       lastLevel = S.you.level;
     }
-    $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="persBadge">${S.stage.icon} ${esc(S.stage.name)} · ${S.personality.icon} ${esc(S.personality.title)}</small>`;
-    $('#petNameB').onclick = renamePet; $('#persBadge').onclick = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}. ${S.personality.icon} ${S.personality.desc}`, '', 5600);
+    $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="stBadge">${S.stage.icon} ${esc(S.stage.name)}</small>`;
+    $('#persRow').innerHTML = `<span class="ti">${S.personality.icon}</span><span class="tl">${esc(S.personality.title)}</span>`;
+    const stTip = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}.`, '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
+    $('#petNameB').onclick = renamePet; $('#stBadge').onclick = stTip; $('#persRow').onclick = persTip;
     placeBubble();
     $('#mateDot').className = 'ond' + (S.partner && S.partner.online ? ' on' : '');
     $('#coinChip').innerHTML = `<span class="coin"></span><b>${S.coins}</b>`;
@@ -202,8 +212,8 @@
   const STATS = { satiety: ['🍖', 'No bụng'], water: ['💧', 'Nước uống'], hygiene: ['🫧', 'Sạch sẽ'], mood: ['😊', 'Vui vẻ'], energy: ['⚡', 'Năng lượng'], affection: ['💗', 'Được yêu'] };
   const ROLE = { tummy: { name: 'Quản gia bụng', icon: '🍖', stats: ['satiety', 'water', 'hygiene'] }, heart: { name: 'Bạn đồng hành', icon: '💗', stats: ['mood', 'energy', 'affection'] } };
   const ACTS = {
-    tummy: [['feed', '🍖', 'Cho ăn'], ['treat', '🍪', 'Ném bánh quy'], ['water', '💧', 'Uống nước'], ['bath', '🛁', 'Tắm'], ['brush', '🪮', 'Chải lông'], ['feed_pate', '🐟', 'Pate', 'pate'], ['treat_bone', '🦴', 'Xương', 'snack_bone'], ['water_milk', '🥛', 'Sữa', 'milk'], ['feed_tuna', '🥫', 'Cá ngừ', 'tuna'], ['treat_cake', '🧁', 'Bánh kem', 'cake'], ['water_coco', '🥥', 'Nước dừa', 'coconut'], ['pantry', '🍱', 'Đồ ăn', '*food']],
-    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ']],
+    tummy: [['feed', '🍖', 'Cho ăn'], ['treat', '🍪', 'Ném bánh quy'], ['water', '💧', 'Uống nước'], ['bath', '🛁', 'Tắm'], ['brush', '🪮', 'Chải lông'], ['clean', '🧹', 'Dọn vệ sinh'], ['feed_pate', '🐟', 'Pate', 'pate'], ['treat_bone', '🦴', 'Xương', 'snack_bone'], ['water_milk', '🥛', 'Sữa', 'milk'], ['feed_tuna', '🥫', 'Cá ngừ', 'tuna'], ['treat_cake', '🧁', 'Bánh kem', 'cake'], ['water_coco', '🥥', 'Nước dừa', 'coconut'], ['pantry', '🍱', 'Đồ ăn', '*food']],
+    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ'], ['clean', '🧹', 'Dọn vệ sinh']],
   };
   const POKES = {
     tummy: ['🍖 Bé đói rồi nè!', '💧 Cho bé uống nước giúp mình', '🛁 Bé bốc mùi, tắm giúp mình nha', '🍪 Thưởng bé miếng bánh đi'],
@@ -293,7 +303,7 @@
     if (L === 'combo') { pf.after(bar); window.__barExtra = [$('#tbLight')]; window.__barExtra.forEach(b => b.classList.add('xt')); }
     const fan = () => {
       /* một vòng cung, các nút tách nhau một chút */
-      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, step = Math.min(33, 90 / Math.max(1, n - 1)), R0 = n <= 4 ? 66 : 84, R = Math.max(R0, n > 1 ? 48 / (2 * Math.sin(step * Math.PI / 360)) : R0);
+      const bs = [...tools.children].filter(b => !b.hidden), n = bs.length, CH = 42 * .935, stepMax = n > 1 ? 2 * Math.asin(CH / 2 / 96) * 180 / Math.PI : 0, step = Math.min(stepMax, 90 / Math.max(1, n - 1)), R = n > 1 ? Math.max(72, CH / (2 * Math.sin(step * Math.PI / 360))) : 84;   // các nút nằm trên một đường cung, chồng lên nhau ~6,5%
       bs.forEach((b, i) => {
         const th = (n > 1 ? i * step : 45) * Math.PI / 180;
         b.style.setProperty('--dx', (-R * Math.cos(th)).toFixed(1) + 'px'); b.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
@@ -317,9 +327,10 @@
   window.PD = PD; window.Shop.init(PD, null);
 
   /* ----- khởi động ----- */
-  const mb = $('#btnMusic'), hb = $('#homeSnd'), paintMusic = () => { const on = window.PDMusic.isOn(); [mb, hb].forEach(b => { if (!b) return; b.innerHTML = window.ICON.svg(on ? 'sound' : 'mute'); b.title = on ? 'Tắt nhạc' : 'Bật nhạc'; }); };
+  const mb = $('#btnMusic'), fb = $('#btnFx'), hb = $('#homeSnd'), paintMusic = () => { const on = window.PDMusic.isOn(), fx = window.PDMusic.isFx(); if (hb) { hb.innerHTML = window.ICON.svg(on ? 'sound' : 'mute'); hb.title = on ? 'Tắt nhạc' : 'Bật nhạc'; }
+    [[mb, on, 'sound', 'mute'], [fb, fx, 'sparkle', 'sparkle']].forEach(([b, v, i1, i0]) => { b.querySelector('.ti').innerHTML = window.ICON.svg(v ? i1 : i0); b.classList.toggle('on', v); b.setAttribute('aria-checked', v); b.querySelector('.ti').style.opacity = v ? 1 : .55; }); };
   const toggleMusic = () => { window.PDMusic.setOn(!window.PDMusic.isOn()); paintMusic(); };
-  mb.onclick = toggleMusic; if (hb) hb.onclick = toggleMusic; paintMusic();
+  fb.onclick = () => { window.PDMusic.setFx(!window.PDMusic.isFx()); paintMusic(); if (window.PDMusic.isFx()) window.PDMusic.sfx('win', 1); }; mb.onclick = toggleMusic; if (hb) hb.onclick = toggleMusic; paintMusic();
   /* nhạc từ màn hình đầu: trình duyệt chỉ cho phát sau lần chạm đầu tiên, nên xếp hàng sẵn và mở ngay khi người chơi chạm/bấm */
   window.PDMusic.play('intro');
   const wake = () => { window.PDMusic.unlock(); if (window.PDMusic.state && window.PDMusic.state() === 'running') { ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => document.removeEventListener(ev, wake, true)); } };

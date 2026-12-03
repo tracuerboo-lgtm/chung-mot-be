@@ -21,7 +21,8 @@
         [77, N, 81, N, 79, 77, N, 72], [76, N, 79, N, 84, 79, 76, N], [77, 74, 77, 81, N, 77, 74, N], [74, N, 79, N, 71, N, 67, N]] },
   };
 
-  let ctx = null, master = null, comp = null, noiseBuf = null, on = true, cur = null, timer = null, ducked = false, wanted = null;
+  let ctx = null, master = null, comp = null, noiseBuf = null, on = true, fx = true, cur = null, timer = null, ducked = false, wanted = null;
+  try { const f = localStorage.getItem('petduo.sfx'); fx = f == null ? true : JSON.parse(f) !== false; } catch (e) { fx = true; }
   try { const v = localStorage.getItem('petduo.sound'); on = v == null ? true : JSON.parse(v) !== false; } catch (e) { on = true; }
 
   function init() {
@@ -91,7 +92,7 @@
      Tổng hợp bằng WebAudio: tiếng kêu dùng nguồn dạng sóng răng cưa + bộ lọc formant (như cổ họng thật),
      lượn cao độ giống tiếng "meo" / "gâu"; không cần file âm thanh. */
   let sfxGain = null, lastVoice = 0;
-  const ready = () => on && init() && ctx.state !== 'closed';
+  const ready = () => fx && init() && ctx.state !== 'closed';
   function sg() { if (!sfxGain) { sfxGain = ctx.createGain(); sfxGain.gain.value = .95; sfxGain.connect(comp); } return sfxGain; }
   function sweep(f1, f2, t, dur, type, vol, atk) {
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
@@ -197,6 +198,7 @@
   }
 
   const SFX = {
+    spray: () => { const t = ctx.currentTime; nz(t, .9, .1, 5200, .7); nz(t + .05, .7, .06, 8000, .6); },
     pop: (p) => { const t = ctx.currentTime; sweep(520 * (p || 1), 900 * (p || 1), t, .09, 'triangle', .22); },
     yum: (c) => { const t = ctx.currentTime, k = 1 + Math.min(c || 0, 8) * .06; sweep(600 * k, 1000 * k, t, .08, 'triangle', .22); sweep(800 * k, 1500 * k, t + .07, .1, 'triangle', .2); },
     ouch: () => { const t = ctx.currentTime; sweep(420, 140, t, .32, 'square', .16); nz(t, .12, .08, 900, 1); },
@@ -214,5 +216,5 @@
   };
   function sfx(name, a, b) { if (!ready()) return; try { if (name === 'meow') meow(a, b, 'touch'); else if (name === 'bark') bark(a, b); else if (name === 'purr') purr(a); else if (SFX[name]) SFX[name](a, b); } catch (e) { /* bỏ qua lỗi âm thanh */ } }
 
-  root.PDMusic = { sfx, voice: petVoice, play, stop, setOn, duck, isOn: () => on, unlock: init, state: () => (ctx ? ctx.state : 'none'), now: () => (cur ? cur.name : null), time: () => (ctx ? ctx.currentTime : 0) };
+  root.PDMusic = { sfx, voice: petVoice, play, stop, setOn, duck, isOn: () => on, setFx: (v) => { fx = !!v; try { localStorage.setItem('petduo.sfx', JSON.stringify(fx)); } catch (e) { /* bỏ qua */ } }, isFx: () => fx, unlock: init, state: () => (ctx ? ctx.state : 'none'), now: () => (cur ? cur.name : null), time: () => (ctx ? ctx.currentTime : 0) };
 })(typeof window !== 'undefined' ? window : globalThis);
