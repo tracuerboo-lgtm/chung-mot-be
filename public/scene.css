@@ -123,3 +123,13 @@
 .dc.ft .ft-ray.r2 { animation-duration: 7s; animation-delay: -2s; }
 @keyframes ftRay { from { opacity: .06; } to { opacity: .22; } }
 @media (prefers-reduced-motion: reduce) { .dc.ft * { animation: none !important; } }
+
+/* ---- Đèn phòng ban đêm: mặc định BẬT cho sáng ấm; tắt thì tối như trước ---- */
+.lightfx .spot, .lightfx .spot-pool, .lightfx .spot-lamp { transition: opacity .6s; }
+.scene[data-phase="night"]:not(.lights-off) .tint { background: rgba(196,176,226,.32); }
+.scene[data-phase="night"]:not(.lights-off) .tint::after { background: radial-gradient(125% 100% at 50% 45%, transparent 62%, rgba(58,31,58,.24)); }
+.scene[data-phase="night"]:not(.lights-off) .lightfx .spot-pool { background: radial-gradient(ellipse, rgba(255,240,196,.62), rgba(255,226,150,.3) 42%, rgba(255,226,150,.12) 64%, transparent 82%); }
+.scene[data-phase="night"]:not(.lights-off)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(70% 55% at 50% 62%, rgba(255,226,160,.22), transparent 72%); }
+.scene.lights-off .lightfx .spot, .scene.lights-off .lightfx .spot-pool, .scene.lights-off .lightfx .spot-lamp { opacity: 0 !important; }
+.scene.lights-off .lightfx .motes { opacity: .25 !important; }
+.tools #tbLight.off { background: linear-gradient(180deg, #e6e3ee, #cfcbdc); }

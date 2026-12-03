@@ -416,6 +416,16 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .dc.ft .ft-ray.r2 { animation-duration: 7s; animation-delay: -2s; }
 @keyframes ftRay { from { opacity: .06; } to { opacity: .22; } }
 @media (prefers-reduced-motion: reduce) { .dc.ft * { animation: none !important; } }
+
+/* ---- Đèn phòng ban đêm: mặc định BẬT cho sáng ấm; tắt thì tối như trước ---- */
+.lightfx .spot, .lightfx .spot-pool, .lightfx .spot-lamp { transition: opacity .6s; }
+.scene[data-phase="night"]:not(.lights-off) .tint { background: rgba(196,176,226,.32); }
+.scene[data-phase="night"]:not(.lights-off) .tint::after { background: radial-gradient(125% 100% at 50% 45%, transparent 62%, rgba(58,31,58,.24)); }
+.scene[data-phase="night"]:not(.lights-off) .lightfx .spot-pool { background: radial-gradient(ellipse, rgba(255,240,196,.62), rgba(255,226,150,.3) 42%, rgba(255,226,150,.12) 64%, transparent 82%); }
+.scene[data-phase="night"]:not(.lights-off)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(70% 55% at 50% 62%, rgba(255,226,160,.22), transparent 72%); }
+.scene.lights-off .lightfx .spot, .scene.lights-off .lightfx .spot-pool, .scene.lights-off .lightfx .spot-lamp { opacity: 0 !important; }
+.scene.lights-off .lightfx .motes { opacity: .25 !important; }
+.tools #tbLight.off { background: linear-gradient(180deg, #e6e3ee, #cfcbdc); }
 /* ===== Giao diện có chiều khối (đổ bóng, chuyển sắc) + cửa hàng, tủ đồ, nhà, nhiệm vụ, mini game ===== */
 .card { background: linear-gradient(180deg, #fffaf0, #fbe9cf); box-shadow: 0 4px 0 var(--brown), 0 16px 22px rgba(58,31,58,.28), inset 0 3px 0 rgba(255,255,255,.85), inset 0 -8px 14px rgba(201,151,106,.22); }
 .btn { background: linear-gradient(180deg, #ffb066, var(--orange) 55%, #e07a2a); box-shadow: 0 3.5px 0 var(--brown), 0 12px 16px rgba(58,31,58,.3), inset 0 3px 0 rgba(255,255,255,.45); }
@@ -1148,6 +1158,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
         <button id="tbMission" title="Nhiệm vụ" aria-label="Nhiệm vụ">📋<i class="dotn" id="dotMission" hidden></i></button>
         <button id="tbGame" title="Mini game" aria-label="Mini game">🎮</button>
         <button id="tbHome" title="Chỉnh nhà" aria-label="Chỉnh nhà">🏠</button>
+        <button id="tbLight" title="Bật / tắt đèn phòng" aria-label="Bật / tắt đèn phòng" hidden>💡</button>
       </div>
     </div>
 
@@ -1205,6 +1216,8 @@ body.modal-open #s-game .scene { visibility: hidden; }
     play: () => circ(24, 24, 18, '#e0524d') + `<path d="M8 19 Q24 31 40 19 M9 32 Q24 21 39 32" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + hl('M14 14 q3 -4 8 -5'),
     cuddle: () => I.heart(),
     walk: () => ell(24, 31, 10.5, 9, '#f28c3c') + [[10, 21, 4.8], [18.5, 12, 4.8], [29.5, 12, 4.8], [38, 21, 4.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f28c3c" ${S(2.6)}/>`).join(''),
+    bulb: () => `<g stroke="${O}" stroke-width="2.4" stroke-linecap="round"><path d="M24 3 v4 M8 9 l3 3 M40 9 l-3 3 M3 22 h4 M41 22 h4"/></g>` + sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#ffe27a') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#c9c2b8') + hl('M17 16 q2 -4 6 -4'),
+    bulboff: () => sh('M24 9 C14 9 10 17 14 24 C16 27 17 29 17 32 H31 C31 29 32 27 34 24 C38 17 34 9 24 9Z', '#cfd3dc') + sh('M18 33 H30 V39 Q30 42 24 42 Q18 42 18 39Z', '#a8a2b4') + hl('M17 16 q2 -4 6 -4', '#fff'),
     sleep: () => sh('M31 5 A19 19 0 1 0 43 32 A15 15 0 0 1 31 5Z', '#ffd24d') + `<path d="M33 10 h8 l-8 8 h8" stroke="${O}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
     wake: () => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="${O}" stroke-width="4.2" stroke-linecap="round"/><path d="M24 5 v6" transform="rotate(${a} 24 24)" stroke="#f2a03d" stroke-width="2" stroke-linecap="round"/>`).join('') + circ(24, 24, 11, '#ffd24d'),
     shop: () => sh('M8 16 H40 L38 43 H10Z', '#f4a6b8') + `<path d="M17 17 V13 A7 7 0 0 1 31 13 V17" stroke="${O}" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#fff6e0"><ellipse cx="24" cy="32" rx="6" ry="4.6"/><circle cx="16.5" cy="26" r="2.4"/><circle cx="21.5" cy="22.5" r="2.4"/><circle cx="26.5" cy="22.5" r="2.4"/><circle cx="31.5" cy="26" r="2.4"/></g>`,
@@ -1240,7 +1253,7 @@ body.modal-open #s-game .scene { visibility: hidden; }
     '🍖': 'feed', '🥩': 'feed', '🍗': 'feed', '🥣': 'bowl', '🍪': 'treat', '💧': 'water', '💦': 'water', '🛁': 'bath', '🪮': 'brush', '🐟': 'pate', '🦴': 'bone', '🥛': 'milk', '🥫': 'tuna', '🍱': 'pantry', '🧁': 'cake', '🥥': 'coconut',
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
     '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear',
-    '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
+    '💡': 'bulb', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
     '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };
   const RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
@@ -4302,6 +4315,14 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const bumpTitle = () => { unread++; document.title = `(${unread}) Chung Một Bé`; };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { unread = 0; document.title = 'Chung Một Bé'; } });
   const phase = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= 6 && h < 17 ? 'day' : h >= 17 && h < 19 ? 'dusk' : h >= 19 || h < 5 ? 'night' : 'dusk'; };
+  /* đèn phòng: chỉ có ban đêm; mặc định bật cho sáng, nhớ lựa chọn trên máy này */
+  let lightsOn = store.get('petduo.lights', true) !== false;
+  function applyLights() {
+    const night = phase() === 'night';
+    sceneEl.classList.toggle('lights-off', night && !lightsOn);
+    const b = document.getElementById('tbLight');
+    if (b) { b.hidden = !night; b.classList.toggle('off', !lightsOn); b.innerHTML = window.ICON ? window.ICON.svg(lightsOn ? 'bulb' : 'bulboff') : '💡'; b.setAttribute('aria-pressed', String(lightsOn)); b.title = lightsOn ? 'Tắt đèn phòng' : 'Bật đèn phòng'; }
+  }
 
   /* ----- vẽ cảnh + bé ----- */
   function applyPetClasses() {
@@ -4341,7 +4362,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
     lastStage = S.stage.id;
     window.Stage.setMood(S.face); window.Stage.syncSleep(S.sleeping); applyPetClasses();
-    sceneEl.dataset.phase = phase(); sceneEl.classList.toggle('sleeping', S.sleeping);
+    sceneEl.dataset.phase = phase(); applyLights(); sceneEl.classList.toggle('sleeping', S.sleeping);
     $('#roomCode').textContent = S.code;
     if (S.you.avatar) {
       const pb = $('#btnProfile'), pk2 = [S.you.avatar, S.you.frame, S.you.level].join('|'); if (pb.dataset.k !== pk2) { pb.dataset.k = pk2; pb.innerHTML = window.AVATAR.html(S.you.avatar, S.you.frame, 40) + `<span class="lvb">${S.you.level}</span>`; }
@@ -4396,7 +4417,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   function tickCooldowns() { const t = performance.now(); $$('#actbar .act').forEach(b => { const left = Math.max(0, +b.dataset.ready - t); b.classList.toggle('wait', left > 0); b.querySelector('.cd').textContent = left > 0 ? (left > 59000 ? Math.ceil(left / 60000) + 'p' : Math.ceil(left / 1000) + 's') : ''; }); }
   setInterval(() => { if (S) { updateBars(); tickCooldowns(); const ag = $('#ageV'); if (ag) ag.textContent = ageText(); } }, 1000);
-  setInterval(() => { if (S) sceneEl.dataset.phase = phase(); }, 60000);
+  setInterval(() => { if (S) { sceneEl.dataset.phase = phase(); applyLights(); } }, 60000);
   async function doAct(id) { const r = await call('action', { action: id }); if (r.error) toast(r.error, 'bad'); else if (r.coins) floatCoins(r.coins); }
   function floatCoins(n) { const d = document.createElement('div'); d.className = 'coinpop'; d.innerHTML = `+${n} <span class="coin"></span>`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1500); }
 
@@ -4429,6 +4450,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const withState = (f) => () => { if (S) { window.Shop.init(PD, S); f(); } };
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
+  $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
   /* hiệu ứng thị sai nhẹ */

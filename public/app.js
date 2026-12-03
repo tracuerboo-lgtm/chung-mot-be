@@ -133,6 +133,14 @@
   const bumpTitle = () => { unread++; document.title = `(${unread}) Chung Một Bé`; };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { unread = 0; document.title = 'Chung Một Bé'; } });
   const phase = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= 6 && h < 17 ? 'day' : h >= 17 && h < 19 ? 'dusk' : h >= 19 || h < 5 ? 'night' : 'dusk'; };
+  /* đèn phòng: chỉ có ban đêm; mặc định bật cho sáng, nhớ lựa chọn trên máy này */
+  let lightsOn = store.get('petduo.lights', true) !== false;
+  function applyLights() {
+    const night = phase() === 'night';
+    sceneEl.classList.toggle('lights-off', night && !lightsOn);
+    const b = document.getElementById('tbLight');
+    if (b) { b.hidden = !night; b.classList.toggle('off', !lightsOn); b.innerHTML = window.ICON ? window.ICON.svg(lightsOn ? 'bulb' : 'bulboff') : '💡'; b.setAttribute('aria-pressed', String(lightsOn)); b.title = lightsOn ? 'Tắt đèn phòng' : 'Bật đèn phòng'; }
+  }
 
   /* ----- vẽ cảnh + bé ----- */
   function applyPetClasses() {
@@ -172,7 +180,7 @@
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
     lastStage = S.stage.id;
     window.Stage.setMood(S.face); window.Stage.syncSleep(S.sleeping); applyPetClasses();
-    sceneEl.dataset.phase = phase(); sceneEl.classList.toggle('sleeping', S.sleeping);
+    sceneEl.dataset.phase = phase(); applyLights(); sceneEl.classList.toggle('sleeping', S.sleeping);
     $('#roomCode').textContent = S.code;
     if (S.you.avatar) {
       const pb = $('#btnProfile'), pk2 = [S.you.avatar, S.you.frame, S.you.level].join('|'); if (pb.dataset.k !== pk2) { pb.dataset.k = pk2; pb.innerHTML = window.AVATAR.html(S.you.avatar, S.you.frame, 40) + `<span class="lvb">${S.you.level}</span>`; }
@@ -227,7 +235,7 @@
   }
   function tickCooldowns() { const t = performance.now(); $$('#actbar .act').forEach(b => { const left = Math.max(0, +b.dataset.ready - t); b.classList.toggle('wait', left > 0); b.querySelector('.cd').textContent = left > 0 ? (left > 59000 ? Math.ceil(left / 60000) + 'p' : Math.ceil(left / 1000) + 's') : ''; }); }
   setInterval(() => { if (S) { updateBars(); tickCooldowns(); const ag = $('#ageV'); if (ag) ag.textContent = ageText(); } }, 1000);
-  setInterval(() => { if (S) sceneEl.dataset.phase = phase(); }, 60000);
+  setInterval(() => { if (S) { sceneEl.dataset.phase = phase(); applyLights(); } }, 60000);
   async function doAct(id) { const r = await call('action', { action: id }); if (r.error) toast(r.error, 'bad'); else if (r.coins) floatCoins(r.coins); }
   function floatCoins(n) { const d = document.createElement('div'); d.className = 'coinpop'; d.innerHTML = `+${n} <span class="coin"></span>`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1500); }
 
@@ -260,6 +268,7 @@
   const withState = (f) => () => { if (S) { window.Shop.init(PD, S); f(); } };
   $('#tbShop').onclick = withState(() => window.Shop.openShop()); $('#tbWear').onclick = withState(() => window.Shop.openWardrobe());
   $('#btnProfile').onclick = withState(() => window.Shop.openProfile());
+  $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
   /* hiệu ứng thị sai nhẹ */
