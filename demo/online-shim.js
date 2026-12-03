@@ -50,11 +50,29 @@
   async function seal(code, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys[code], enc8.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
   async function open(code, d) { if (!d || !d.ct) throw new Error('old'); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, keys[code], unb64(d.ct)); return JSON.parse(dec8.decode(pt)); }
   const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
+
+  /* ===== chế độ thử (tạm thời): ?test=1 mở khóa toàn bộ để thử game; ?test=0 trả phòng về như cũ ===== */
+  const TEST_Q = new URLSearchParams(location.search).get('test');
+  try { if (TEST_Q === '1') localStorage.setItem('petduo.test', '1'); else if (TEST_Q === '0') localStorage.setItem('petduo.test', '0'); } catch (e) { /* bỏ qua */ }
+  const testMode = () => { try { return localStorage.getItem('petduo.test'); } catch (e) { return null; } };
+  function testPatch(room) {
+    const m = testMode(), C = window.CATALOG; if (!C || !room) return;
+    if (m === '1') {
+      if (!room.__orig) room.__orig = JSON.parse(JSON.stringify({ coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, xp: room.players.map(p => p && p.xp) }));
+      room.coins = Math.max(room.coins, 999999);
+      C.items.forEach(i => { room.inv[i.id] = Math.max(room.inv[i.id] || 0, i.consumable ? 99 : 1); });
+      const need = C.PROFILE.xpTotal(C.PROFILE.MAX_LEVEL);
+      room.players.forEach(p => { if (p) p.xp = Math.max(p.xp || 0, need); });
+    } else if (m === '0' && room.__orig) {
+      const o = room.__orig; room.coins = o.coins; room.inv = o.inv; room.equip = o.equip; room.home = o.home;
+      room.players.forEach((p, i) => { if (p && o.xp[i] != null) p.xp = o.xp[i]; }); delete room.__orig;
+    }
+  }
   const BADPW = 'Sai mật khẩu hoặc tên đăng nhập của phòng này.';
 
   function viewFor(code, slot) {
     const c = cache[code]; if (!c || !c.room) return null;
-    const room = clone(c.room); Core.advance(room, Date.now(), SPEED, SPEED);
+    const room = clone(c.room); testPatch(room); Core.advance(room, Date.now(), SPEED, SPEED);
     const v = Core.view(room, slot, ctxFor(code, slot));
     if (v.partner) { const t = c.live[1 - slot]; if (t) v.partner.lastSeen = t; }
     return v;
@@ -198,6 +216,7 @@
       const code = String(b.room || '').toUpperCase();
       const res = await mutateFast(code, (room) => {
         const slot = room.players.findIndex(p => p && p.token === b.token); if (slot < 0) return { json: { error: 'Phiên đã hết hạn, hãy vào lại phòng.' } };
+        testPatch(room);
         const r = Core.handle(room, slot, name, b, ctxFor(code, slot)); r.by = slot; return r;
       });
       if (res && res.event && res.json && !res.json.error) setTimeout(() => emitAll(code, res.event), 0); // người thao tác thấy hiệu ứng ngay tại máy mình
