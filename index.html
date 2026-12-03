@@ -1661,7 +1661,8 @@ body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { over
   const WEAR_SLOTS = [['head', 'Mũ'], ['face', 'Kính'], ['neck', 'Cổ'], ['body', 'Áo'], ['back', 'Lưng']];
 
   const items = [];
-  const add = (cat, slot, id, name, price, extra) => items.push(Object.assign({ id, cat, slot, name, price, free: price === 0 && !(extra && extra.drop) }, extra || {}));
+  const PRICE_MULT = 2; // giá cửa hàng nhân đôi (riêng chủ đề quốc gia giữ nguyên)
+  const add = (cat, slot, id, name, price, extra) => items.push(Object.assign({ id, cat, slot, name, price: slot === 'theme' ? price : price * PRICE_MULT, free: price === 0 && !(extra && extra.drop) }, extra || {}));
   // trang trí nhà
   [['frame_flower', 'wallL', 'Tranh hoa', 0], ['mirror', 'wallR', 'Gương tròn', 0], ['lantern', 'ceil', 'Đèn lồng giấy', 0], ['basket', 'floorL', 'Giỏ mây', 0], ['cushion', 'floorR', 'Gối tựa', 0], ['rug_stripe', 'rug', 'Thảm sọc', 0],
     ['frame_sun', 'wallL', 'Tranh hoàng hôn', 0], ['frame_cat', 'wallL', 'Tranh mèo', 60], ['clock', 'wallL', 'Đồng hồ treo tường', 80], ['pennants', 'wallL', 'Cờ đuôi nheo', 70],
