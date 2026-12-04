@@ -534,3 +534,12 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 /* icon luôn nằm giữa theo chiều dọc so với dòng chữ (kể cả khi chữ xuống dòng) */
 .btn.mini.quest { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: left; }
 .btn.mini.quest .ic, .btn.mini.quest .ico { vertical-align: 0; flex: none; }
+
+/* số tiền to hơn: chip xu trên cùng, ví trong cửa hàng/nhiệm vụ, nút giá và nút nhận thưởng */
+.in-game .game-top .chip.coins { font-size: 22px; padding: 3px 12px; }
+.in-game .game-top .chip.coins .coin { width: 1.05em; height: 1.05em; }
+.wallet b { font-size: 25px !important; }
+.wallet .coin { width: 1.05em; height: 1.05em; }
+.btn.mini:has(.coin) { font-size: 21px; padding: 3px 14px; letter-spacing: .3px; }
+.btn.mini:has(.coin) .coin { width: 1.05em; height: 1.05em; vertical-align: -.16em; margin-right: .25em; }
+.in-game .game-top .chip.coins b, .chip.coins b { font-size: 24px; line-height: 1.1; }
