@@ -1319,6 +1319,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!": "リスが顔を出したらタップ。逃がさないでね！",
 "Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.": "お客さんの注文どおりに素早く料理して、大きなごほうびをゲット。",
 "Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.": "小さなミッションをクリアして、もう1匹お迎えしよう。左下のペットボタンから始められます。",
+"Đạt level 12": "レベル12で解放",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",

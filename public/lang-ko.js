@@ -1319,6 +1319,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!": "다람쥐가 나올 때 눌러서 잡아요. 놓치지 마세요!",
 "Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.": "손님이 원하는 요리를 빨리 만들어 큰 보상을 받아요.",
 "Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.": "작은 미션을 완료하면 펫을 한 마리 더 맞이할 수 있어요. 왼쪽 아래 펫 버튼을 눌러 시작하세요.",
+"Đạt level 12": "레벨 12 달성",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",

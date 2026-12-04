@@ -1319,6 +1319,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!": "松鼠探出头时点一下抓住它，别让它跑掉哦！",
 "Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.": "按顾客的要求快速做菜，赢取丰厚奖励。",
 "Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.": "完成一个小任务，把另一只宠物带回家。点击左下角的宠物按钮开始。",
+"Đạt level 12": "达到12级",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",

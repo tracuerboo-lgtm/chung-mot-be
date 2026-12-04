@@ -1307,6 +1307,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!": "Tap the squirrel when it pops out to catch it. Don't let it get away!",
 "Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.": "Cook the dishes customers ask for, fast, to earn big rewards.",
 "Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.": "Finish a small quest to bring another pet home. Tap the pet button at the bottom left to start.",
+"Đạt level 12": "Reach level 12",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
