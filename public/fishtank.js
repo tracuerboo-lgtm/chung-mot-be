@@ -1,8 +1,8 @@
-/* Bể cá tương tác: chạm vào bể cá có 3 kiểu (ngẫu nhiên): cá bơi loạn · cá nhảy khỏi bể, nước tung tóe · chạm 3 lần liền, 3 chú cá quay ra nhìn bạn */
+/* Bể cá tương tác: chạm vào bể cá có 2 kiểu (ngẫu nhiên): cá bơi loạn · cá nhảy khỏi bể, nước tung tóe */
 (function (root) {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', OL = '#4a2c2a';
-  let busy = false, lastKind = '', taps = [], token = 0, cleanup = null;
+  let busy = false, lastKind = '', token = 0, cleanup = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(k => n.setAttribute(k, attrs[k])); if (parent) parent.appendChild(n); return n; };
   const tankOf = (scene) => scene.querySelector('svg.dc.ft');
@@ -52,32 +52,8 @@
     done(1600, () => { clone.remove(); src.outer.style.visibility = ''; busy = false; });
   }
 
-  /* 3. chạm 3 lần liền: 3 chú cá quay mặt ra nhìn người chơi rồi bơi lại như cũ */
-  function look(t) {
-    reset(); busy = true; const g = fxLayer(t), svg = t, pt = svg.createSVGPoint(), made = [];
-    const cols = [['#f28c3c', '#e5702a'], ['#ffd24d', '#f0b020'], ['#7fb8ff', '#4f8de0']];
-    fishes(t).forEach(({ s, outer }, i) => {
-      const r = s.getBoundingClientRect(), m = svg.getScreenCTM(); if (!m) return;
-      pt.x = r.left + r.width / 2; pt.y = r.top + r.height / 2; const q = pt.matrixTransform(m.inverse()), p = { x: Math.min(86, Math.max(24, q.x)), y: Math.min(60, Math.max(30, q.y)) };
-      const sc = parseFloat(((outer.getAttribute('transform') || '').match(/scale\(([\d.]+)\)/) || [0, 1])[1]) || 1, [c1, c2] = cols[i % 3];
-      const f = el('g', {}, g); f.style.transformOrigin = '0 0';
-      f.innerHTML = `<path d="M-4 -7 Q0 -14 4 -7Z" fill="${c2}" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>` +
-        `<ellipse cx="-10" cy="1" rx="3.4" ry="2.2" fill="${c2}" stroke="${OL}" stroke-width="1.8"/><ellipse cx="10" cy="1" rx="3.4" ry="2.2" fill="${c2}" stroke="${OL}" stroke-width="1.8"/>` +
-        `<circle cx="0" cy="0" r="9.4" fill="${c1}" stroke="${OL}" stroke-width="2.6"/><circle cx="0" cy="0" r="9.4" fill="url(#dcOv)"/>` +
-        `<circle cx="-3.6" cy="-2" r="3.3" fill="#fff" stroke="${OL}" stroke-width="1.4"/><circle cx="3.6" cy="-2" r="3.3" fill="#fff" stroke="${OL}" stroke-width="1.4"/>` +
-        `<circle class="pl" cx="-3.6" cy="-1.9" r="1.7" fill="${OL}"/><circle class="pr" cx="3.6" cy="-1.9" r="1.7" fill="${OL}"/>` +
-        `<ellipse cx="0" cy="4.6" rx="2" ry="1.5" fill="#f4607e" stroke="${OL}" stroke-width="1.2"/>`;
-      outer.style.visibility = 'hidden'; made.push({ f, outer });
-      anim(f, [{ transform: `translate(${p.x}px,${p.y}px) scale(0)`, opacity: 0 }, { transform: `translate(${p.x}px,${p.y}px) scale(${sc * 1.5})`, opacity: 1, offset: .2 }, { transform: `translate(${p.x}px,${p.y}px) scale(${sc * 1.3}) rotate(-6deg)`, offset: .45 }, { transform: `translate(${p.x}px,${p.y}px) scale(${sc * 1.3}) rotate(6deg)`, offset: .7 }, { transform: `translate(${p.x}px,${p.y}px) scale(${sc * 1.3}) rotate(0deg)`, opacity: 1, offset: .88 }, { transform: `translate(${p.x}px,${p.y}px) scale(${sc * .1})`, opacity: 0 }], { duration: 2100 });
-    });
-    cleanup = () => { made.forEach(({ f, outer }) => { f.remove(); outer.style.visibility = ''; }); };
-    done(2150, () => { made.forEach(({ f, outer }) => { f.remove(); outer.style.visibility = ''; }); busy = false; });
-  }
-
   function onTap(scene) {
     const t = tankOf(scene); if (!t) return;
-    const now = performance.now(); taps = taps.filter(x => now - x < 2800); taps.push(now);
-    if (taps.length >= 3) { taps = []; lastKind = 'look'; look(t); return; }
     if (busy) return;
     const k = Math.random() < .5 ? 'scatter' : 'jump'; const kind = k === lastKind ? (k === 'jump' ? 'scatter' : 'jump') : k; lastKind = kind;
     kind === 'jump' ? jump(t) : scatter(t);
