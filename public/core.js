@@ -176,18 +176,19 @@
   function look(room) {
     const s = room.stats, p = personality(room.trait), fx = [], hints = [];
     if (room.sleeping) fx.push('zzz');
-    if (room.unwell) { fx.push('stink'); hints.unshift({ role: 'tummy', text: 'Bé ốm vì nhà bẩn lâu quá… dọn giúp bé với 🧹' }); }
-    if (s.hygiene < 25) { fx.push('stink'); hints.push({ role: 'tummy', text: 'Bé hơi bốc mùi… 💨' }); }
-    if (s.satiety < 25) { fx.push('growl', 'drool'); hints.push({ role: 'tummy', text: 'Bụng bé kêu ọt ọt…' }); }
-    if (s.water < 25) hints.push({ role: 'tummy', text: 'Bé liếm môi, khát nước lắm…' });
-    if (s.mood < 25) { fx.push('tear'); hints.push({ role: 'heart', text: 'Bé buồn thiu, ai chơi với bé với…' }); }
-    if (s.affection < 25) hints.push({ role: 'heart', text: 'Bé cứ nhìn quanh, muốn được ôm…' });
-    if (s.energy < 20 && !room.sleeping) hints.push({ role: 'heart', text: 'Bé ngáp ngắn ngáp dài, buồn ngủ rồi…' });
+    const dg = !!(room.pet && room.pet.form === 'dog'), V = (c, d) => dg ? d : c;   // mèo và chó có lời thoại riêng, không dùng chung
+    if (room.unwell) { fx.push('stink'); hints.unshift({ role: 'tummy', text: V('Bé ốm vì nhà bẩn lâu quá… dọn giúp bé với 🧹', 'Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹') }); }
+    if (s.hygiene < 25) { fx.push('stink'); hints.push({ role: 'tummy', text: V('Bé hơi bốc mùi… 💨', 'Lông bé bết hết rồi, bốc mùi quá… 💨') }); }
+    if (s.satiety < 25) { fx.push('growl', 'drool'); hints.push({ role: 'tummy', text: V('Bụng bé kêu ọt ọt, meo…', 'Bụng bé kêu ọt ọt, gâu…') }); }
+    if (s.water < 25) hints.push({ role: 'tummy', text: V('Bé liếm môi, khát nước lắm…', 'Bé thè lưỡi thở hổn hển, khát nước lắm…') });
+    if (s.mood < 25) { fx.push('tear'); hints.push({ role: 'heart', text: V('Bé buồn thiu, ai chơi với bé với… meo', 'Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…') }); }
+    if (s.affection < 25) hints.push({ role: 'heart', text: V('Bé cứ dụi dụi vào chân, muốn được ôm…', 'Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…') });
+    if (s.energy < 20 && !room.sleeping) hints.push({ role: 'heart', text: V('Bé ngáp ngắn ngáp dài, mắt díp lại rồi…', 'Bé thở phì phò, buồn ngủ rồi…') });
     const vals = Object.values(s), min = Math.min(...vals), avg = vals.reduce((a, b) => a + b, 0) / 6;
     let face = 'normal';
     if (room.sleeping) face = 'sleep'; else if (min < 8 || room.unwell) face = 'sick'; else if (s.mood < 25) face = 'sad'; else if (s.energy < 20) face = 'sleepy';
     else if ((p.key === 'wild' || p.key === 'scrappy') && min < 40) face = 'grumpy'; else if (avg > 72 && s.mood > 60) face = 'happy';
-    const speech = hints.length ? hints[0].text : (room.sleeping ? 'Khò… khò…' : avg > 72 ? 'Hôm nay vui ghê!' : 'Bé ổn, nhưng đừng quên bé nhé.');
+    const speech = hints.length ? hints[0].text : (room.sleeping ? V('Rừ… rừ… khò…', 'Khìu… khìu…') : avg > 72 ? V('Meo! Hôm nay vui ghê!', 'Gâu! Hôm nay vui ghê!') : V('Bé ổn, nhưng đừng quên bé nhé, meo.', 'Bé ổn, nhưng đừng quên bé nhé, gâu.'));
     return { face, fx, speech, hints, personality: p };
   }
 

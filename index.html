@@ -1757,7 +1757,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12c289"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12c32f"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2551,18 +2551,19 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   function look(room) {
     const s = room.stats, p = personality(room.trait), fx = [], hints = [];
     if (room.sleeping) fx.push('zzz');
-    if (room.unwell) { fx.push('stink'); hints.unshift({ role: 'tummy', text: 'Bé ốm vì nhà bẩn lâu quá… dọn giúp bé với 🧹' }); }
-    if (s.hygiene < 25) { fx.push('stink'); hints.push({ role: 'tummy', text: 'Bé hơi bốc mùi… 💨' }); }
-    if (s.satiety < 25) { fx.push('growl', 'drool'); hints.push({ role: 'tummy', text: 'Bụng bé kêu ọt ọt…' }); }
-    if (s.water < 25) hints.push({ role: 'tummy', text: 'Bé liếm môi, khát nước lắm…' });
-    if (s.mood < 25) { fx.push('tear'); hints.push({ role: 'heart', text: 'Bé buồn thiu, ai chơi với bé với…' }); }
-    if (s.affection < 25) hints.push({ role: 'heart', text: 'Bé cứ nhìn quanh, muốn được ôm…' });
-    if (s.energy < 20 && !room.sleeping) hints.push({ role: 'heart', text: 'Bé ngáp ngắn ngáp dài, buồn ngủ rồi…' });
+    const dg = !!(room.pet && room.pet.form === 'dog'), V = (c, d) => dg ? d : c;   // mèo và chó có lời thoại riêng, không dùng chung
+    if (room.unwell) { fx.push('stink'); hints.unshift({ role: 'tummy', text: V('Bé ốm vì nhà bẩn lâu quá… dọn giúp bé với 🧹', 'Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹') }); }
+    if (s.hygiene < 25) { fx.push('stink'); hints.push({ role: 'tummy', text: V('Bé hơi bốc mùi… 💨', 'Lông bé bết hết rồi, bốc mùi quá… 💨') }); }
+    if (s.satiety < 25) { fx.push('growl', 'drool'); hints.push({ role: 'tummy', text: V('Bụng bé kêu ọt ọt, meo…', 'Bụng bé kêu ọt ọt, gâu…') }); }
+    if (s.water < 25) hints.push({ role: 'tummy', text: V('Bé liếm môi, khát nước lắm…', 'Bé thè lưỡi thở hổn hển, khát nước lắm…') });
+    if (s.mood < 25) { fx.push('tear'); hints.push({ role: 'heart', text: V('Bé buồn thiu, ai chơi với bé với… meo', 'Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…') }); }
+    if (s.affection < 25) hints.push({ role: 'heart', text: V('Bé cứ dụi dụi vào chân, muốn được ôm…', 'Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…') });
+    if (s.energy < 20 && !room.sleeping) hints.push({ role: 'heart', text: V('Bé ngáp ngắn ngáp dài, mắt díp lại rồi…', 'Bé thở phì phò, buồn ngủ rồi…') });
     const vals = Object.values(s), min = Math.min(...vals), avg = vals.reduce((a, b) => a + b, 0) / 6;
     let face = 'normal';
     if (room.sleeping) face = 'sleep'; else if (min < 8 || room.unwell) face = 'sick'; else if (s.mood < 25) face = 'sad'; else if (s.energy < 20) face = 'sleepy';
     else if ((p.key === 'wild' || p.key === 'scrappy') && min < 40) face = 'grumpy'; else if (avg > 72 && s.mood > 60) face = 'happy';
-    const speech = hints.length ? hints[0].text : (room.sleeping ? 'Khò… khò…' : avg > 72 ? 'Hôm nay vui ghê!' : 'Bé ổn, nhưng đừng quên bé nhé.');
+    const speech = hints.length ? hints[0].text : (room.sleeping ? V('Rừ… rừ… khò…', 'Khìu… khìu…') : avg > 72 ? V('Meo! Hôm nay vui ghê!', 'Gâu! Hôm nay vui ghê!') : V('Bé ổn, nhưng đừng quên bé nhé, meo.', 'Bé ổn, nhưng đừng quên bé nhé, gâu.'));
     return { face, fx, speech, hints, personality: p };
   }
 
@@ -4690,6 +4691,39 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Chong chóng quay": "Spinning pinwheel",
 "Cánh tiên lấp lánh": "Sparkling fairy wings",
 "Đám mây mưa nhỏ": "Little rain cloud",
+"Meo~ hôm nay trời đẹp ghê!": "Meow~ what a beautiful day!",
+"Meo meo, bé muốn được cưng nựng~": "Meow meow, I want some cuddles~",
+"Ơ, ai đang nhìn bé đó? Meo?": "Huh, who is looking at me? Meow?",
+"Bé muốn cuộn tròn bên hai bạn…": "I want to curl up next to you two…",
+"Bé vừa rượt theo một cái bóng đó, meo!": "I just chased a shadow, meow!",
+"Gãi cằm cho bé một chút nhé?": "Scratch my chin a little?",
+"Bé vừa mơ thấy cả đĩa cá to bự!": "I just dreamed of a huge plate of fish!",
+"Rừ rừ… ấm quá đi~": "Purr purr… so cozy~",
+"Gâu! Hôm nay trời đẹp ghê!": "Woof! What a beautiful day!",
+"Gâu gâu, đi dạo với bé đi~": "Woof woof, take me for a walk~",
+"Ơ, ai đang nhìn bé đó? Gâu?": "Huh, who is looking at me? Woof?",
+"Bé thích chạy quanh với hai bạn lắm!": "I love running around with you two!",
+"Ném bóng cho bé đuổi đi nào!": "Throw the ball and I will chase it!",
+"Bé vẫy đuôi tít mù luôn nè!": "Look, my tail is wagging like crazy!",
+"Bé vừa mơ thấy khúc xương to bự!": "I just dreamed of a giant bone!",
+"Hửm? Có tiếng gì ngoài cửa… gâu!": "Huh? I heard something at the door… woof!",
+"Khìu… khìu…": "Zzz… snore…",
+"Rừ… rừ… khò…": "Purr… purr… zzz…",
+"Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹": "I got sick because the home has been dirty too long, woof… please clean up 🧹",
+"Lông bé bết hết rồi, bốc mùi quá… 💨": "My fur is all matted and smelly… 💨",
+"Bụng bé kêu ọt ọt, meo…": "My tummy is rumbling, meow…",
+"Bụng bé kêu ọt ọt, gâu…": "My tummy is rumbling, woof…",
+"Bé thè lưỡi thở hổn hển, khát nước lắm…": "I am panting with my tongue out, so thirsty…",
+"Bé buồn thiu, ai chơi với bé với… meo": "I feel so sad, someone play with me… meow",
+"Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…": "I feel so sad, my tail is drooping, someone play with me…",
+"Bé cứ dụi dụi vào chân, muốn được ôm…": "I keep rubbing against your legs, I want a hug…",
+"Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…": "I keep wagging my tail and looking around, I want a hug…",
+"Bé ngáp ngắn ngáp dài, mắt díp lại rồi…": "I keep yawning, my eyes are closing…",
+"Bé thở phì phò, buồn ngủ rồi…": "I am huffing and puffing, sleepy now…",
+"Meo! Hôm nay vui ghê!": "Meow! Today is so fun!",
+"Gâu! Hôm nay vui ghê!": "Woof! Today is so fun!",
+"Bé ổn, nhưng đừng quên bé nhé, meo.": "I am okay, but don’t forget about me, meow.",
+"Bé ổn, nhưng đừng quên bé nhé, gâu.": "I am okay, but don’t forget about me, woof.",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5977,6 +6011,39 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Chong chóng quay": "旋转风车",
 "Cánh tiên lấp lánh": "闪亮仙子翅膀",
 "Đám mây mưa nhỏ": "小雨云",
+"Meo~ hôm nay trời đẹp ghê!": "喵~今天天气真好！",
+"Meo meo, bé muốn được cưng nựng~": "喵喵，我想被宠爱~",
+"Ơ, ai đang nhìn bé đó? Meo?": "咦，谁在看我？喵？",
+"Bé muốn cuộn tròn bên hai bạn…": "我想蜷在你们两个身边…",
+"Bé vừa rượt theo một cái bóng đó, meo!": "我刚刚追了一个影子，喵！",
+"Gãi cằm cho bé một chút nhé?": "给我挠挠下巴好吗？",
+"Bé vừa mơ thấy cả đĩa cá to bự!": "我刚刚梦到了一大盘鱼！",
+"Rừ rừ… ấm quá đi~": "咕噜咕噜…好暖和~",
+"Gâu! Hôm nay trời đẹp ghê!": "汪！今天天气真好！",
+"Gâu gâu, đi dạo với bé đi~": "汪汪，带我去散步吧~",
+"Ơ, ai đang nhìn bé đó? Gâu?": "咦，谁在看我？汪？",
+"Bé thích chạy quanh với hai bạn lắm!": "我最喜欢和你们两个一起跑来跑去！",
+"Ném bóng cho bé đuổi đi nào!": "扔球吧，我去追！",
+"Bé vẫy đuôi tít mù luôn nè!": "看，我的尾巴摇得飞快！",
+"Bé vừa mơ thấy khúc xương to bự!": "我刚刚梦到了一根大骨头！",
+"Hửm? Có tiếng gì ngoài cửa… gâu!": "嗯？门外有什么声音…汪！",
+"Khìu… khìu…": "呼…呼…",
+"Rừ… rừ… khò…": "咕噜…咕噜…呼…",
+"Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹": "家里太久没打扫，我生病了，汪…快帮我打扫吧 🧹",
+"Lông bé bết hết rồi, bốc mùi quá… 💨": "我的毛都黏在一起了，好臭…💨",
+"Bụng bé kêu ọt ọt, meo…": "我的肚子咕咕叫，喵…",
+"Bụng bé kêu ọt ọt, gâu…": "我的肚子咕咕叫，汪…",
+"Bé thè lưỡi thở hổn hển, khát nước lắm…": "我吐着舌头直喘气，好渴…",
+"Bé buồn thiu, ai chơi với bé với… meo": "我好难过，谁来陪我玩…喵",
+"Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…": "我好难过，尾巴都耷拉下来了，谁来陪我玩…",
+"Bé cứ dụi dụi vào chân, muốn được ôm…": "我一直蹭你的腿，想要抱抱…",
+"Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…": "我一直摇着尾巴四处张望，想要抱抱…",
+"Bé ngáp ngắn ngáp dài, mắt díp lại rồi…": "我一直打哈欠，眼睛快睁不开了…",
+"Bé thở phì phò, buồn ngủ rồi…": "我呼哧呼哧地喘着气，困了…",
+"Meo! Hôm nay vui ghê!": "喵！今天好开心！",
+"Gâu! Hôm nay vui ghê!": "汪！今天好开心！",
+"Bé ổn, nhưng đừng quên bé nhé, meo.": "我挺好的，但别忘了我哦，喵。",
+"Bé ổn, nhưng đừng quên bé nhé, gâu.": "我挺好的，但别忘了我哦，汪。",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -7264,6 +7331,39 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Chong chóng quay": "빙글빙글 바람개비",
 "Cánh tiên lấp lánh": "반짝이는 요정 날개",
 "Đám mây mưa nhỏ": "작은 비구름",
+"Meo~ hôm nay trời đẹp ghê!": "야옹~ 오늘 날씨 정말 좋다!",
+"Meo meo, bé muốn được cưng nựng~": "야옹야옹, 쓰다듬어 주세요~",
+"Ơ, ai đang nhìn bé đó? Meo?": "어, 누가 날 보고 있지? 야옹?",
+"Bé muốn cuộn tròn bên hai bạn…": "두 분 곁에서 동그랗게 웅크리고 싶어요…",
+"Bé vừa rượt theo một cái bóng đó, meo!": "방금 그림자를 쫓아갔어요, 야옹!",
+"Gãi cằm cho bé một chút nhé?": "턱 좀 긁어 주실래요?",
+"Bé vừa mơ thấy cả đĩa cá to bự!": "방금 커다란 생선 접시 꿈을 꿨어요!",
+"Rừ rừ… ấm quá đi~": "그르릉… 너무 따뜻해요~",
+"Gâu! Hôm nay trời đẹp ghê!": "멍! 오늘 날씨 정말 좋다!",
+"Gâu gâu, đi dạo với bé đi~": "멍멍, 산책 가요~",
+"Ơ, ai đang nhìn bé đó? Gâu?": "어, 누가 날 보고 있지? 멍?",
+"Bé thích chạy quanh với hai bạn lắm!": "두 분과 뛰어노는 게 제일 좋아요!",
+"Ném bóng cho bé đuổi đi nào!": "공을 던져 주세요, 쫓아갈게요!",
+"Bé vẫy đuôi tít mù luôn nè!": "보세요, 꼬리를 막 흔들고 있어요!",
+"Bé vừa mơ thấy khúc xương to bự!": "방금 커다란 뼈다귀 꿈을 꿨어요!",
+"Hửm? Có tiếng gì ngoài cửa… gâu!": "응? 문 밖에서 무슨 소리가… 멍!",
+"Khìu… khìu…": "쿨… 쿨…",
+"Rừ… rừ… khò…": "그르릉… 그르릉… 쿨…",
+"Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹": "집이 너무 오래 더러워서 아파요, 멍… 청소해 주세요 🧹",
+"Lông bé bết hết rồi, bốc mùi quá… 💨": "털이 다 엉키고 냄새가 나요… 💨",
+"Bụng bé kêu ọt ọt, meo…": "배에서 꼬르륵 소리가 나요, 야옹…",
+"Bụng bé kêu ọt ọt, gâu…": "배에서 꼬르륵 소리가 나요, 멍…",
+"Bé thè lưỡi thở hổn hển, khát nước lắm…": "혀를 내밀고 헥헥거려요, 너무 목말라요…",
+"Bé buồn thiu, ai chơi với bé với… meo": "너무 슬퍼요, 누가 놀아 줘요… 야옹",
+"Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…": "너무 슬퍼서 꼬리가 축 처졌어요, 누가 놀아 줘요…",
+"Bé cứ dụi dụi vào chân, muốn được ôm…": "자꾸 다리에 비비적거려요, 안아 주세요…",
+"Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…": "꼬리를 흔들며 두리번거려요, 안아 주세요…",
+"Bé ngáp ngắn ngáp dài, mắt díp lại rồi…": "하품이 계속 나고 눈이 감겨요…",
+"Bé thở phì phò, buồn ngủ rồi…": "헥헥거리다가 졸려요…",
+"Meo! Hôm nay vui ghê!": "야옹! 오늘 정말 즐거워요!",
+"Gâu! Hôm nay vui ghê!": "멍! 오늘 정말 즐거워요!",
+"Bé ổn, nhưng đừng quên bé nhé, meo.": "저는 괜찮지만 잊지 말아 주세요, 야옹.",
+"Bé ổn, nhưng đừng quên bé nhé, gâu.": "저는 괜찮지만 잊지 말아 주세요, 멍.",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -8551,6 +8651,39 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Chong chóng quay": "くるくる風車",
 "Cánh tiên lấp lánh": "キラキラ妖精の羽",
 "Đám mây mưa nhỏ": "ちいさな雨雲",
+"Meo~ hôm nay trời đẹp ghê!": "ニャ～今日はいい天気だね！",
+"Meo meo, bé muốn được cưng nựng~": "ニャーニャー、なでなでしてほしいな～",
+"Ơ, ai đang nhìn bé đó? Meo?": "あれ、誰か見てる？ニャ？",
+"Bé muốn cuộn tròn bên hai bạn…": "2人のそばで丸くなりたいな…",
+"Bé vừa rượt theo một cái bóng đó, meo!": "さっき影を追いかけたよ、ニャ！",
+"Gãi cằm cho bé một chút nhé?": "あごをかいてくれる？",
+"Bé vừa mơ thấy cả đĩa cá to bự!": "さっき大きなお魚のお皿の夢を見たよ！",
+"Rừ rừ… ấm quá đi~": "ゴロゴロ…あったかい～",
+"Gâu! Hôm nay trời đẹp ghê!": "ワン！今日はいい天気だね！",
+"Gâu gâu, đi dạo với bé đi~": "ワンワン、お散歩に行こう～",
+"Ơ, ai đang nhìn bé đó? Gâu?": "あれ、誰か見てる？ワン？",
+"Bé thích chạy quanh với hai bạn lắm!": "2人と走り回るのが大好き！",
+"Ném bóng cho bé đuổi đi nào!": "ボールを投げて、追いかけるよ！",
+"Bé vẫy đuôi tít mù luôn nè!": "見て、しっぽをぶんぶん振ってるよ！",
+"Bé vừa mơ thấy khúc xương to bự!": "さっき大きな骨の夢を見たよ！",
+"Hửm? Có tiếng gì ngoài cửa… gâu!": "ん？ドアの外で音が…ワン！",
+"Khìu… khìu…": "くぅ…くぅ…",
+"Rừ… rừ… khò…": "ゴロ…ゴロ…すぅ…",
+"Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹": "おうちが汚れすぎて具合が悪いよ、ワン…掃除してね 🧹",
+"Lông bé bết hết rồi, bốc mùi quá… 💨": "毛がべたべたで臭うよ…💨",
+"Bụng bé kêu ọt ọt, meo…": "お腹がぐ～って鳴ってるよ、ニャ…",
+"Bụng bé kêu ọt ọt, gâu…": "お腹がぐ～って鳴ってるよ、ワン…",
+"Bé thè lưỡi thở hổn hển, khát nước lắm…": "舌を出してハァハァ、のどがカラカラだよ…",
+"Bé buồn thiu, ai chơi với bé với… meo": "しょんぼりだよ、誰か遊んで…ニャ",
+"Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…": "しょんぼりしっぽも下がっちゃった、誰か遊んで…",
+"Bé cứ dụi dụi vào chân, muốn được ôm…": "足にすりすりしてる、ぎゅってしてほしいな…",
+"Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…": "しっぽを振ってきょろきょろ、ぎゅってしてほしいな…",
+"Bé ngáp ngắn ngáp dài, mắt díp lại rồi…": "あくびが止まらない、目がとろんとしてきた…",
+"Bé thở phì phò, buồn ngủ rồi…": "ふーふー息をして、眠くなってきた…",
+"Meo! Hôm nay vui ghê!": "ニャ！今日は楽しいね！",
+"Gâu! Hôm nay vui ghê!": "ワン！今日は楽しいね！",
+"Bé ổn, nhưng đừng quên bé nhé, meo.": "元気だけど、忘れないでね、ニャ。",
+"Bé ổn, nhưng đừng quên bé nhé, gâu.": "元気だけど、忘れないでね、ワン。",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -9838,6 +9971,39 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Chong chóng quay": "กังหันหมุน",
 "Cánh tiên lấp lánh": "ปีกนางฟ้าระยิบระยับ",
 "Đám mây mưa nhỏ": "เมฆฝนน้อย",
+"Meo~ hôm nay trời đẹp ghê!": "เหมียว~ วันนี้อากาศดีจัง!",
+"Meo meo, bé muốn được cưng nựng~": "เหมียวๆ อยากให้กอดหน่อย~",
+"Ơ, ai đang nhìn bé đó? Meo?": "เอ๊ะ ใครมองหนูอยู่นะ เหมียว?",
+"Bé muốn cuộn tròn bên hai bạn…": "อยากขดตัวอยู่ข้างๆ พวกคุณทั้งสอง…",
+"Bé vừa rượt theo một cái bóng đó, meo!": "เมื่อกี้หนูวิ่งไล่เงาด้วยนะ เหมียว!",
+"Gãi cằm cho bé một chút nhé?": "เกาคางให้หนูหน่อยได้ไหม?",
+"Bé vừa mơ thấy cả đĩa cá to bự!": "เมื่อกี้หนูฝันเห็นจานปลาใหญ่เบ้อเริ่ม!",
+"Rừ rừ… ấm quá đi~": "เสียงครืดคราด… อุ่นจังเลย~",
+"Gâu! Hôm nay trời đẹp ghê!": "โฮ่ง! วันนี้อากาศดีจัง!",
+"Gâu gâu, đi dạo với bé đi~": "โฮ่งๆ พาหนูไปเดินเล่นนะ~",
+"Ơ, ai đang nhìn bé đó? Gâu?": "เอ๊ะ ใครมองหนูอยู่นะ โฮ่ง?",
+"Bé thích chạy quanh với hai bạn lắm!": "หนูชอบวิ่งเล่นกับพวกคุณทั้งสองมากเลย!",
+"Ném bóng cho bé đuổi đi nào!": "โยนบอลให้หนูวิ่งไล่ที!",
+"Bé vẫy đuôi tít mù luôn nè!": "ดูสิ หนูกระดิกหางใหญ่เลย!",
+"Bé vừa mơ thấy khúc xương to bự!": "เมื่อกี้หนูฝันเห็นกระดูกชิ้นใหญ่เบ้อเริ่ม!",
+"Hửm? Có tiếng gì ngoài cửa… gâu!": "หืม? มีเสียงอะไรหน้าประตู… โฮ่ง!",
+"Khìu… khìu…": "ครอก… ครอก…",
+"Rừ… rừ… khò…": "ครืด… ครืด… ครอก…",
+"Bé ốm vì nhà bẩn lâu quá, gâu… dọn giúp bé với 🧹": "บ้านสกปรกนานเกินไปหนูเลยป่วย โฮ่ง… ช่วยทำความสะอาดให้หน่อย 🧹",
+"Lông bé bết hết rồi, bốc mùi quá… 💨": "ขนหนูเหม็นและพันกันหมดแล้ว… 💨",
+"Bụng bé kêu ọt ọt, meo…": "ท้องหนูร้องจ๊อกๆ เหมียว…",
+"Bụng bé kêu ọt ọt, gâu…": "ท้องหนูร้องจ๊อกๆ โฮ่ง…",
+"Bé thè lưỡi thở hổn hển, khát nước lắm…": "หนูแลบลิ้นหอบ กระหายน้ำมากเลย…",
+"Bé buồn thiu, ai chơi với bé với… meo": "หนูเศร้าจัง ใครมาเล่นกับหนูหน่อย… เหมียว",
+"Bé buồn thiu, đuôi cụp xuống, ai chơi với bé với…": "หนูเศร้าจัง หางตกหมดแล้ว ใครมาเล่นกับหนูหน่อย…",
+"Bé cứ dụi dụi vào chân, muốn được ôm…": "หนูเอาแต่ถูขาอยู่ อยากให้กอดจัง…",
+"Bé cứ vẫy đuôi nhìn quanh, muốn được ôm…": "หนูกระดิกหางมองไปรอบๆ อยากให้กอดจัง…",
+"Bé ngáp ngắn ngáp dài, mắt díp lại rồi…": "หนูหาวไม่หยุด ตาจะปิดแล้ว…",
+"Bé thở phì phò, buồn ngủ rồi…": "หนูหอบฟืดฟาด ง่วงแล้ว…",
+"Meo! Hôm nay vui ghê!": "เหมียว! วันนี้สนุกจัง!",
+"Gâu! Hôm nay vui ghê!": "โฮ่ง! วันนี้สนุกจัง!",
+"Bé ổn, nhưng đừng quên bé nhé, meo.": "หนูสบายดี แต่อย่าลืมหนูนะ เหมียว",
+"Bé ổn, nhưng đừng quên bé nhé, gâu.": "หนูสบายดี แต่อย่าลืมหนูนะ โฮ่ง",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -13220,12 +13386,14 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     bb.style.top = top + '%';
   }
   // bong bóng nói: chỉ hiện thi thoảng (~15 giây một lần, vài giây rồi ẩn)
-  const IDLE_SAY = ['Hôm nay trời đẹp ghê!', 'Bé muốn được cưng nựng~', 'Ơ, ai đang nhìn bé đó?', 'Bé thích ở cùng hai bạn lắm!', 'Gâu gâu… à nhầm, meo meo!', 'Chơi cùng bé một lát nhé?', 'Bé vừa mơ thấy một bữa tiệc to bự!'];
+  const IDLE_CAT = ['Meo~ hôm nay trời đẹp ghê!', 'Meo meo, bé muốn được cưng nựng~', 'Ơ, ai đang nhìn bé đó? Meo?', 'Bé muốn cuộn tròn bên hai bạn…', 'Bé vừa rượt theo một cái bóng đó, meo!', 'Gãi cằm cho bé một chút nhé?', 'Bé vừa mơ thấy cả đĩa cá to bự!', 'Rừ rừ… ấm quá đi~'];
+  const IDLE_DOG = ['Gâu! Hôm nay trời đẹp ghê!', 'Gâu gâu, đi dạo với bé đi~', 'Ơ, ai đang nhìn bé đó? Gâu?', 'Bé thích chạy quanh với hai bạn lắm!', 'Ném bóng cho bé đuổi đi nào!', 'Bé vẫy đuôi tít mù luôn nè!', 'Bé vừa mơ thấy khúc xương to bự!', 'Hửm? Có tiếng gì ngoài cửa… gâu!'];
   let sayLast = -1, sayT = null, lastStreak = null, lastBoth = null;
   function bubbleCycle() {
     const bb = $('#bubble'); if (!bb || !S) return;
     const h = S.hints && S.hints[0]; let t;
-    if (S.sleeping) t = 'Khò… khò…'; else if (h) t = h.text; else { let i; do { i = (Math.random() * IDLE_SAY.length) | 0; } while (i === sayLast && IDLE_SAY.length > 1); sayLast = i; t = IDLE_SAY[i]; }
+    const dg = S.pet && S.pet.form === 'dog', IDLE_SAY = dg ? IDLE_DOG : IDLE_CAT;
+    if (S.sleeping) t = dg ? 'Khìu… khìu…' : 'Rừ… rừ… khò…'; else if (h) t = h.text; else { let i; do { i = (Math.random() * IDLE_SAY.length) | 0; } while (i === sayLast && IDLE_SAY.length > 1); sayLast = i; t = IDLE_SAY[i]; }
     bb.textContent = t; placeBubble(); bb.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => bb.classList.remove('show'), 4500);
   }
   setTimeout(bubbleCycle, 3000); setInterval(bubbleCycle, 15000);

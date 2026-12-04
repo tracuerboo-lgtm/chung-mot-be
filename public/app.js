@@ -196,12 +196,14 @@
     bb.style.top = top + '%';
   }
   // bong bóng nói: chỉ hiện thi thoảng (~15 giây một lần, vài giây rồi ẩn)
-  const IDLE_SAY = ['Hôm nay trời đẹp ghê!', 'Bé muốn được cưng nựng~', 'Ơ, ai đang nhìn bé đó?', 'Bé thích ở cùng hai bạn lắm!', 'Gâu gâu… à nhầm, meo meo!', 'Chơi cùng bé một lát nhé?', 'Bé vừa mơ thấy một bữa tiệc to bự!'];
+  const IDLE_CAT = ['Meo~ hôm nay trời đẹp ghê!', 'Meo meo, bé muốn được cưng nựng~', 'Ơ, ai đang nhìn bé đó? Meo?', 'Bé muốn cuộn tròn bên hai bạn…', 'Bé vừa rượt theo một cái bóng đó, meo!', 'Gãi cằm cho bé một chút nhé?', 'Bé vừa mơ thấy cả đĩa cá to bự!', 'Rừ rừ… ấm quá đi~'];
+  const IDLE_DOG = ['Gâu! Hôm nay trời đẹp ghê!', 'Gâu gâu, đi dạo với bé đi~', 'Ơ, ai đang nhìn bé đó? Gâu?', 'Bé thích chạy quanh với hai bạn lắm!', 'Ném bóng cho bé đuổi đi nào!', 'Bé vẫy đuôi tít mù luôn nè!', 'Bé vừa mơ thấy khúc xương to bự!', 'Hửm? Có tiếng gì ngoài cửa… gâu!'];
   let sayLast = -1, sayT = null, lastStreak = null, lastBoth = null;
   function bubbleCycle() {
     const bb = $('#bubble'); if (!bb || !S) return;
     const h = S.hints && S.hints[0]; let t;
-    if (S.sleeping) t = 'Khò… khò…'; else if (h) t = h.text; else { let i; do { i = (Math.random() * IDLE_SAY.length) | 0; } while (i === sayLast && IDLE_SAY.length > 1); sayLast = i; t = IDLE_SAY[i]; }
+    const dg = S.pet && S.pet.form === 'dog', IDLE_SAY = dg ? IDLE_DOG : IDLE_CAT;
+    if (S.sleeping) t = dg ? 'Khìu… khìu…' : 'Rừ… rừ… khò…'; else if (h) t = h.text; else { let i; do { i = (Math.random() * IDLE_SAY.length) | 0; } while (i === sayLast && IDLE_SAY.length > 1); sayLast = i; t = IDLE_SAY[i]; }
     bb.textContent = t; placeBubble(); bb.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => bb.classList.remove('show'), 4500);
   }
   setTimeout(bubbleCycle, 3000); setInterval(bubbleCycle, 15000);
