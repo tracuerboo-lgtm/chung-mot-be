@@ -23,10 +23,15 @@
   async function cleanUp(layer, p, el, delay) {
     await wait(delay);
     const hand = document.createElement('div'); hand.className = 'poopfx scoop'; hand.innerHTML = SCOOP; hand.style.cssText = spot(p); layer.appendChild(hand);
-    await an(hand, [{ transform: 'translate(40%,-60%) translateX(120px)', opacity: 0 }, { transform: 'translate(-60%,-40%)', opacity: 1 }], { duration: 380 });
-    // phân trượt vào xẻng rồi biến mất cùng xẻng
-    an(el, [{ transform: 'translate(-50%,-100%) scale(1)', opacity: 1 }, { transform: 'translate(-10%,-90%) scale(.5)', opacity: 0 }], { duration: 360 });
-    await an(hand, [{ transform: 'translate(-60%,-40%)', opacity: 1 }, { transform: 'translate(40%,-60%) translateX(160px)', opacity: 0 }], { duration: 420, delay: 120 });
+    // lưỡi xẻng nằm ở góc dưới-trái hình (~37% ngang, ~72% dọc) → đặt đúng dưới đống phân, trượt vào sát mặt sàn rồi xúc lên
+    const B = 'translate(-33%,-76%)', P = 'translate(-50%,-100%)';
+    await an(hand, [{ transform: `${B} translateX(150px)`, opacity: 0 }, { transform: `${B} translateX(90px)`, opacity: 1, offset: .3 }, { transform: `${B} translateX(6px)`, opacity: 1 }], { duration: 900, easing: 'ease-out' });
+    await an(hand, [{ transform: `${B} translateX(6px)` }, { transform: `${B} translateX(-4px) rotate(-3deg)` }], { duration: 300 });      // luồn lưỡi xẻng vào sát phân
+    an(el, [{ transform: P }, { transform: `${P} translate(-4px,-5px) scale(1.04,.92)` }], { duration: 300 });                              // phân bị đẩy lên xẻng
+    await wait(300);
+    // nhấc xẻng lên, phân nằm trên xẻng, rồi đưa ra ngoài khung
+    an(el, [{ transform: `${P} translate(-4px,-5px) scale(1.04,.92)`, opacity: 1 }, { transform: `${P} translate(-6px,-30px) rotate(-8deg) scale(.95)`, opacity: 1, offset: .35 }, { transform: `${P} translate(150px,-62px) rotate(-14deg) scale(.6)`, opacity: 0 }], { duration: 1200, easing: 'ease-in-out' });
+    await an(hand, [{ transform: `${B} translateX(-4px) rotate(-3deg)`, opacity: 1 }, { transform: `${B} translate(-6px,-30px) rotate(-8deg)`, opacity: 1, offset: .35 }, { transform: `${B} translate(150px,-62px) rotate(-14deg)`, opacity: 0 }], { duration: 1200, easing: 'ease-in-out' });
     hand.remove(); el.remove();
     // chai xịt: xịt ~1 giây, hạt sương + tia sáng lấp lánh
     const bt = document.createElement('div'); bt.className = 'poopfx bottle'; bt.innerHTML = BOTTLE; bt.style.cssText = spot(p); layer.appendChild(bt);
@@ -54,7 +59,7 @@
     cur.forEach((p, id) => { if (known.has(id)) return; const el = document.createElement('div'); el.className = 'poop'; el.innerHTML = POOP; el.style.cssText = spot(p); layer.appendChild(el); known.set(id, el); if (first) el.style.transform = 'translate(-50%,-100%)'; else { if (root.PDMusic) root.PDMusic.sfx('pop', .8); plop(el); } });
     cur.forEach((p, id) => { const el = known.get(id); if (el) el.classList.toggle('old', (p.age || 0) >= 180); });
     // bị dọn đi
-    let i = 0; known.forEach((el, id) => { if (cur.has(id)) return; known.delete(id); const p = { x: parseFloat(el.style.left), y: parseFloat(el.style.top) }; cleanUp(layer, p, el, (i++) * 450); });
+    let i = 0; known.forEach((el, id) => { if (cur.has(id)) return; known.delete(id); const p = { x: parseFloat(el.style.left), y: parseFloat(el.style.top) }; cleanUp(layer, p, el, (i++) * 1500); });
   }
   root.Poop = { sync };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -381,7 +381,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .poopl .poop { width: 11%; min-width: 30px; filter: drop-shadow(0 2px 0 rgba(58,31,58,.25)); }
 .poopl .poop::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: -6%; height: 16%; border-radius: 50%; background: radial-gradient(ellipse, rgba(58,31,58,.3), transparent 70%); z-index: -1; }
 .poopl .poop svg, .poopl .poopfx svg { display: block; width: 100%; height: auto; overflow: visible; }
-.poopl .poopfx.scoop { width: 15%; min-width: 44px; z-index: 2; }
+.poopl .poopfx.scoop { width: 20%; min-width: 58px; z-index: 2; }
 .poopl .poopfx.bottle { width: 8%; min-width: 26px; z-index: 3; }
 .poopl .poopfx.drop { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #7cc9ee 75%); border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(74,44,42,.35), 0 0 8px rgba(160,225,255,.95); opacity: 0; }
 .poopl .poopfx.spark { opacity: 0; filter: drop-shadow(0 0 4px rgba(255,236,150,.9)); z-index: 4; }
