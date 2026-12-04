@@ -1425,7 +1425,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   <radialGradient id="bIr" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#d6f0ff" stop-opacity=".5"/><stop offset=".8" stop-color="#ffd9f0" stop-opacity=".45"/><stop offset="1" stop-color="#cfe9ff" stop-opacity=".7"/></radialGradient>
   <linearGradient id="bSpg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f6c23a"/></linearGradient>
   <linearGradient id="bWat" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd6f5"/><stop offset="1" stop-color="#5cb4e0"/></linearGradient>
-  <linearGradient id="dcOv" x1=".1" y1=".05" x2=".92" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3a1f3a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f3a" stop-opacity=".42"/></linearGradient>
+  <linearGradient id="dcOv" x1=".1" y1=".05" x2=".92" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3a1f3a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f3a" stop-opacity=".42"/></linearGradient><linearGradient id="dcOvSoft" x1=".1" y1=".05" x2=".92" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".064"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#3a1f3a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f3a" stop-opacity=".42"/></linearGradient>
   <filter id="icoJelly" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
  <feColorMatrix type="saturate" values="1.3" result="sat"/>
  <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bl"/>
@@ -1434,6 +1434,15 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
  <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="ib"/><feComposite in="SourceAlpha" in2="ib" operator="out" result="rim"/>
  <feFlood flood-color="#fff" flood-opacity=".16"/><feComposite in2="rim" operator="in" result="rimw"/>
  <feComposite in="sat" in2="spc" operator="arithmetic" k1="0" k2="1" k3=".7" k4="0" result="lit"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="sb"/><feOffset in="sb" dy="3" result="so"/><feFlood flood-color="#c0457a" flood-opacity=".32"/><feComposite in2="so" operator="in" result="shadow"/>
+ <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/><feMergeNode in="rimw"/></feMerge></filter><filter id="icoJellySoft" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feColorMatrix type="saturate" values="1.3" result="sat"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bl"/>
+ <feSpecularLighting in="bl" surfaceScale="7" specularConstant=".52" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="230" elevation="30"/></feSpecularLighting>
+ <feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="ib"/><feComposite in="SourceAlpha" in2="ib" operator="out" result="rim"/>
+ <feFlood flood-color="#fff" flood-opacity=".065"/><feComposite in2="rim" operator="in" result="rimw"/>
+ <feComposite in="sat" in2="spc" operator="arithmetic" k1="0" k2="1" k3=".28" k4="0" result="lit"/>
  <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="sb"/><feOffset in="sb" dy="3" result="so"/><feFlood flood-color="#c0457a" flood-opacity=".32"/><feComposite in2="so" operator="in" result="shadow"/>
  <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/><feMergeNode in="rimw"/></feMerge></filter>
 </defs></svg>
@@ -1548,7 +1557,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   const hl = (d, c) => `<path d="${d}" stroke="${c || '#fff'}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/>`;
 
   const I = {
-    broom: () => rect(10.6, 9, 7.2, 24, 3.6, '#ffd24d', 2.1) + rect(17.4, 4, 7.2, 29, 3.6, '#ffd24d', 2.1) + rect(24.2, 7, 7.2, 26, 3.6, '#ffd24d', 2.1) + rect(31, 13, 6.8, 20, 3.4, '#ffd24d', 2.1) + rect(10.6, 25, 27.2, 14, 6, '#ffd24d', 2.1) + `<g transform="rotate(-34 9.5 31)">` + rect(5, 21, 8, 16, 4, '#ffd24d', 2.1) + `</g>` + rect(12, 38, 24, 7, 2.6, '#fff6e0', 2.1) + `<path d="M17 41.5 H31" stroke="${O}" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>` + `<path d="M6 8 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#fff" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`,
+    broom: () => sh('M14 44 L14 30 C7.2 28.2 7 20.2 11.2 19.6 C13.9 19.3 15.2 23.4 16 26 L16 10 C16 6 21 6 21 10 L21 22 L22 6 C22 2 27 2 27 6 L27 22 L29 9 C29 5 34 6 34 10 L32 24 L34.3 14.8 C35.8 11.8 39.2 13.4 38.6 17.2 L36 34 L36 44Z', '#ffd24d') + `<path d="M14 40 H36" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><path d="M6 8 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#fff" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`,
     flame: () => sh('M24 4 C27 12 38 17 38 29 C38 38 31 44 24 44 C17 44 10 38 10 29 C10 23 14 19 17 15 C17 20 20 22 22 22 C20 15 21 9 24 4Z', '#ff8a3d') + sh('M24 22 C26 27 31 29 31 34 C31 39 27 42 24 42 C21 42 17 39 17 34 C17 30 21 27 24 22Z', '#ffd24d', 2.4),
     camera: () => rect(5, 14, 38, 28, 7, '#9fc9d9') + sh('M15 14 L18 8 H30 L33 14Z', '#7bb8e8', 2.6) + circ(24, 28, 9, '#fff6e0') + circ(24, 28, 5, '#6aa6c8', 2.4) + circ(37, 20, 2, '#ff8fa3', 1.6),
     drop: () => sh('M24 5 C24 5 9 22 9 31 A15 15 0 0 0 39 31 C39 22 24 5 24 5Z', '#5fb3e8') + hl('M16 31 q0 -7 6 -12'),
@@ -1605,7 +1614,8 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     mouse: () => circ(12, 14, 7, '#c9ced6') + circ(36, 14, 7, '#c9ced6') + `<circle cx="12" cy="14" r="3.6" fill="#f4a6b8"/><circle cx="36" cy="14" r="3.6" fill="#f4a6b8"/>` + ell(24, 28, 16, 14, '#c9ced6') + `<circle cx="18" cy="26" r="2.2" fill="${O}"/><circle cx="30" cy="26" r="2.2" fill="${O}"/><ellipse cx="24" cy="33" rx="3.2" ry="2.4" fill="#f4a6b8" ${S(1.8)}/>`,
     check: () => `<path d="M9 25 l10 10 l20 -22" stroke="${O}" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 25 l10 10 l20 -22" stroke="#6cc57a" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   };
-  const svg = (name, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#icoJelly)">${(I[name] || I.sparkle)()}</g></svg>`;   // phong cách B: kẹo thạch 3D (bộ lọc khai báo 1 lần trong index.html)
+  const SOFT = { broom: 1 };   // icon này giảm highlight ~60%
+  const svg = (name, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#${SOFT[name] ? 'icoJellySoft' : 'icoJelly'})">${SOFT[name] ? I[name]().split('url(#dcOv)').join('url(#dcOvSoft)') : (I[name] || I.sparkle)()}</g></svg>`;   // phong cách B: kẹo thạch 3D (bộ lọc khai báo 1 lần trong index.html)
 
   /* emoji → tên icon */
   const MAP = {
