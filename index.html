@@ -1550,6 +1550,10 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
+<script>window.__BUILD = "6b125646"; (function () { if (!/^https?:/.test(location.protocol)) return;
+  fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
+    if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
+  }).catch(function () {}); })();</script>
 <script>window.PETDUO_FIREBASE = {"apiKey": "AIzaSyCHBHRbdyY7lIuH5M2UdwyvXyWz8Azae54", "authDomain": "chung-mot-be.firebaseapp.com", "projectId": "chung-mot-be", "storageBucket": "chung-mot-be.firebasestorage.app", "messagingSenderId": "123851970484", "appId": "1:123851970484:web:a5a8af26a49085e0e944e1"};</script>
 <script>
 /* Bộ icon riêng của game (thay emoji của hệ điều hành): viền nâu, kiểu kẹo thạch 3D (filter icoJelly).
@@ -5223,6 +5227,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }
   /* cú chạm vào Xong/Đóng không được lọt xuống nút nằm dưới bàn phím (vd. "Mở sách") sau khi bàn phím biến mất */
   document.addEventListener('click', (e) => { if (performance.now() < guardUntil && !(e.target.closest && e.target.closest('.kbd'))) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('touchend', (e) => { if (performance.now() < guardUntil || (e.target.closest && e.target.closest('.kbd'))) e.preventDefault(); }, { capture: true, passive: false });   // iPhone: không sinh click ma sau khi nhấc tay
   document.addEventListener('pointerdown', (e) => {
     if (!el) return; const b = e.target.closest('.kbd button'); if (!b) return; e.preventDefault();
     if (b.dataset.k != null) { set(st.num || st.o.plain ? st.text + b.dataset.k : telexAppend(st.text, b.dataset.k)); if (st.caps) { st.caps = false; draw(); } return; }

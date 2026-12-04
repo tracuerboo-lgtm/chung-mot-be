@@ -23,6 +23,14 @@ js = ''.join(f'<script>\n{read(p)}\n</script>\n' for p in order)
 if public:
     js = f'<script>window.PETDUO_FIREBASE = {json.dumps(FB)};</script>\n' + js
 if public:
+    import time
+    stamp = format(int(time.time()), 'x')
+    js = ('<script>window.__BUILD = "%s"; (function () { if (!/^https?:/.test(location.protocol)) return;\n'
+          '  fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {\n'
+          '    if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }\n'
+          '  }).catch(function () {}); })();</script>\n') % stamp + js
+    (out.parent / 'version.json').write_text('{"build":"%s"}\n' % stamp, encoding='utf8')
+if public:
     # trang đầy đủ (không có bộ khung của artifact): cần doctype + viewport để điện thoại hiển thị đúng cỡ
     out.write_text(f'<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#fff2dc">\n<title>{title}</title>\n<meta name="description" content="Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm. Bé lớn lên theo cách hai bạn chăm.">\n<link rel="icon" type="image/png" href="favicon.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta property="og:type" content="website">\n<meta property="og:title" content="Chung Một Bé">\n<meta property="og:description" content="Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm. Bé lớn lên theo cách hai bạn chăm.">\n<meta property="og:image" content="https://tracuerboo-lgtm.github.io/chung-mot-be/og3.png">\n<meta property="og:image:width" content="512">\n<meta property="og:image:height" content="512">\n<meta name="twitter:card" content="summary">\n<meta name="twitter:image" content="https://tracuerboo-lgtm.github.io/chung-mot-be/og3.png">\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n[hidden]{{display:none!important}}\n</style>\n</head>\n<body>\n{body}\n{js}\n</body>\n</html>\n', encoding='utf8')
 else:

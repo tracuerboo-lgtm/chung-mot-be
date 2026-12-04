@@ -110,6 +110,7 @@
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }
   /* cú chạm vào Xong/Đóng không được lọt xuống nút nằm dưới bàn phím (vd. "Mở sách") sau khi bàn phím biến mất */
   document.addEventListener('click', (e) => { if (performance.now() < guardUntil && !(e.target.closest && e.target.closest('.kbd'))) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('touchend', (e) => { if (performance.now() < guardUntil || (e.target.closest && e.target.closest('.kbd'))) e.preventDefault(); }, { capture: true, passive: false });   // iPhone: không sinh click ma sau khi nhấc tay
   document.addEventListener('pointerdown', (e) => {
     if (!el) return; const b = e.target.closest('.kbd button'); if (!b) return; e.preventDefault();
     if (b.dataset.k != null) { set(st.num || st.o.plain ? st.text + b.dataset.k : telexAppend(st.text, b.dataset.k)); if (st.caps) { st.caps = false; draw(); } return; }
