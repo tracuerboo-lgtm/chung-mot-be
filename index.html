@@ -163,6 +163,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
+html { background-color: var(--mauve); }   /* kéo quá mép dưới: nền tiếp màu tím, không bị cắt (JS đổi sang kem khi ở sát đầu trang) */
 body {
   font-family: var(--font); font-weight: 600; color: var(--text); font-size: 16px; line-height: 1.4; min-height: 100vh;
   background: radial-gradient(140% 62% at 50% 104%, var(--mauve) 0 64%, transparent 64.4%), #fff2dc; background-attachment: fixed;
@@ -5586,7 +5587,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
   /* kéo quá mép trang (iPhone): phần trống phía trên giữ màu kem, phía dưới tiếp màu tím của nền, không bị cắt màu */
   { const root = document.documentElement, mauve = (getComputedStyle(root).getPropertyValue('--mauve') || '').trim() || '#a79396';
-    const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = (y > max / 2 && max > 0) || y > max ? mauve : '#fff2dc'; };
+    const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = y <= 1 ? '#fff2dc' : mauve; };
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
   { const fit = () => { const vv = window.visualViewport, h = Math.round(vv && vv.height ? vv.height : window.innerHeight); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do

@@ -326,7 +326,7 @@
   $('#tbLight').onclick = () => { lightsOn = !lightsOn; store.set('petduo.lights', lightsOn); applyLights(); try { sfx.tap && sfx.tap(); } catch (e) { /* bỏ qua */ } };
   /* kéo quá mép trang (iPhone): phần trống phía trên giữ màu kem, phía dưới tiếp màu tím của nền, không bị cắt màu */
   { const root = document.documentElement, mauve = (getComputedStyle(root).getPropertyValue('--mauve') || '').trim() || '#a79396';
-    const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = (y > max / 2 && max > 0) || y > max ? mauve : '#fff2dc'; };
+    const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = y <= 1 ? '#fff2dc' : mauve; };
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
   { const fit = () => { const vv = window.visualViewport, h = Math.round(vv && vv.height ? vv.height : window.innerHeight); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do

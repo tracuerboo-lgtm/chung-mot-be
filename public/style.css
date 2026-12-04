@@ -8,6 +8,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
+html { background-color: var(--mauve); }   /* kéo quá mép dưới: nền tiếp màu tím, không bị cắt (JS đổi sang kem khi ở sát đầu trang) */
 body {
   font-family: var(--font); font-weight: 600; color: var(--text); font-size: 16px; line-height: 1.4; min-height: 100vh;
   background: radial-gradient(140% 62% at 50% 104%, var(--mauve) 0 64%, transparent 64.4%), #fff2dc; background-attachment: fixed;
