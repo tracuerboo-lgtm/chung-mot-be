@@ -376,6 +376,7 @@
   window.ICON.start();
   renderHome();
   const hash = location.hash.replace('#', '').toUpperCase(), saved = sess.get();
+  window.addEventListener('petduo:nokey', (e) => { if (me && me.room === e.detail && !S) { leaveGame(); show('home'); renderHome(); } });   // máy này chưa có mật khẩu phòng: về màn hình chính để nhập lại
   if (saved && saved.room) { enterGame(saved); setTimeout(() => { if (!S && me === saved) { leaveGame(); show('home'); renderHome(); } }, 15000); }   // phòng cũ không còn: tự về màn hình chính
   else if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
 })();

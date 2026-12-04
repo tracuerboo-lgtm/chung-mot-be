@@ -37,16 +37,20 @@
   const unb64 = (t) => Uint8Array.from(atob(t), c => c.charCodeAt(0));
   const keys = {};     // code -> CryptoKey
   const PWK = (code) => 'petduo.pw.' + code;
+  /* mật khẩu phòng lưu ở cả phiên và máy: thoát Safari / mở lại tab vẫn vào được phòng mà không phải nhập lại */
+  const pwGet = (code) => { let v = null; try { v = sessionStorage.getItem(PWK(code)); } catch (e) { v = null; } if (!v) { try { v = localStorage.getItem(PWK(code)); } catch (e) { v = null; } } return v; };
+  const pwSet = (code, pw) => { try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } try { localStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } };
+  const pwDel = (code) => { try { sessionStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } };
   async function deriveKey(code, pw) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(pw), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8.encode('petduo:v2:' + code), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
   async function keyFor(code) {
     if (keys[code]) return keys[code];
-    let pw = null; try { pw = sessionStorage.getItem(PWK(code)); } catch (e) { pw = null; }
+    const pw = pwGet(code);
     if (!pw) return null; keys[code] = await deriveKey(code, pw); return keys[code];
   }
-  async function setPassword(code, pw) { keys[code] = await deriveKey(code, pw); try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } }
+  async function setPassword(code, pw) { keys[code] = await deriveKey(code, pw); pwSet(code, pw); }
   async function seal(code, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys[code], enc8.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
   async function open(code, d) { if (!d || !d.ct) throw new Error('old'); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, keys[code], unb64(d.ct)); return JSON.parse(dec8.decode(pt)); }
   const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
@@ -76,7 +80,7 @@
     w.unsub = db.doc('rooms/' + code).onSnapshot(async snap => {
       const my = ++seq;
       if (!snap.exists) { cache[code].gone = true; emitAll(code); return; }
-      const d = snap.data(); let room; try { await keyFor(code); room = await open(code, d); } catch (e) { return; }
+      const d = snap.data(); let room; try { await keyFor(code); room = await open(code, d); } catch (e) { if (!keys[code]) { try { window.dispatchEvent(new CustomEvent('petduo:nokey', { detail: code })); } catch (e2) { /* bỏ qua */ } } return; }
       if (my !== seq) return; cache[code].room = room; cache[code].gone = false;
       const ev = d.ev; let extra = null;
       if (ev && ev.id !== lastEv[code]) { const first = lastEv[code] === undefined; lastEv[code] = ev.id; if (!first && ev.by !== mySlot(code)) extra = ev.e; }
@@ -199,7 +203,7 @@
       if (!s.exists) return reply({ error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' });
       const pw = String(b.password || ''); if (!pw) return reply({ error: 'Nhập mật khẩu của phòng nhé.' });
       await setPassword(code, pw);
-      try { await open(code, s.data()); } catch (e) { try { sessionStorage.removeItem(PWK(code)); } catch (e2) { /* bỏ qua */ } delete keys[code]; return reply({ error: BADPW }); }
+      try { await open(code, s.data()); } catch (e) { pwDel(code); delete keys[code]; return reply({ error: BADPW }); }
       const res = await mutate(code, (room) => {
         const idx = room.players.findIndex(p => p && p.name.toLowerCase() === nm.toLowerCase());
         if (idx >= 0) { room.players[idx].token = uid; return { save: true, json: { room: code, token: uid, slot: idx, rejoin: true } }; }
