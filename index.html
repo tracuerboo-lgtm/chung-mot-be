@@ -1597,7 +1597,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b125d21"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b125d95"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -3538,6 +3538,9 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
     /* ----- khuôn mặt: bé xíu, đặt thấp, cách xa nhau ----- */
     const eyeY = isCat ? 228 : 212, gap = b.eyeGap * (isCat ? .9 : 1.25), er = b.eyeR * 1.05 * gk.eye, eyeX = [200 - gap, 200 + gap];
+    /* phụ kiện tự co giãn theo đầu / mắt / thân của từng giống và từng giai đoạn lớn */
+    const hsx = b.headScale[0] * gk.head, hsy = b.headScale[1] * gk.head, headTop = 200 - 92 * hsy, bwk = kx / 1.1;
+    const faceK = Math.max(.9, Math.min(1.45, .5 * hsx + .5 * er / 13)), eyeXs = eyeX.map(x => 200 + (x - 200) / faceK);
     const muz = b.muzzle, flat = muz === 'flat';
     const noseY = isCat ? 240 : (flat ? 228 : muz === 'long' ? 234 : muz === 'short' ? 232 : 230);
     const mouthY = noseY + (isCat ? 13 : flat ? 16 : muz === 'long' ? 22 : 17);
@@ -3602,11 +3605,11 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
           <ellipse cx="200" cy="296" rx="130" ry="30" fill="url(#ao_${uid})"/>
           <ellipse cx="156" cy="336" rx="56" ry="36" fill="url(#hl_${uid})" opacity=".8"/>
           </g>
-        <g transform="translate(200 330) scale(1.15) translate(-200 -330)">${wearBody}</g>
+        <g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${wearBody}</g>
         <ellipse class="foot f1" cx="${200 - fe}" cy="392" rx="${shortLegs ? 30 : 28}" ry="12" fill="${limbCol}"/><ellipse class="foot f2" cx="${200 + fe}" cy="392" rx="${shortLegs ? 30 : 28}" ry="12" fill="${limbCol}"/>
         <g class="arm a1"><path d="M${200 - armX} 338 Q${200 - armX - 5} 368 ${200 - armX} 394" fill="none" stroke="${shade(limbCol === base ? base : limbCol, -.32)}" stroke-width="3.6" stroke-linecap="round"/></g>
         <g class="arm a2"><path d="M${200 + armX} 338 Q${200 + armX + 5} 368 ${200 + armX} 394" fill="none" stroke="${shade(limbCol === base ? base : limbCol, -.32)}" stroke-width="3.6" stroke-linecap="round"/></g>
-        <g class="wacc-neck" transform="translate(200 296) scale(1.15 1) translate(-200 -296)">${accNeck(cfg).replace(/%UID%/g, uid)}</g>
+        <g class="wacc-neck" transform="translate(200 296) scale(${f1(1.15 * bwk)} 1) translate(-200 -296)">${accNeck(cfg).replace(/%UID%/g, uid)}</g>
       </g>`;
 
     /* ----- mặt ----- */
@@ -3647,7 +3650,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     }
     const smileLine = b.smile ? `<path d="M176 ${mouthY - 2} Q170 ${mouthY - 14} 163 ${mouthY - 9}M224 ${mouthY - 2} Q230 ${mouthY - 14} 237 ${mouthY - 9}" stroke="#2b1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>` : '';
     const wrinkle = b.wrinkles ? `<path d="M176 140 Q200 132 224 140 M184 152 Q200 146 216 152" stroke="${hairless ? accent : shade(base, -.4)}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>` : '';
-    const worn = accHead(cfg, eyeX, eyeY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
+    const worn = accHead(cfg, eyeXs, eyeY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
 
     const whiskers = '';
     const headG = `
@@ -3670,9 +3673,9 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
           ${brow(eyeX[0], 'l')}${brow(eyeX[1], 'r')}
           ${noseSvg}${mouthSvg}${smileLine}${whiskers}
           <g class="blush">${blush}</g>
-          <g class="wacc-face">${worn.face}</g>
+          <g class="wacc-face"><g transform="translate(200 ${eyeY}) scale(${f1(faceK)}) translate(-200 -${eyeY})">${worn.face}</g></g>
         </g>
-        <g class="wacc-head" transform="translate(200 120) scale(1.32) translate(-200 -120)">${worn.hat}</g>
+        <g class="wacc-head" transform="translate(200 ${f1(headTop + 12)}) scale(${f1(1.32 * hsx)}) translate(-200 -120)">${worn.hat}</g>
       </g>`;
 
     const fx = `
@@ -3693,7 +3696,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       <radialGradient id="gs_${uid}"><stop offset="0" stop-color="#3a1f3a" stop-opacity=".55"/><stop offset=".6" stop-color="#3a1f3a" stop-opacity=".25"/><stop offset="1" stop-color="#3a1f3a" stop-opacity="0"/></radialGradient>
       <linearGradient id="rim_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".38"/><stop offset=".3" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".72" stop-color="#8fe0ff" stop-opacity="0"/><stop offset="1" stop-color="#8fe0ff" stop-opacity=".3"/></linearGradient>
       ${['head', 'face', 'neck', 'body', 'back'].map(sl => { const col = wearCol(cfg, sl); return `<linearGradient id="wg_${sl}_${uid}" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="${shade(col, .32)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col, -.3)}"/></linearGradient>`; }).join('')}
-      <clipPath id="cbs_${uid}"><path d="${BODY_D}" transform="translate(200 330) scale(0.8696) translate(-200 -330)"/></clipPath>
+      <clipPath id="cbs_${uid}"><path d="${BODY_D}" transform="translate(200 330) scale(${f1(1 / (1.15 * bwk))} 0.8696) translate(-200 -330)"/></clipPath>
     </defs>`;
     const wingBack = false;
     const view = opt.view === 'head' ? '50 88 300 232' : /^[-\d. ]+$/.test(opt.view || '') ? ((v, k) => `${f1(200 + (v[0] - 200) * k)} ${f1(396 + (v[1] - 396) * k)} ${f1(v[2] * k)} ${f1(v[3] * k)}`)(opt.view.trim().split(/\s+/).map(Number), sc / .9) : '0 96 400 320';
@@ -3701,7 +3704,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       ${defs}
       <ellipse class="pet-shadow" cx="200" cy="402" rx="${f1(160 * sc)}" ry="${f1(19 * sc)}" fill="url(#gs_${uid})"/>
       <g class="pet-all" style="transform-origin:200px 396px"><g transform="translate(200 396) scale(${sc}) translate(-200 -396)">
-        ${wingBack ? `<g transform="translate(200 330) scale(1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>` : ''}${opt.view === 'head' ? '' : tailG}${wingBack ? '' : `<g transform="translate(200 330) scale(1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>`}${bodyG}${headG}${fx}
+        ${wingBack ? `<g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>` : ''}${opt.view === 'head' ? '' : tailG}${wingBack ? '' : `<g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>`}${bodyG}${headG}${fx}
       </g></g>
     </svg>`;
   }
