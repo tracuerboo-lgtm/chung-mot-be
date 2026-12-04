@@ -513,3 +513,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 .home-card .row #joinCode, .home-card .row #btnJoin { flex: 0 0 calc(50% - 5px); min-width: 0; width: calc(50% - 5px); padding-left: 8px; padding-right: 8px; height: 54px; box-sizing: border-box; border: 2px solid var(--brown); border-radius: 16px; margin: 0; box-shadow: 0 3.5px 0 var(--brown); }
 .home-card .row #joinCode:focus { box-shadow: 0 3.5px 0 var(--orange); }
 .home-card .row #btnJoin:active { transform: translateY(3px); box-shadow: 0 .5px 0 var(--brown); }
+/* chữ "MÃ PHÒNG" và "VÀO PHÒNG": cùng phông, cùng cỡ, cùng giãn chữ */
+.home-card .row #joinCode, .home-card .row #btnJoin { font-family: var(--font-h); font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; line-height: 1; text-align: center; }
+.home-card .row #joinCode::placeholder { color: #9a7a70; opacity: 1; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
+.home-card .row #btnJoin { -webkit-text-stroke: 0; paint-order: normal; text-shadow: 0 2px 0 rgba(75,45,41,.55); }
