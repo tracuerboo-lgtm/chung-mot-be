@@ -226,7 +226,7 @@
         `<ellipse cx="86" cy="68" rx="7" ry="4.6" fill="#a9a1b8" stroke="${OL}" stroke-width="2.4"/>` +
         `<g class="ft-plant"><path d="M20 70 q-6 -14 0 -26 q4 14 5 26Z" fill="#6cc57a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 70 q4 -18 12 -28 q-1 16 -7 28Z" fill="#58b366" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/></g>` +
         `<g class="ft-plant p2"><path d="M92 70 q-2 -16 5 -28 q1 16 -1 28Z" fill="#6cc57a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/></g>` +
-        fish('f1', 36, 1, '#f28c3c', '#e5702a') + fish('f2', 50, .72, '#ffd24d', '#f0b020') + fish('f3', 28, .6, '#7fb8ff', '#4f8de0') +
+        fish('f1', 36, .8, '#f28c3c', '#e5702a') + fish('f2', 50, .8, '#ffd24d', '#f0b020') + fish('f3', 28, .8, '#7fb8ff', '#4f8de0') +
         bub +
         `<path class="ft-wave" d="M-10 19 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 V12 H-10Z" fill="#fff" opacity=".35"/>` +
         `</g>` +

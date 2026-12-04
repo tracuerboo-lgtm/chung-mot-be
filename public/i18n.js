@@ -27,10 +27,8 @@
     }
     tpls.sort((a, b) => b.len - a.len);
   }
-  function tr(s) {
-    if (!on || !s || typeof s !== 'string') return s;
-    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2];
-    if (!core) return s;
+  const LEAD2 = /^[^\p{L}\p{N}{]+/u, TRAIL2 = /[^\p{L}\p{N}.!?)}…"”]+$/u;
+  function look(core) {
     let out = exact.get(core);
     if (out == null) {
       for (const t of tpls) {
@@ -39,6 +37,17 @@
         out = t.out.replace(/\{(\d+)\}/g, (_, n) => (g[n] == null ? '' : g[n])); break;
       }
     }
+    return out;
+  }
+  function tr(s) {
+    if (!on || !s || typeof s !== 'string') return s;
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2];
+    if (!core) return s;
+    let out = null;
+    // ưu tiên bản dịch của chuỗi đã bỏ emoji đầu/cuối (bản dịch tay), rồi mới tới chuỗi nguyên
+    const ld = (LEAD2.exec(core) || [''])[0], core1 = core.slice(ld.length), tl = (TRAIL2.exec(core1) || [''])[0], core2 = core1.slice(0, core1.length - tl.length);
+    if (core2 && core2 !== core) { const o = look(core2); if (o != null) out = ld + o + tl; }
+    if (out == null) out = look(core);
     if (out == null) { if (VI.test(core)) I.missing.add(core); return s; }
     return m[1] + out + m[3];
   }

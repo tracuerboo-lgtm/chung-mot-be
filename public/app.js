@@ -30,8 +30,9 @@
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + id));
     window.scrollTo(0, 0); document.body.classList.toggle('in-game', id === 'game'); if (id !== 'game') document.title = 'Chung Một Bé';
   }
+  const T = s => (window.I18N && I18N.tr) ? I18N.tr(s) : s;
   function toast(text, kind, ms) {
-    const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = text; $('#toasts').appendChild(el);
+    const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = T(text); $('#toasts').appendChild(el);
     setTimeout(() => { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, ms || 3200);
   }
   const petSvg = (cfg, opt) => P.renderPet(cfg, opt);
@@ -107,7 +108,7 @@
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
   $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
-  $('#streakPill').onclick = () => { const st = S.streak || {}; toast(st.count ? `🔥 ${st.count} ngày liền (kỷ lục ${st.best}). Hôm nay: bạn ${st.me ? '✔' : '✖'} · bạn ấy ${st.partner ? '✔' : '✖'}. Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.` : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
+  $('#streakPill').onclick = () => { const st = S.streak || {}, ok = v => v ? '✔' : '✖'; toast(st.count ? [T(`🔥 ${st.count} ngày liền (kỷ lục ${st.best}).`), T(`Hôm nay: bạn ${ok(st.me)} · bạn ấy ${ok(st.partner)}.`), T(`Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.`)].join(' ') : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
   $('#btnAlbum').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false); if (S) window.Album.open(S, { call, toast, petSvg, esc, phase }); };
   $('#btnHelp').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false);
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="modal-card"><header><h2>Hướng dẫn chơi</h2><button class="icon-btn" id="hpClose" aria-label="Đóng">✕</button></header><div class="modal-body helpbody"><p><b>🐾 Nuôi chung một bé</b><br>Hai người cùng chăm một bé thú cưng<br>Mỗi người giữ một nửa thanh trạng thái</p><p><b>🍖 Quản gia bụng</b> lo ăn, uống, tắm<br><b>💗 Bạn đồng hành</b> lo vui chơi, năng lượng, âu yếm</p><p><b>👆 Bấm vào icon trên thanh trạng thái</b><br>để biết bé đang cần gì</p><p><b>💤 Ru bé ngủ</b> để hồi năng lượng<br><b>🎮 Mini game</b> để kiếm xu<br><b>🛍️ Cửa hàng</b> để mua đồ cho bé<br>và trang trí không gian sống</p><p><b>🧹 Dọn vệ sinh</b> khi bé đi bậy<br>để nhà luôn sạch thơm</p><p><b>👥 Mời bạn bè</b> trong menu ☰<br>để gửi link vào phòng</p></div></div>';
@@ -224,7 +225,7 @@
     }
     $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="stBadge">${S.stage.icon} ${esc(S.stage.name)}</small>`;
     $('#persRow').innerHTML = `<span class="ti">${S.personality.icon}</span><span class="tl">${esc(S.personality.title)}</span>`;
-    const stTip = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}.`, '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
+    const stTip = () => toast(`${S.stage.icon} ` + (S.stage.nextName ? T(`${S.stage.name} — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}.`) : T(S.stage.name) + '.'), '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
     { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk"></i></span>`;
       $('#streakPill').innerHTML = `<span class="sf"><span class="flk">${window.ICON.svg('flame')}</span><b>${st.count}</b></span><span class="svs">${pv(S.you, st.me)}${pv(S.partner, st.partner)}</span>`;
       $('#streakPill').classList.toggle('cold', !st.count); $('#albCount').textContent = (S.album || []).length || '';
@@ -294,7 +295,7 @@
     card.innerHTML = `<div class="mateinfo"><span class="chip">${S.partner.avatar ? window.AVATAR.html(S.partner.avatar, S.partner.frame, 26) : ''}<span class="dot ${S.partner.online ? 'on' : ''}"></span>${esc(S.partner.nick || S.partner.name)} <small style="margin:0">Lv.${S.partner.level || 1}</small> ${S.partner.online ? 'đang online' : 'offline · ' + ago(S.partner.lastSeen)}</span><span class="chip bond">💞 Lv.${S.bondLevel}<i style="width:${pct}%"></i></span><span class="chip">Tuổi <span id="ageV">${ageText()}</span></span></div><div class="growrow"><span>${S.stage.icon} <b>${esc(S.stage.name)}</b></span><div class="bar mid"><i style="width:${S.stage.pct}%"></i></div><small>${S.stage.nextName ? 'còn ~' + S.stage.daysLeft + ' ngày → ' + esc(S.stage.nextName) : 'Đã lớn hẳn'}</small></div><h3>${ROLE[pr].icon} Phần của ${esc(S.partner.name)}: ${ROLE[pr].name}<small>không thấy số</small></h3><div class="hintbox">${hints.length ? hints.map(h => '👀 ' + esc(h.text)).join('<br>') : '👀 Bé có vẻ ổn ở phần này.'}</div><div class="pokes">${POKES[pr].map((t, i) => `<button data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
     $$('.pokes button', card).forEach(b => b.onclick = async () => { await call('poke', { text: POKES[pr][+b.dataset.i] }); toast('Đã nhắc ' + (S.partner.nick || S.partner.name) + ' 📣', 'good', 1800); b.disabled = true; setTimeout(() => b.disabled = false, 8000); });
   }
-  function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(e.text)}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
+  function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(T(e.text))}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
   function renderChat() { const c = $('#chatList'), p = c.parentElement, stick = p.scrollTop + p.clientHeight >= p.scrollHeight - 40; c.innerHTML = S.chat.map(m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`).join('') ; if (stick) p.scrollTop = p.scrollHeight; }
   const TABS = ['mate', 'log', 'chat'], pager = $('#pager'); let scrollT = null;
   function setTab(t, instant) {
