@@ -50,7 +50,7 @@ function save() {
 
 /* ---------- SSE ---------- */
 function broadcast(room, extra) {
-  Core.advance(room, now(), SPEED, SPEED);
+  Core.advance(room, now(), SPEED, SPEED, true);
   const set = clients.get(room.code); if (!set) return;
   const ctx = ctxFor(room);
   for (const c of set) {
@@ -81,8 +81,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
       res.write('retry: 2000\n\n');
       const c = { res, slot }; if (!clients.has(room.code)) clients.set(room.code, new Set()); clients.get(room.code).add(c);
-      room.players[slot].lastSeen = now();
-      Core.advance(room, now(), SPEED, SPEED);
+      room.players[slot].lastSeen = now(); (room.lastIn = room.lastIn || [0, 0])[slot] = now();
+      Core.advance(room, now(), SPEED, SPEED, true);
       res.write(`event: state\ndata: ${JSON.stringify(Core.view(room, slot, ctxFor(room)))}\n\n`);
       broadcast(room); // báo cho người kia là mình vừa online
       req.on('close', () => { const set = clients.get(room.code); if (set) { set.delete(c); if (!set.size) clients.delete(room.code); } room.players[slot].lastSeen = now(); save(); broadcast(room); });

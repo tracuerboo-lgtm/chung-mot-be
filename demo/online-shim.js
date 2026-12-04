@@ -62,7 +62,7 @@
 
   function viewFor(code, slot) {
     const c = cache[code]; if (!c || !c.room) return null;
-    const room = clone(c.room); testPatch(room); Core.advance(room, Date.now(), SPEED, SPEED);
+    const room = clone(c.room); testPatch(room); Core.advance(room, Date.now(), SPEED, SPEED, true);
     const v = Core.view(room, slot, ctxFor(code, slot));
     if (v.partner) { const t = c.live[1 - slot]; if (t) v.partner.lastSeen = t; }
     return v;
@@ -91,6 +91,14 @@
     ping(); w.beat = setInterval(ping, 30000);
   }
 
+  // có người vào phòng: bé đang ngủ tự động thì thức dậy (ghi lại để cả hai máy thấy), và tính mốc vắng người từ lúc này
+  const entered = {};
+  function enterRoom(code, slot) {
+    const c = cache[code]; if (!c || !c.room || entered[code + slot]) return; entered[code + slot] = 1;
+    if (!(c.room.sleeping && c.room.autoSleep) && Date.now() - c.room.t < 15 * 60e3) return;
+    mutateFast(code, (room) => { Core.advance(room, Date.now(), SPEED, SPEED, true); (room.lastIn = room.lastIn || [0, 0])[slot] = Date.now(); return { save: true, by: slot, json: { ok: true } }; });
+  }
+
   /* ---------- EventSource giả ---------- */
   class FakeES {
     constructor(url) {
@@ -101,7 +109,7 @@
         setTimeout(() => { if (!(cache[this.code] && cache[this.code].room)) { try { sessionStorage.removeItem('petduo.session'); } catch (e) { /* bỏ qua */ } location.reload(); } }, 9000);
       });
     }
-    bind(room) { this.slot = room.players.findIndex(p => p && p.token === this.token); if (this.slot >= 0) { beat(this.code, this.slot); this.emit(); } }
+    bind(room) { this.slot = room.players.findIndex(p => p && p.token === this.token); if (this.slot >= 0) { beat(this.code, this.slot); this.emit(); enterRoom(this.code, this.slot); } }
     addEventListener(t, f) { this.l[t] = f; } close() { subs.delete(this); }
     emit(extra) {
       const c = cache[this.code]; if (!c || !c.room || !this.l.state) return;

@@ -18,7 +18,7 @@
 
   /* ---------- EventSource giả ---------- */
   const subs = new Set();
-  const broadcast = (extra) => { if (!room) return; Core.advance(room, now(), SPEED, GROW_BOOST); subs.forEach(s => s.emit(extra)); };
+  const broadcast = (extra) => { if (!room) return; Core.advance(room, now(), SPEED, GROW_BOOST, true); subs.forEach(s => s.emit(extra)); };
   class FakeES {
     constructor() { this.l = {}; subs.add(this); setTimeout(() => { if (!room) { try { sessionStorage.removeItem('petduo.session'); } catch (e) { /* bỏ qua */ } location.reload(); return; } this.emit(); }, 30); }
     addEventListener(t, f) { this.l[t] = f; } close() { subs.delete(this); }
@@ -31,7 +31,7 @@
   const REPLIES = ['Ok nha, mình lo phần của mình rồi!', 'Để mình xem bé thế nào…', 'Bé đáng yêu quá trời ✨', 'Được luôn! Cứ để mình.', 'Mình vừa nhìn bé, bé ổn đó 😄'];
   let lastPoke = 0;
   function botTick() {
-    if (!room) return; Core.advance(room, now(), SPEED, GROW_BOOST); const s = room.stats, r = room.players[1].role;
+    if (!room) return; Core.advance(room, now(), SPEED, GROW_BOOST, true); const s = room.stats, r = room.players[1].role;
     const act = (id) => { const res = Core.handle(room, 1, 'action', { action: id }, ctx()); if (res.save) { save(); broadcast(res.event); return true; } return false; };
     if (r === 'tummy') {
       if (!room.sleeping) { if (s.satiety < 45 && act('feed')) return; if (s.water < 45 && act('water')) return; if (s.hygiene < 35 && act('bath')) return; if (s.hygiene < 75 && Math.random() < .25) act('brush'); }

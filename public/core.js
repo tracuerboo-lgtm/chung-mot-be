@@ -60,17 +60,25 @@
   }
 
   /* ---------- mô phỏng theo thời gian thật ---------- */
-  function advance(room, t, speed, gspeed) {
+  /* giờ bé tự ngủ (giờ Việt Nam): ngủ trưa 11h–14h, ngủ đêm 22h–6h. Không có ai trong phòng (quá 15 phút không ai thao tác) thì bé tự ngủ; có người vào thì bé thức dậy. */
+  const napWindow = (tm) => { const h = (((tm + 7 * 3600e3) % 864e5) + 864e5) % 864e5 / 3600e3; return (h >= 11 && h < 14) || h >= 22 || h < 6; };
+  const IDLE_NAP = 15 * 60e3;
+  const napKey = (tm) => { const x = tm + 7 * 3600e3, day = Math.floor(x / 864e5), h = (x % 864e5) / 3600e3; return h < 6 ? (day - 1) + 'n' : h >= 22 ? day + 'n' : day + 'd'; };   // mỗi khung ngủ một khoá, bé ngủ đủ rồi thì không ngủ lại trong cùng khung
+  function advance(room, t, speed, gspeed, present) {
     const gr = growthOf(room, t, gspeed || speed);
     if (room.stage != null && gr.idx > room.stage) { pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id }); room.stage = gr.idx; addAlbum(room, t, gr.g, { auto: true, cap: `${room.pet.name} lớn thành ${gr.name}` }); }
     room.stage = gr.idx;
     if (room.stage != null && gr.idx > room.stage) { /* ảnh kỷ niệm khi bé lớn */ }
-    let mins = ((t - room.t) / 60000) * speed; if (mins <= 0) return;
-    room.t = t; mins = Math.min(mins, 60 * 48);
+    const wk = () => { if (present && room.autoSleep && room.sleeping) { room.sleeping = false; room.autoSleep = false; room.forcedSleep = false; } };   // có người vào thì bé thức dậy
+    let mins = ((t - room.t) / 60000) * speed; if (mins <= 0) { wk(); return; }
+    room.t = t; mins = Math.min(mins, 60 * 48); const sp = speed || 1;
     const s = room.stats; let left = mins;
     // chưa có người thứ 2: phần chỉ số của vai còn trống đứng yên (không phạt oan)
     const frozen = new Set(room.players[1] ? [] : ROLES[room.players[0].role === 'tummy' ? 'heart' : 'tummy'].stats);
     while (left > 0) {
+      const tm = t - (left / sp) * 60e3;   // thời điểm đang mô phỏng (giờ thật)
+      if (!room.sleeping && napWindow(tm) && room.napDone !== napKey(tm) && tm - Math.max(room.lastAct[0] || 0, room.lastAct[1] || 0, (room.lastIn || [])[0] || 0, (room.lastIn || [])[1] || 0) >= IDLE_NAP && !(present && t - tm < 20 * 60e3)) { room.sleeping = true; room.autoSleep = true; room.forcedSleep = false; }
+      else if (room.sleeping && room.autoSleep && !napWindow(tm)) { room.sleeping = false; room.autoSleep = false; }
       const dt = Math.min(1, left); left -= dt; const i = room.sleeping ? 1 : 0;
       for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
       if (!frozen.has('mood')) for (const k of ['satiety', 'water', 'hygiene']) if (s[k] < 20) s.mood -= 0.09 * dt;
@@ -89,12 +97,13 @@
       if (!room.sleeping && (room.pooDue || 0) >= 1) { room.digest = (room.digest || 0) + dt; if (room.digest >= 3) { room.digest = 0; spawnPoop(room); } }
       for (const k of Object.keys(s)) s[k] = clamp(s[k]);
       if (!room.sleeping && s.energy <= 0) { room.sleeping = true; room.forcedSleep = true; }
-      if (room.sleeping && s.energy >= 100) { room.sleeping = false; room.forcedSleep = false; }
+      if (room.sleeping && s.energy >= 100) { if (room.autoSleep) room.napDone = napKey(tm); room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; }
       const tBad = ['satiety', 'water', 'hygiene'].some(k => s[k] < 15), tGood = ['satiety', 'water', 'hygiene'].every(k => s[k] > 50);
       const hBad = ['mood', 'energy', 'affection'].some(k => s[k] < 15), hGood = ['mood', 'energy', 'affection'].every(k => s[k] > 50);
       if (!frozen.has('satiety')) room.trait.tummy = clamp(room.trait.tummy + (tBad ? -0.7 : tGood ? 0.25 : 0) * dt, -100, 100);
       if (!frozen.has('mood')) room.trait.heart = clamp(room.trait.heart + (hBad ? -0.7 : hGood ? 0.25 : 0) * dt, -100, 100);
     }
+    wk();
   }
   function spawnPoop(room) {
     room.poops = room.poops || [];
@@ -224,7 +233,7 @@
     const a = ACTIONS[id], me = room.players[slot];
     if (!a) return { error: 'Hành động không tồn tại.' };
     if (a.role !== 'any' && a.role !== me.role && !(id === 'sleep' && !room.players[1])) return { error: `Việc này thuộc vai "${ROLES[a.role].name}" — hãy nhờ bạn đồng hành.` };
-    const t = ctx.now; advance(room, t, ctx.speed, ctx.gspeed); ensureDay(room, t);
+    const t = ctx.now; advance(room, t, ctx.speed, ctx.gspeed, true); ensureDay(room, t);
     const base = a.base || id, s = room.stats, left = (room.cd[base] || 0) - t;
     if (left > 0) return { error: 'Chờ chút nhé, chưa dùng lại được.', wait: left };
     if (a.item && (room.inv[a.item] || 0) < 1) return { error: `Bạn chưa có ${C.BY_ID[a.item].name}. Ghé cửa hàng nhé!` };
@@ -274,8 +283,8 @@
       case 'sleep':
         if (room.sleeping) {
           if (s.energy < 55) { s.mood -= 10; fxmsg = 'Bé bị đánh thức sớm nên cáu ngủ…'; }
-          room.sleeping = false; room.forcedSleep = false; msg = 'đánh thức bé dậy'; anim = 'wake';
-        } else { room.sleeping = true; msg = 'ru bé đi ngủ 😴'; anim = 'sleep'; }
+          room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; msg = 'đánh thức bé dậy'; anim = 'wake';
+        } else { room.sleeping = true; room.autoSleep = false; msg = 'ru bé đi ngủ 😴'; anim = 'sleep'; }
         break;
       default: {   // đồ ăn cao cấp trong cửa hàng
         const fd = a.item && C.BY_ID[a.item]; if (!fd || fd.cat !== 'food') return { error: 'Hành động không tồn tại.' };
@@ -419,13 +428,13 @@
     if (b.act === 'del') { const i = (room.album || []).findIndex(e => e.id === String(b.id)); if (i < 0) return { error: 'Không thấy ảnh này.' }; room.album.splice(i, 1); return { ok: true }; }
     const cap = String(b.cap || '').trim().slice(0, 60), manual = (room.album || []).filter(e => !e.auto && e.slot === slot).length;
     if (manual >= 40) return { error: 'Album của bạn đầy rồi, hãy xóa bớt ảnh cũ nhé.' };
-    advance(room, ctx.now, ctx.speed, ctx.gspeed);
+    advance(room, ctx.now, ctx.speed, ctx.gspeed, true);
     addAlbum(room, ctx.now, growthOf(room, ctx.now, ctx.gspeed || ctx.speed).g, { slot, who: dn(me), cap, phase: b.phase });
     room.bond += .5; return { ok: true };
   }
 
   function handle(room, slot, route, b, ctx) {
-    room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed);
+    room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed, true);
     const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy }, event: ev, save: true });
     switch (route) {
       case 'action': { const r = doAction(room, slot, String(b.action), ctx); return done(r, { type: 'action', slot, action: String(b.action), anim: r.anim, variant: r.variant }); }
