@@ -543,3 +543,9 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 .btn.mini:has(.coin) { font-size: 21px; padding: 3px 14px; letter-spacing: .3px; }
 .btn.mini:has(.coin) .coin { width: 1.05em; height: 1.05em; vertical-align: -.16em; margin-right: .25em; }
 .in-game .game-top .chip.coins b, .chip.coins b { font-size: 24px; line-height: 1.1; }
+/* QUY ĐỊNH CỐ ĐỊNH (anh đã dặn nhiều lần): chỉ ban ngày mới có ánh sáng chiếu xiên / hạt lấp lánh.
+   Chiều tối + ban đêm TẮT HẲN (không chỉ giảm độ mờ). Đừng thêm lại. Chỉ giữ bật/tắt đèn phòng. */
+.scene[data-phase="night"] .lightfx .sunbeam, .scene[data-phase="night"] .lightfx .spot, .scene[data-phase="night"] .lightfx .spot-pool,
+.scene[data-phase="night"] .lightfx .glow-win, .scene[data-phase="night"] .lightfx .motes, .scene[data-phase="night"] .sh-light,
+.scene[data-phase="dusk"] .lightfx .sunbeam, .scene[data-phase="dusk"] .lightfx .spot, .scene[data-phase="dusk"] .lightfx .spot-pool,
+.scene[data-phase="dusk"] .lightfx .glow-win, .scene[data-phase="dusk"] .lightfx .motes, .scene[data-phase="dusk"] .sh-light { display: none !important; }
