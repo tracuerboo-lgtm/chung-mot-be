@@ -39,16 +39,18 @@
 
   /* ---------------- TRANG CHỦ ---------------- */
   /* nút mắt ẩn/hiện mật khẩu cho mọi ô mật khẩu */
-  $$('input[type=password]').forEach(inp => {
-    inp.dataset.pw = '1'; const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Hiện mật khẩu'); w.append(b);
-    const EYE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
-    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? OFF : EYE; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
-    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
-    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, stop, true));
-    b.addEventListener('click', (e) => { stop(e); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); });
+  const EYE_ON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', EYE_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
+  function addPwEye(inp) {
+    if (inp.dataset.pw === '1') return; inp.dataset.pw = '1';
+    const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; w.append(b);
+    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? EYE_OFF : EYE_ON; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
+    const flip = (e) => { e.preventDefault(); e.stopPropagation(); if (b._t && performance.now() - b._t < 400) return; b._t = performance.now(); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); };
+    b.addEventListener('click', flip);   // chỉ xử lý ở "click" (không chặn touchstart/pointerdown, nếu không iOS sẽ không sinh ra click)
     paint();
-  });
+  }
+  window.addPwEye = addPwEye;
+  $$('input[type=password]').forEach(addPwEye);
   const nameIn = $('#myName'); nameIn.value = store.get('petduo.name', '');
   function myName() { const n = nameIn.value.trim() || store.get('petduo.name', '') || 'Bạn'; if (nameIn.value.trim()) store.set('petduo.name', n); return n; }
   function renderHome() {
@@ -113,7 +115,7 @@
   let lastLevel = null, lastStage = null, S = null, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
   const sceneEl = $('#scene');
 
-  function enterGame(m) { [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
+  function enterGame(m) { setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
   function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
@@ -352,8 +354,9 @@
     const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = y <= 1 ? '#fff2dc' : mauve; };
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
-  { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5, h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch)); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
-    fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
+  { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5; let pr = 1e5; try { let pe = document.getElementById('vhProbe'); if (!pe) { pe = document.createElement('div'); pe.id = 'vhProbe'; pe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100dvh;visibility:hidden;pointer-events:none'; document.body.appendChild(pe); } pr = pe.getBoundingClientRect().height || 1e5; } catch (e) { pr = 1e5; }
+      const h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch, pr)); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
+    fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); setInterval(() => { if (!document.hidden) fit(); }, 1000); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
   /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
     const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
@@ -385,7 +388,7 @@
   sceneEl.addEventListener('click', e => { if (!refs) return; const r = refs.petBox.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { petSound('touch'); const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${e.clientX - sceneEl.getBoundingClientRect().left}px;top:${e.clientY - sceneEl.getBoundingClientRect().top}px;--dx:0px;--rot:0deg`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1900); } });
 
   const PD = { store, show, toast, petSvg, createRoom, call, myName, get state() { return S; } };
-  window.PD = PD; window.Shop.init(PD, null);
+  window.PD = PD; window.petduoMe = () => me; window.Shop.init(PD, null);
 
   /* ----- khởi động ----- */
   const mb = $('#btnMusic'), fb = $('#btnFx'), hb = $('#homeSnd'), paintMusic = () => { const on = window.PDMusic.isOn(), fx = window.PDMusic.isFx(); if (hb) { hb.innerHTML = window.ICON.svg(on ? 'sound' : 'mute'); hb.title = on ? 'Tắt nhạc' : 'Bật nhạc'; }

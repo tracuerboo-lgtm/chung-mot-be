@@ -1619,6 +1619,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
 <button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
+<button class="trow" id="btnRec" hidden><span class="ti">🔑</span><span class="tl">Mật khẩu & khôi phục</span><span class="cp"></span></button>
 <button class="trow" id="btnNotif" hidden><span class="ti">🔔</span><span class="tl">Thông báo</span><span class="cp"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
@@ -1659,7 +1660,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b128bf8"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12902a"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2114,7 +2115,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
   // nền bàn phím trong game: dấu chân tặng sẵn, 8 nền còn lại 888 xu
   [['kb_paw', 'Dấu chân thú cưng', 0], ['kb_dots', 'Chấm bi & sao nhỏ', 888], ['kb_gingham', 'Ca-rô & trái tim', 888], ['kb_cloud', 'Mây & cầu vồng', 888], ['kb_flower', 'Hoa cúc nhỏ', 888], ['kb_candy', 'Kẹo & bánh quy', 888], ['kb_sea', 'Biển & cá nhỏ', 888], ['kb_leaf', 'Lá xanh rừng', 888], ['kb_star', 'Sao đêm', 888]].forEach(([id, name, price]) => add('kbd', 'kbd', id, name, price));
   // giường mèo
-  [['bed_round', 'Giường tròn hồng', 0], ['bed_box', 'Hộp carton', 50], ['bed_basket', 'Giỏ mây', 90], ['bed_heart', 'Giường trái tim', 120], ['bed_cloud', 'Giường đám mây', 140], ['bed_donut', 'Giường bánh donut', 160], ['bed_wood', 'Giường gỗ có gối', 200], ['bed_sofa', 'Sofa mini', 220]].forEach(([id, name, price]) => add('bed', 'bed', id, name, price));
+  [['bed_round', 'Giường tròn hồng', 0, 1], ['bed_box', 'Hộp carton', 50, 1.1], ['bed_basket', 'Giỏ mây', 90, 1.25], ['bed_heart', 'Giường trái tim', 120, 1.4], ['bed_cloud', 'Giường đám mây', 140, 1.6], ['bed_donut', 'Giường bánh donut', 160, 1.8], ['bed_wood', 'Giường gỗ có gối', 200, 2.1], ['bed_sofa', 'Sofa mini', 220, 2.4]].forEach(([id, name, price, rest]) => add('bed', 'bed', id, name, price, { rest }));
   // đồ chơi (bonus = số điểm vui thêm mỗi lần chơi)
   [['toy_ball', 'Quả bóng', 0, 0], ['toy_yarn', 'Cuộn len', 40, 2], ['toy_mouse', 'Chuột bông', 60, 3], ['toy_duck', 'Vịt cao su', 80, 4], ['toy_bone', 'Xương cao su', 70, 4], ['toy_wand', 'Cần câu lông vũ', 120, 6], ['toy_feather', 'Lông vũ bay', 50, 3], ['toy_rope', 'Dây thừng kéo co', 70, 4], ['toy_frisbee', 'Đĩa bay', 90, 4], ['toy_chicken', 'Gà cao su', 100, 5], ['toy_cube', 'Khối xếp hình', 110, 5], ['toy_robot', 'Robot đồ chơi', 140, 6]].forEach(([id, name, price, bonus]) => add('toy', 'toy', id, name, price, { bonus }));
   [['toy_fish', 'Cá bông', 4], ['toy_bear', 'Gấu bông', 5], ['toy_cheese', 'Miếng phô mai', 4], ['toy_star', 'Ngôi sao nhún', 5], ['toy_bell', 'Chuông vàng', 4], ['toy_carrot', 'Cà rốt vải', 5]].forEach(([id, name, bonus]) => add('toy', 'toy', id, name, 0, { bonus, drop: true })); // đồ chơi sưu tầm: chỉ nhận được từ mini game
@@ -2284,7 +2285,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
   // mất bao nhiêu điểm mỗi PHÚT [thức, ngủ]
   const DECAY = {
     satiety: [100 / 600, 100 / 1500], water: [100 / 480, 100 / 1200], hygiene: [100 / 2160, 0],
-    mood: [100 / 540, 100 / 5000], energy: [100 / 840, -100 / 360], affection: [100 / 720, 0],
+    mood: [100 / 540, 100 / 5000], energy: [100 / 840, -100 / 180], affection: [100 / 720, 0],
   };
   // base: hành động gốc (dùng chung thời gian chờ / hoạt ảnh); item: đồ dùng 1 lần
   const ACTIONS = {
@@ -2292,7 +2293,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
     bath: { role: 'tummy', cd: 300e3 }, brush: { role: 'tummy', cd: 90e3 },
     feed_pate: { role: 'tummy', base: 'feed', item: 'pate' }, treat_bone: { role: 'tummy', base: 'treat', item: 'snack_bone' }, water_milk: { role: 'tummy', base: 'water', item: 'milk' },
     feed_tuna: { role: 'tummy', base: 'feed', item: 'tuna' }, treat_cake: { role: 'tummy', base: 'treat', item: 'cake' }, water_coco: { role: 'tummy', base: 'water', item: 'coconut' },
-    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 20e3 }, nap: { role: 'heart', cd: 3600e3 },
+    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 15e3 }, nap: { role: 'heart', cd: 15e3 },
   };
   C.items.filter(i => i.cat === 'food').forEach(i => { ACTIONS['eat_' + i.id] = { role: 'tummy', base: i.kind, item: i.id }; });
   const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -2332,6 +2333,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 
   /* ---------- mô phỏng theo thời gian thật ---------- */
   /* giờ bé tự ngủ (giờ Việt Nam): ngủ trưa 11h–14h, ngủ đêm 22h–6h. Không có ai trong phòng (quá 15 phút không ai thao tác) thì bé tự ngủ; có người vào thì bé thức dậy. */
+  const restMul = (room) => { const b = C.BY_ID[room.equip && room.equip.bed]; return (b && b.rest) || 1; };   // giường càng xịn, ngủ hồi năng lượng càng nhanh
   const napWindow = (tm) => { const h = (((tm + 7 * 3600e3) % 864e5) + 864e5) % 864e5 / 3600e3; return (h >= 11 && h < 14) || h >= 22 || h < 6; };
   const IDLE_NAP = 15 * 60e3;
   const napKey = (tm) => { const x = tm + 7 * 3600e3, day = Math.floor(x / 864e5), h = (x % 864e5) / 3600e3; return h < 6 ? (day - 1) + 'n' : h >= 22 ? day + 'n' : day + 'd'; };   // mỗi khung ngủ một khoá, bé ngủ đủ rồi thì không ngủ lại trong cùng khung
@@ -2351,8 +2353,8 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
       if (!room.sleeping && napWindow(tm) && room.napDone !== napKey(tm) && tm - Math.max(room.lastAct[0] || 0, room.lastAct[1] || 0, (room.lastIn || [])[0] || 0, (room.lastIn || [])[1] || 0) >= IDLE_NAP && !(present && t - tm < 20 * 60e3)) { room.sleeping = true; room.autoSleep = true; room.forcedSleep = false; }
       else if (room.sleeping && room.autoSleep && !napWindow(tm)) { room.sleeping = false; room.autoSleep = false; }
       const dt = Math.min(1, left); left -= dt; const i = room.sleeping ? 1 : 0;
-      if (room.nap) { if (room.sleeping) { s.energy += 1.25 * dt; room.nap.left -= dt; if (room.nap.left <= 0) { room.sleeping = false; room.nap = null; room.forcedSleep = false; } } else room.nap = null; }   // ngủ trưa ~10 phút: hồi nhanh +15
-      for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
+      if (room.nap) { if (room.sleeping) { s.energy += 2.5 * restMul(room) * dt; room.nap.left -= dt; if (room.nap.left <= 0) { room.sleeping = false; room.nap = null; room.forcedSleep = false; } } else room.nap = null; }   // ngủ trưa ~10 phút: hồi nhanh +15
+      for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * (k === 'energy' && room.sleeping ? restMul(room) : 1) * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
       if (!frozen.has('mood')) for (const k of ['satiety', 'water', 'hygiene']) if (s[k] < 20) s.mood -= 0.09 * dt;
       const np = (room.poops || []).length;   // bé đi vệ sinh bậy: chưa dọn thì bé bẩn dần, để lâu thì bé ốm
       if (np) {
@@ -2492,7 +2494,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
       maxLevel: maxLevelOf(room),
       you: Object.assign({ slot, name: me.name, role: me.role }, profView(room, slot)),
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
-      stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
+      stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * (k === 'energy' && room.sleeping ? restMul(room) : 1) * ctx.speed])), cooldowns: cd,
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
@@ -2557,7 +2559,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
       case 'nap':
         if (sl) return { error: 'Bé đang ngủ rồi mà.' };
         if (s.energy >= 85) return { error: 'Bé còn khỏe re, chưa buồn ngủ trưa đâu!' };
-        room.sleeping = true; room.autoSleep = false; room.forcedSleep = false; room.nap = { left: 10 }; msg = 'cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi +15 năng lượng)'; anim = 'sleep'; break;
+        room.sleeping = true; room.autoSleep = false; room.forcedSleep = false; room.nap = { left: 10 }; msg = 'cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)'; anim = 'sleep'; break;
       case 'sleep':
         if (room.sleeping) {
           if (s.energy < 55 && !room.nap) { s.mood -= 10; fxmsg = 'Bé bị đánh thức sớm nên cáu ngủ…'; }
@@ -2882,6 +2884,24 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
     const o = room.__orig; room.coins = o.coins; room.inv = o.inv; room.equip = o.equip; room.home = o.home;
     room.players.forEach((p, i) => { if (p && o.xp[i] != null) p.xp = o.xp[i]; }); delete room.__orig;
   }
+
+  /* ---------- khôi phục mật khẩu bằng câu hỏi bí mật: mật khẩu được mã hóa bằng khóa sinh từ các câu trả lời ---------- */
+  const normAns = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  async function recKey(code, answers) {
+    const base = await crypto.subtle.importKey('raw', enc8.encode(answers.map(normAns).join('|')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8.encode('petduo:rec:' + code), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function makeRec(code, pw, qs, answers) {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await recKey(code, answers), enc8.encode(pw));
+    return { q: qs, iv: b64(iv), ct: b64(ct) };
+  }
+  window.petduoRecInfo = async (code) => {   // trả về {q:[id câu hỏi]} | {none:true} | {error}
+    try { if (!(await ready)) return { error: 'Chưa kết nối được kho dữ liệu.' }; code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(); if (!s.exists) return { error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' }; const m = s.data().meta; return m && m.rec ? { q: m.rec.q } : { none: true }; } catch (e) { return { error: 'Không đọc được dữ liệu phòng.' }; }
+  };
+  window.petduoRecover = async (code, answers) => {   // trả về mật khẩu nếu đúng hết, ngược lại null
+    try { code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(), rec = s.exists && s.data().meta && s.data().meta.rec; if (!rec) return null; if (answers.some(a => !normAns(a))) return null;
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, await recKey(code, answers), unb64(rec.ct)); return dec8.decode(pt); } catch (e) { return null; }
+  };
   const BADPW = 'Sai mật khẩu hoặc tên đăng nhập của phòng này.';
 
   function viewFor(code, slot) {
@@ -2972,7 +2992,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
       const snap = await tag('get', ref.get()); if (!snap.exists) return { json: { error: 'Phòng này không còn nữa.' } };
       const d = snap.data(); let room; try { await keyFor(code); room = await open(code, d); } catch (e) { return { json: { error: BADPW } }; }
       const res = fn(room, d);
-      if (res && res.save) { const ev = res.event ? { id: Date.now() + '-' + rid(), by: res.by, e: res.event } : (d.ev || null); const sealed = await seal(code, room); await tag('set', ref.set(JSON.parse(JSON.stringify({ v: 2, iv: sealed.iv, ct: sealed.ct, meta: metaOf(room), ev })))); if (cache[code]) { cache[code].room = clone(room); } }
+      if (res && res.save) { const ev = res.event ? { id: Date.now() + '-' + rid(), by: res.by, e: res.event } : (d.ev || null); const sealed = await seal(code, room); await tag('set', ref.set(JSON.parse(JSON.stringify({ v: 2, iv: sealed.iv, ct: sealed.ct, meta: Object.assign(metaOf(room), (res.rec || (d.meta && d.meta.rec)) ? { rec: res.rec || d.meta.rec } : {}), ev })))); if (cache[code]) { cache[code].room = clone(room); } }
       return res;
     }
     return { json: { error: 'Đang có người thao tác cùng lúc, thử lại nhé.' } };
@@ -3032,6 +3052,15 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
         Core.pushLog(room, Date.now(), { who: '', slot: -1, system: true, text: `${nm} đã vào nuôi chung với ${room.players[0].name} 💞` });
         return { save: true, by: 1, event: { type: 'join' }, json: { room: code, token: uid, slot: 1 } };
       });
+      return reply(res.json);
+    }
+    if (name === 'setrec') {
+      const code = String(b.room || '').toUpperCase().trim(), qs = (b.qs || []).map(Number), an = (b.answers || []).map(x => String(x || '').trim());
+      if (qs.length < 3 || qs.length > 5 || an.length !== qs.length || an.some(x => !normAns(x))) return reply({ error: 'Cần trả lời từ 3 đến 5 câu hỏi nhé.' });
+      if (new Set(qs).size !== qs.length) return reply({ error: 'Mỗi câu hỏi chỉ chọn một lần thôi nhé.' });
+      const pw = pwGet(code); if (!pw) return reply({ error: 'Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.' });
+      const rec = await makeRec(code, pw, qs, an);
+      const res = await mutate(code, (room) => { const slot = room.players.findIndex(p => p && p.token === b.token); if (slot < 0) return { json: { error: 'Phiên đã hết hạn, hãy vào lại phòng.' } }; return { save: true, rec, json: { ok: true } }; });
       return reply(res.json);
     }
     if (ROUTES.includes(name)) {
@@ -4398,6 +4427,44 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Áo bong bóng": "Bubble suit",
 "Áo hoa anh đào rơi": "Falling sakura suit",
 "Áo người máy": "Robot suit",
+"Quên mật khẩu?": "Forgot password?",
+"Quên mật khẩu phòng?": "Forgot the room password?",
+"Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.": "Enter the room code, then answer all the questions about your pet and partner that you set up. If every answer is right, the password will appear.",
+"Tiếp": "Next",
+"Xác nhận": "Confirm",
+"Nhập mã phòng trước nhé.": "Please enter the room code first.",
+"Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.": "This room has no secret questions set up, so the password can’t be recovered here. Ask your partner to open the game → menu → “Password & recovery” to view it.",
+"Câu trả lời của bạn": "Your answer",
+"Thử lại sau ít giây nhé.": "Please try again in a few seconds.",
+"Trả lời hết các câu hỏi nhé.": "Please answer all the questions.",
+"Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.": "Not all correct. Wait 8 seconds and try again.",
+"Chưa đúng hết rồi, thử lại nhé.": "Not all correct, please try again.",
+"Đúng rồi! Mật khẩu phòng là:": "Correct! The room password is:",
+"Dùng mật khẩu này": "Use this password",
+"Mật khẩu & khôi phục": "Password & recovery",
+"Mật khẩu phòng đang lưu trên máy này:": "Room password saved on this device:",
+"Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!": "Pick 3 to 5 questions and answer them. If you ever forget the password, answering them all correctly will show it again. Choose answers only the two of you know!",
+"Thêm câu hỏi": "Add a question",
+"Để sau": "Later",
+"Đã lưu câu hỏi khôi phục mật khẩu 🔑": "Recovery questions saved 🔑",
+"Bé thích ăn món gì nhất?": "What is your pet’s favorite food?",
+"Đồ chơi bé hay nghịch nhất là gì?": "What toy does your pet play with most?",
+"Bé hay nằm ngủ ở chỗ nào?": "Where does your pet usually sleep?",
+"Biệt danh bạn hay gọi bé là gì?": "What nickname do you call your pet?",
+"Bạn đồng hành hay gọi bạn bằng biệt danh gì?": "What nickname does your partner call you?",
+"Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)": "When did you two adopt your pet? (day/month)",
+"Lông bé có màu gì?": "What color is your pet’s fur?",
+"Món ăn bạn đồng hành thích nhất là gì?": "What is your partner’s favorite food?",
+"Hai bạn quen nhau ở đâu?": "Where did you two meet?",
+"Điều đáng yêu nhất bé từng làm là gì?": "What is the cutest thing your pet has ever done?",
+"Chưa kết nối được kho dữ liệu.": "Couldn’t connect to the data store.",
+"Không đọc được dữ liệu phòng.": "Couldn’t read the room data.",
+"Cần trả lời từ 3 đến 5 câu hỏi nhé.": "Please answer 3 to 5 questions.",
+"Mỗi câu hỏi chỉ chọn một lần thôi nhé.": "Each question can only be picked once.",
+"Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.": "This device doesn’t have the room password yet. Enter the room with the password first.",
+"Chưa lưu được, thử lại nhé.": "Couldn’t save, please try again.",
+"⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ Sleep energy recovery ×{0}",
+"cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "let the pet take a short nap 🛌 (about 10 minutes, extra energy)",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5590,6 +5657,44 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Áo bong bóng": "泡泡衣",
 "Áo hoa anh đào rơi": "落樱花衣",
 "Áo người máy": "机器人装",
+"Quên mật khẩu?": "忘记密码？",
+"Quên mật khẩu phòng?": "忘记房间密码了？",
+"Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.": "输入房间代码，然后答对你设置的所有关于宝贝和伙伴的问题，密码就会显示出来。",
+"Tiếp": "下一步",
+"Xác nhận": "确认",
+"Nhập mã phòng trước nhé.": "请先输入房间代码。",
+"Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.": "这个房间还没有设置密保问题，暂时无法找回密码。请让伙伴打开游戏→菜单→“密码与找回”查看密码。",
+"Câu trả lời của bạn": "你的答案",
+"Thử lại sau ít giây nhé.": "请几秒后再试。",
+"Trả lời hết các câu hỏi nhé.": "请回答所有问题。",
+"Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.": "还没有全部答对。等8秒后再试。",
+"Chưa đúng hết rồi, thử lại nhé.": "还没有全部答对，再试一次吧。",
+"Đúng rồi! Mật khẩu phòng là:": "答对了！房间密码是：",
+"Dùng mật khẩu này": "使用这个密码",
+"Mật khẩu & khôi phục": "密码与找回",
+"Mật khẩu phòng đang lưu trên máy này:": "此设备上保存的房间密码：",
+"Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!": "选择3到5个问题并作答。以后忘记密码时，全部答对就能再次查看。请选择只有你们两人知道的答案！",
+"Thêm câu hỏi": "添加问题",
+"Để sau": "稍后",
+"Đã lưu câu hỏi khôi phục mật khẩu 🔑": "密码找回问题已保存 🔑",
+"Bé thích ăn món gì nhất?": "宝贝最爱吃什么？",
+"Đồ chơi bé hay nghịch nhất là gì?": "宝贝最常玩的玩具是什么？",
+"Bé hay nằm ngủ ở chỗ nào?": "宝贝常在哪里睡觉？",
+"Biệt danh bạn hay gọi bé là gì?": "你常叫宝贝什么昵称？",
+"Bạn đồng hành hay gọi bạn bằng biệt danh gì?": "伙伴常叫你什么昵称？",
+"Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)": "你们哪天领养了宝贝？（日/月）",
+"Lông bé có màu gì?": "宝贝的毛是什么颜色？",
+"Món ăn bạn đồng hành thích nhất là gì?": "伙伴最喜欢吃什么？",
+"Hai bạn quen nhau ở đâu?": "你们在哪里认识的？",
+"Điều đáng yêu nhất bé từng làm là gì?": "宝贝做过的最可爱的事是什么？",
+"Chưa kết nối được kho dữ liệu.": "暂时无法连接数据库。",
+"Không đọc được dữ liệu phòng.": "无法读取房间数据。",
+"Cần trả lời từ 3 đến 5 câu hỏi nhé.": "请回答3到5个问题。",
+"Mỗi câu hỏi chỉ chọn một lần thôi nhé.": "每个问题只能选一次。",
+"Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.": "此设备还没有房间密码。请先用密码进入房间。",
+"Chưa lưu được, thử lại nhé.": "保存失败，请重试。",
+"⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠回复能量 ×{0}",
+"cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "让宝贝小睡一会儿 🛌（约10分钟，额外恢复能量）",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -5630,7 +5735,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Hồ sơ của bạn": "귀하의 프로필",
 "Menu": "메뉴",
 "Mini game": "미니 게임",
-"MÃ PHÒNG": "객실 코드",
+"MÃ PHÒNG": "방 코드",
 "Mời bạn bè": "친구 초대",
 "Mở rộng / thu gọn": "펼치기/접기",
 "Ngôn ngữ": "언어",
@@ -6782,6 +6887,44 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Áo bong bóng": "비눗방울 옷",
 "Áo hoa anh đào rơi": "흩날리는 벚꽃 옷",
 "Áo người máy": "로봇 옷",
+"Quên mật khẩu?": "비밀번호를 잊으셨나요?",
+"Quên mật khẩu phòng?": "방 비밀번호를 잊으셨나요?",
+"Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.": "방 코드를 입력하고, 설정해 둔 아기와 짝꿍에 대한 질문에 모두 맞게 답하면 비밀번호가 나타나요.",
+"Tiếp": "다음",
+"Xác nhận": "확인",
+"Nhập mã phòng trước nhé.": "먼저 방 코드를 입력해 주세요.",
+"Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.": "이 방은 비밀 질문이 설정되어 있지 않아 비밀번호를 찾을 수 없어요. 짝꿍에게 게임 → 메뉴 → “비밀번호 및 복구”에서 확인해 달라고 해 보세요.",
+"Câu trả lời của bạn": "내 대답",
+"Thử lại sau ít giây nhé.": "몇 초 후에 다시 시도해 주세요.",
+"Trả lời hết các câu hỏi nhé.": "모든 질문에 답해 주세요.",
+"Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.": "아직 모두 맞지 않아요. 8초 후에 다시 시도해 주세요.",
+"Chưa đúng hết rồi, thử lại nhé.": "아직 모두 맞지 않아요. 다시 시도해 주세요.",
+"Đúng rồi! Mật khẩu phòng là:": "맞았어요! 방 비밀번호는:",
+"Dùng mật khẩu này": "이 비밀번호 사용",
+"Mật khẩu & khôi phục": "비밀번호 및 복구",
+"Mật khẩu phòng đang lưu trên máy này:": "이 기기에 저장된 방 비밀번호:",
+"Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!": "질문 3~5개를 골라 답해 주세요. 나중에 비밀번호를 잊으면 모두 맞게 답해서 다시 볼 수 있어요. 두 사람만 아는 답으로 정해 주세요!",
+"Thêm câu hỏi": "질문 추가",
+"Để sau": "나중에",
+"Đã lưu câu hỏi khôi phục mật khẩu 🔑": "비밀번호 복구 질문을 저장했어요 🔑",
+"Bé thích ăn món gì nhất?": "아기가 가장 좋아하는 음식은?",
+"Đồ chơi bé hay nghịch nhất là gì?": "아기가 가장 자주 가지고 노는 장난감은?",
+"Bé hay nằm ngủ ở chỗ nào?": "아기는 주로 어디에서 자나요?",
+"Biệt danh bạn hay gọi bé là gì?": "아기를 부르는 애칭은?",
+"Bạn đồng hành hay gọi bạn bằng biệt danh gì?": "짝꿍이 나를 부르는 애칭은?",
+"Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)": "두 사람이 아기를 입양한 날은? (일/월)",
+"Lông bé có màu gì?": "아기의 털 색깔은?",
+"Món ăn bạn đồng hành thích nhất là gì?": "짝꿍이 가장 좋아하는 음식은?",
+"Hai bạn quen nhau ở đâu?": "두 사람은 어디에서 만났나요?",
+"Điều đáng yêu nhất bé từng làm là gì?": "아기가 한 가장 귀여운 행동은?",
+"Chưa kết nối được kho dữ liệu.": "데이터 저장소에 연결하지 못했어요.",
+"Không đọc được dữ liệu phòng.": "방 데이터를 읽지 못했어요.",
+"Cần trả lời từ 3 đến 5 câu hỏi nhé.": "질문 3~5개에 답해 주세요.",
+"Mỗi câu hỏi chỉ chọn một lần thôi nhé.": "질문은 한 번씩만 고를 수 있어요.",
+"Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.": "이 기기에는 방 비밀번호가 없어요. 먼저 비밀번호로 방에 들어가 주세요.",
+"Chưa lưu được, thử lại nhé.": "저장하지 못했어요. 다시 시도해 주세요.",
+"⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 잠잘 때 에너지 회복 ×{0}",
+"cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "아기를 잠깐 낮잠 재웠어요 🛌 (약 10분, 에너지 추가 회복)",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -7974,6 +8117,44 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Áo bong bóng": "シャボン玉スーツ",
 "Áo hoa anh đào rơi": "舞う桜のスーツ",
 "Áo người máy": "ロボットスーツ",
+"Quên mật khẩu?": "パスワードを忘れた？",
+"Quên mật khẩu phòng?": "ルームのパスワードを忘れた？",
+"Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.": "ルームコードを入力し、設定しておいたペットとパートナーについての質問すべてに正しく答えると、パスワードが表示されます。",
+"Tiếp": "次へ",
+"Xác nhận": "確認",
+"Nhập mã phòng trước nhé.": "先にルームコードを入力してね。",
+"Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.": "このルームには秘密の質問が設定されていないため、パスワードを復元できません。パートナーにゲーム→メニュー→「パスワードと復元」で確認してもらってね。",
+"Câu trả lời của bạn": "あなたの答え",
+"Thử lại sau ít giây nhé.": "数秒後にもう一度試してね。",
+"Trả lời hết các câu hỏi nhé.": "すべての質問に答えてね。",
+"Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.": "まだ全部は合っていません。8秒待ってからもう一度試してね。",
+"Chưa đúng hết rồi, thử lại nhé.": "まだ全部は合っていません。もう一度試してね。",
+"Đúng rồi! Mật khẩu phòng là:": "正解！ルームのパスワードは：",
+"Dùng mật khẩu này": "このパスワードを使う",
+"Mật khẩu & khôi phục": "パスワードと復元",
+"Mật khẩu phòng đang lưu trên máy này:": "この端末に保存されているルームのパスワード：",
+"Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!": "3〜5個の質問を選んで答えてください。パスワードを忘れても、すべて正しく答えれば再表示できます。二人だけが知っている答えにしてね！",
+"Thêm câu hỏi": "質問を追加",
+"Để sau": "あとで",
+"Đã lưu câu hỏi khôi phục mật khẩu 🔑": "パスワード復元の質問を保存しました 🔑",
+"Bé thích ăn món gì nhất?": "ペットの一番好きな食べ物は？",
+"Đồ chơi bé hay nghịch nhất là gì?": "ペットがよく遊ぶおもちゃは？",
+"Bé hay nằm ngủ ở chỗ nào?": "ペットはよくどこで寝る？",
+"Biệt danh bạn hay gọi bé là gì?": "ペットを呼ぶニックネームは？",
+"Bạn đồng hành hay gọi bạn bằng biệt danh gì?": "パートナーがあなたを呼ぶニックネームは？",
+"Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)": "二人がペットを迎えた日は？（日/月）",
+"Lông bé có màu gì?": "ペットの毛は何色？",
+"Món ăn bạn đồng hành thích nhất là gì?": "パートナーの一番好きな食べ物は？",
+"Hai bạn quen nhau ở đâu?": "二人はどこで出会った？",
+"Điều đáng yêu nhất bé từng làm là gì?": "ペットがしたいちばん可愛いことは？",
+"Chưa kết nối được kho dữ liệu.": "データストアに接続できませんでした。",
+"Không đọc được dữ liệu phòng.": "ルームのデータを読み込めませんでした。",
+"Cần trả lời từ 3 đến 5 câu hỏi nhé.": "3〜5個の質問に答えてね。",
+"Mỗi câu hỏi chỉ chọn một lần thôi nhé.": "同じ質問は一度しか選べません。",
+"Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.": "この端末にはルームのパスワードがありません。先にパスワードで入室してね。",
+"Chưa lưu được, thử lại nhé.": "保存できませんでした。もう一度試してね。",
+"⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠中のエネルギー回復 ×{0}",
+"cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ペットを少しお昼寝させた 🛌（約10分、エネルギーが回復）",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -8014,7 +8195,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Hồ sơ của bạn": "โปรไฟล์ของคุณ",
 "Menu": "เมนู",
 "Mini game": "มินิเกม",
-"MÃ PHÒNG": "รหัสห้องพัก",
+"MÃ PHÒNG": "รหัสห้อง",
 "Mời bạn bè": "ชวนเพื่อน",
 "Mở rộng / thu gọn": "ขยาย/ยุบ",
 "Ngôn ngữ": "ภาษา",
@@ -9166,6 +9347,44 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Áo bong bóng": "ชุดฟองสบู่",
 "Áo hoa anh đào rơi": "ชุดซากุระโปรยปราย",
 "Áo người máy": "ชุดหุ่นยนต์",
+"Quên mật khẩu?": "ลืมรหัสผ่าน?",
+"Quên mật khẩu phòng?": "ลืมรหัสผ่านห้องใช่ไหม?",
+"Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.": "ใส่รหัสห้อง แล้วตอบคำถามเกี่ยวกับน้องและเพื่อนร่วมเลี้ยงที่ตั้งไว้ให้ถูกทุกข้อ รหัสผ่านก็จะแสดงขึ้นมา",
+"Tiếp": "ถัดไป",
+"Xác nhận": "ยืนยัน",
+"Nhập mã phòng trước nhé.": "ใส่รหัสห้องก่อนนะ",
+"Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.": "ห้องนี้ยังไม่ได้ตั้งคำถามลับ จึงกู้รหัสผ่านไม่ได้ ลองให้เพื่อนร่วมเลี้ยงเปิดเกม → เมนู → “รหัสผ่านและการกู้คืน” เพื่อดูรหัสผ่านนะ",
+"Câu trả lời của bạn": "คำตอบของคุณ",
+"Thử lại sau ít giây nhé.": "ลองใหม่อีกครั้งในอีกไม่กี่วินาทีนะ",
+"Trả lời hết các câu hỏi nhé.": "ตอบให้ครบทุกข้อนะ",
+"Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.": "ยังไม่ถูกทุกข้อ รอ 8 วินาทีแล้วลองใหม่นะ",
+"Chưa đúng hết rồi, thử lại nhé.": "ยังไม่ถูกทุกข้อ ลองใหม่นะ",
+"Đúng rồi! Mật khẩu phòng là:": "ถูกต้อง! รหัสผ่านห้องคือ:",
+"Dùng mật khẩu này": "ใช้รหัสผ่านนี้",
+"Mật khẩu & khôi phục": "รหัสผ่านและการกู้คืน",
+"Mật khẩu phòng đang lưu trên máy này:": "รหัสผ่านห้องที่บันทึกในเครื่องนี้:",
+"Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!": "เลือกคำถาม 3–5 ข้อแล้วตอบ ถ้าลืมรหัสผ่านภายหลัง ตอบถูกทุกข้อก็จะดูรหัสได้อีก เลือกคำตอบที่รู้กันแค่สองคนนะ!",
+"Thêm câu hỏi": "เพิ่มคำถาม",
+"Để sau": "ไว้ทีหลัง",
+"Đã lưu câu hỏi khôi phục mật khẩu 🔑": "บันทึกคำถามกู้รหัสผ่านแล้ว 🔑",
+"Bé thích ăn món gì nhất?": "น้องชอบกินอะไรที่สุด?",
+"Đồ chơi bé hay nghịch nhất là gì?": "น้องเล่นของเล่นชิ้นไหนบ่อยที่สุด?",
+"Bé hay nằm ngủ ở chỗ nào?": "น้องมักนอนที่ไหน?",
+"Biệt danh bạn hay gọi bé là gì?": "คุณเรียกน้องว่าชื่อเล่นอะไร?",
+"Bạn đồng hành hay gọi bạn bằng biệt danh gì?": "เพื่อนร่วมเลี้ยงเรียกคุณว่าชื่อเล่นอะไร?",
+"Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)": "คุณสองคนรับน้องมาเลี้ยงวันไหน? (วัน/เดือน)",
+"Lông bé có màu gì?": "ขนของน้องสีอะไร?",
+"Món ăn bạn đồng hành thích nhất là gì?": "เพื่อนร่วมเลี้ยงชอบกินอะไรที่สุด?",
+"Hai bạn quen nhau ở đâu?": "คุณสองคนรู้จักกันที่ไหน?",
+"Điều đáng yêu nhất bé từng làm là gì?": "สิ่งที่น่ารักที่สุดที่น้องเคยทำคืออะไร?",
+"Chưa kết nối được kho dữ liệu.": "เชื่อมต่อคลังข้อมูลไม่ได้",
+"Không đọc được dữ liệu phòng.": "อ่านข้อมูลห้องไม่ได้",
+"Cần trả lời từ 3 đến 5 câu hỏi nhé.": "ตอบคำถาม 3–5 ข้อนะ",
+"Mỗi câu hỏi chỉ chọn một lần thôi nhé.": "เลือกแต่ละคำถามได้แค่ครั้งเดียวนะ",
+"Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.": "เครื่องนี้ยังไม่มีรหัสผ่านห้อง เข้าห้องด้วยรหัสผ่านก่อนนะ",
+"Chưa lưu được, thử lại nhé.": "บันทึกไม่ได้ ลองใหม่นะ",
+"⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ ฟื้นพลังงานตอนนอน ×{0}",
+"cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ให้น้องงีบสักครู่ 🛌 (ประมาณ 10 นาที ฟื้นพลังงานเพิ่ม)",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -11216,7 +11435,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
           else if (it.quest) btn = `<button class="btn mini quest" disabled>🔒 Hoàn thành nhiệm vụ để nhận thưởng</button>`;
           else btn = `<button class="btn mini ${afford ? '' : 'poor'}" data-buy="${it.id}">${COIN}${it.price}</button>`;
           const on = cat === 'wear' && tryOn[it.slot] === it.id;
-          return `<div class="item ${on ? 'try' : ''}" ${cat === 'wear' ? `data-try="${it.id}" data-slot="${it.slot}"` : ''}>${itemArt(it)}<b>${esc(it.name)}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}${it.fx ? `<small class="fxl">${foodLine(it)}</small>` : ''}${cons ? `<small class="own">Đang có: ${count(it.id)}</small>` : ''}${btn}</div>`;
+          return `<div class="item ${on ? 'try' : ''}" ${cat === 'wear' ? `data-try="${it.id}" data-slot="${it.slot}"` : ''}>${itemArt(it)}<b>${esc(it.name)}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}${it.fx ? `<small class="fxl">${foodLine(it)}</small>` : ''}${it.rest ? `<small class="fxl">⚡ Hồi năng lượng khi ngủ ×${it.rest}</small>` : ''}${cons ? `<small class="own">Đang có: ${count(it.id)}</small>` : ''}${btn}</div>`;
         }).join('') : '<p class="hint">Chưa có món nào ở mục này.</p>';
       };
       const all = () => { $('#mCoins', panel).textContent = S.coins; drawRail(); drawTry(); drawSub(); drawGrid(); requestAnimationFrame(() => fitWear(body)); };
@@ -11897,6 +12116,121 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 
 </script>
 <script>
+/* Quên mật khẩu phòng: trả lời đúng các câu hỏi bí mật về bé & bạn đồng hành thì hiện lại mật khẩu.
+   Cài câu hỏi trong menu game (🔑) hoặc ngay lúc được nhắc sau khi tạo phòng. Dữ liệu xử lý ở demo/online-shim.js (petduoRecInfo / petduoRecover / route setrec). */
+(function (root) {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const T = (s) => (root.I18N && root.I18N.tr) ? root.I18N.tr(s) : s;
+  const ONLINE = () => document.documentElement.dataset.online === '1';
+  const QS = ['Bé thích ăn món gì nhất?', 'Đồ chơi bé hay nghịch nhất là gì?', 'Bé hay nằm ngủ ở chỗ nào?', 'Biệt danh bạn hay gọi bé là gì?', 'Bạn đồng hành hay gọi bạn bằng biệt danh gì?', 'Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)', 'Lông bé có màu gì?', 'Món ăn bạn đồng hành thích nhất là gì?', 'Hai bạn quen nhau ở đâu?', 'Điều đáng yêu nhất bé từng làm là gì?'];
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } } };
+
+  function css() {
+    if ($('#rcvCss')) return; const s = document.createElement('style'); s.id = 'rcvCss';
+    s.textContent = `.rcv{position:fixed;inset:0;z-index:70;background:rgba(40,20,20,.55);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0)}
+.rcv .rc{width:min(100%,520px);max-height:92%;overflow:auto;background:linear-gradient(180deg,#fffaf0,#fbe9cf);border:3px solid #4a2c2a;border-bottom:0;border-radius:24px 24px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.rcv h3{margin:0 0 6px;font-size:20px;color:#4a2c2a}.rcv p{margin:6px 0 10px;font-size:14px;line-height:1.4;color:#7a5a4a}
+.rcv .qrow{margin:10px 0}.rcv .qrow select,.rcv .qrow input,.rcv .f input{width:100%;box-sizing:border-box;height:46px;border:3px solid #4a2c2a;border-radius:16px;background:#fff;padding:0 14px;font:inherit;font-weight:700;color:#4a2c2a}
+.rcv .qrow select{margin-bottom:6px;font-size:14px}.rcv .qrow .qt{font-weight:800;font-size:14px;color:#4a2c2a;margin-bottom:6px}
+.rcv .acts{display:flex;gap:10px;margin-top:14px}.rcv .acts .btn{flex:1}.rcv .err{color:#d0453f;font-weight:800;font-size:14px;min-height:18px;margin-top:6px}
+.rcv .ok{background:#e8f8e4;border:3px solid #4a2c2a;border-radius:16px;padding:12px;margin-top:10px}.rcv .ok b{display:block;margin-bottom:6px;color:#2e7a3a}
+.rcv .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rcv .chips button{border:3px solid #4a2c2a;border-radius:14px;background:#fff;padding:6px 12px;font:inherit;font-weight:800;color:#4a2c2a}
+.rcv .add{border:0;background:none;color:#e0702a;font:inherit;font-weight:800;padding:6px 0}
+.forgot{float:right;border:0;background:none;color:#e0702a;font:inherit;font-weight:800;font-size:13px;text-decoration:underline;padding:0 2px;margin-top:1px}`;
+    document.head.append(s);
+  }
+  function overlay(inner) {
+    css(); close(); const o = document.createElement('div'); o.className = 'rcv'; o.id = 'rcv'; o.innerHTML = '<div class="rc">' + inner + '</div>'; document.body.append(o);
+    o.addEventListener('pointerdown', (e) => { if (e.target === o) close(); }); return o;
+  }
+  function close() { const o = $('#rcv'); if (o) o.remove(); if (root.KBD && root.KBD.close) root.KBD.close(); }
+  const opts = (sel) => QS.map((q, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(T(q))}</option>`).join('');
+
+  /* ---------- Quên mật khẩu (màn hình đăng nhập) ---------- */
+  function openForgot() {
+    const recent = store.get('petduo.recent', []).slice(0, 4), pre = ($('#joinCode') && $('#joinCode').value) || (recent[0] && recent[0].room) || '';
+    const o = overlay(`<h3>🔑 ${esc(T('Quên mật khẩu phòng?'))}</h3><p>${esc(T('Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.'))}</p>
+      <div class="f"><input class="code-in" id="rcCode" maxlength="5" placeholder="${esc(T('MÃ PHÒNG'))}" autocapitalize="characters" autocomplete="off" value="${esc(pre)}"></div>
+      ${recent.length ? `<div class="chips">${recent.map(r => `<button type="button" data-c="${esc(r.room)}">${esc(r.petName || '')} · ${esc(r.room)}</button>`).join('')}</div>` : ''}
+      <div id="rcBody"></div><div class="err" id="rcErr"></div>
+      <div class="acts"><button class="btn alt" id="rcX">${esc(T('Đóng'))}</button><button class="btn" id="rcNext">${esc(T('Tiếp'))}</button></div>`);
+    const err = (t) => { $('#rcErr', o).textContent = t ? T(t) : ''; };
+    let qs = null, fails = 0, lockUntil = 0;
+    $('#rcX', o).onclick = close;
+    o.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('#rcCode', o).value = b.dataset.c; });
+    $('#rcNext', o).onclick = async () => {
+      const btn = $('#rcNext', o);
+      if (!qs) {   // bước 1: lấy câu hỏi của phòng
+        const code = $('#rcCode', o).value.trim().toUpperCase(); if (code.length < 4) return err('Nhập mã phòng trước nhé.');
+        btn.disabled = true; err(''); const r = await root.petduoRecInfo(code); btn.disabled = false;
+        if (r.error) return err(r.error);
+        if (r.none) { $('#rcBody', o).innerHTML = `<p>${esc(T('Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.'))}</p>`; btn.hidden = true; return; }
+        qs = r.q; $('#rcCode', o).readOnly = true; o.querySelectorAll('.chips').forEach(c => c.remove());
+        $('#rcBody', o).innerHTML = qs.map((q, i) => `<div class="qrow"><div class="qt">${i + 1}. ${esc(T(QS[q] || ''))}</div><input data-a="${i}" maxlength="40" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`).join('');
+        btn.textContent = T('Xác nhận'); return;
+      }
+      if (Date.now() < lockUntil) return err('Thử lại sau ít giây nhé.');
+      const ans = [...o.querySelectorAll('[data-a]')].map(i => i.value);
+      if (ans.some(a => !a.trim())) return err('Trả lời hết các câu hỏi nhé.');
+      btn.disabled = true; err(''); const pw = await root.petduoRecover($('#rcCode', o).value, ans); btn.disabled = false;
+      if (!pw) { fails++; if (fails >= 3) { lockUntil = Date.now() + 8000; return err('Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.'); } return err('Chưa đúng hết rồi, thử lại nhé.'); }
+      $('#rcBody', o).innerHTML = `<div class="ok"><b>✅ ${esc(T('Đúng rồi! Mật khẩu phòng là:'))}</b><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div></div>`;
+      if (root.addPwEye) root.addPwEye($('#rcPw', o));
+      btn.textContent = T('Dùng mật khẩu này'); btn.onclick = () => { const f = $('#myPass'); if (f) { f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); } const j = $('#jnPass'); if (j) j.value = pw; close(); };
+      $('#rcX', o).textContent = T('Đóng'); err('');
+    };
+  }
+
+  /* ---------- Cài câu hỏi bí mật (trong game) ---------- */
+  function openSetup(opt) {
+    const me = root.petduoMe && root.petduoMe(); if (!me) return;
+    const pw = (root.petduoPw && root.petduoPw(me.room)) || '';
+    const rows = (n) => Array.from({ length: n }, (_, i) => `<div class="qrow"><select data-q>${opts(i)}</select><input data-a maxlength="40" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`).join('');
+    const o = overlay(`<h3>🔑 ${esc(T('Mật khẩu & khôi phục'))}</h3>
+      ${pw ? `<p>${esc(T('Mật khẩu phòng đang lưu trên máy này:'))}</p><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div>` : ''}
+      <p>${esc(T('Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!'))}</p>
+      <div id="rcRows">${rows(3)}</div><button class="add" id="rcAdd" type="button">＋ ${esc(T('Thêm câu hỏi'))}</button><div class="err" id="rcErr"></div>
+      <div class="acts"><button class="btn alt" id="rcX">${esc(opt && opt.later ? T('Để sau') : T('Đóng'))}</button><button class="btn" id="rcSave">${esc(T('Lưu'))}</button></div>`);
+    if (pw && root.addPwEye) root.addPwEye($('#rcPw', o));
+    const err = (t) => { $('#rcErr', o).textContent = t ? T(t) : ''; };
+    const sync = () => { const sel = [...o.querySelectorAll('[data-q]')]; const used = sel.map(s => s.value); sel.forEach(s => [...s.options].forEach(op => { op.disabled = op.value !== s.value && used.includes(op.value); })); };
+    o.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) sync(); }); sync();
+    $('#rcAdd', o).onclick = () => { const n = o.querySelectorAll('[data-q]').length; if (n >= 5) return; const free = QS.findIndex((_, i) => ![...o.querySelectorAll('[data-q]')].some(s => +s.value === i)); const d = document.createElement('div'); d.innerHTML = rows(1).replace('selected', ''); const row = d.firstChild; row.querySelector('select').value = String(free); $('#rcRows', o).append(row); sync(); if (n + 1 >= 5) $('#rcAdd', o).hidden = true; };
+    $('#rcX', o).onclick = () => { if (opt && opt.later) opt.later(); close(); };
+    $('#rcSave', o).onclick = async () => {
+      const qs = [...o.querySelectorAll('[data-q]')].map(s => +s.value), an = [...o.querySelectorAll('[data-a]')].map(i => i.value.trim());
+      if (an.some(a => !a)) return err('Trả lời hết các câu hỏi nhé.');
+      const b = $('#rcSave', o); b.disabled = true; err('');
+      let r; try { r = await (await fetch('/api/setrec', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room: me.room, token: me.token, qs, answers: an }) })).json(); } catch (e) { r = { error: 'Chưa lưu được, thử lại nhé.' }; }
+      b.disabled = false; if (r.error) return err(r.error);
+      store.set('petduo.rec.done.' + me.room, 1); if (root.PD && root.PD.toast) root.PD.toast('Đã lưu câu hỏi khôi phục mật khẩu 🔑', 'good'); close();
+    };
+  }
+
+  /* ---------- nhắc cài câu hỏi sau khi vào phòng (tối đa 3 lần, cách nhau 1 ngày) ---------- */
+  async function afterEnter(m) {
+    if (!ONLINE() || !m || !root.petduoRecInfo) return; const row = $('#btnRec'); if (row) row.hidden = false;
+    const k = 'petduo.rec.nag.' + m.room, st = store.get(k, { n: 0, t: 0 });
+    if (store.get('petduo.rec.done.' + m.room, 0) || st.n >= 3 || Date.now() - st.t < 864e5) return;
+    const r = await root.petduoRecInfo(m.room); if (!r || r.error) return; if (!r.none) { store.set('petduo.rec.done.' + m.room, 1); return; }
+    if ($('#rcv') || document.body.classList.contains('modal-open')) return;
+    openSetup({ later: () => store.set(k, { n: st.n + 1, t: Date.now() }) });
+    store.set(k, { n: st.n + 1, t: Date.now() });
+  }
+
+  function init() {
+    if (!ONLINE()) return;
+    document.querySelectorAll('.pwrow > span:not(.pwwrap)').forEach(sp => { if (sp.querySelector('.forgot')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'forgot'; b.textContent = 'Quên mật khẩu?'; ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation())); b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openForgot(); }); sp.append(b); });
+    const row = $('#btnRec'); if (row) row.onclick = () => { openSetup(); const t = $('#tPanel'); if (t) t.hidden = true; };
+  }
+  css(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  root.Recover = { openForgot, openSetup, afterEnter, QS };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Chung Một Bé — client chính */
 (function () {
   'use strict';
@@ -11938,16 +12272,18 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 
   /* ---------------- TRANG CHỦ ---------------- */
   /* nút mắt ẩn/hiện mật khẩu cho mọi ô mật khẩu */
-  $$('input[type=password]').forEach(inp => {
-    inp.dataset.pw = '1'; const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Hiện mật khẩu'); w.append(b);
-    const EYE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
-    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? OFF : EYE; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
-    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
-    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, stop, true));
-    b.addEventListener('click', (e) => { stop(e); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); });
+  const EYE_ON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', EYE_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
+  function addPwEye(inp) {
+    if (inp.dataset.pw === '1') return; inp.dataset.pw = '1';
+    const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; w.append(b);
+    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? EYE_OFF : EYE_ON; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
+    const flip = (e) => { e.preventDefault(); e.stopPropagation(); if (b._t && performance.now() - b._t < 400) return; b._t = performance.now(); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); };
+    b.addEventListener('click', flip);   // chỉ xử lý ở "click" (không chặn touchstart/pointerdown, nếu không iOS sẽ không sinh ra click)
     paint();
-  });
+  }
+  window.addPwEye = addPwEye;
+  $$('input[type=password]').forEach(addPwEye);
   const nameIn = $('#myName'); nameIn.value = store.get('petduo.name', '');
   function myName() { const n = nameIn.value.trim() || store.get('petduo.name', '') || 'Bạn'; if (nameIn.value.trim()) store.set('petduo.name', n); return n; }
   function renderHome() {
@@ -12012,7 +12348,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   let lastLevel = null, lastStage = null, S = null, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
   const sceneEl = $('#scene');
 
-  function enterGame(m) { [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
+  function enterGame(m) { setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
   function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
@@ -12251,8 +12587,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = y <= 1 ? '#fff2dc' : mauve; };
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
-  { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5, h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch)); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
-    fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
+  { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5; let pr = 1e5; try { let pe = document.getElementById('vhProbe'); if (!pe) { pe = document.createElement('div'); pe.id = 'vhProbe'; pe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100dvh;visibility:hidden;pointer-events:none'; document.body.appendChild(pe); } pr = pe.getBoundingClientRect().height || 1e5; } catch (e) { pr = 1e5; }
+      const h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch, pr)); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
+    fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); setInterval(() => { if (!document.hidden) fit(); }, 1000); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
   /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
     const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
@@ -12284,7 +12621,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   sceneEl.addEventListener('click', e => { if (!refs) return; const r = refs.petBox.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { petSound('touch'); const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${e.clientX - sceneEl.getBoundingClientRect().left}px;top:${e.clientY - sceneEl.getBoundingClientRect().top}px;--dx:0px;--rot:0deg`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1900); } });
 
   const PD = { store, show, toast, petSvg, createRoom, call, myName, get state() { return S; } };
-  window.PD = PD; window.Shop.init(PD, null);
+  window.PD = PD; window.petduoMe = () => me; window.Shop.init(PD, null);
 
   /* ----- khởi động ----- */
   const mb = $('#btnMusic'), fb = $('#btnFx'), hb = $('#homeSnd'), paintMusic = () => { const on = window.PDMusic.isOn(), fx = window.PDMusic.isFx(); if (hb) { hb.innerHTML = window.ICON.svg(on ? 'sound' : 'mute'); hb.title = on ? 'Tắt nhạc' : 'Bật nhạc'; }

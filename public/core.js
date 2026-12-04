@@ -13,7 +13,7 @@
   // mất bao nhiêu điểm mỗi PHÚT [thức, ngủ]
   const DECAY = {
     satiety: [100 / 600, 100 / 1500], water: [100 / 480, 100 / 1200], hygiene: [100 / 2160, 0],
-    mood: [100 / 540, 100 / 5000], energy: [100 / 840, -100 / 360], affection: [100 / 720, 0],
+    mood: [100 / 540, 100 / 5000], energy: [100 / 840, -100 / 180], affection: [100 / 720, 0],
   };
   // base: hành động gốc (dùng chung thời gian chờ / hoạt ảnh); item: đồ dùng 1 lần
   const ACTIONS = {
@@ -21,7 +21,7 @@
     bath: { role: 'tummy', cd: 300e3 }, brush: { role: 'tummy', cd: 90e3 },
     feed_pate: { role: 'tummy', base: 'feed', item: 'pate' }, treat_bone: { role: 'tummy', base: 'treat', item: 'snack_bone' }, water_milk: { role: 'tummy', base: 'water', item: 'milk' },
     feed_tuna: { role: 'tummy', base: 'feed', item: 'tuna' }, treat_cake: { role: 'tummy', base: 'treat', item: 'cake' }, water_coco: { role: 'tummy', base: 'water', item: 'coconut' },
-    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 20e3 }, nap: { role: 'heart', cd: 3600e3 },
+    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 15e3 }, nap: { role: 'heart', cd: 15e3 },
   };
   C.items.filter(i => i.cat === 'food').forEach(i => { ACTIONS['eat_' + i.id] = { role: 'tummy', base: i.kind, item: i.id }; });
   const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -61,6 +61,7 @@
 
   /* ---------- mô phỏng theo thời gian thật ---------- */
   /* giờ bé tự ngủ (giờ Việt Nam): ngủ trưa 11h–14h, ngủ đêm 22h–6h. Không có ai trong phòng (quá 15 phút không ai thao tác) thì bé tự ngủ; có người vào thì bé thức dậy. */
+  const restMul = (room) => { const b = C.BY_ID[room.equip && room.equip.bed]; return (b && b.rest) || 1; };   // giường càng xịn, ngủ hồi năng lượng càng nhanh
   const napWindow = (tm) => { const h = (((tm + 7 * 3600e3) % 864e5) + 864e5) % 864e5 / 3600e3; return (h >= 11 && h < 14) || h >= 22 || h < 6; };
   const IDLE_NAP = 15 * 60e3;
   const napKey = (tm) => { const x = tm + 7 * 3600e3, day = Math.floor(x / 864e5), h = (x % 864e5) / 3600e3; return h < 6 ? (day - 1) + 'n' : h >= 22 ? day + 'n' : day + 'd'; };   // mỗi khung ngủ một khoá, bé ngủ đủ rồi thì không ngủ lại trong cùng khung
@@ -80,8 +81,8 @@
       if (!room.sleeping && napWindow(tm) && room.napDone !== napKey(tm) && tm - Math.max(room.lastAct[0] || 0, room.lastAct[1] || 0, (room.lastIn || [])[0] || 0, (room.lastIn || [])[1] || 0) >= IDLE_NAP && !(present && t - tm < 20 * 60e3)) { room.sleeping = true; room.autoSleep = true; room.forcedSleep = false; }
       else if (room.sleeping && room.autoSleep && !napWindow(tm)) { room.sleeping = false; room.autoSleep = false; }
       const dt = Math.min(1, left); left -= dt; const i = room.sleeping ? 1 : 0;
-      if (room.nap) { if (room.sleeping) { s.energy += 1.25 * dt; room.nap.left -= dt; if (room.nap.left <= 0) { room.sleeping = false; room.nap = null; room.forcedSleep = false; } } else room.nap = null; }   // ngủ trưa ~10 phút: hồi nhanh +15
-      for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
+      if (room.nap) { if (room.sleeping) { s.energy += 2.5 * restMul(room) * dt; room.nap.left -= dt; if (room.nap.left <= 0) { room.sleeping = false; room.nap = null; room.forcedSleep = false; } } else room.nap = null; }   // ngủ trưa ~10 phút: hồi nhanh +15
+      for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * (k === 'energy' && room.sleeping ? restMul(room) : 1) * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
       if (!frozen.has('mood')) for (const k of ['satiety', 'water', 'hygiene']) if (s[k] < 20) s.mood -= 0.09 * dt;
       const np = (room.poops || []).length;   // bé đi vệ sinh bậy: chưa dọn thì bé bẩn dần, để lâu thì bé ốm
       if (np) {
@@ -221,7 +222,7 @@
       maxLevel: maxLevelOf(room),
       you: Object.assign({ slot, name: me.name, role: me.role }, profView(room, slot)),
       partner: other ? Object.assign({ name: other.name, role: other.role }, profView(room, 1 - slot), { online: ctx.online(1 - slot), lastSeen: other.lastSeen }) : null,
-      stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * ctx.speed])), cooldowns: cd,
+      stats: myStats, rates: Object.fromEntries(Object.keys(myStats).map(k => [k, -DECAY[k][room.sleeping ? 1 : 0] * (k === 'energy' && room.sleeping ? restMul(room) : 1) * ctx.speed])), cooldowns: cd,
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
@@ -286,7 +287,7 @@
       case 'nap':
         if (sl) return { error: 'Bé đang ngủ rồi mà.' };
         if (s.energy >= 85) return { error: 'Bé còn khỏe re, chưa buồn ngủ trưa đâu!' };
-        room.sleeping = true; room.autoSleep = false; room.forcedSleep = false; room.nap = { left: 10 }; msg = 'cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi +15 năng lượng)'; anim = 'sleep'; break;
+        room.sleeping = true; room.autoSleep = false; room.forcedSleep = false; room.nap = { left: 10 }; msg = 'cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)'; anim = 'sleep'; break;
       case 'sleep':
         if (room.sleeping) {
           if (s.energy < 55 && !room.nap) { s.mood -= 10; fxmsg = 'Bé bị đánh thức sớm nên cáu ngủ…'; }

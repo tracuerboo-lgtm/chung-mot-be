@@ -64,6 +64,24 @@
     const o = room.__orig; room.coins = o.coins; room.inv = o.inv; room.equip = o.equip; room.home = o.home;
     room.players.forEach((p, i) => { if (p && o.xp[i] != null) p.xp = o.xp[i]; }); delete room.__orig;
   }
+
+  /* ---------- khôi phục mật khẩu bằng câu hỏi bí mật: mật khẩu được mã hóa bằng khóa sinh từ các câu trả lời ---------- */
+  const normAns = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  async function recKey(code, answers) {
+    const base = await crypto.subtle.importKey('raw', enc8.encode(answers.map(normAns).join('|')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8.encode('petduo:rec:' + code), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function makeRec(code, pw, qs, answers) {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await recKey(code, answers), enc8.encode(pw));
+    return { q: qs, iv: b64(iv), ct: b64(ct) };
+  }
+  window.petduoRecInfo = async (code) => {   // trả về {q:[id câu hỏi]} | {none:true} | {error}
+    try { if (!(await ready)) return { error: 'Chưa kết nối được kho dữ liệu.' }; code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(); if (!s.exists) return { error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' }; const m = s.data().meta; return m && m.rec ? { q: m.rec.q } : { none: true }; } catch (e) { return { error: 'Không đọc được dữ liệu phòng.' }; }
+  };
+  window.petduoRecover = async (code, answers) => {   // trả về mật khẩu nếu đúng hết, ngược lại null
+    try { code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(), rec = s.exists && s.data().meta && s.data().meta.rec; if (!rec) return null; if (answers.some(a => !normAns(a))) return null;
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, await recKey(code, answers), unb64(rec.ct)); return dec8.decode(pt); } catch (e) { return null; }
+  };
   const BADPW = 'Sai mật khẩu hoặc tên đăng nhập của phòng này.';
 
   function viewFor(code, slot) {
@@ -154,7 +172,7 @@
       const snap = await tag('get', ref.get()); if (!snap.exists) return { json: { error: 'Phòng này không còn nữa.' } };
       const d = snap.data(); let room; try { await keyFor(code); room = await open(code, d); } catch (e) { return { json: { error: BADPW } }; }
       const res = fn(room, d);
-      if (res && res.save) { const ev = res.event ? { id: Date.now() + '-' + rid(), by: res.by, e: res.event } : (d.ev || null); const sealed = await seal(code, room); await tag('set', ref.set(JSON.parse(JSON.stringify({ v: 2, iv: sealed.iv, ct: sealed.ct, meta: metaOf(room), ev })))); if (cache[code]) { cache[code].room = clone(room); } }
+      if (res && res.save) { const ev = res.event ? { id: Date.now() + '-' + rid(), by: res.by, e: res.event } : (d.ev || null); const sealed = await seal(code, room); await tag('set', ref.set(JSON.parse(JSON.stringify({ v: 2, iv: sealed.iv, ct: sealed.ct, meta: Object.assign(metaOf(room), (res.rec || (d.meta && d.meta.rec)) ? { rec: res.rec || d.meta.rec } : {}), ev })))); if (cache[code]) { cache[code].room = clone(room); } }
       return res;
     }
     return { json: { error: 'Đang có người thao tác cùng lúc, thử lại nhé.' } };
@@ -214,6 +232,15 @@
         Core.pushLog(room, Date.now(), { who: '', slot: -1, system: true, text: `${nm} đã vào nuôi chung với ${room.players[0].name} 💞` });
         return { save: true, by: 1, event: { type: 'join' }, json: { room: code, token: uid, slot: 1 } };
       });
+      return reply(res.json);
+    }
+    if (name === 'setrec') {
+      const code = String(b.room || '').toUpperCase().trim(), qs = (b.qs || []).map(Number), an = (b.answers || []).map(x => String(x || '').trim());
+      if (qs.length < 3 || qs.length > 5 || an.length !== qs.length || an.some(x => !normAns(x))) return reply({ error: 'Cần trả lời từ 3 đến 5 câu hỏi nhé.' });
+      if (new Set(qs).size !== qs.length) return reply({ error: 'Mỗi câu hỏi chỉ chọn một lần thôi nhé.' });
+      const pw = pwGet(code); if (!pw) return reply({ error: 'Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.' });
+      const rec = await makeRec(code, pw, qs, an);
+      const res = await mutate(code, (room) => { const slot = room.players.findIndex(p => p && p.token === b.token); if (slot < 0) return { json: { error: 'Phiên đã hết hạn, hãy vào lại phòng.' } }; return { save: true, rec, json: { ok: true } }; });
       return reply(res.json);
     }
     if (ROUTES.includes(name)) {
