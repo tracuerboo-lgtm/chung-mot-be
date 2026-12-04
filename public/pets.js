@@ -712,12 +712,18 @@
       <clipPath id="cbs_${uid}"><path d="${BODY_D}" transform="translate(200 330) scale(${f1(1 / (1.15 * bwk))} 0.8696) translate(-200 -330)"/></clipPath>
     </defs>`;
     const wingBack = false;
+    /* đồ đeo lưng: cánh giữ nguyên hình dạng (không bị bóp theo thân), chỉ dời gốc cánh vào đúng vai; cape/ba lô/bóng bay thì co theo thân */
+    const backInner = accBack(cfg).replace(/%UID%/g, uid), bkId = wearId(cfg, 'back');
+    const backG = !backInner ? '' : ['wings', 'butterfly', 'dragonwing', 'firefly'].includes(bkId)
+      ? (() => { const S = 1.15 * Math.max(1, hsx * 1.12), dx = f1(68 * (S - 1.15 * bwk)), th = f1(Math.max(0, hsx - 1) * 80), cp = (id, x) => `<clipPath id="${id}_${uid}"><rect x="${x}" y="-600" width="600" height="1600"/></clipPath>`;
+        return `<g transform="translate(200 330) scale(${f1(S)}) translate(-200 -330)">${cp('bkl', -400)}${cp('bkr', 200)}<g clip-path="url(#bkl_${uid})" transform="translate(${dx} 0) rotate(${-th} 134 318)">${backInner}</g><g clip-path="url(#bkr_${uid})" transform="translate(${-dx} 0) rotate(${th} 266 318)">${backInner}</g></g>`; })()
+      : `<g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${backInner}</g>`;
     const view = opt.view === 'head' ? '50 88 300 232' : /^[-\d. ]+$/.test(opt.view || '') ? ((v, k) => `${f1(200 + (v[0] - 200) * k)} ${f1(396 + (v[1] - 396) * k)} ${f1(v[2] * k)} ${f1(v[3] * k)}`)(opt.view.trim().split(/\s+/).map(Number), sc / .9) : '0 96 400 320';
     return `<svg class="pet ${opt.anim === false ? 'static' : ''} ex-normal" viewBox="${view}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${b.name}">
       ${defs}
       <ellipse class="pet-shadow" cx="200" cy="402" rx="${f1(160 * sc)}" ry="${f1(19 * sc)}" fill="url(#gs_${uid})"/>
       <g class="pet-all" style="transform-origin:200px 396px"><g transform="translate(200 396) scale(${sc}) translate(-200 -396)">
-        ${wingBack ? `<g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>` : ''}${opt.view === 'head' ? '' : tailG}${wingBack ? '' : `<g transform="translate(200 330) scale(${f1(1.15 * bwk)} 1.15) translate(-200 -330)">${accBack(cfg).replace(/%UID%/g, uid)}</g>`}${bodyG}${headG}${fx}
+        ${wingBack ? backG : ''}${opt.view === 'head' ? '' : tailG}${wingBack ? '' : backG}${bodyG}${headG}${fx}
       </g></g>
     </svg>`;
   }
