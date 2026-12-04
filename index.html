@@ -1616,7 +1616,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1262a7"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12633d"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -4936,20 +4936,22 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   function openMissions(startTab) {
     let tab = startTab || 'day';
     openPanel('Nhiệm vụ', body => {
-      body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div>';
-      const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body);
+      body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div><div id="pCol" class="mpane"><p class="hint" id="cHint"></p><div id="cl"></div></div>';
+      const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body), pCol = $('#pCol', body), cl = $('#cl', body), cHint = $('#cHint', body);
       const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
+      const isCol = (g) => !!(g.wear || g.toy);
+      const colCard = g => { const done = g.progress >= g.target, tag = g.wear ? `🎁 Phụ kiện hiếm: ${esc(g.wearName || '')}` : '🧸 Đồ chơi hiếm ngẫu nhiên'; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}"><div><b>${esc(g.label)}</b><small class="toytag">${tag}</small><div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
       const trackCard = ([m, emo, title], T) => {
         const N = T.length, got = T.filter(g => g.claimed).length, next = T.find(g => !g.claimed), val = Math.max(...T.map(g => g.progress));
         const done = !!next && next.progress >= next.target, all = !next;
         const tags = next ? (next.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : '') + (next.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(next.wearName || '')}</small>` : '') : '';
-        const pips = T.map((g, i) => `<i class="${g.claimed ? 'on' : g === next ? 'cur' : ''}${g.wear || g.toy ? ' rare' : ''}">${g.wear || g.toy ? '★' : ''}</i>`).join('');
+        const pips = T.map((g, i) => `<i class="${g.claimed ? 'on' : g === next ? 'cur' : ''}"></i>`).join('');
         return `<div class="mission goal track ${all ? 'claimed' : ''} ${done ? 'ready' : ''}"><div><b>${esc(title)}</b><small class="tk-s">${all ? 'Đã hoàn thành mọi mốc 🎉' : 'Mốc tiếp theo: ' + esc(next.label)}</small>${tags}<div class="bar"><i style="width:${all ? 100 : Math.min(100, val / next.target * 100)}%"></i></div><div class="tk-pips">${pips}</div></div><div class="mr"><span>${all ? `${N}/${N}` : `${Math.min(val, next.target)}/${next.target}`}</span>${all ? '<em>Đã nhận ✔</em>' : mrHtml(false, done, 'data-goal', next.id, next.reward)}<small class="tk-c">${got}/${N} mốc</small></div></div>`;
       };
       const drawTabs = () => {
-        const claimN = (S.goals || []).filter(g => g.progress >= g.target && !g.claimed).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
-        tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
-        pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal';
+        const rdy = (g) => g.progress >= g.target && !g.claimed, claimN = (S.goals || []).filter(g => !isCol(g) && rdy(g)).length, colN = (S.goals || []).filter(g => isCol(g) && rdy(g)).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
+        tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN], ['col', '🎁 Thu thập', colN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
+        pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal'; pCol.hidden = tab !== 'col';
       };
       const drawDay = () => {
         pDay.innerHTML = `<p class="hint">Nhiệm vụ làm mới mỗi ngày. Hai người cùng làm, xu chung nhé!</p>` + S.missions.map(m => {
@@ -4959,9 +4961,10 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       };
       // mỗi chỉ số một ô (≈17 ô), dựng lại gọn nhẹ khi trạng thái đổi
       let gSig = '';
-      const setHint = () => { const G = S.goals || []; gHint.innerHTML = `Nhiệm vụ hành trình không reset: mỗi ô có nhiều mốc tăng dần, nhận thưởng từng mốc một. Đã nhận <b>${G.filter(g => g.claimed).length}/${G.length}</b> mốc.`; };
+      const setHint = () => { const G = (S.goals || []).filter(g => !isCol(g)); gHint.innerHTML = `Nhiệm vụ hành trình không reset: mỗi ô có nhiều mốc tăng dần, nhận thưởng từng mốc một. Đã nhận <b>${G.filter(g => g.claimed).length}/${G.length}</b> mốc.`; };
       const drawGoals = () => {
-        const G = S.goals || [], sig = JSON.stringify(G.map(g => [g.id, g.progress, g.claimed ? 1 : 0])); setHint(); if (sig === gSig) return; gSig = sig;
+        const A = S.goals || [], G = A.filter(g => !isCol(g)), C2 = A.filter(isCol), sig = JSON.stringify(A.map(g => [g.id, g.progress, g.claimed ? 1 : 0])); setHint(); if (sig === gSig) return; gSig = sig;
+        const crank = g => (g.claimed ? 2 : g.progress >= g.target ? 0 : 1); cHint.innerHTML = `Hoàn thành các nhiệm vụ khó để nhận phụ kiện và đồ chơi hiếm. Đã nhận <b>${C2.filter(g => g.claimed).length}/${C2.length}</b>.`; cl.innerHTML = C2.slice().sort((x, y) => crank(x) - crank(y)).map(colCard).join('');
         const rows = C.TRACKS.map(tr => ({ tr, T: G.filter(g => g.m === tr[0]) })).filter(x => x.T.length);
         const rank = ({ T }) => { const n = T.find(g => !g.claimed); return !n ? 2 : n.progress >= n.target ? 0 : 1; };
         rows.sort((x, y) => rank(x) - rank(y)); gl.innerHTML = rows.map(x => trackCard(x.tr, x.T)).join('');
@@ -4973,7 +4976,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
         const gb = e.target.closest('[data-goal]'); if (gb) { if (!gb.disabled) claimGoal(gb); return; }
-        const card = e.target.closest('.mission.goal.track.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
+        const card = e.target.closest('.mission.goal.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
       });
       $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); drawGoals();
       api.redraw = redraw;
