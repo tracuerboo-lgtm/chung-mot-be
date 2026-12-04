@@ -302,29 +302,18 @@
   }
   function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(T(e.text))}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
   function renderChat() {
-    const c = $('#chatList'), pp = c.closest('.pp') || c.parentElement, last = S.chat[S.chat.length - 1], mineLast = !!last && last.slot === me.slot;
-    const stick = CHAT_L === 'c' ? pp.scrollTop < 60 : pp.scrollTop + pp.clientHeight >= pp.scrollHeight - 80;   // đang xem tin mới nhất thì tự cuộn theo; tin mình vừa gửi luôn cuộn tới
-    const row = m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`;
-    c.innerHTML = (CHAT_L === 'c' ? S.chat.slice().reverse() : S.chat).map(row).join('');
-    if (stick || mineLast) pp.scrollTop = CHAT_L === 'c' ? 0 : pp.scrollHeight;
-    if (CHAT_L === 'b') {   // bong bóng nổi trên cảnh: 5 tin gần nhất
-      let f = $('#chatFloat'); if (!f) { f = document.createElement('div'); f.id = 'chatFloat'; $('.playframe').appendChild(f); }
-      f.innerHTML = S.chat.slice(-5).map((m, i, a) => `<div class="cf ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}" style="opacity:${(0.72 + 0.28 * (i + 1) / a.length).toFixed(2)}"><b>${esc(m.who)}</b> ${esc(m.text)}</div>`).join('');
-    }
+    const c = $('#chatList'), last = S.chat[S.chat.length - 1], mineLast = !!last && last.slot === me.slot;
+    const stick = c.scrollTop + c.clientHeight >= c.scrollHeight - 80;   // đang xem tin mới nhất thì tự cuộn theo; tin mình vừa gửi luôn cuộn tới
+    c.innerHTML = S.chat.map(m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`).join('');
+    if (stick || mineLast) c.scrollTop = c.scrollHeight;
   }
   const TABS = ['mate', 'log', 'chat'], pager = $('#pager'); let scrollT = null;
-  /* 3 kiểu bố cục chat thử nghiệm (?chat=a|b|c): tin mới luôn nằm cao, không bị thanh điều hướng/bàn phím che */
-  const CHAT_L = (() => { try { const q = new URLSearchParams(location.search).get('chat'); if (q !== null) localStorage.setItem('petduo.chatL', q); const v = localStorage.getItem('petduo.chatL') || ''; return /^[abc]$/.test(v) ? v : ''; } catch (e) { return ''; } })();
-  document.body.dataset.chat = CHAT_L;
-  const syncChatL = () => { document.body.dataset.tab = tab; if (CHAT_L === 'a') { const pf = $('.playframe'), par = $('#sheet').offsetParent || document.body; if (pf) document.documentElement.style.setProperty('--chatTop', Math.round(pf.getBoundingClientRect().top - par.getBoundingClientRect().top + 4) + 'px'); } };
-  window.addEventListener('resize', syncChatL);
   function setTab(t, instant) {
     tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     const i = TABS.indexOf(t); if (pager.clientWidth) pager.scrollTo({ left: i * pager.clientWidth, behavior: instant ? 'auto' : 'smooth' });
-    if (t === 'chat') { $('#unread').hidden = true; const f = $$('.pp')[2]; setTimeout(() => { f.scrollTop = CHAT_L === 'c' ? 0 : f.scrollHeight; }, 60); }
-    syncChatL();
+    if (t === 'chat') { $('#unread').hidden = true; const f = $('#chatList'); setTimeout(() => { f.scrollTop = f.scrollHeight; }, 60); }
   }
-  pager.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)); if (TABS[i] && TABS[i] !== tab) { tab = TABS[i]; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'chat') $('#unread').hidden = true; syncChatL(); } }, 80); });
+  pager.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)); if (TABS[i] && TABS[i] !== tab) { tab = TABS[i]; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'chat') $('#unread').hidden = true; } }, 80); });
   const sheet = $('#sheet'), setOpen = (o) => sheet.classList.toggle('open', o);
   $$('.tabs button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); setOpen(true); });
   $('#grab').onclick = () => setOpen(!sheet.classList.contains('open'));
@@ -336,8 +325,7 @@
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
   const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; window.KBD.open({ text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); const sh = $('#sheet'); if (!sh.classList.contains('open')) sh.classList.add('open'); setTimeout(() => { const f = $$('.pp')[2]; f && (f.scrollTop = f.scrollHeight); }, 80); };
   chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
-  $('#tabChat').addEventListener('click', () => { if (!window.KBD.isOpen()) openKb(); });
-  $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'chat') setTimeout(openKb, 60); else window.KBD.close(); }));
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'chat') window.KBD.close(); }));   // vào tab Chat KHÔNG tự bật bàn phím: chạm ô soạn tin ở đáy mới bật
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
   async function renamePet() { window.KBD.open({ title: 'Đổi tên bé', text: S.pet.name, bg: window.KBD.bgFn(), max: 16, sendLabel: 'Lưu', closeOnSend: true, onSend: async (n) => { if (n && n.trim()) await call('rename', { name: n.trim() }); } }); }
 

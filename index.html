@@ -843,7 +843,6 @@ input, textarea, [contenteditable="true"], .selectable, .selectable * { -webkit-
 .chipi .kbthumb{width:78px}
 body.kbd-open .sheet.open{bottom:var(--kbh,0px);height:auto;max-height:calc(var(--appH,100dvh) - var(--kbh,0px) - 56px)}
 
-#chatForm{display:none!important}
 #tabChat:empty,#chatList:empty{display:none}
 
 body.kbd-open .leaf:not(.under){padding-bottom:var(--kbh,0px)}
@@ -1041,18 +1040,14 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
 /* khung dưới luôn nằm TRÊN bàn phím riêng (trước đây bị bàn phím che mất tin mới) */
 body[data-layout="combo"].in-game.kbd-open .sheet.open { bottom: var(--kbh, 0px); height: min(calc(var(--appH, 100dvh) * .7), calc(var(--appH, 100dvh) - var(--kbh, 0px) - 56px)); max-height: none; }
-/* ===== 3 bố cục chat thử nghiệm (body[data-chat]) ===== */
-/* A — khung chat nổi phía trên, tin mới ở đáy khung (xa thanh điều hướng) */
-body.in-game[data-chat="a"][data-tab="chat"] .sheet.open, body.kbd-open.in-game[data-chat="a"][data-tab="chat"] .sheet.open { top: var(--chatTop, 76px); bottom: auto; height: calc(var(--appH, 100dvh) * .44); max-height: none; z-index: 40; box-shadow: 0 8px 0 rgba(74,44,42,.55), 0 18px 30px rgba(58,31,58,.35); border-bottom: 2px solid var(--brown); border-radius: 22px; }
-/* B — bong bóng nổi trên cảnh, khung dưới chỉ còn thanh tab */
-body.in-game[data-chat="b"][data-tab="chat"] .sheet.open, body.kbd-open.in-game[data-chat="b"][data-tab="chat"] .sheet.open { height: auto; max-height: none; }
-body[data-chat="b"][data-tab="chat"] .sheet .pager { display: none; }
-#chatFloat { display: none; position: absolute; left: 10px; right: 10px; top: 104px; z-index: 6; flex-direction: column; gap: 6px; pointer-events: none; }
-body[data-chat="b"][data-tab="chat"] #chatFloat { display: flex; }
-#chatFloat .cf { align-self: flex-start; max-width: 86%; padding: 6px 12px; border-radius: 16px; background: rgba(255,255,255,.93); border: 2px solid var(--brown); font-weight: 700; font-size: 15px; box-shadow: 0 2px 0 var(--brown); color: var(--brown); }
-#chatFloat .cf b { color: #8a6f6b; font-size: 12px; margin-right: 4px; }
-#chatFloat .cf.me { align-self: flex-end; background: #bfeaf2; } #chatFloat .cf.poke { background: var(--yellow); }
-/* C — tin mới nhất nằm trên cùng, tin cũ đẩy xuống dưới (không cần cuộn xuống đáy) */
+/* Tab Chat: tin nhắn cuộn ở trên, ô soạn tin cố định ở đáy khung; chạm ô soạn tin mới bật bàn phím riêng */
+.pp[data-p="chat"] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 2px; }
+.pp[data-p="chat"] #tabChat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 8px 10px 8px; }
+.pp[data-p="chat"] #chatList { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 2px; }
+.pp[data-p="chat"] #chatList:empty { display: block; }
+.pp[data-p="chat"] #chatForm { display: flex; flex: none; position: static; gap: 8px; margin: 8px 0 0; padding: 0; background: transparent; }
+.pp[data-p="chat"] #chatIn { flex: 1; min-width: 0; height: 44px; border-radius: 22px; padding: 0 16px; font-size: 16px; caret-color: transparent; }
+.pp[data-p="chat"] #chatForm .btn { flex: none; height: 44px; padding: 0 18px; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1640,7 +1635,7 @@ body[data-chat="b"][data-tab="chat"] #chatFloat { display: flex; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1279ca"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b127be9"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12036,29 +12031,18 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(T(e.text))}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
   function renderChat() {
-    const c = $('#chatList'), pp = c.closest('.pp') || c.parentElement, last = S.chat[S.chat.length - 1], mineLast = !!last && last.slot === me.slot;
-    const stick = CHAT_L === 'c' ? pp.scrollTop < 60 : pp.scrollTop + pp.clientHeight >= pp.scrollHeight - 80;   // đang xem tin mới nhất thì tự cuộn theo; tin mình vừa gửi luôn cuộn tới
-    const row = m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`;
-    c.innerHTML = (CHAT_L === 'c' ? S.chat.slice().reverse() : S.chat).map(row).join('');
-    if (stick || mineLast) pp.scrollTop = CHAT_L === 'c' ? 0 : pp.scrollHeight;
-    if (CHAT_L === 'b') {   // bong bóng nổi trên cảnh: 5 tin gần nhất
-      let f = $('#chatFloat'); if (!f) { f = document.createElement('div'); f.id = 'chatFloat'; $('.playframe').appendChild(f); }
-      f.innerHTML = S.chat.slice(-5).map((m, i, a) => `<div class="cf ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}" style="opacity:${(0.72 + 0.28 * (i + 1) / a.length).toFixed(2)}"><b>${esc(m.who)}</b> ${esc(m.text)}</div>`).join('');
-    }
+    const c = $('#chatList'), last = S.chat[S.chat.length - 1], mineLast = !!last && last.slot === me.slot;
+    const stick = c.scrollTop + c.clientHeight >= c.scrollHeight - 80;   // đang xem tin mới nhất thì tự cuộn theo; tin mình vừa gửi luôn cuộn tới
+    c.innerHTML = S.chat.map(m => `<div class="msg ${m.slot === me.slot ? 'me' : ''} ${m.poke ? 'poke' : ''}"><small>${esc(m.who)} · ${ago(m.t)}</small>${esc(m.text)}</div>`).join('');
+    if (stick || mineLast) c.scrollTop = c.scrollHeight;
   }
   const TABS = ['mate', 'log', 'chat'], pager = $('#pager'); let scrollT = null;
-  /* 3 kiểu bố cục chat thử nghiệm (?chat=a|b|c): tin mới luôn nằm cao, không bị thanh điều hướng/bàn phím che */
-  const CHAT_L = (() => { try { const q = new URLSearchParams(location.search).get('chat'); if (q !== null) localStorage.setItem('petduo.chatL', q); const v = localStorage.getItem('petduo.chatL') || ''; return /^[abc]$/.test(v) ? v : ''; } catch (e) { return ''; } })();
-  document.body.dataset.chat = CHAT_L;
-  const syncChatL = () => { document.body.dataset.tab = tab; if (CHAT_L === 'a') { const pf = $('.playframe'), par = $('#sheet').offsetParent || document.body; if (pf) document.documentElement.style.setProperty('--chatTop', Math.round(pf.getBoundingClientRect().top - par.getBoundingClientRect().top + 4) + 'px'); } };
-  window.addEventListener('resize', syncChatL);
   function setTab(t, instant) {
     tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     const i = TABS.indexOf(t); if (pager.clientWidth) pager.scrollTo({ left: i * pager.clientWidth, behavior: instant ? 'auto' : 'smooth' });
-    if (t === 'chat') { $('#unread').hidden = true; const f = $$('.pp')[2]; setTimeout(() => { f.scrollTop = CHAT_L === 'c' ? 0 : f.scrollHeight; }, 60); }
-    syncChatL();
+    if (t === 'chat') { $('#unread').hidden = true; const f = $('#chatList'); setTimeout(() => { f.scrollTop = f.scrollHeight; }, 60); }
   }
-  pager.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)); if (TABS[i] && TABS[i] !== tab) { tab = TABS[i]; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'chat') $('#unread').hidden = true; syncChatL(); } }, 80); });
+  pager.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)); if (TABS[i] && TABS[i] !== tab) { tab = TABS[i]; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'chat') $('#unread').hidden = true; } }, 80); });
   const sheet = $('#sheet'), setOpen = (o) => sheet.classList.toggle('open', o);
   $$('.tabs button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); setOpen(true); });
   $('#grab').onclick = () => setOpen(!sheet.classList.contains('open'));
@@ -12070,8 +12054,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
   const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; window.KBD.open({ text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); const sh = $('#sheet'); if (!sh.classList.contains('open')) sh.classList.add('open'); setTimeout(() => { const f = $$('.pp')[2]; f && (f.scrollTop = f.scrollHeight); }, 80); };
   chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
-  $('#tabChat').addEventListener('click', () => { if (!window.KBD.isOpen()) openKb(); });
-  $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'chat') setTimeout(openKb, 60); else window.KBD.close(); }));
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'chat') window.KBD.close(); }));   // vào tab Chat KHÔNG tự bật bàn phím: chạm ô soạn tin ở đáy mới bật
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
   async function renamePet() { window.KBD.open({ title: 'Đổi tên bé', text: S.pet.name, bg: window.KBD.bgFn(), max: 16, sendLabel: 'Lưu', closeOnSend: true, onSend: async (n) => { if (n && n.trim()) await call('rename', { name: n.trim() }); } }); }
 
