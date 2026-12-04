@@ -1196,6 +1196,8 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 /* XP bên cạnh xu: chữ xu nhỏ lại ~30% */
 .coinpop { font-size: 21px; } .coinpop .coin { width: .9em; height: .9em; } .coinpop .xpp { color: #bff5ff; font-size: .92em; margin-left: 4px; }
 .xpchip { display: inline-block; margin-right: 4px; font-weight: 800; font-size: 11px; color: #1d7fa0; background: #def6ff; border: 1.5px solid #1d7fa0; border-radius: 8px; padding: 0 5px; vertical-align: middle; }
+/* đang cầm/ném: tắt hẳn bóng nền của đồ chơi gốc (bóng bay riêng .tt-gs chỉ hiện khi sát đất) */
+.scene.tt-away .prop.toy, .scene.tt-away .prop.toy::after, .scene.tt-away .prop.toy::before { display: none !important; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1784,7 +1786,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b130cb4"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b130d3f"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>

@@ -588,3 +588,5 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 /* XP bên cạnh xu: chữ xu nhỏ lại ~30% */
 .coinpop { font-size: 21px; } .coinpop .coin { width: .9em; height: .9em; } .coinpop .xpp { color: #bff5ff; font-size: .92em; margin-left: 4px; }
 .xpchip { display: inline-block; margin-right: 4px; font-weight: 800; font-size: 11px; color: #1d7fa0; background: #def6ff; border: 1.5px solid #1d7fa0; border-radius: 8px; padding: 0 5px; vertical-align: middle; }
+/* đang cầm/ném: tắt hẳn bóng nền của đồ chơi gốc (bóng bay riêng .tt-gs chỉ hiện khi sát đất) */
+.scene.tt-away .prop.toy, .scene.tt-away .prop.toy::after, .scene.tt-away .prop.toy::before { display: none !important; }
