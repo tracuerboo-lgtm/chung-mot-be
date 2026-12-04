@@ -433,7 +433,7 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .statics, .layer { position: absolute; inset: 0; pointer-events: none; }
 .layer { transition: transform .25s ease-out; }
 .dc { display: block; width: 100%; height: auto; overflow: visible; }
-.dec { position: absolute; } .dec .dc, .prop .dc { filter: drop-shadow(0 3px 2px rgba(58,31,58,.38)); }
+.dec { position: absolute; } .dec .dc, .prop .dc { filter: drop-shadow(0 2px 2px rgba(58,31,58,.16)); }
 .dec.floorL::after, .dec.floorR::after { content: ""; position: absolute; left: 6%; right: 2%; bottom: -3%; height: 8%; background: radial-gradient(ellipse, rgba(58,31,58,.35), transparent 70%); z-index: -1; }
 .prop { position: absolute; } .prop .dc { width: 100%; }
 .dc.neon { filter: drop-shadow(0 0 6px #ff6fa8) drop-shadow(0 0 14px rgba(255,111,168,.7)); } .dc.glow { filter: drop-shadow(0 3px 2px rgba(58,31,58,.38)) drop-shadow(0 0 12px rgba(255,214,120,.55)); }
@@ -1610,7 +1610,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shade" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".25"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shade" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".13"/></filter></defs></svg>
 
 <!-- lớp đổ bóng dùng chung cho đồ vật trong nhà -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1745,7 +1745,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12bfc0"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12bfff"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
