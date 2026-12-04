@@ -448,7 +448,9 @@
     return { ok: true, coins: m.reward };
   }
   /* ---------- quảng cáo thưởng: máy chủ cấp phiên (nonce) rồi chỉ cộng xu khi phiên hợp lệ + đã xem đủ thời gian ---------- */
+  const adsOn = () => typeof window !== 'undefined' && !!window.ADS_ENABLED;   // chỉ bản thử (artifact) mới bật; máy chủ thật luôn tắt
   function adStart(room, slot, ctx) {
+    if (!adsOn()) return { error: 'Tính năng này chưa mở.' };
     const d = ensureDay(room, ctx.now);
     if ((d.ads || 0) >= C.AD.daily) return { error: 'Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.' };
     if (room.adLast && ctx.now - room.adLast < C.AD.cooldownMs) return { error: 'Nghỉ một chút rồi xem tiếp nhé.' };
@@ -456,6 +458,7 @@
     room.adNonce = { id: nonce, t: ctx.now, slot }; return { ok: true, nonce };
   }
   function adReward(room, slot, b, ctx) {
+    if (!adsOn()) return { error: 'Tính năng này chưa mở.' };
     const d = ensureDay(room, ctx.now), n = room.adNonce; room.adNonce = null;
     if (!n || n.id !== String(b.nonce || '') || n.slot !== slot) return { error: 'Phiên quảng cáo không hợp lệ.' };
     if (ctx.now - n.t < C.AD.minWatchMs) return { error: 'Cần xem hết quảng cáo mới nhận được xu.' };
