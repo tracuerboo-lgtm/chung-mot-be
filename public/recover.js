@@ -39,7 +39,7 @@
       <div id="rcBody"></div><div class="err" id="rcErr"></div>
       <div class="acts"><button class="btn alt" id="rcX">${esc(T('Đóng'))}</button><button class="btn" id="rcNext">${esc(T('Tiếp'))}</button></div>`);
     const err = (t) => { $('#rcErr', o).textContent = t ? T(t) : ''; };
-    let qs = null, fails = 0, lockUntil = 0;
+    let qs = null;
     $('#rcX', o).onclick = close;
     o.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('#rcCode', o).value = b.dataset.c; });
     $('#rcNext', o).onclick = async () => {
@@ -53,11 +53,10 @@
         $('#rcBody', o).innerHTML = qs.map((q, i) => `<div class="qrow"><div class="qt">${i + 1}. ${esc(T(QS[q] || ''))}</div><input data-a="${i}" maxlength="40" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`).join('');
         btn.textContent = T('Xác nhận'); return;
       }
-      if (Date.now() < lockUntil) return err('Thử lại sau ít giây nhé.');
       const ans = [...o.querySelectorAll('[data-a]')].map(i => i.value);
       if (ans.some(a => !a.trim())) return err('Trả lời hết các câu hỏi nhé.');
       btn.disabled = true; err(''); const pw = await root.petduoRecover($('#rcCode', o).value, ans); btn.disabled = false;
-      if (!pw) { fails++; if (fails >= 3) { lockUntil = Date.now() + 8000; return err('Chưa đúng hết rồi. Chờ 8 giây rồi thử lại nhé.'); } return err('Chưa đúng hết rồi, thử lại nhé.'); }
+      if (!pw) return err('Chưa đúng hết rồi, thử lại nhé.');
       $('#rcBody', o).innerHTML = `<div class="ok"><b>✅ ${esc(T('Đúng rồi! Mật khẩu phòng là:'))}</b><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div></div>`;
       if (root.addPwEye) root.addPwEye($('#rcPw', o));
       btn.textContent = T('Dùng mật khẩu này'); btn.onclick = () => { const f = $('#myPass'); if (f) { f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); } const j = $('#jnPass'); if (j) j.value = pw; close(); };
