@@ -1640,7 +1640,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
 <button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
-<button class="trow" id="btnRec" hidden><span class="ti">🔑</span><span class="tl">Mật khẩu & khôi phục</span><span class="cp"></span></button>
+<button class="trow" id="btnRec" hidden><span class="ti">🔑</span><span class="tl">Mật khẩu phòng</span><span class="cp"></span></button>
 <button class="trow" id="btnNotif" hidden><span class="ti">🔔</span><span class="tl">Thông báo</span><span class="cp"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
@@ -1681,7 +1681,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b129334"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b1295a7"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2876,6 +2876,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
   const enc8 = new TextEncoder(), dec8 = new TextDecoder();
   const b64 = (buf) => { let s2 = ''; new Uint8Array(buf).forEach(x => { s2 += String.fromCharCode(x); }); return btoa(s2); };
   const unb64 = (t) => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const normAns = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
   const keys = {};     // code -> CryptoKey
   const PWK = (code) => 'petduo.pw.' + code;
   /* mật khẩu phòng lưu ở cả phiên và máy: thoát Safari / mở lại tab vẫn vào được phòng mà không phải nhập lại */
@@ -2896,7 +2897,9 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
   async function setPassword(code, pw) { keys[code] = await deriveKey(code, pw); pwSet(code, pw); }
   async function seal(code, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys[code], enc8.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
   async function open(code, d) { if (!d || !d.ct) throw new Error('old'); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, keys[code], unb64(d.ct)); return JSON.parse(dec8.decode(pt)); }
-  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
+  /* băm nhanh (không mật mã) chỉ để nhận ra "tên này có trong phòng" mà không lộ tên ra màn hình đăng nhập */
+  const nameHash = (code, name) => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; const t = 'petduo:nm:' + code + ':' + normAns(name); for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
+  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { name: '', wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], pn: room.players.filter(Boolean).map(p => nameHash(room.code, p.name)) });
 
   /* ===== Chế độ thử đã TẮT. Phòng nào từng được mở khóa để thử sẽ tự trả về như cũ (xu, cấp, đồ sở hữu, đồ đang mặc, nhà) ở lần xem/thao tác kế tiếp ===== */
   try { localStorage.removeItem('petduo.test'); } catch (e) { /* bỏ qua */ }
@@ -2906,22 +2909,24 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
     room.players.forEach((p, i) => { if (p && o.xp[i] != null) p.xp = o.xp[i]; }); delete room.__orig;
   }
 
-  /* ---------- khôi phục mật khẩu bằng câu hỏi bí mật: mật khẩu được mã hóa bằng khóa sinh từ các câu trả lời ---------- */
-  const normAns = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  /* ---------- khôi phục mật khẩu: không cần cài trước. Khi hai người đã vào phòng, máy tự lưu mật khẩu (mã hóa) bằng khóa sinh từ
+     3 đáp án mà mỗi người biết: tên bé, tên người đồng hành, phần mình chăm. Quên mật khẩu → nhập tên mình + 3 đáp án → giải mã ra mật khẩu. ---------- */
   async function recKey(code, answers) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(answers.map(normAns).join('|')), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8.encode('petduo:rec:' + code), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
-  async function makeRec(code, pw, qs, answers) {
+  async function makeRecEntry(code, pw, myName, answers) {
     const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await recKey(code, answers), enc8.encode(pw));
-    return { q: qs, iv: b64(iv), ct: b64(ct) };
+    return { n: nameHash(code, myName), iv: b64(iv), ct: b64(ct) };
   }
-  window.petduoRecInfo = async (code) => {   // trả về {q:[id câu hỏi]} | {none:true} | {error}
-    try { if (!(await ready)) return { error: 'Chưa kết nối được kho dữ liệu.' }; code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(); if (!s.exists) return { error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' }; const m = s.data().meta; return m && m.rec ? { q: m.rec.q } : { none: true }; } catch (e) { return { error: 'Không đọc được dữ liệu phòng.' }; }
+  const recList = (meta) => (meta && Array.isArray(meta.rec) ? meta.rec : []);
+  window.petduoRecInfo = async (code, name) => {   // {ok:true} | {none:true} | {error}
+    try { if (!(await ready)) return { error: 'Chưa kết nối được kho dữ liệu.' }; code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(); if (!s.exists) return { error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' };
+      return recList(s.data().meta).some(x => x.n === nameHash(code, name)) ? { ok: true } : { none: true }; } catch (e) { return { error: 'Không đọc được dữ liệu phòng.' }; }
   };
-  window.petduoRecover = async (code, answers) => {   // trả về mật khẩu nếu đúng hết, ngược lại null
-    try { code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(), rec = s.exists && s.data().meta && s.data().meta.rec; if (!rec) return null; if (answers.some(a => !normAns(a))) return null;
-      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, await recKey(code, answers), unb64(rec.ct)); return dec8.decode(pt); } catch (e) { return null; }
+  window.petduoRecover = async (code, name, answers) => {   // trả về mật khẩu nếu đúng hết, ngược lại null
+    try { code = String(code || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get(); const ent = s.exists && recList(s.data().meta).find(x => x.n === nameHash(code, name)); if (!ent) return null; if (answers.some(a => !normAns(a))) return null;
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(ent.iv) }, await recKey(code, answers), unb64(ent.ct)); return dec8.decode(pt); } catch (e) { return null; }
   };
   const BADPW = 'Sai mật khẩu hoặc tên đăng nhập của phòng này.';
 
@@ -3057,7 +3062,8 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
     if (name === 'peek') {
       const code = (url.searchParams.get('room') || '').toUpperCase().trim(); const s = await db.doc('rooms/' + code).get();
       if (!s.exists || !s.data().meta) return reply({ error: 'Không tìm thấy phòng.' });
-      return reply(s.data().meta);
+      const m = clone(s.data().meta), nmq = url.searchParams.get('name') || ''; m.mine = (m.pn || []).includes(nameHash(code, nmq)); delete m.pn; delete m.rec; delete m.playerNames; if (m.pet) m.pet.name = '';
+      return reply(m);
     }
     if (name === 'join') {
       const code = String(b.room || '').toUpperCase().trim(), nm = cleanName(b.name); const s = await db.doc('rooms/' + code).get();
@@ -3075,13 +3081,12 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
       });
       return reply(res.json);
     }
-    if (name === 'setrec') {
-      const code = String(b.room || '').toUpperCase().trim(), qs = (b.qs || []).map(Number), an = (b.answers || []).map(x => String(x || '').trim());
-      if (qs.length < 3 || qs.length > 5 || an.length !== qs.length || an.some(x => !normAns(x))) return reply({ error: 'Cần trả lời từ 3 đến 5 câu hỏi nhé.' });
-      if (new Set(qs).size !== qs.length) return reply({ error: 'Mỗi câu hỏi chỉ chọn một lần thôi nhé.' });
-      const pw = pwGet(code); if (!pw) return reply({ error: 'Máy này chưa có mật khẩu phòng. Hãy vào lại phòng bằng mật khẩu trước.' });
-      const rec = await makeRec(code, pw, qs, an);
-      const res = await mutate(code, (room) => { const slot = room.players.findIndex(p => p && p.token === b.token); if (slot < 0) return { json: { error: 'Phiên đã hết hạn, hãy vào lại phòng.' } }; return { save: true, rec, json: { ok: true } }; });
+    if (name === 'autorec') {   // tự lưu dữ liệu khôi phục cho người đang đăng nhập (cần đủ 2 người trong phòng)
+      let room; const code = String(b.room || '').toUpperCase().trim(); room = cache[code] && cache[code].room; if (!room) { try { const sn = await db.doc('rooms/' + code).get(); if (sn.exists) { await keyFor(code); room = await open(code, sn.data()); } } catch (e) { /* bỏ qua */ } } if (!room) return reply({ ok: true, skip: true });
+      const slot = room.players.findIndex(p => p && p.token === b.token); if (slot < 0) return reply({ error: 'Phiên đã hết hạn, hãy vào lại phòng.' });
+      const me = room.players[slot], pa = room.players[1 - slot], pw = pwGet(code); if (!pa || !pw) return reply({ ok: true, skip: true });
+      const entry = await makeRecEntry(code, pw, me.name, [room.pet.name, me.role, pa.name]);
+      const res = await mutate(code, (r, d) => { const list = recList(d && d.meta).filter(x => x && x.n !== entry.n); list.push(entry); return { save: true, rec: list, json: { ok: true } }; });
       return reply(res.json);
     }
     if (ROUTES.includes(name)) {
@@ -3349,7 +3354,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Bạn": "You",
 "Bạn sẽ giữ vai": "You will hold the shoulder",
 "Bạn đã ở trong phòng này. Vào lại thôi!": "You are already in this room. Come back in!",
-"Bạn đồng hành": "Buddy",
+"Bạn đồng hành": "Partner",
 "Bạn ấy vừa nhận thưởng nhiệm vụ 🎯": "She just received the quest reward 🎯",
 "Bật nhạc": "Turn on music",
 "Bật đèn phòng": "Turn on the room lights",
@@ -3445,7 +3450,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "👆 Bấm vào icon trên thanh trạng thái": "👆 Tap an icon on the status bar",
 "👥 Mời bạn bè": "👥 Invite a friend",
 "💌 Chưa có bạn đồng hành": "💌 No companion yet",
-"💗 Bạn đồng hành": "💗 Buddy",
+"💗 Bạn đồng hành": "💗 Partner",
 "💤 Ru bé ngủ": "💤 Lull to sleep",
 "💧 Cho bé uống nước giúp mình": "💧 Let your baby drink water for you",
 "🔥 Hai bạn cùng chăm bé {0} ngày liền rồi!": "🔥 You two have been taking care of baby {0} for days straight!",
@@ -4487,6 +4492,15 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ Sleep energy recovery ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "let the pet take a short nap 🛌 (about 10 minutes, extra energy)",
 "Đi ngủ": "Go to sleep",
+"Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.": "Enter the room code and your name, then answer 3 questions about your pet. If all are right, the password appears.",
+"Tên của bạn trong phòng": "Your name in the room",
+"Nhập tên của bạn trong phòng nhé.": "Please enter your name in the room.",
+"Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.": "No recovery data found for this name yet. Ask your partner to check the password in the game (menu → 🔑), or open the room once on your old device.",
+"Bé tên là gì?": "What is your pet’s name?",
+"Bạn chăm phần nào?": "Which part do you take care of?",
+"Bạn đồng hành tên là gì?": "What is your partner’s name?",
+"Máy này chưa lưu mật khẩu phòng.": "This device hasn’t saved the room password.",
+"Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "Forgot it? On the login screen tap “Forgot password?” and answer 3 questions: your pet’s name, the part you take care of, and your partner’s name.",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -4548,7 +4562,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Đặt hoặc nhập mật khẩu": "设置或输入密码",
 "💞 Vào nuôi bé": "💞进来养娃吧",
 "📖 Mở sách, đến tiệm thú cưng": "📖 打开一本书，去宠物店",
-"🔒 Mật khẩu phòng": "🔒房间密码",
+"🔒 Mật khẩu phòng": "🔒 房间密码",
 "Chưa có ảnh nào. Bấm \"Lưu khoảnh khắc\" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.": "还没有照片。点击“保存瞬间”，用今天的服装和表情为宝宝拍一张照片。宝宝长大了，连日数很长，游戏还会自动保存照片。",
 "Ghi chú cho khoảnh khắc": "暂时的注释",
 "Lưu ảnh": "保存照片",
@@ -4570,7 +4584,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Bạn": "你",
 "Bạn sẽ giữ vai": "你会握住肩膀",
 "Bạn đã ở trong phòng này. Vào lại thôi!": "你已经在这个房间里了。回来吧！",
-"Bạn đồng hành": "玩伴",
+"Bạn đồng hành": "同伴",
 "Bạn ấy vừa nhận thưởng nhiệm vụ 🎯": "她刚刚收到任务奖励🎯",
 "Bật nhạc": "打开音乐",
 "Bật đèn phòng": "打开房间灯",
@@ -4604,7 +4618,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Nước dừa": "椰子水",
 "Nước uống": "饮用水",
 "Phòng này đã đủ 2 người. Nếu bạn là một trong hai, hãy nhập đúng tên đã dùng.": "这个房间足够2人住。如果您是其中之一，请输入所使用的正确名称。",
-"Quản gia bụng": "肚皮管家",
+"Quản gia bụng": "肚肚管家",
 "Ru ngủ": "安静地睡觉",
 "Sạch sẽ": "干净",
 "Tuổi": "年龄",
@@ -4658,7 +4672,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "🌟 {0}! Nhận {1} xu": "🌟{0}！获得{1}金币",
 "🌳 Dắt bé đi dạo nhé": "🌳 带宝宝去散步",
 "🍖 Bé đói rồi nè!": "🍖 宝宝饿了！",
-"🍖 Quản gia bụng": "🍖 肚皮管家",
+"🍖 Quản gia bụng": "🍖 肚肚管家",
 "🍪 Thưởng bé miếng bánh đi": "🍪 享受一块蛋糕",
 "🎾 Chơi với bé đi!": "🎾 和你的宝宝一起玩吧！",
 "🐾 Nuôi chung một bé": "🐾 一起养一只宠物",
@@ -4666,7 +4680,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "👆 Bấm vào icon trên thanh trạng thái": "👆 点击状态栏上的图标",
 "👥 Mời bạn bè": "👥 邀请好友",
 "💌 Chưa có bạn đồng hành": "💌 还没有同伴",
-"💗 Bạn đồng hành": "💗 玩伴",
+"💗 Bạn đồng hành": "💗 同伴",
 "💤 Ru bé ngủ": "💤 哄睡觉",
 "💧 Cho bé uống nước giúp mình": "💧 让宝宝替你喝水",
 "🔥 Hai bạn cùng chăm bé {0} ngày liền rồi!": "🔥 你们两个已经连续几天照顾宝宝{0}了！",
@@ -5718,6 +5732,15 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠回复能量 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "让宝贝小睡一会儿 🛌（约10分钟，额外恢复能量）",
 "Đi ngủ": "睡觉",
+"Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.": "输入房间代码和你的名字，然后回答3个关于宝贝的问题。全部答对就会显示密码。",
+"Tên của bạn trong phòng": "你在房间里的名字",
+"Nhập tên của bạn trong phòng nhé.": "请输入你在房间里的名字。",
+"Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.": "还没有找到这个名字的找回数据。请让同伴在游戏里查看密码（菜单 → 🔑），或用旧设备进入一次房间。",
+"Bé tên là gì?": "宝贝叫什么名字？",
+"Bạn chăm phần nào?": "你负责哪一部分？",
+"Bạn đồng hành tên là gì?": "你的同伴叫什么名字？",
+"Máy này chưa lưu mật khẩu phòng.": "此设备没有保存房间密码。",
+"Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "忘记了？在登录页面点“忘记密码？”，回答3个问题：宝贝的名字、你负责的部分和同伴的名字。",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -5801,7 +5824,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Bạn": "당신",
 "Bạn sẽ giữ vai": "어깨를 잡아줄게",
 "Bạn đã ở trong phòng này. Vào lại thôi!": "당신은 이미 이 방에 있습니다. 다시 들어오세요!",
-"Bạn đồng hành": "놀이 친구",
+"Bạn đồng hành": "짝꿍",
 "Bạn ấy vừa nhận thưởng nhiệm vụ 🎯": "방금 퀘스트 보상을 받았어요 🎯",
 "Bật nhạc": "음악 켜기",
 "Bật đèn phòng": "방 불을 켜줘",
@@ -5835,7 +5858,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Nước dừa": "코코넛 워터",
 "Nước uống": "식수",
 "Phòng này đã đủ 2 người. Nếu bạn là một trong hai, hãy nhập đúng tên đã dùng.": "이 방은 2명이 사용하기에 충분합니다. 둘 중 하나인 경우 사용된 올바른 이름을 입력하세요.",
-"Quản gia bụng": "밥 집사",
+"Quản gia bụng": "배 집사",
 "Ru ngủ": "잠을 자다",
 "Sạch sẽ": "깨끗하다",
 "Tuổi": "나이",
@@ -5889,7 +5912,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "🌟 {0}! Nhận {1} xu": "🌟 {0}! {1} 코인을 얻으세요",
 "🌳 Dắt bé đi dạo nhé": "🌳 아기를 데리고 산책하세요",
 "🍖 Bé đói rồi nè!": "🍖 아기가 배고파요!",
-"🍖 Quản gia bụng": "🍖 밥 집사",
+"🍖 Quản gia bụng": "🍖 배 집사",
 "🍪 Thưởng bé miếng bánh đi": "🍪 케이크 한 조각을 즐겨보세요",
 "🎾 Chơi với bé đi!": "🎾 아기와 놀아주세요!",
 "🐾 Nuôi chung một bé": "🐾 함께 키우는 아기",
@@ -5897,7 +5920,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "👆 Bấm vào icon trên thanh trạng thái": "👆 상태 바의 아이콘을 눌러",
 "👥 Mời bạn bè": "👥 친구 초대",
 "💌 Chưa có bạn đồng hành": "💌 아직 동반자가 없습니다",
-"💗 Bạn đồng hành": "💗 놀이 친구",
+"💗 Bạn đồng hành": "💗 짝꿍",
 "💤 Ru bé ngủ": "💤 재우기",
 "💧 Cho bé uống nước giúp mình": "💧 아기에게 물을 마시게 하세요",
 "🔥 Hai bạn cùng chăm bé {0} ngày liền rồi!": "🔥 두 분은 며칠 동안 아기 {0}을(를) 돌보셨습니다!",
@@ -6949,6 +6972,15 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 잠잘 때 에너지 회복 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "아기를 잠깐 낮잠 재웠어요 🛌 (약 10분, 에너지 추가 회복)",
 "Đi ngủ": "재우기",
+"Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.": "방 코드와 내 이름을 입력하고 아기에 대한 질문 3개에 답해 주세요. 모두 맞으면 비밀번호가 나타나요.",
+"Tên của bạn trong phòng": "방에서 내 이름",
+"Nhập tên của bạn trong phòng nhé.": "방에서 쓰는 이름을 입력해 주세요.",
+"Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.": "이 이름의 복구 데이터를 아직 찾지 못했어요. 짝꿍에게 게임 메뉴 → 🔑에서 비밀번호를 확인해 달라고 하거나, 예전 기기로 방에 한 번 들어가 보세요.",
+"Bé tên là gì?": "아기 이름이 뭐예요?",
+"Bạn chăm phần nào?": "어느 쪽을 맡고 있나요?",
+"Bạn đồng hành tên là gì?": "짝꿍 이름이 뭐예요?",
+"Máy này chưa lưu mật khẩu phòng.": "이 기기에는 방 비밀번호가 저장되어 있지 않아요.",
+"Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "잊으셨나요? 로그인 화면에서 “비밀번호를 잊으셨나요?”를 누르고 3가지에 답하세요: 아기 이름, 내가 맡은 역할, 짝꿍 이름.",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -7010,7 +7042,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Đặt hoặc nhập mật khẩu": "パスワードを設定または入力します",
 "💞 Vào nuôi bé": "💞 来て赤ちゃんを育ててください",
 "📖 Mở sách, đến tiệm thú cưng": "📖 本を開いて、ペットショップに行きましょう",
-"🔒 Mật khẩu phòng": "🔒ルームパスワード",
+"🔒 Mật khẩu phòng": "🔒 ルームのパスワード",
 "Chưa có ảnh nào. Bấm \"Lưu khoảnh khắc\" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.": "まだ写真はありません。 「瞬間を保存」をクリックして、今日の服装と表情で赤ちゃんの写真を撮ります。赤ちゃんは成長し、日々の生活を続けます。ゲームは写真も自動的に保存します。",
 "Ghi chú cho khoảnh khắc": "とりあえずのメモ",
 "Lưu ảnh": "写真を保存する",
@@ -7032,7 +7064,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Bạn": "あなた",
 "Bạn sẽ giữ vai": "肩を抱いてくれるよ",
 "Bạn đã ở trong phòng này. Vào lại thôi!": "あなたはすでにこの部屋にいるのです。戻ってきてください！",
-"Bạn đồng hành": "遊び相手",
+"Bạn đồng hành": "相棒",
 "Bạn ấy vừa nhận thưởng nhiệm vụ 🎯": "彼女はクエスト報酬を受け取りました 🎯",
 "Bật nhạc": "音楽をオンにする",
 "Bật đèn phòng": "部屋の照明をつけてください",
@@ -7066,7 +7098,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Nước dừa": "ココナッツウォーター",
 "Nước uống": "飲料水",
 "Phòng này đã đủ 2 người. Nếu bạn là một trong hai, hãy nhập đúng tên đã dùng.": "この部屋は2人で十分です。いずれかの場合は、使用されている正しい名前を入力してください。",
-"Quản gia bụng": "ごはん係",
+"Quản gia bụng": "おなか執事",
 "Ru ngủ": "眠りに落ち着かせる",
 "Sạch sẽ": "クリーン",
 "Tuổi": "年齢",
@@ -7120,7 +7152,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "🌟 {0}! Nhận {1} xu": "🌟 {0}! {1}コインを入手",
 "🌳 Dắt bé đi dạo nhé": "🌳 赤ちゃんを散歩に連れて行きましょう",
 "🍖 Bé đói rồi nè!": "🍖 赤ちゃんはお腹が空いた！",
-"🍖 Quản gia bụng": "🍖 ごはん係",
+"🍖 Quản gia bụng": "🍖 おなか執事",
 "🍪 Thưởng bé miếng bánh đi": "🍪 ケーキをお楽しみください",
 "🎾 Chơi với bé đi!": "🎾 赤ちゃんと遊ぼう！",
 "🐾 Nuôi chung một bé": "🐾 ふたりで育てるペット",
@@ -7128,7 +7160,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "👆 Bấm vào icon trên thanh trạng thái": "👆 ステータスバーのアイコンをタップして",
 "👥 Mời bạn bè": "👥 友だちを招待",
 "💌 Chưa có bạn đồng hành": "💌 まだ仲間がいません",
-"💗 Bạn đồng hành": "💗 遊び相手",
+"💗 Bạn đồng hành": "💗 相棒",
 "💤 Ru bé ngủ": "💤 寝かしつけ",
 "💧 Cho bé uống nước giúp mình": "💧 赤ちゃんに水を飲ませましょう",
 "🔥 Hai bạn cùng chăm bé {0} ngày liền rồi!": "🔥 あなたたち二人は、何日も続けて赤ちゃん {0} の世話をしています！",
@@ -7999,7 +8031,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Thu thập": "集める",
 "Phụ kiện hiếm: {0}": "レアなアクセサリー: {0}",
 "Đồ chơi hiếm ngẫu nhiên": "ランダムでレアなおもちゃ",
-"Mật khẩu phòng": "ルームパスワード",
+"Mật khẩu phòng": "ルームのパスワード",
 "Mở sách, đến tiệm thú cưng": "本を開いて、ペットショップに行きます",
 "Vào nuôi bé": "赤ちゃんを育てに行きましょう",
 "Tuổi {0}": "年齢 {0}",
@@ -8180,6 +8212,15 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠中のエネルギー回復 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ペットを少しお昼寝させた 🛌（約10分、エネルギーが回復）",
 "Đi ngủ": "ねんね",
+"Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.": "ルームコードとあなたの名前を入力して、ペットについての3つの質問に答えてね。全部正解ならパスワードが表示されます。",
+"Tên của bạn trong phòng": "ルームでのあなたの名前",
+"Nhập tên của bạn trong phòng nhé.": "ルームでの名前を入力してね。",
+"Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.": "この名前の復元データがまだ見つかりません。相棒にゲーム内（メニュー → 🔑）でパスワードを確認してもらうか、以前の端末で一度ルームに入ってね。",
+"Bé tên là gì?": "ペットの名前は？",
+"Bạn chăm phần nào?": "どちらのお世話を担当してる？",
+"Bạn đồng hành tên là gì?": "相棒の名前は？",
+"Máy này chưa lưu mật khẩu phòng.": "この端末にはルームのパスワードが保存されていません。",
+"Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "忘れた？ログイン画面で「パスワードを忘れた？」を押し、ペットの名前・担当・相棒の名前の3つに答えてね。",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -8263,7 +8304,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Bạn": "คุณ",
 "Bạn sẽ giữ vai": "คุณจะจับไหล่",
 "Bạn đã ở trong phòng này. Vào lại thôi!": "คุณอยู่ในห้องนี้แล้ว กลับเข้ามา!",
-"Bạn đồng hành": "เพื่อนเล่น",
+"Bạn đồng hành": "เพื่อนคู่หู",
 "Bạn ấy vừa nhận thưởng nhiệm vụ 🎯": "เธอเพิ่งได้รับรางวัลภารกิจ 🎯",
 "Bật nhạc": "เปิดเพลง",
 "Bật đèn phòng": "เปิดไฟห้อง",
@@ -8297,7 +8338,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Nước dừa": "น้ำมะพร้าว",
 "Nước uống": "น้ำดื่ม",
 "Phòng này đã đủ 2 người. Nếu bạn là một trong hai, hãy nhập đúng tên đã dùng.": "ห้องนี้เพียงพอสำหรับ 2 คน หากคุณเป็นอย่างใดอย่างหนึ่ง โปรดป้อนชื่อที่ถูกต้องที่ใช้",
-"Quản gia bụng": "พ่อบ้านท้องอิ่ม",
+"Quản gia bụng": "พ่อบ้านดูแลท้อง",
 "Ru ngủ": "กล่อมนอน",
 "Sạch sẽ": "สะอาด",
 "Tuổi": "อายุ",
@@ -8351,7 +8392,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "🌟 {0}! Nhận {1} xu": "🌟 {0}! รับ {1} เหรียญ",
 "🌳 Dắt bé đi dạo nhé": "🌳 พาลูกน้อยของคุณไปเดินเล่น",
 "🍖 Bé đói rồi nè!": "🍖 ที่รักหิว!",
-"🍖 Quản gia bụng": "🍖 พ่อบ้านท้องอิ่ม",
+"🍖 Quản gia bụng": "🍖 พ่อบ้านดูแลท้อง",
 "🍪 Thưởng bé miếng bánh đi": "🍪 เพลิดเพลินกับเค้กชิ้นหนึ่ง",
 "🎾 Chơi với bé đi!": "🎾 เล่นกับลูกน้อยของคุณ!",
 "🐾 Nuôi chung một bé": "🐾 เลี้ยงน้องด้วยกัน",
@@ -8359,7 +8400,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "👆 Bấm vào icon trên thanh trạng thái": "👆 แตะไอคอนบนหลอดสถานะ",
 "👥 Mời bạn bè": "👥 ชวนเพื่อน",
 "💌 Chưa có bạn đồng hành": "💌 ยังไม่มีเพื่อนร่วมทาง",
-"💗 Bạn đồng hành": "💗 เพื่อนเล่น",
+"💗 Bạn đồng hành": "💗 เพื่อนคู่หู",
 "💤 Ru bé ngủ": "💤 กล่อมนอน",
 "💧 Cho bé uống nước giúp mình": "💧 ให้ลูกน้อยดื่มน้ำแทนคุณ",
 "🔥 Hai bạn cùng chăm bé {0} ngày liền rồi!": "🔥 คุณสองคนดูแลลูกน้อยมา {0} มาหลายวันแล้ว!",
@@ -9411,6 +9452,15 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ ฟื้นพลังงานตอนนอน ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ให้น้องงีบสักครู่ 🛌 (ประมาณ 10 นาที ฟื้นพลังงานเพิ่ม)",
 "Đi ngủ": "เข้านอน",
+"Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.": "ใส่รหัสห้องและชื่อของคุณ แล้วตอบ 3 คำถามเกี่ยวกับน้อง ถ้าถูกทั้งหมดรหัสผ่านจะปรากฏ",
+"Tên của bạn trong phòng": "ชื่อของคุณในห้อง",
+"Nhập tên của bạn trong phòng nhé.": "ใส่ชื่อของคุณในห้องด้วยนะ",
+"Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.": "ยังไม่พบข้อมูลกู้คืนของชื่อนี้ ให้เพื่อนคู่หูดูรหัสผ่านในเกม (เมนู → 🔑) หรือเข้าห้องด้วยเครื่องเดิมสักครั้ง",
+"Bé tên là gì?": "น้องชื่ออะไร?",
+"Bạn chăm phần nào?": "คุณดูแลส่วนไหน?",
+"Bạn đồng hành tên là gì?": "เพื่อนคู่หูชื่ออะไร?",
+"Máy này chưa lưu mật khẩu phòng.": "เครื่องนี้ยังไม่ได้บันทึกรหัสผ่านห้อง",
+"Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "ลืมใช่ไหม? ที่หน้าล็อกอินกด “ลืมรหัสผ่าน?” แล้วตอบ 3 ข้อ: ชื่อน้อง ส่วนที่คุณดูแล และชื่อเพื่อนคู่หู",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -12150,7 +12200,6 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const T = (s) => (root.I18N && root.I18N.tr) ? root.I18N.tr(s) : s;
   const ONLINE = () => document.documentElement.dataset.online === '1';
-  const QS = ['Bé thích ăn món gì nhất?', 'Đồ chơi bé hay nghịch nhất là gì?', 'Bé hay nằm ngủ ở chỗ nào?', 'Biệt danh bạn hay gọi bé là gì?', 'Bạn đồng hành hay gọi bạn bằng biệt danh gì?', 'Hai bạn nhận nuôi bé vào ngày nào? (ngày/tháng)', 'Lông bé có màu gì?', 'Món ăn bạn đồng hành thích nhất là gì?', 'Hai bạn quen nhau ở đâu?', 'Điều đáng yêu nhất bé từng làm là gì?'];
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } } };
 
   function css() {
@@ -12163,7 +12212,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 .rcv .acts{display:flex;gap:10px;margin-top:14px}.rcv .acts .btn{flex:1}.rcv .err{color:#d0453f;font-weight:800;font-size:14px;min-height:18px;margin-top:6px}
 .rcv .ok{background:#e8f8e4;border:3px solid #4a2c2a;border-radius:16px;padding:12px;margin-top:10px}.rcv .ok b{display:block;margin-bottom:6px;color:#2e7a3a}
 .rcv .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rcv .chips button{border:3px solid #4a2c2a;border-radius:14px;background:#fff;padding:6px 12px;font:inherit;font-weight:800;color:#4a2c2a}
-.rcv .add{border:0;background:none;color:#e0702a;font:inherit;font-weight:800;padding:6px 0}
+.rcv .chips button.on{background:#ffd27a}.rcv .add{border:0;background:none;color:#e0702a;font:inherit;font-weight:800;padding:6px 0}
 .forgot{float:right;border:0;background:none;color:#e0702a;font:inherit;font-weight:800;font-size:13px;text-decoration:underline;padding:0 2px;margin-top:1px}`;
     document.head.append(s);
   }
@@ -12172,86 +12221,78 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     o.addEventListener('pointerdown', (e) => { if (e.target === o) close(); }); return o;
   }
   function close() { const o = $('#rcv'); if (o) o.remove(); if (root.KBD && root.KBD.close) root.KBD.close(); }
-  const opts = (sel) => QS.map((q, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(T(q))}</option>`).join('');
 
-  /* ---------- Quên mật khẩu (màn hình đăng nhập) ---------- */
+  /* ---------- Quên mật khẩu (màn hình đăng nhập): 3 câu hỏi chung, không cần cài trước ---------- */
   function openForgot() {
     const recent = store.get('petduo.recent', []).slice(0, 4), pre = ($('#joinCode') && $('#joinCode').value) || (recent[0] && recent[0].room) || '';
-    const o = overlay(`<h3>🔑 ${esc(T('Quên mật khẩu phòng?'))}</h3><p>${esc(T('Nhập mã phòng, rồi trả lời đúng hết các câu hỏi về bé và bạn đồng hành mà bạn đã cài. Đúng hết thì mật khẩu sẽ hiện lên.'))}</p>
+    const myN = (($('#myName') && $('#myName').value) || store.get('petduo.name', '') || '').trim();
+    const o = overlay(`<h3>🔑 ${esc(T('Quên mật khẩu phòng?'))}</h3><p>${esc(T('Nhập mã phòng và tên của bạn, rồi trả lời 3 câu hỏi về bé. Đúng hết thì mật khẩu sẽ hiện lên.'))}</p>
       <div class="f"><input class="code-in" id="rcCode" maxlength="5" placeholder="${esc(T('MÃ PHÒNG'))}" autocapitalize="characters" autocomplete="off" value="${esc(pre)}"></div>
-      ${recent.length ? `<div class="chips">${recent.map(r => `<button type="button" data-c="${esc(r.room)}">${esc(r.petName || '')} · ${esc(r.room)}</button>`).join('')}</div>` : ''}
+      <div class="qrow"><input id="rcMe" maxlength="16" autocomplete="off" placeholder="${esc(T('Tên của bạn trong phòng'))}" value="${esc(myN)}"></div>
+      ${recent.length ? `<div class="chips">${recent.map(r => `<button type="button" data-c="${esc(r.room)}" data-n="${esc(r.me || '')}">${esc(r.room)} · ${esc(r.me || '')}</button>`).join('')}</div>` : ''}
       <div id="rcBody"></div><div class="err" id="rcErr"></div>
       <div class="acts"><button class="btn alt" id="rcX">${esc(T('Đóng'))}</button><button class="btn" id="rcNext">${esc(T('Tiếp'))}</button></div>`);
     const err = (t) => { $('#rcErr', o).textContent = t ? T(t) : ''; };
-    let qs = null;
+    let step = 0, role = '';
     $('#rcX', o).onclick = close;
-    o.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('#rcCode', o).value = b.dataset.c; });
+    o.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('#rcCode', o).value = b.dataset.c; if (b.dataset.n) $('#rcMe', o).value = b.dataset.n; });
     $('#rcNext', o).onclick = async () => {
-      const btn = $('#rcNext', o);
-      if (!qs) {   // bước 1: lấy câu hỏi của phòng
-        const code = $('#rcCode', o).value.trim().toUpperCase(); if (code.length < 4) return err('Nhập mã phòng trước nhé.');
-        btn.disabled = true; err(''); const r = await root.petduoRecInfo(code); btn.disabled = false;
+      const btn = $('#rcNext', o), code = $('#rcCode', o).value.trim().toUpperCase(), me = $('#rcMe', o).value.trim();
+      if (!step) {
+        if (code.length < 4) return err('Nhập mã phòng trước nhé.'); if (!me) return err('Nhập tên của bạn trong phòng nhé.');
+        btn.disabled = true; err(''); const r = await root.petduoRecInfo(code, me); btn.disabled = false;
         if (r.error) return err(r.error);
-        if (r.none) { $('#rcBody', o).innerHTML = `<p>${esc(T('Phòng này chưa cài câu hỏi bí mật nên em chưa thể tìm lại mật khẩu. Hãy nhờ bạn đồng hành mở game → menu → “Mật khẩu & khôi phục” để xem mật khẩu nhé.'))}</p>`; btn.hidden = true; return; }
-        qs = r.q; $('#rcCode', o).readOnly = true; o.querySelectorAll('.chips').forEach(c => c.remove());
-        $('#rcBody', o).innerHTML = qs.map((q, i) => `<div class="qrow"><div class="qt">${i + 1}. ${esc(T(QS[q] || ''))}</div><input data-a="${i}" maxlength="40" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`).join('');
+        if (r.none) return err('Chưa tìm thấy dữ liệu khôi phục cho tên này. Hãy nhờ bạn đồng hành xem mật khẩu trong game (menu → 🔑), hoặc vào phòng bằng máy cũ một lần.');
+        step = 1; $('#rcCode', o).readOnly = true; $('#rcMe', o).readOnly = true; o.querySelectorAll('.chips').forEach(c => c.remove());
+        $('#rcBody', o).innerHTML = `<div class="qrow"><div class="qt">1. ${esc(T('Bé tên là gì?'))}</div><input data-a="0" maxlength="20" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>
+          <div class="qrow"><div class="qt">2. ${esc(T('Bạn chăm phần nào?'))}</div><div class="chips" id="rcRole"><button type="button" data-r="tummy">🍖 ${esc(T('Quản gia bụng'))}</button><button type="button" data-r="heart">💗 ${esc(T('Bạn đồng hành'))}</button></div></div>
+          <div class="qrow"><div class="qt">3. ${esc(T('Bạn đồng hành tên là gì?'))}</div><input data-a="2" maxlength="20" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`;
+        $('#rcRole', o).querySelectorAll('button').forEach(b => b.onclick = () => { role = b.dataset.r; $('#rcRole', o).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
         btn.textContent = T('Xác nhận'); return;
       }
-      const ans = [...o.querySelectorAll('[data-a]')].map(i => i.value);
-      if (ans.some(a => !a.trim())) return err('Trả lời hết các câu hỏi nhé.');
-      btn.disabled = true; err(''); const pw = await root.petduoRecover($('#rcCode', o).value, ans); btn.disabled = false;
+      const a0 = $('[data-a="0"]', o).value.trim(), a2 = $('[data-a="2"]', o).value.trim();
+      if (!a0 || !a2 || !role) return err('Trả lời hết các câu hỏi nhé.');
+      btn.disabled = true; err(''); const pw = await root.petduoRecover(code, me, [a0, role, a2]); btn.disabled = false;
       if (!pw) return err('Chưa đúng hết rồi, thử lại nhé.');
       $('#rcBody', o).innerHTML = `<div class="ok"><b>✅ ${esc(T('Đúng rồi! Mật khẩu phòng là:'))}</b><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div></div>`;
       if (root.addPwEye) root.addPwEye($('#rcPw', o));
-      btn.textContent = T('Dùng mật khẩu này'); btn.onclick = () => { const f = $('#myPass'); if (f) { f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); } const j = $('#jnPass'); if (j) j.value = pw; close(); };
-      $('#rcX', o).textContent = T('Đóng'); err('');
+      btn.textContent = T('Dùng mật khẩu này'); btn.onclick = () => { const f = $('#myPass'); if (f) { f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); } const j = $('#jnPass'); if (j) j.value = pw; const jc = $('#joinCode'); if (jc) jc.value = code; close(); };
+      err('');
     };
   }
 
-  /* ---------- Cài câu hỏi bí mật (trong game) ---------- */
-  function openSetup(opt) {
+  /* ---------- Xem mật khẩu trong game (menu 🔑) ---------- */
+  function openView() {
     const me = root.petduoMe && root.petduoMe(); if (!me) return;
     const pw = (root.petduoPw && root.petduoPw(me.room)) || '';
-    const rows = (n) => Array.from({ length: n }, (_, i) => `<div class="qrow"><select data-q>${opts(i)}</select><input data-a maxlength="40" autocomplete="off" placeholder="${esc(T('Câu trả lời của bạn'))}"></div>`).join('');
-    const o = overlay(`<h3>🔑 ${esc(T('Mật khẩu & khôi phục'))}</h3>
-      ${pw ? `<p>${esc(T('Mật khẩu phòng đang lưu trên máy này:'))}</p><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div>` : ''}
-      <p>${esc(T('Chọn từ 3 đến 5 câu hỏi và trả lời. Sau này nếu quên mật khẩu, trả lời đúng hết là xem lại được. Hãy chọn câu trả lời mà chỉ hai bạn biết!'))}</p>
-      <div id="rcRows">${rows(3)}</div><button class="add" id="rcAdd" type="button">＋ ${esc(T('Thêm câu hỏi'))}</button><div class="err" id="rcErr"></div>
-      <div class="acts"><button class="btn alt" id="rcX">${esc(opt && opt.later ? T('Để sau') : T('Đóng'))}</button><button class="btn" id="rcSave">${esc(T('Lưu'))}</button></div>`);
-    if (pw && root.addPwEye) root.addPwEye($('#rcPw', o));
-    const err = (t) => { $('#rcErr', o).textContent = t ? T(t) : ''; };
-    const sync = () => { const sel = [...o.querySelectorAll('[data-q]')]; const used = sel.map(s => s.value); sel.forEach(s => [...s.options].forEach(op => { op.disabled = op.value !== s.value && used.includes(op.value); })); };
-    o.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) sync(); }); sync();
-    $('#rcAdd', o).onclick = () => { const n = o.querySelectorAll('[data-q]').length; if (n >= 5) return; const free = QS.findIndex((_, i) => ![...o.querySelectorAll('[data-q]')].some(s => +s.value === i)); const d = document.createElement('div'); d.innerHTML = rows(1).replace('selected', ''); const row = d.firstChild; row.querySelector('select').value = String(free); $('#rcRows', o).append(row); sync(); if (n + 1 >= 5) $('#rcAdd', o).hidden = true; };
-    $('#rcX', o).onclick = () => { if (opt && opt.later) opt.later(); close(); };
-    $('#rcSave', o).onclick = async () => {
-      const qs = [...o.querySelectorAll('[data-q]')].map(s => +s.value), an = [...o.querySelectorAll('[data-a]')].map(i => i.value.trim());
-      if (an.some(a => !a)) return err('Trả lời hết các câu hỏi nhé.');
-      const b = $('#rcSave', o); b.disabled = true; err('');
-      let r; try { r = await (await fetch('/api/setrec', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room: me.room, token: me.token, qs, answers: an }) })).json(); } catch (e) { r = { error: 'Chưa lưu được, thử lại nhé.' }; }
-      b.disabled = false; if (r.error) return err(r.error);
-      store.set('petduo.rec.done.' + me.room, 1); if (root.PD && root.PD.toast) root.PD.toast('Đã lưu câu hỏi khôi phục mật khẩu 🔑', 'good'); close();
-    };
+    const o = overlay(`<h3>🔑 ${esc(T('Mật khẩu phòng'))}</h3>${pw ? `<p>${esc(T('Mật khẩu phòng đang lưu trên máy này:'))}</p><div class="f"><input id="rcPw" type="password" data-nokb="1" readonly value="${esc(pw)}"></div>` : `<p>${esc(T('Máy này chưa lưu mật khẩu phòng.'))}</p>`}
+      <p>${esc(T('Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.'))}</p><div class="acts"><button class="btn" id="rcX">${esc(T('Đóng'))}</button></div>`);
+    if (pw && root.addPwEye) root.addPwEye($('#rcPw', o)); $('#rcX', o).onclick = close;
   }
 
-  /* ---------- nhắc cài câu hỏi sau khi vào phòng (tối đa 3 lần, cách nhau 1 ngày) ---------- */
+  /* ---------- Tự lưu dữ liệu khôi phục khi cả hai bạn đã vào phòng ---------- */
+  let seedTimer = null;
   async function afterEnter(m) {
-    if (!ONLINE() || !m || !root.petduoRecInfo) return; const row = $('#btnRec'); if (row) row.hidden = false;
-    const k = 'petduo.rec.nag.' + m.room, st = store.get(k, { n: 0, t: 0 });
-    if (store.get('petduo.rec.done.' + m.room, 0) || st.n >= 3 || Date.now() - st.t < 864e5) return;
-    const r = await root.petduoRecInfo(m.room); if (!r || r.error) return; if (!r.none) { store.set('petduo.rec.done.' + m.room, 1); return; }
-    if ($('#rcv') || document.body.classList.contains('modal-open')) return;
-    openSetup({ later: () => store.set(k, { n: st.n + 1, t: Date.now() }) });
-    store.set(k, { n: st.n + 1, t: Date.now() });
+    if (!ONLINE() || !m) return; const row = $('#btnRec'); if (row) row.hidden = false;
+    clearInterval(seedTimer); let tries = 0;
+    const seed = async () => {
+      const S = root.petduoState && root.petduoState(), me = root.petduoMe && root.petduoMe(); if (!S || !me || me.room !== m.room) { if (++tries > 60) clearInterval(seedTimer); return; }
+      if (!S.partner || !S.partner.name || !S.pet || !S.pet.name) return;
+      const key = [S.pet.name, S.partner.name, S.you.role].join('|'), k = 'petduo.rec.seed.' + m.room + '.' + S.you.name;
+      if (store.get(k, '') === key) { clearInterval(seedTimer); return; }
+      let r; try { r = await (await fetch('/api/autorec', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room: me.room, token: me.token }) })).json(); } catch (e) { return; }
+      if (r && r.ok && !r.skip) { store.set(k, key); }
+    };
+    seedTimer = setInterval(seed, 5000); setTimeout(seed, 3000);
   }
 
   function init() {
     if (!ONLINE()) return;
     document.querySelectorAll('.pwrow > span:not(.pwwrap)').forEach(sp => { if (sp.querySelector('.forgot')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'forgot'; b.textContent = 'Quên mật khẩu?'; ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation())); b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openForgot(); }); sp.append(b); });
-    const row = $('#btnRec'); if (row) row.onclick = () => { openSetup(); const t = $('#tPanel'); if (t) t.hidden = true; };
+    const row = $('#btnRec'); if (row) row.onclick = () => { openView(); const t = $('#tPanel'); if (t) t.hidden = true; };
   }
   css(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  root.Recover = { openForgot, openSetup, afterEnter, QS };
+  root.Recover = { openForgot, openView, afterEnter };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -12317,7 +12358,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const box = $('#recent'); box.innerHTML = '';
     store.get('petduo.recent', []).slice(0, 4).forEach(r => {
       const btn = document.createElement('button');
-      btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + esc(r.petName) + ' <small style="margin:0">· bạn là ' + esc(r.me) + '</small></span><small>' + esc(r.room) + '</small><i class="rcx" role="button" aria-label="Xoá phòng khỏi danh sách">✕</i>';
+      btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + 'Bạn là ' + esc(r.me) + '</span><small>' + esc(r.room) + '</small><i class="rcx" role="button" aria-label="Xoá phòng khỏi danh sách">✕</i>';
       const x = btn.querySelector('.rcx');
       x.onclick = (e) => { e.stopPropagation(); if (!x.classList.contains('ask')) { x.classList.add('ask'); x.textContent = 'Xoá?'; setTimeout(() => { x.classList.remove('ask'); x.textContent = '✕'; }, 3000); return; } store.set('petduo.recent', store.get('petduo.recent', []).filter(q => q.room !== r.room)); if (sess.get() && sess.get().room === r.room) sess.clear(); renderHome(); };
       btn.onclick = () => { if (ONLINE() && !$('#myPass').value && !(window.petduoHasPw && window.petduoHasPw(r.room))) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
@@ -12331,9 +12372,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     if (!nameIn.value.trim() && !store.get('petduo.name', '')) { $('#homeErr').textContent = 'Nhập tên của bạn trước nhé.'; nameIn.focus(); return; }
     myName(); if (code.length < 4) { $('#homeErr').textContent = 'Nhập mã phòng (5 ký tự).'; return; }
     if (ONLINE() && !$('#myPass').value) { $('#homeErr').textContent = 'Nhập mật khẩu của phòng.'; $('#myPass').focus(); return; }
-    const r = await get('peek?room=' + encodeURIComponent(code));
+    const r = await get('peek?room=' + encodeURIComponent(code) + '&name=' + encodeURIComponent(myName()));
     if (r.error) { $('#homeErr').textContent = r.error; return; }
-    const mine = r.playerNames.find(n => n.toLowerCase() === myName().toLowerCase());
+    const mine = r.mine !== undefined ? r.mine : (r.playerNames || []).some(n => n.toLowerCase() === myName().toLowerCase());
     if (mine || !r.full) showJoinPreview(code, r, !!mine); else $('#homeErr').textContent = 'Phòng này đã đủ 2 người. Nếu bạn là một trong hai, hãy nhập đúng tên đã dùng.';
   };
   $('#joinCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnJoin').click(); });
@@ -12346,7 +12387,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const pv = petSvg(info.pet, { anim: true });
     // nền = đúng căn phòng thật (tỉ lệ khung chơi trên máy này), bé vẫn to như cũ, có animation
     const rr = Math.max(.75, Math.min(1.3, (Math.min(window.innerWidth, 560) - 28) / ((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--appH')) || window.innerHeight) * .6)));
-    $('#jnPet').innerHTML = info.home && window.HOME && window.HOME.sceneThumb ? `<div class="jnbg" style="--rr:${rr.toFixed(3)}">${window.HOME.sceneThumb(info.home, info.eq, phase())}</div>${pv}` : pv; $('#jnTitle').textContent = info.pet.name;
+    $('#jnPet').innerHTML = info.home && window.HOME && window.HOME.sceneThumb ? `<div class="jnbg" style="--rr:${rr.toFixed(3)}">${window.HOME.sceneThumb(info.home, info.eq, phase())}</div>${pv}` : pv; $('#jnTitle').textContent = '';
     const other = info.hostRole === 'tummy' ? 'heart' : 'tummy', nm = (r) => r === 'tummy' ? '🍖 Quản gia bụng' : '💗 Bạn đồng hành';
     $('#jnRole').innerHTML = rejoin ? 'Bạn đã ở trong phòng này. Vào lại thôi!' : `${esc(info.hostName)} đang nuôi bé với vai <b>${nm(info.hostRole)}</b>.<br>Bạn sẽ giữ vai <b>${nm(other)}</b>.`;
     $('#jnName').value = myName(); $('#jnPass').value = $('#myPass').value; $('#jnErr').textContent = ''; show('join');
@@ -12402,7 +12443,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     });
     es.onerror = () => sceneEl.classList.add('offline');
   }
-  function rememberRoom(st) { const rec = store.get('petduo.recent', []).filter(r => r.room !== st.code); rec.unshift({ room: st.code, me: st.you.name, petName: st.pet.name, cfg: st.pet }); store.set('petduo.recent', rec.slice(0, 6)); }
+  function rememberRoom(st) { const rec = store.get('petduo.recent', []).filter(r => r.room !== st.code); rec.unshift({ room: st.code, me: st.you.name, cfg: Object.assign({}, st.pet, { name: '' }) }); store.set('petduo.recent', rec.slice(0, 6)); }
 
   function onEvent(evt) {
     const mine = evt.slot === me.slot;
@@ -12646,7 +12687,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   sceneEl.addEventListener('click', e => { if (!refs) return; const r = refs.petBox.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { petSound('touch'); const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${e.clientX - sceneEl.getBoundingClientRect().left}px;top:${e.clientY - sceneEl.getBoundingClientRect().top}px;--dx:0px;--rot:0deg`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1900); } });
 
   const PD = { store, show, toast, petSvg, createRoom, call, myName, get state() { return S; } };
-  window.PD = PD; window.petduoMe = () => me; window.Shop.init(PD, null);
+  window.PD = PD; window.petduoMe = () => me; window.petduoState = () => S; window.Shop.init(PD, null);
 
   /* ----- khởi động ----- */
   const mb = $('#btnMusic'), fb = $('#btnFx'), hb = $('#homeSnd'), paintMusic = () => { const on = window.PDMusic.isOn(), fx = window.PDMusic.isFx(); if (hb) { hb.innerHTML = window.ICON.svg(on ? 'sound' : 'mute'); hb.title = on ? 'Tắt nhạc' : 'Bật nhạc'; }
