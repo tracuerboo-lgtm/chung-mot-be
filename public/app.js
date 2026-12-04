@@ -109,6 +109,7 @@
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
   $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
   $('#streakPill').onclick = () => { const st = S.streak || {}, ok = v => v ? '✔' : '✖'; toast(st.count ? [T(`🔥 ${st.count} ngày liền (kỷ lục ${st.best}).`), T(`Hôm nay: bạn ${ok(st.me)} · bạn ấy ${ok(st.partner)}.`), T(`Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.`)].join(' ') : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
+  if (window.Push) Push.bindMenu($('#btnNotif'), () => ({ S, me }), toast);
   $('#btnAlbum').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false); if (S) window.Album.open(S, { call, toast, petSvg, esc, phase }); };
   $('#btnHelp').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false);
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="modal-card"><header><h2>Hướng dẫn chơi</h2><button class="icon-btn" id="hpClose" aria-label="Đóng">✕</button></header><div class="modal-body helpbody"><p><b>🐾 Nuôi chung một bé</b><br>Hai người cùng chăm một bé thú cưng<br>Mỗi người giữ một nửa thanh trạng thái</p><p><b>🍖 Quản gia bụng</b> lo ăn, uống, tắm<br><b>💗 Bạn đồng hành</b> lo vui chơi, năng lượng, âu yếm</p><p><b>👆 Bấm vào icon trên thanh trạng thái</b><br>để biết bé đang cần gì</p><p><b>💤 Ru bé ngủ</b> để hồi năng lượng<br><b>🎮 Mini game</b> để kiếm xu<br><b>🛍️ Cửa hàng</b> để mua đồ cho bé<br>và trang trí không gian sống</p><p><b>🧹 Dọn vệ sinh</b> khi bé đi bậy<br>để nhà luôn sạch thơm</p><p><b>👥 Mời bạn bè</b> trong menu ☰<br>để gửi link vào phòng</p></div></div>';
@@ -126,7 +127,7 @@
       sceneEl.classList.remove('offline');
       const st = JSON.parse(ev.data), evt = st.event; S = st; recvAt = performance.now();
       if (!me.saved) { me.saved = true; rememberRoom(st); }
-      render(); if (evt) onEvent(evt);
+      render(); if (evt) onEvent(evt); if (window.Push) { Push.sync(S); const b = $('#btnNotif'); if (b && b._paint) b._paint(); }
     });
     es.onerror = () => sceneEl.classList.add('offline');
   }
@@ -134,6 +135,10 @@
 
   function onEvent(evt) {
     const mine = evt.slot === me.slot;
+    if (mine && window.Push && S && S.partner) {   // báo cho bạn ấy biết mình vừa chăm bé / nhắn tin
+      if (evt.type === 'action' && S.log.length) Push.notifyMate(S, S.pet.name, S.log[S.log.length - 1].text);
+      else if (evt.type === 'chat') Push.notifyMate(S, S.pet.name, `💬 ${S.you.name} vừa nhắn tin cho bạn`);
+    }
     if (evt.type === 'action') {
       const vk = { play: 'play', cuddle: 'cuddle', treat: 'treat', walk: 'play', wake: 'call', feed: 'call' }[evt.anim]; if (vk) setTimeout(() => petSound(vk), vk === 'treat' ? 900 : 350);
       if (evt.anim !== 'sleep' && evt.anim !== 'wake') window.Stage.play(evt.anim, evt.variant);

@@ -41,6 +41,7 @@
   const pwGet = (code) => { let v = null; try { v = sessionStorage.getItem(PWK(code)); } catch (e) { v = null; } if (!v) { try { v = localStorage.getItem(PWK(code)); } catch (e) { v = null; } } return v; };
   const pwSet = (code, pw) => { try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } try { localStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } };
   window.petduoHasPw = (code) => !!pwGet(code);
+  window.petduoPw = (code) => pwGet(code) || '';
   const pwDel = (code) => { try { sessionStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } };
   async function deriveKey(code, pw) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(pw), 'PBKDF2', false, ['deriveKey']);

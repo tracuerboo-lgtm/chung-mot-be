@@ -7,6 +7,9 @@
 <title>Chung Một Bé Online</title>
 <meta name="description" content="Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm. Bé lớn lên theo cách hai bạn chăm.">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chung Một Bé">
@@ -1583,6 +1586,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
 <button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
+<button class="trow" id="btnNotif" hidden><span class="ti">🔔</span><span class="tl">Thông báo</span><span class="cp"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
 <div class="tlink" id="tLink" hidden></div>
@@ -1623,11 +1627,11 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b127203"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b127739"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
-<script>window.PETDUO_FIREBASE = {"apiKey": "AIzaSyCHBHRbdyY7lIuH5M2UdwyvXyWz8Azae54", "authDomain": "chung-mot-be.firebaseapp.com", "projectId": "chung-mot-be", "storageBucket": "chung-mot-be.firebasestorage.app", "messagingSenderId": "123851970484", "appId": "1:123851970484:web:a5a8af26a49085e0e944e1"};</script>
+<script>window.PETDUO_FIREBASE = {"apiKey": "AIzaSyCHBHRbdyY7lIuH5M2UdwyvXyWz8Azae54", "authDomain": "chung-mot-be.firebaseapp.com", "projectId": "chung-mot-be", "storageBucket": "chung-mot-be.firebasestorage.app", "messagingSenderId": "123851970484", "appId": "1:123851970484:web:a5a8af26a49085e0e944e1"}; window.PETDUO_PUSH_API = "https://chungmotbe-push.chungmotbe.workers.dev"; window.PETDUO_VAPID = "BLNdvslAEHtpDM9n2k4npdSrA-OnoxihDEBm4T5nPkFgA6_uHzyShzzW78RX3JJIH-JBrD1QLc-9pSwUizRKcQ0";</script>
 <script>
 /* Bộ icon riêng của game (thay emoji của hệ điều hành): viền nâu, kiểu kẹo thạch 3D (filter icoJelly).
    Dùng:  ICON.svg('feed')  hoặc đặt emoji trong chữ, bộ quan sát DOM sẽ tự đổi emoji → icon của game. */
@@ -2819,6 +2823,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   const pwGet = (code) => { let v = null; try { v = sessionStorage.getItem(PWK(code)); } catch (e) { v = null; } if (!v) { try { v = localStorage.getItem(PWK(code)); } catch (e) { v = null; } } return v; };
   const pwSet = (code, pw) => { try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } try { localStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } };
   window.petduoHasPw = (code) => !!pwGet(code);
+  window.petduoPw = (code) => pwGet(code) || '';
   const pwDel = (code) => { try { sessionStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } };
   async function deriveKey(code, pw) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -8923,6 +8928,114 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 
 </script>
 <script>
+/* Thông báo đẩy: bé cần chăm · bạn ấy vừa chăm bé · sắp mất chuỗi. Máy chủ nhắc không đọc được dữ liệu phòng,
+   nên máy khách tự tính giờ cần nhắc rồi gửi lịch lên (worker/push-worker.js). */
+(function (root) {
+  'use strict';
+  const API = root.PETDUO_PUSH_API || '', VAPID = root.PETDUO_VAPID || '';
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } } };
+  const supported = () => !!(API && VAPID && /^https:/.test(location.protocol) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => navigator.standalone === true || (root.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const T = (s) => (root.I18N && I18N.tr) ? I18N.tr(s) : s;
+  const key = (room) => 'petduo.push.' + room;
+  const enabled = (room) => ls.get(key(room)) === '1' && supported() && Notification.permission === 'granted';
+  const b64uBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+  const sha = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))).map(b => b.toString(16).padStart(2, '0')).join('');
+  const authOf = async (room) => { const pw = root.petduoPw ? root.petduoPw(room) : ''; return pw ? sha('cmb-push:' + room + ':' + pw) : null; };
+  const post = async (path, body) => { try { const r = await fetch(API + '/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+
+  const NEED = {
+    satiety: ['đói rồi 🍖', 'Vào cho bé ăn nhé!'], water: ['khát nước 💧', 'Vào cho bé uống nước nhé!'], hygiene: ['bẩn rồi 🫧', 'Vào tắm cho bé nhé!'],
+    mood: ['buồn chán 😢', 'Vào chơi với bé nhé!'], energy: ['buồn ngủ 😴', 'Vào ru bé ngủ nhé!'], affection: ['cần được ôm 💗', 'Vào vuốt ve bé nhé!'],
+  };
+  const ROLE_STATS = { tummy: ['satiety', 'water', 'hygiene'], heart: ['mood', 'energy', 'affection'] };
+  const THRESH = 25;
+
+  function plan(S) {
+    const items = [], now = Date.now(), pet = S.pet && S.pet.name || 'Bé';
+    for (const k of ROLE_STATS[S.you.role] || []) {
+      const v = S.stats && S.stats[k], r = S.rates && S.rates[k];
+      if (typeof v !== 'number' || typeof r !== 'number' || r >= 0 || v <= THRESH) continue;
+      items.push({ k: 'n-' + k, at: now + ((v - THRESH) / -r) * 60000, title: T(`${pet} ${NEED[k][0]}`), body: T(NEED[k][1]) });
+    }
+    const st = S.streak;
+    if (st && st.count > 0 && !(st.me && st.partner)) {   // nhắc 20:00 giờ Việt Nam nếu hôm nay chưa đủ hai người chăm
+      const d = new Date(Date.now() + 7 * 3600e3), at = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 13, 0, 0);
+      if (at > now + 5 * 60000) items.push({ k: 'streak', at, title: T(`🔥 Giữ chuỗi ${st.count} ngày nhé!`), body: T(st.me ? 'Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!' : 'Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!') });
+    }
+    return items;
+  }
+
+  let last = {}, timer = 0, subSent = '';
+  async function register() {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(VAPID) });
+    return sub;
+  }
+  async function pushSub(S) {
+    const auth = await authOf(S.code); if (!auth) return false;
+    const sub = await register(); const j = sub.toJSON();
+    const r = await post('sub', { room: S.code, auth, who: S.you.slot, sub: { endpoint: j.endpoint, keys: j.keys } });
+    subSent = S.code + ':' + j.endpoint; return !!r;
+  }
+  function sync(S) {
+    if (!S || !S.code || !enabled(S.code)) return;
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        const auth = await authOf(S.code); if (!auth) return;
+        if (!subSent.startsWith(S.code + ':')) await pushSub(S);
+        const items = plan(S), sig = JSON.stringify(items.map(i => [i.k, Math.round(i.at / 180000), i.title]));
+        if (last[S.code] === sig) return;
+        const r = await post('sched', { room: S.code, auth, who: S.you.slot, items }); if (r) last[S.code] = sig;
+      } catch (e) { /* bỏ qua */ }
+    }, 2500);
+  }
+  async function notifyMate(S, title, body) {
+    if (!S || !S.partner || !supported() || Notification.permission !== 'granted' || ls.get(key(S.code)) !== '1') return;
+    const auth = await authOf(S.code); if (auth) post('notify', { room: S.code, auth, who: S.you.slot, title: T(title), body: T(body) });
+  }
+  async function enable(S) {
+    if (!supported()) return { status: 'unsupported' };
+    if (isIOS && !standalone()) return { status: 'install' };
+    const p = await Notification.requestPermission(); if (p !== 'granted') return { status: 'denied' };
+    ls.set(key(S.code), '1'); last = {}; subSent = '';
+    if (!(await pushSub(S))) { ls.del(key(S.code)); return { status: 'error' }; }
+    sync(S); return { status: 'on' };
+  }
+  async function disable(S) {
+    ls.del(key(S.code)); last = {}; subSent = '';
+    const auth = await authOf(S.code); if (auth) post('unsub', { room: S.code, auth, who: S.you.slot });
+    try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) { /* bỏ qua */ }
+    return { status: 'off' };
+  }
+  function status(S) {
+    if (!supported()) return 'unsupported';
+    if (isIOS && !standalone()) return 'install';
+    if (Notification.permission === 'denied') return 'denied';
+    return S && enabled(S.code) ? 'on' : 'off';
+  }
+  /* nút trong menu ☰ */
+  function bindMenu(btn, ctx, toast) {
+    if (!btn) return;
+    const label = btn.querySelector('.cp'), paint = () => { const c = ctx(); if (!supported()) { btn.hidden = true; return; } btn.hidden = false; if (label) label.textContent = c.S && enabled(c.S.code) ? T('Bật') : T('Tắt'); };
+    btn.onclick = async () => {
+      const c = ctx(); if (!c.S) return; const s = status(c.S);
+      if (s === 'install') { toast(T('Muốn nhận thông báo trên iPhone: bấm nút Chia sẻ → “Thêm vào Màn hình chính”, rồi mở game từ biểu tượng đó nhé.'), '', 7000); return; }
+      if (s === 'denied') { toast(T('Thông báo đang bị chặn. Bật lại trong Cài đặt của điện thoại/trình duyệt nhé.'), '', 6000); return; }
+      const r = s === 'on' ? await disable(c.S) : await enable(c.S);
+      if (r.status === 'on') toast(T('Đã bật thông báo 🔔'), 'good'); else if (r.status === 'off') toast(T('Đã tắt thông báo'), ''); else if (r.status === 'denied') toast(T('Bạn chưa cho phép thông báo.'), ''); else toast(T('Chưa bật được thông báo, thử lại sau nhé.'), '');
+      paint();
+    };
+    paint(); root.addEventListener('focus', paint); btn._paint = paint;
+  }
+  root.Push = { supported, enabled, sync, notifyMate, enable, disable, status, bindMenu, plan };
+})(window);
+
+</script>
+<script>
 /* ============================================================
    pets.js — dữ liệu giống loài + bộ vẽ thú cưng bằng SVG
    Mọi thứ đều vẽ bằng code: đổi màu, hoa văn, tai, đuôi... tự do.
@@ -11592,6 +11705,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
   $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
   $('#streakPill').onclick = () => { const st = S.streak || {}, ok = v => v ? '✔' : '✖'; toast(st.count ? [T(`🔥 ${st.count} ngày liền (kỷ lục ${st.best}).`), T(`Hôm nay: bạn ${ok(st.me)} · bạn ấy ${ok(st.partner)}.`), T(`Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.`)].join(' ') : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
+  if (window.Push) Push.bindMenu($('#btnNotif'), () => ({ S, me }), toast);
   $('#btnAlbum').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false); if (S) window.Album.open(S, { call, toast, petSvg, esc, phase }); };
   $('#btnHelp').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false);
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="modal-card"><header><h2>Hướng dẫn chơi</h2><button class="icon-btn" id="hpClose" aria-label="Đóng">✕</button></header><div class="modal-body helpbody"><p><b>🐾 Nuôi chung một bé</b><br>Hai người cùng chăm một bé thú cưng<br>Mỗi người giữ một nửa thanh trạng thái</p><p><b>🍖 Quản gia bụng</b> lo ăn, uống, tắm<br><b>💗 Bạn đồng hành</b> lo vui chơi, năng lượng, âu yếm</p><p><b>👆 Bấm vào icon trên thanh trạng thái</b><br>để biết bé đang cần gì</p><p><b>💤 Ru bé ngủ</b> để hồi năng lượng<br><b>🎮 Mini game</b> để kiếm xu<br><b>🛍️ Cửa hàng</b> để mua đồ cho bé<br>và trang trí không gian sống</p><p><b>🧹 Dọn vệ sinh</b> khi bé đi bậy<br>để nhà luôn sạch thơm</p><p><b>👥 Mời bạn bè</b> trong menu ☰<br>để gửi link vào phòng</p></div></div>';
@@ -11609,7 +11723,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
       sceneEl.classList.remove('offline');
       const st = JSON.parse(ev.data), evt = st.event; S = st; recvAt = performance.now();
       if (!me.saved) { me.saved = true; rememberRoom(st); }
-      render(); if (evt) onEvent(evt);
+      render(); if (evt) onEvent(evt); if (window.Push) { Push.sync(S); const b = $('#btnNotif'); if (b && b._paint) b._paint(); }
     });
     es.onerror = () => sceneEl.classList.add('offline');
   }
@@ -11617,6 +11731,10 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 
   function onEvent(evt) {
     const mine = evt.slot === me.slot;
+    if (mine && window.Push && S && S.partner) {   // báo cho bạn ấy biết mình vừa chăm bé / nhắn tin
+      if (evt.type === 'action' && S.log.length) Push.notifyMate(S, S.pet.name, S.log[S.log.length - 1].text);
+      else if (evt.type === 'chat') Push.notifyMate(S, S.pet.name, `💬 ${S.you.name} vừa nhắn tin cho bạn`);
+    }
     if (evt.type === 'action') {
       const vk = { play: 'play', cuddle: 'cuddle', treat: 'treat', walk: 'play', wake: 'call', feed: 'call' }[evt.anim]; if (vk) setTimeout(() => petSound(vk), vk === 'treat' ? 900 : 350);
       if (evt.anim !== 'sleep' && evt.anim !== 'wake') window.Stage.play(evt.anim, evt.variant);

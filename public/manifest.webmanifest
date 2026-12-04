@@ -1,0 +1,14 @@
+{
+  "name": "Chung Một Bé",
+  "short_name": "Chung Một Bé",
+  "description": "Hai người, một bé thú cưng.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff2dc",
+  "theme_color": "#fff2dc",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
