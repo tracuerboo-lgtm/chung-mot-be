@@ -161,7 +161,11 @@
   }
   async function sWalk() {
     const p = petRect(); emoji(['🌳'], p.cx, p.top, 1); setEx('happy');
-    const leash = document.createElement('div'); leash.className = 'fxe leash'; leash.style.cssText = 'position:absolute;left:60%;top:46%;width:50%;pointer-events:none;z-index:3'; leash.innerHTML = H.FX.leash(); R.petBox.appendChild(leash); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });   // gắn vào bé nên đi theo bé
+    // dây dắt: một đầu ở cổ bé, đầu kia kéo ra khỏi khung hình (người dắt ở ngoài) — không còn đầu dây lơ lửng giữa khung
+    const leash = document.createElement('div'); leash.className = 'fxe leash'; const len = Math.max(80, sceneRect().width - (p.left + p.width * .62) + 70);
+    leash.style.cssText = `position:absolute;left:62%;top:44%;width:${len}px;height:34px;pointer-events:none;z-index:3`;
+    leash.innerHTML = '<svg viewBox="0 0 100 34" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true" style="overflow:visible;display:block"><path d="M0 4 Q50 34 100 -2" stroke="#4a2c2a" stroke-width="4.5" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M0 4 Q50 34 100 -2" stroke="#e0524d" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>';
+    R.petBox.appendChild(leash); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
     await walkTo(POS.outR, { run: true }); leash.remove();
     await wait(1400); emoji(['🍃', '☀️'], sceneRect().width * .8, sceneRect().height * .5, 3);
     R.petBox.style.left = POS.outL + '%'; cur = POS.outL; await wait(100); await walkTo(POS.center, { run: true });
