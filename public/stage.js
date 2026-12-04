@@ -34,7 +34,9 @@
     if (held) return;
     R.petBox.style.left = x + '%'; cur = x; setExt('walking', false); setExt('running', false); R.petBox.style.setProperty('--lean', '0deg');
   }
-  async function jump(h, ms) { if (held) return; await anim(R.petBox, [{ transform: 'translateX(-50%) translateY(0) scale(1.04,.92)' }, { transform: `translateX(-50%) translateY(${-h}px) scale(.96,1.06)`, offset: .5 }, { transform: 'translateX(-50%) translateY(0) scale(1.05,.9)' }], { duration: ms || 600, easing: 'ease-out' }); if (held) return; R.petBox.style.transform = 'translateX(-50%)'; }
+  async function jump(h, ms) { if (held) return; await anim(R.petBox, [{ transform: 'translateX(-50%) translateY(0) scale(1.04,.92)' }, { transform: `translateX(-50%) translateY(${-h}px) scale(.96,1.06)`, offset: .5 }, { transform: 'translateX(-50%) translateY(0) scale(1.05,.9)' }], { duration: ms || 600, easing: 'ease-out' }); if (held) return; unsquash(); }
+  // anim() giữ khung cuối (fill:forwards) nên bé có thể bị dẹt mãi sau khi nhảy: hủy hẳn rồi trả về dáng chuẩn
+  function unsquash() { if (!R || held) return; R.petBox.getAnimations().forEach(a => { try { a.cancel(); } catch (e) { /* bỏ qua */ } }); R.petBox.style.transform = 'translateX(-50%)'; }
   const bowlEl = (k) => el.querySelector(k === 'food' ? '.bowl-food' : '.bowl-water');
   const setBowl = (k, full) => bowlEl(k).classList.toggle('full', !!full);
   async function emptyBowl(k, ms) { const f = bowlEl(k).querySelector(k === 'food' ? '.food' : '.water'); if (f) await anim(f, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.05)' }], { duration: ms }); setBowl(k, false); if (f) f.getAnimations().forEach(a => a.cancel()); }
@@ -159,7 +161,7 @@
   }
   async function sWalk() {
     const p = petRect(); emoji(['🌳'], p.cx, p.top, 1); setEx('happy');
-    const leash = fxAdd(H.FX.leash(), p.width * .5, p.cx + p.width * .2, p.top + p.height * .5); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    const leash = document.createElement('div'); leash.className = 'fxe leash'; leash.style.cssText = 'position:absolute;left:60%;top:46%;width:50%;pointer-events:none;z-index:3'; leash.innerHTML = H.FX.leash(); R.petBox.appendChild(leash); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });   // gắn vào bé nên đi theo bé
     await walkTo(POS.outR, { run: true }); leash.remove();
     await wait(1400); emoji(['🍃', '☀️'], sceneRect().width * .8, sceneRect().height * .5, 3);
     R.petBox.style.left = POS.outL + '%'; cur = POS.outL; await wait(100); await walkTo(POS.center, { run: true });
@@ -272,13 +274,13 @@
     { w: 2, f: async () => { await jump(petRect().height * .35, 520); } },
   ];
   function pickIdle() { const m = mood; const list = IDLE.filter((x, i) => !(m === 'sad' && (i === 5 || i === 8)) && !(m === 'sick' && i !== 2)); if (m !== 'sick') itemIdles().forEach(x => { if (!(m === 'sad' && x.w > 2)) list.push(Object.assign({ w: x.w * 1.4 }, { f: x.f })); }); const tot = list.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot; for (const x of list) { if ((r -= x.w) <= 0) return x; } return list[0]; }
-  function scheduleIdle() { clearTimeout(idleT); if (stopped) return; idleT = setTimeout(async () => { if (!running && !q.length && !sleeping && R) { running = true; try { await pickIdle().f(); } catch (e) { /* bỏ qua */ } running = false; } scheduleIdle(); }, rnd(2800, 6500)); }
+  function scheduleIdle() { clearTimeout(idleT); if (stopped) return; idleT = setTimeout(async () => { if (!running && !q.length && !sleeping && R) { running = true; try { await pickIdle().f(); } catch (e) { /* bỏ qua */ } unsquash(); running = false; } scheduleIdle(); }, rnd(2800, 6500)); }
 
   /* ----- hàng đợi ----- */
   async function pump() {
     if (running || held) return; running = true;
     while (q.length && !stopped && !held) { const [name, v] = q.shift(); const f = SCENES[name]; if (f) { inScene = true; try { await f(v); } catch (e) { console.error(e); } inScene = false; } }
-    running = false; setExt('walking', false); setEx('');
+    unsquash(); running = false; setExt('walking', false); setEx('');
   }
 
 

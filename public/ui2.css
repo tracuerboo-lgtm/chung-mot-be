@@ -420,7 +420,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .streakpill .sav { position: relative; display: block; width: 19px; height: 19px; flex: none; }
 .streakpill .sav .avt { display: block; width: 19px; height: 19px; }
 .streakpill .sav .tk { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; border: 1.7px solid var(--brown); background: #fff; display: grid; place-items: center; font: 800 7.5px sans-serif; color: #2b5d1f; font-style: normal; }
-.streakpill .sav.ok .tk { background: #7bd66a; }
+.streakpill .sav.ok .tk { background: #7bd66a; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7), 0 0 7px 2px #b6ff9e; }
 .streakpill .ghost { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1.7px dashed var(--brown); background: rgba(255,255,255,.6); font: 800 12px sans-serif; color: var(--brown); font-style: normal; }
 .streakpill.cold { filter: grayscale(.75) brightness(1.05); }
 .streakpill:active { transform: translate(-50%, calc(-50% + 2px)); }
@@ -437,7 +437,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .tpanel .tlink { margin: 1px 2px 2px; padding: 2px 5px; font-size: 6.5px; border-radius: 6px; border-width: 1px; }
 .tpanel #albCount { font-size: 7px; }
 
-.streakpill.wait .flk { filter: grayscale(1) brightness(1.15); opacity: .55; animation: none; } .streakpill.wait .sf b { opacity: .5; }
+/* ngọn lửa luôn có màu; chỉ xám khi mất chuỗi (.cold) */
 .streakpill .spk { position: absolute; left: 50%; top: 45%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; border: 1px solid var(--brown); pointer-events: none; z-index: 2; opacity: 0; }
 /* bảng menu: tăng ~30% so với bản thu nhỏ */
 .tpanel { min-width: 138px; padding: 2.6px; border-width: 2px; border-radius: 10px; top: calc(100% + 5px); box-shadow: 0 2.6px 0 var(--brown), 0 8px 13px rgba(58,31,58,.22); }
@@ -472,3 +472,6 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 #jnPet .jnbg { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--rr, 1.24); transform: translateY(var(--jy, -36%)) scale(1.06); transform-origin: 50% 60%; pointer-events: none; }
 #jnPet .jnbg .tscene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; container-type: size; --u: .9cqh; }
 #jnPet > svg.pet { position: relative; z-index: 2; }
+
+/* tab nhiệm vụ: không icon, chữ căn giữa khung, ba tab chia đều */
+#mtabs { overflow: visible; } #mtabs button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.1; min-height: 40px; padding: 4px 8px; }

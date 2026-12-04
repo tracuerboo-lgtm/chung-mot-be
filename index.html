@@ -198,6 +198,7 @@
 .sx-e { opacity: 0; animation: sxEx 7.5s steps(1, end) infinite; } .sx-e0 { opacity: 1; }
 @keyframes sxEx { 0% { opacity: 1 } 20% { opacity: 0 } 100% { opacity: 0 } }
 .pet.static [class^="sx-"], .pet.static [class*=" sx-"] { animation: none !important; }
+.fxe.leash .dc { width: 100%; display: block; }
 /* ===== Chung Một Bé — style "nhãn dán hoạt hình": viền nâu dày, màu phẳng, tông kem + tím tro ===== */
 :root {
   --brown: #4b2d29; --brown2: #6b4540; --cream: #fff6e6; --cream2: #ffe9c4; --paper: #fff6e6; --text: #4b2d29; --muted: #8a6b66;
@@ -980,7 +981,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .streakpill .sav { position: relative; display: block; width: 19px; height: 19px; flex: none; }
 .streakpill .sav .avt { display: block; width: 19px; height: 19px; }
 .streakpill .sav .tk { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; border: 1.7px solid var(--brown); background: #fff; display: grid; place-items: center; font: 800 7.5px sans-serif; color: #2b5d1f; font-style: normal; }
-.streakpill .sav.ok .tk { background: #7bd66a; }
+.streakpill .sav.ok .tk { background: #7bd66a; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7), 0 0 7px 2px #b6ff9e; }
 .streakpill .ghost { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1.7px dashed var(--brown); background: rgba(255,255,255,.6); font: 800 12px sans-serif; color: var(--brown); font-style: normal; }
 .streakpill.cold { filter: grayscale(.75) brightness(1.05); }
 .streakpill:active { transform: translate(-50%, calc(-50% + 2px)); }
@@ -997,7 +998,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .tpanel .tlink { margin: 1px 2px 2px; padding: 2px 5px; font-size: 6.5px; border-radius: 6px; border-width: 1px; }
 .tpanel #albCount { font-size: 7px; }
 
-.streakpill.wait .flk { filter: grayscale(1) brightness(1.15); opacity: .55; animation: none; } .streakpill.wait .sf b { opacity: .5; }
+/* ngọn lửa luôn có màu; chỉ xám khi mất chuỗi (.cold) */
 .streakpill .spk { position: absolute; left: 50%; top: 45%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; border: 1px solid var(--brown); pointer-events: none; z-index: 2; opacity: 0; }
 /* bảng menu: tăng ~30% so với bản thu nhỏ */
 .tpanel { min-width: 138px; padding: 2.6px; border-width: 2px; border-radius: 10px; top: calc(100% + 5px); box-shadow: 0 2.6px 0 var(--brown), 0 8px 13px rgba(58,31,58,.22); }
@@ -1032,6 +1033,9 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 #jnPet .jnbg { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--rr, 1.24); transform: translateY(var(--jy, -36%)) scale(1.06); transform-origin: 50% 60%; pointer-events: none; }
 #jnPet .jnbg .tscene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; container-type: size; --u: .9cqh; }
 #jnPet > svg.pet { position: relative; z-index: 2; }
+
+/* tab nhiệm vụ: không icon, chữ căn giữa khung, ba tab chia đều */
+#mtabs { overflow: visible; } #mtabs button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.1; min-height: 40px; padding: 4px 8px; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1619,7 +1623,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1268d7"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b126c35"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -3137,16 +3141,26 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
   /* ---- nút chọn ngôn ngữ + menu ---- */
   /* cờ vẽ bằng SVG (emoji cờ không hiện trên Windows / một số máy) */
-  const star = (cx, cy, R, rot) => { const r = R * 0.382, pts = []; for (let i = 0; i < 10; i++) { const a = (rot || -90) * Math.PI / 180 + i * Math.PI / 5, q = i % 2 ? r : R; pts.push((cx + q * Math.cos(a)).toFixed(2) + ',' + (cy + q * Math.sin(a)).toFixed(2)); } return pts.join(' '); };
+  const star = (cx, cy, R, rot) => { const r = R * 0.382, pts = []; for (let i = 0; i < 10; i++) { const a = (rot == null ? -90 : rot) * Math.PI / 180 + i * Math.PI / 5, q = i % 2 ? r : R; pts.push((cx + q * Math.cos(a)).toFixed(2) + ',' + (cy + q * Math.sin(a)).toFixed(2)); } return pts.join(' '); };
+  const smallStar = (cx, cy, R) => star(cx, cy, R, Math.atan2(5 - cy, 5 - cx) * 180 / Math.PI);   // Trung Quốc: một đỉnh ngôi sao nhỏ hướng về tâm sao lớn
+  const bars = (kinds) => kinds.map((k, i) => { const y = -25 + i * 3; return k ? `<rect x="-6" y="${y - 1}" width="12" height="2"/>` : `<rect x="-6" y="${y - 1}" width="5" height="2"/><rect x="1" y="${y - 1}" width="5" height="2"/>`; }).join('');
+  const tri = (top, bottom) => `<g fill="#000">${bars(top)}<g transform="translate(0 44) scale(1 1)">${bars(bottom).replace(/y="(-?[\d.]+)"/g, (m, v) => `y="${v}"`)}</g></g>`;
   const FLAG = {
-    vi: () => `<rect width="30" height="20" fill="#da251d"/><polygon points="${star(15, 10.6, 6.2)}" fill="#ffff00"/>`,
-    en: () => '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/>',
-    zh: () => `<rect width="30" height="20" fill="#de2910"/><polygon points="${star(6, 6, 3.8)}" fill="#ffde00"/><polygon points="${star(12, 2.6, 1.2, -60)}" fill="#ffde00"/><polygon points="${star(14.4, 5, 1.2, -30)}" fill="#ffde00"/><polygon points="${star(14.4, 8.4, 1.2, 0)}" fill="#ffde00"/><polygon points="${star(12, 11, 1.2, 30)}" fill="#ffde00"/>`,
-    ko: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1.1"><path d="M3 3l3.6-2.4M2 5l3.6-2.4M4 2l3.6-2.4" transform="translate(0 2.4)"/><path d="M26.4 17.4l3.6-2.4M24.4 16.4l3.6-2.4M25.4 18.6l3.6-2.4"/></g>',
-    ja: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
-    th: () => '<rect width="30" height="20" fill="#a51931"/><rect y="3.3" width="30" height="13.4" fill="#f4f5f8"/><rect y="6.7" width="30" height="6.6" fill="#2d2a4a"/>'
+    /* Việt Nam: nền đỏ, sao vàng 5 cánh nằm giữa, đường kính đường tròn ngoại tiếp = 2/3 chiều cao */
+    vi: { vb: '0 0 30 20', d: () => `<rect width="30" height="20" fill="#da251d"/><polygon points="${star(15, 10, 20 / 3)}" fill="#ffff00"/>` },
+    /* Vương quốc Anh (Union Jack) */
+    en: { vb: '0 0 60 40', d: () => '<clipPath id="fl_uk"><path d="M30 20h30v20zv20h-30zh-30v-20zv-20h30z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" clip-path="url(#fl_uk)" stroke="#c8102e" stroke-width="5.3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13.3"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/>' },
+    /* Trung Quốc: sao lớn tâm (5,5) R=3; bốn sao nhỏ R=1 tại (10,2) (12,4) (12,7) (10,9) */
+    zh: { vb: '0 0 30 20', d: () => `<rect width="30" height="20" fill="#ee1c25"/><g fill="#ffff00"><polygon points="${star(5, 5, 3)}"/><polygon points="${smallStar(10, 2, 1)}"/><polygon points="${smallStar(12, 4, 1)}"/><polygon points="${smallStar(12, 7, 1)}"/><polygon points="${smallStar(10, 9, 1)}"/></g>` },
+    /* Hàn Quốc (Thái Cực kỳ): nền trắng, thái cực đỏ-xanh đường kính 1/2 chiều cao, tứ quái ở bốn góc */
+    ko: { vb: '-36 -24 72 48', d: () => `<rect x="-36" y="-24" width="72" height="48" fill="#fff"/><g transform="rotate(-56.3099325)"><circle r="12" fill="#cd2e3a"/><path d="M0-12A12 12 0 0 0 0 12A6 6 0 0 0 0 0A6 6 0 0 1 0-12Z" fill="#0047a0"/>${tri([1, 1, 1], [0, 0, 0])}</g><g transform="rotate(56.3099325)">${tri([0, 1, 0], [1, 0, 1])}</g>` },
+    /* Nhật Bản: nền trắng, hình tròn đỏ đường kính 3/5 chiều cao */
+    ja: { vb: '0 0 30 20', d: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>' },
+    /* Thái Lan: 5 sọc đỏ - trắng - xanh (gấp đôi) - trắng - đỏ, tỉ lệ 1:1:2:1:1 */
+    th: { vb: '0 0 30 20', d: () => '<rect width="30" height="20" fill="#a51931"/><rect y="10/3" width="30" height="40/3" fill="#f4f5f8"/><rect y="20/3" width="30" height="20/3" fill="#2d2a4a"/>'.replace(/"(\d+)\/(\d+)"/g, (m, a, b) => `"${(a / b).toFixed(4)}"`) }
   };
-  const flagSvg = (c) => `<svg class="flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><g>${(FLAG[c] || FLAG.vi)()}</g></svg>`;
+  const flagSvg = (c) => { const f = FLAG[c] || FLAG.vi; return `<svg class="flag" viewBox="${f.vb}" width="30" height="20" aria-hidden="true"><g>${f.d()}</g></svg>`; };
+  I.flagSvg = flagSvg;
   let pop = null;
   function paintBtns() {
     document.querySelectorAll('[data-langbtn]').forEach(b => { const t = b.querySelector('.lg-t'); if (t) t.innerHTML = flagSvg(I.cur); });
@@ -10000,7 +10014,9 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     if (held) return;
     R.petBox.style.left = x + '%'; cur = x; setExt('walking', false); setExt('running', false); R.petBox.style.setProperty('--lean', '0deg');
   }
-  async function jump(h, ms) { if (held) return; await anim(R.petBox, [{ transform: 'translateX(-50%) translateY(0) scale(1.04,.92)' }, { transform: `translateX(-50%) translateY(${-h}px) scale(.96,1.06)`, offset: .5 }, { transform: 'translateX(-50%) translateY(0) scale(1.05,.9)' }], { duration: ms || 600, easing: 'ease-out' }); if (held) return; R.petBox.style.transform = 'translateX(-50%)'; }
+  async function jump(h, ms) { if (held) return; await anim(R.petBox, [{ transform: 'translateX(-50%) translateY(0) scale(1.04,.92)' }, { transform: `translateX(-50%) translateY(${-h}px) scale(.96,1.06)`, offset: .5 }, { transform: 'translateX(-50%) translateY(0) scale(1.05,.9)' }], { duration: ms || 600, easing: 'ease-out' }); if (held) return; unsquash(); }
+  // anim() giữ khung cuối (fill:forwards) nên bé có thể bị dẹt mãi sau khi nhảy: hủy hẳn rồi trả về dáng chuẩn
+  function unsquash() { if (!R || held) return; R.petBox.getAnimations().forEach(a => { try { a.cancel(); } catch (e) { /* bỏ qua */ } }); R.petBox.style.transform = 'translateX(-50%)'; }
   const bowlEl = (k) => el.querySelector(k === 'food' ? '.bowl-food' : '.bowl-water');
   const setBowl = (k, full) => bowlEl(k).classList.toggle('full', !!full);
   async function emptyBowl(k, ms) { const f = bowlEl(k).querySelector(k === 'food' ? '.food' : '.water'); if (f) await anim(f, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.05)' }], { duration: ms }); setBowl(k, false); if (f) f.getAnimations().forEach(a => a.cancel()); }
@@ -10125,7 +10141,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   }
   async function sWalk() {
     const p = petRect(); emoji(['🌳'], p.cx, p.top, 1); setEx('happy');
-    const leash = fxAdd(H.FX.leash(), p.width * .5, p.cx + p.width * .2, p.top + p.height * .5); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    const leash = document.createElement('div'); leash.className = 'fxe leash'; leash.style.cssText = 'position:absolute;left:60%;top:46%;width:50%;pointer-events:none;z-index:3'; leash.innerHTML = H.FX.leash(); R.petBox.appendChild(leash); anim(leash, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });   // gắn vào bé nên đi theo bé
     await walkTo(POS.outR, { run: true }); leash.remove();
     await wait(1400); emoji(['🍃', '☀️'], sceneRect().width * .8, sceneRect().height * .5, 3);
     R.petBox.style.left = POS.outL + '%'; cur = POS.outL; await wait(100); await walkTo(POS.center, { run: true });
@@ -10238,13 +10254,13 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     { w: 2, f: async () => { await jump(petRect().height * .35, 520); } },
   ];
   function pickIdle() { const m = mood; const list = IDLE.filter((x, i) => !(m === 'sad' && (i === 5 || i === 8)) && !(m === 'sick' && i !== 2)); if (m !== 'sick') itemIdles().forEach(x => { if (!(m === 'sad' && x.w > 2)) list.push(Object.assign({ w: x.w * 1.4 }, { f: x.f })); }); const tot = list.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot; for (const x of list) { if ((r -= x.w) <= 0) return x; } return list[0]; }
-  function scheduleIdle() { clearTimeout(idleT); if (stopped) return; idleT = setTimeout(async () => { if (!running && !q.length && !sleeping && R) { running = true; try { await pickIdle().f(); } catch (e) { /* bỏ qua */ } running = false; } scheduleIdle(); }, rnd(2800, 6500)); }
+  function scheduleIdle() { clearTimeout(idleT); if (stopped) return; idleT = setTimeout(async () => { if (!running && !q.length && !sleeping && R) { running = true; try { await pickIdle().f(); } catch (e) { /* bỏ qua */ } unsquash(); running = false; } scheduleIdle(); }, rnd(2800, 6500)); }
 
   /* ----- hàng đợi ----- */
   async function pump() {
     if (running || held) return; running = true;
     while (q.length && !stopped && !held) { const [name, v] = q.shift(); const f = SCENES[name]; if (f) { inScene = true; try { await f(v); } catch (e) { console.error(e); } inScene = false; } }
-    running = false; setExt('walking', false); setEx('');
+    unsquash(); running = false; setExt('walking', false); setEx('');
   }
 
 
@@ -10440,29 +10456,37 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   const fishes = (t) => [...t.querySelectorAll('.ft-s')].map(s => ({ s, outer: s.parentNode }));
 
   /* 2. một chú cá nhảy vọt khỏi bể, nước văng tung tóe */
-  function jump(t) {
+  // vị trí hiện tại của một chú cá (theo toạ độ của bể) + hướng bơi
+  const poseOf = (s) => { const m = s.getCTM(); return m ? { a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f } : null; };
+  function jump(t, tap) {
     reset(); busy = true;
-    const src = fishes(t)[0]; if (!src) { busy = false; return; }
-    const g = fxLayer(t), clone = src.outer.cloneNode(true);
+    const list = fishes(t).map(o => Object.assign(o, { m: poseOf(o.s) })).filter(o => o.m); if (!list.length) { busy = false; return; }
+    // chọn chú cá gần chỗ bấm nhất (không có toạ độ bấm thì chọn ngẫu nhiên)
+    let src = list[Math.floor(Math.random() * list.length)];
+    if (tap) { const ctm = t.getScreenCTM(); if (ctm) { const pt = new DOMPoint(tap.x, tap.y).matrixTransform(ctm.inverse()); src = list.reduce((best, o) => (Math.hypot(o.m.e - pt.x, o.m.f - pt.y) < Math.hypot(best.m.e - pt.x, best.m.f - pt.y) ? o : best), list[0]); } }
+    const m = src.m, sg = m.a < 0 ? -1 : 1, g = fxLayer(t), clone = src.outer.cloneNode(true);
     clone.removeAttribute('transform'); clone.style.transformOrigin = '0 0'; clone.querySelector('.ft-s').setAttribute('class', '');
-    g.appendChild(clone); src.outer.style.visibility = 'hidden';
-    cleanup = () => { clone.remove(); src.outer.style.visibility = ''; g.querySelectorAll('circle,ellipse').forEach(n => n.remove()); };
-    const P = [[36, 40, -70], [46, 12, -62], [57, -26, -8], [70, -12, 40], [78, 14, 72], [82, 40, 84]];
-    anim(clone, P.map(([x, y, r], i) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg)`, offset: [0, .22, .5, .72, .86, 1][i] })), { duration: 1500, easing: 'ease-in-out' });
+    g.appendChild(clone); src.outer.style.visibility = 'hidden'; src.s.style.animationPlayState = 'paused';   // cá thật đứng yên chờ, nhảy xong bơi tiếp từ đúng chỗ cũ
+    const back = () => { clone.remove(); src.outer.style.visibility = ''; src.s.style.animationPlayState = ''; };
+    cleanup = () => { back(); g.querySelectorAll('circle,ellipse').forEach(n => n.remove()); };
+    const surf = 12 - m.f, apex = Math.max(-82, -26 - m.f);                 // dy so với chỗ cá đang bơi
+    const K = [[0, 0, 0], [5, surf - 4, -62], [14, apex, -5], [8, surf - 4, 56], [3, surf + 8, 76], [0, 0, 0]];
+    const base = `matrix(${m.a}, ${m.b}, ${m.c}, ${m.d}, 0, 0)`;
+    anim(clone, K.map(([dx, dy, r], i) => ({ transform: `translate(${m.e + dx}px,${m.f + dy}px) rotate(${r * sg}deg) ${base}`, offset: [0, .2, .5, .72, .86, 1][i] })), { duration: 1500, easing: 'ease-in-out' });
     const drops = (cx, cy, n, dir) => { for (let i = 0; i < n; i++) {
       const c = el('circle', { cx: 0, cy: 0, r: rnd(1.1, 2.6), fill: '#bfeaff', stroke: '#fff', 'stroke-width': '.8' }, g), vx = rnd(-16, 16) + dir * 6, vy = -rnd(14, 30);
       anim(c, [{ transform: `translate(${cx}px,${cy}px)`, opacity: 1 }, { transform: `translate(${cx + vx * .5}px,${cy + vy}px)`, opacity: 1, offset: .45 }, { transform: `translate(${cx + vx}px,${cy + 26 + rnd(0, 10)}px)`, opacity: 0 }], { duration: rnd(650, 1000), easing: 'ease-in' });
       done(1500, () => c.remove()); } };
     const ring = (cx, cy) => { const r = el('ellipse', { cx, cy, rx: 3, ry: 1.2, fill: 'none', stroke: '#fff', 'stroke-width': '1.6', opacity: 0 }, g); anim(r, [{ opacity: .9, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 700 }); done(900, () => r.remove()); };
-    done(330, () => { drops(47, 12, 9, -1); ring(47, 14); });
-    done(1170, () => { drops(78, 14, 11, 1); ring(78, 16); });
-    done(1600, () => { clone.remove(); src.outer.style.visibility = ''; busy = false; });
+    done(300, () => { drops(m.e + 3, 12, 9, -1); ring(m.e + 3, 14); });
+    done(1150, () => { drops(m.e + 5, 14, 11, 1); ring(m.e + 5, 16); });
+    done(1520, () => { back(); busy = false; });
   }
 
-  function onTap(scene) {
+  function onTap(scene, e) {
     const t = tankOf(scene); if (!t) return;
     if (busy) return;
-    jump(t);
+    jump(t, e && { x: e.clientX, y: e.clientY });
   }
 
   function bind() {
@@ -10470,7 +10494,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     let sx = 0, sy = 0, st = 0;
     const inTank = (e) => { const t = tankOf(scene); if (!t) return false; const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
     scene.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); }, true);
-    scene.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - st < 500 && inTank(e)) onTap(scene); }, true);
+    scene.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - st < 500 && inTank(e)) onTap(scene, e); }, true);
   }
   /* bé ra xem bể cá thì có chú cá nhảy lên chào */
   function poke() { const sc = document.getElementById('scene'); const t = sc && tankOf(sc); if (t && !busy) jump(t); return !!t; }
@@ -10726,7 +10750,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       };
       const drawTabs = () => {
         const rdy = (g) => g.progress >= g.target && !g.claimed, claimN = (S.goals || []).filter(g => !isCol(g) && rdy(g)).length, colN = (S.goals || []).filter(g => isCol(g) && rdy(g)).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
-        tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN], ['col', '🎁 Thu thập', colN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
+        tabsEl.innerHTML = [['day', 'Hôm nay', dayN], ['goal', 'Hành trình', claimN], ['col', 'Thu thập', colN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
         pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal'; pCol.hidden = tab !== 'col';
       };
       const drawDay = () => {
@@ -11486,7 +11510,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="stBadge">${S.stage.icon} ${esc(S.stage.name)}</small>`;
     $('#persRow').innerHTML = `<span class="ti">${S.personality.icon}</span><span class="tl">${esc(S.personality.title)}</span>`;
     const stTip = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}.`, '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
-    { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk">${ok ? '✓' : ''}</i></span>`;
+    { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk"></i></span>`;
       $('#streakPill').innerHTML = `<span class="sf"><span class="flk">${window.ICON.svg('flame')}</span><b>${st.count}</b></span><span class="svs">${pv(S.you, st.me)}${pv(S.partner, st.partner)}</span>`;
       $('#streakPill').classList.toggle('cold', !st.count); $('#albCount').textContent = (S.album || []).length || '';
       if (lastStreak != null && st.count > lastStreak) toast(`🔥 Hai bạn cùng chăm bé ${st.count} ngày liền rồi!`, 'good', 4200);

@@ -225,7 +225,7 @@
     $('#petHead').innerHTML = `<b id="petNameB">${esc(S.pet.name)}</b><small id="stBadge">${S.stage.icon} ${esc(S.stage.name)}</small>`;
     $('#persRow').innerHTML = `<span class="ti">${S.personality.icon}</span><span class="tl">${esc(S.personality.title)}</span>`;
     const stTip = () => toast(`${S.stage.icon} ${S.stage.name}${S.stage.nextName ? ` — ${S.stage.pct}%, còn khoảng ${S.stage.daysLeft} ngày nữa thành ${S.stage.nextName}` : ''}.`, '', 5000), persTip = () => toast(`${S.personality.icon} ${S.personality.desc}`, '', 5000);
-    { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk">${ok ? '✓' : ''}</i></span>`;
+    { const st = S.streak || { count: 0 }, pv = (who, ok) => `<span class="sav${ok ? ' ok' : ''}">${who ? window.AVATAR.html(who.avatar, 'plain', 19) : '<i class="ghost">+</i>'}<i class="tk"></i></span>`;
       $('#streakPill').innerHTML = `<span class="sf"><span class="flk">${window.ICON.svg('flame')}</span><b>${st.count}</b></span><span class="svs">${pv(S.you, st.me)}${pv(S.partner, st.partner)}</span>`;
       $('#streakPill').classList.toggle('cold', !st.count); $('#albCount').textContent = (S.album || []).length || '';
       if (lastStreak != null && st.count > lastStreak) toast(`🔥 Hai bạn cùng chăm bé ${st.count} ngày liền rồi!`, 'good', 4200);

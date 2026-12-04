@@ -13,29 +13,37 @@
   const fishes = (t) => [...t.querySelectorAll('.ft-s')].map(s => ({ s, outer: s.parentNode }));
 
   /* 2. một chú cá nhảy vọt khỏi bể, nước văng tung tóe */
-  function jump(t) {
+  // vị trí hiện tại của một chú cá (theo toạ độ của bể) + hướng bơi
+  const poseOf = (s) => { const m = s.getCTM(); return m ? { a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f } : null; };
+  function jump(t, tap) {
     reset(); busy = true;
-    const src = fishes(t)[0]; if (!src) { busy = false; return; }
-    const g = fxLayer(t), clone = src.outer.cloneNode(true);
+    const list = fishes(t).map(o => Object.assign(o, { m: poseOf(o.s) })).filter(o => o.m); if (!list.length) { busy = false; return; }
+    // chọn chú cá gần chỗ bấm nhất (không có toạ độ bấm thì chọn ngẫu nhiên)
+    let src = list[Math.floor(Math.random() * list.length)];
+    if (tap) { const ctm = t.getScreenCTM(); if (ctm) { const pt = new DOMPoint(tap.x, tap.y).matrixTransform(ctm.inverse()); src = list.reduce((best, o) => (Math.hypot(o.m.e - pt.x, o.m.f - pt.y) < Math.hypot(best.m.e - pt.x, best.m.f - pt.y) ? o : best), list[0]); } }
+    const m = src.m, sg = m.a < 0 ? -1 : 1, g = fxLayer(t), clone = src.outer.cloneNode(true);
     clone.removeAttribute('transform'); clone.style.transformOrigin = '0 0'; clone.querySelector('.ft-s').setAttribute('class', '');
-    g.appendChild(clone); src.outer.style.visibility = 'hidden';
-    cleanup = () => { clone.remove(); src.outer.style.visibility = ''; g.querySelectorAll('circle,ellipse').forEach(n => n.remove()); };
-    const P = [[36, 40, -70], [46, 12, -62], [57, -26, -8], [70, -12, 40], [78, 14, 72], [82, 40, 84]];
-    anim(clone, P.map(([x, y, r], i) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg)`, offset: [0, .22, .5, .72, .86, 1][i] })), { duration: 1500, easing: 'ease-in-out' });
+    g.appendChild(clone); src.outer.style.visibility = 'hidden'; src.s.style.animationPlayState = 'paused';   // cá thật đứng yên chờ, nhảy xong bơi tiếp từ đúng chỗ cũ
+    const back = () => { clone.remove(); src.outer.style.visibility = ''; src.s.style.animationPlayState = ''; };
+    cleanup = () => { back(); g.querySelectorAll('circle,ellipse').forEach(n => n.remove()); };
+    const surf = 12 - m.f, apex = Math.max(-82, -26 - m.f);                 // dy so với chỗ cá đang bơi
+    const K = [[0, 0, 0], [5, surf - 4, -62], [14, apex, -5], [8, surf - 4, 56], [3, surf + 8, 76], [0, 0, 0]];
+    const base = `matrix(${m.a}, ${m.b}, ${m.c}, ${m.d}, 0, 0)`;
+    anim(clone, K.map(([dx, dy, r], i) => ({ transform: `translate(${m.e + dx}px,${m.f + dy}px) rotate(${r * sg}deg) ${base}`, offset: [0, .2, .5, .72, .86, 1][i] })), { duration: 1500, easing: 'ease-in-out' });
     const drops = (cx, cy, n, dir) => { for (let i = 0; i < n; i++) {
       const c = el('circle', { cx: 0, cy: 0, r: rnd(1.1, 2.6), fill: '#bfeaff', stroke: '#fff', 'stroke-width': '.8' }, g), vx = rnd(-16, 16) + dir * 6, vy = -rnd(14, 30);
       anim(c, [{ transform: `translate(${cx}px,${cy}px)`, opacity: 1 }, { transform: `translate(${cx + vx * .5}px,${cy + vy}px)`, opacity: 1, offset: .45 }, { transform: `translate(${cx + vx}px,${cy + 26 + rnd(0, 10)}px)`, opacity: 0 }], { duration: rnd(650, 1000), easing: 'ease-in' });
       done(1500, () => c.remove()); } };
     const ring = (cx, cy) => { const r = el('ellipse', { cx, cy, rx: 3, ry: 1.2, fill: 'none', stroke: '#fff', 'stroke-width': '1.6', opacity: 0 }, g); anim(r, [{ opacity: .9, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 700 }); done(900, () => r.remove()); };
-    done(330, () => { drops(47, 12, 9, -1); ring(47, 14); });
-    done(1170, () => { drops(78, 14, 11, 1); ring(78, 16); });
-    done(1600, () => { clone.remove(); src.outer.style.visibility = ''; busy = false; });
+    done(300, () => { drops(m.e + 3, 12, 9, -1); ring(m.e + 3, 14); });
+    done(1150, () => { drops(m.e + 5, 14, 11, 1); ring(m.e + 5, 16); });
+    done(1520, () => { back(); busy = false; });
   }
 
-  function onTap(scene) {
+  function onTap(scene, e) {
     const t = tankOf(scene); if (!t) return;
     if (busy) return;
-    jump(t);
+    jump(t, e && { x: e.clientX, y: e.clientY });
   }
 
   function bind() {
@@ -43,7 +51,7 @@
     let sx = 0, sy = 0, st = 0;
     const inTank = (e) => { const t = tankOf(scene); if (!t) return false; const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
     scene.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); }, true);
-    scene.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - st < 500 && inTank(e)) onTap(scene); }, true);
+    scene.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - st < 500 && inTank(e)) onTap(scene, e); }, true);
   }
   /* bé ra xem bể cá thì có chú cá nhảy lên chào */
   function poke() { const sc = document.getElementById('scene'); const t = sc && tankOf(sc); if (t && !busy) jump(t); return !!t; }

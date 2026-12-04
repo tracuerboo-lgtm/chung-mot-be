@@ -121,16 +121,26 @@
 
   /* ---- nút chọn ngôn ngữ + menu ---- */
   /* cờ vẽ bằng SVG (emoji cờ không hiện trên Windows / một số máy) */
-  const star = (cx, cy, R, rot) => { const r = R * 0.382, pts = []; for (let i = 0; i < 10; i++) { const a = (rot || -90) * Math.PI / 180 + i * Math.PI / 5, q = i % 2 ? r : R; pts.push((cx + q * Math.cos(a)).toFixed(2) + ',' + (cy + q * Math.sin(a)).toFixed(2)); } return pts.join(' '); };
+  const star = (cx, cy, R, rot) => { const r = R * 0.382, pts = []; for (let i = 0; i < 10; i++) { const a = (rot == null ? -90 : rot) * Math.PI / 180 + i * Math.PI / 5, q = i % 2 ? r : R; pts.push((cx + q * Math.cos(a)).toFixed(2) + ',' + (cy + q * Math.sin(a)).toFixed(2)); } return pts.join(' '); };
+  const smallStar = (cx, cy, R) => star(cx, cy, R, Math.atan2(5 - cy, 5 - cx) * 180 / Math.PI);   // Trung Quốc: một đỉnh ngôi sao nhỏ hướng về tâm sao lớn
+  const bars = (kinds) => kinds.map((k, i) => { const y = -25 + i * 3; return k ? `<rect x="-6" y="${y - 1}" width="12" height="2"/>` : `<rect x="-6" y="${y - 1}" width="5" height="2"/><rect x="1" y="${y - 1}" width="5" height="2"/>`; }).join('');
+  const tri = (top, bottom) => `<g fill="#000">${bars(top)}<g transform="translate(0 44) scale(1 1)">${bars(bottom).replace(/y="(-?[\d.]+)"/g, (m, v) => `y="${v}"`)}</g></g>`;
   const FLAG = {
-    vi: () => `<rect width="30" height="20" fill="#da251d"/><polygon points="${star(15, 10.6, 6.2)}" fill="#ffff00"/>`,
-    en: () => '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/>',
-    zh: () => `<rect width="30" height="20" fill="#de2910"/><polygon points="${star(6, 6, 3.8)}" fill="#ffde00"/><polygon points="${star(12, 2.6, 1.2, -60)}" fill="#ffde00"/><polygon points="${star(14.4, 5, 1.2, -30)}" fill="#ffde00"/><polygon points="${star(14.4, 8.4, 1.2, 0)}" fill="#ffde00"/><polygon points="${star(12, 11, 1.2, 30)}" fill="#ffde00"/>`,
-    ko: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1.1"><path d="M3 3l3.6-2.4M2 5l3.6-2.4M4 2l3.6-2.4" transform="translate(0 2.4)"/><path d="M26.4 17.4l3.6-2.4M24.4 16.4l3.6-2.4M25.4 18.6l3.6-2.4"/></g>',
-    ja: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
-    th: () => '<rect width="30" height="20" fill="#a51931"/><rect y="3.3" width="30" height="13.4" fill="#f4f5f8"/><rect y="6.7" width="30" height="6.6" fill="#2d2a4a"/>'
+    /* Việt Nam: nền đỏ, sao vàng 5 cánh nằm giữa, đường kính đường tròn ngoại tiếp = 2/3 chiều cao */
+    vi: { vb: '0 0 30 20', d: () => `<rect width="30" height="20" fill="#da251d"/><polygon points="${star(15, 10, 20 / 3)}" fill="#ffff00"/>` },
+    /* Vương quốc Anh (Union Jack) */
+    en: { vb: '0 0 60 40', d: () => '<clipPath id="fl_uk"><path d="M30 20h30v20zv20h-30zh-30v-20zv-20h30z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" clip-path="url(#fl_uk)" stroke="#c8102e" stroke-width="5.3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13.3"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/>' },
+    /* Trung Quốc: sao lớn tâm (5,5) R=3; bốn sao nhỏ R=1 tại (10,2) (12,4) (12,7) (10,9) */
+    zh: { vb: '0 0 30 20', d: () => `<rect width="30" height="20" fill="#ee1c25"/><g fill="#ffff00"><polygon points="${star(5, 5, 3)}"/><polygon points="${smallStar(10, 2, 1)}"/><polygon points="${smallStar(12, 4, 1)}"/><polygon points="${smallStar(12, 7, 1)}"/><polygon points="${smallStar(10, 9, 1)}"/></g>` },
+    /* Hàn Quốc (Thái Cực kỳ): nền trắng, thái cực đỏ-xanh đường kính 1/2 chiều cao, tứ quái ở bốn góc */
+    ko: { vb: '-36 -24 72 48', d: () => `<rect x="-36" y="-24" width="72" height="48" fill="#fff"/><g transform="rotate(-56.3099325)"><circle r="12" fill="#cd2e3a"/><path d="M0-12A12 12 0 0 0 0 12A6 6 0 0 0 0 0A6 6 0 0 1 0-12Z" fill="#0047a0"/>${tri([1, 1, 1], [0, 0, 0])}</g><g transform="rotate(56.3099325)">${tri([0, 1, 0], [1, 0, 1])}</g>` },
+    /* Nhật Bản: nền trắng, hình tròn đỏ đường kính 3/5 chiều cao */
+    ja: { vb: '0 0 30 20', d: () => '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>' },
+    /* Thái Lan: 5 sọc đỏ - trắng - xanh (gấp đôi) - trắng - đỏ, tỉ lệ 1:1:2:1:1 */
+    th: { vb: '0 0 30 20', d: () => '<rect width="30" height="20" fill="#a51931"/><rect y="10/3" width="30" height="40/3" fill="#f4f5f8"/><rect y="20/3" width="30" height="20/3" fill="#2d2a4a"/>'.replace(/"(\d+)\/(\d+)"/g, (m, a, b) => `"${(a / b).toFixed(4)}"`) }
   };
-  const flagSvg = (c) => `<svg class="flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><g>${(FLAG[c] || FLAG.vi)()}</g></svg>`;
+  const flagSvg = (c) => { const f = FLAG[c] || FLAG.vi; return `<svg class="flag" viewBox="${f.vb}" width="30" height="20" aria-hidden="true"><g>${f.d()}</g></svg>`; };
+  I.flagSvg = flagSvg;
   let pop = null;
   function paintBtns() {
     document.querySelectorAll('[data-langbtn]').forEach(b => { const t = b.querySelector('.lg-t'); if (t) t.innerHTML = flagSvg(I.cur); });

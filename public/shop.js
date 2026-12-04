@@ -244,7 +244,7 @@
       };
       const drawTabs = () => {
         const rdy = (g) => g.progress >= g.target && !g.claimed, claimN = (S.goals || []).filter(g => !isCol(g) && rdy(g)).length, colN = (S.goals || []).filter(g => isCol(g) && rdy(g)).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
-        tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN], ['col', '🎁 Thu thập', colN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
+        tabsEl.innerHTML = [['day', 'Hôm nay', dayN], ['goal', 'Hành trình', claimN], ['col', 'Thu thập', colN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
         pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal'; pCol.hidden = tab !== 'col';
       };
       const drawDay = () => {
