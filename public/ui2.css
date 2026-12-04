@@ -549,3 +549,15 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 .scene[data-phase="night"] .lightfx .glow-win, .scene[data-phase="night"] .lightfx .motes, .scene[data-phase="night"] .sh-light,
 .scene[data-phase="dusk"] .lightfx .sunbeam, .scene[data-phase="dusk"] .lightfx .spot, .scene[data-phase="dusk"] .lightfx .spot-pool,
 .scene[data-phase="dusk"] .lightfx .glow-win, .scene[data-phase="dusk"] .lightfx .motes, .scene[data-phase="dusk"] .sh-light { display: none !important; }
+/* ===== khung chat: gọn, nút gửi là icon, bàn phím liền một khung với ô nhập ===== */
+.pp[data-p="chat"] #chatForm .btn.sendb { width: 54px; padding: 0; display: inline-flex; align-items: center; justify-content: center; } .sendb svg { display: block; }
+#chatDock { flex: none; }
+/* thu gọn: không hiện danh sách tin (tránh dòng bị cắt), ô nhập nằm sát tab ở trên cùng */
+.sheet:not(.open) .pp[data-p="chat"] #chatList { display: none; }
+.sheet:not(.open) .pp[data-p="chat"] #tabChat { flex: 0 0 auto; justify-content: flex-start; }
+.sheet:not(.open) .pp[data-p="chat"] #chatForm { margin-top: 0; }
+/* bàn phím mở: ô nhập + bàn phím chung một khung họa tiết, kéo dài hết chiều ngang */
+body:not(.kbd-inline) #chatDock { background: none !important; }
+body.kbd-inline #chatDock { border: 2.5px solid #4a2c2a; border-radius: 16px; padding: 8px 6px 6px; margin: 6px 0 0; background-color: #fff3d8; }
+body.kbd-inline #chatDock #chatForm { margin: 0 2px 2px; }
+body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px 0 0; padding: 0; background: none !important; box-shadow: none; }

@@ -92,7 +92,16 @@
     const chips = () => { const box = $('#nCoats', el); box.innerHTML = br.coats.map((c, i) => `<button class="${i === coatIdx ? 'on' : ''}" data-i="${i}"><i style="background:${c.base}"></i>${esc(c.name)}</button>`).join(''); $$('button', box).forEach(x => x.onclick = () => { if (written) return; coatIdx = +x.dataset.i; st.cfg = Object.assign(P.defaultConfig(br.id, coatIdx), { wear: st.cfg.wear, growth: .08 }); chips(); draw(); }); };
     chips(); const input = $('#nName', el);
     $('#nDice', el).onclick = () => { if (written) return; sfx.pop(); input.value = NAMES[st.zone][Math.floor(Math.random() * NAMES[st.zone].length)]; };
-    setTimeout(() => input.focus({ preventScroll: true }), 700);
+    {   // chỉ bật bàn phím khi trang đặt tên THẬT SỰ đang hiện (trang này được dựng sẵn ở lớp dưới khi còn đứng ở trang trước)
+      let live = false, ticks = 0;
+      const iv = setInterval(() => {
+        if (++ticks > 4000) { clearInterval(iv); return; }
+        const leaf = el.closest('.leaf'); if (!leaf || !el.isConnected) return;
+        const now = !leaf.classList.contains('under') && !leaf.classList.contains('cover');
+        if (now && !live) { live = true; setTimeout(() => { if (el.isConnected && !leaf.classList.contains('under') && !written) input.focus({ preventScroll: true }); }, 450); }
+        else if (!now && live) { live = false; try { input.blur(); if (window.KBD && window.KBD.isOpen()) window.KBD.close(); } catch (e) { } }
+      }, 150);
+    }
     const btn = $('#nWrite', el); b.setNext(false);
     btn.onclick = async () => {
       if (written) { await b.closeBook(); return; }

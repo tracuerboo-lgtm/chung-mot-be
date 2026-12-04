@@ -1157,6 +1157,18 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 .scene[data-phase="night"] .lightfx .glow-win, .scene[data-phase="night"] .lightfx .motes, .scene[data-phase="night"] .sh-light,
 .scene[data-phase="dusk"] .lightfx .sunbeam, .scene[data-phase="dusk"] .lightfx .spot, .scene[data-phase="dusk"] .lightfx .spot-pool,
 .scene[data-phase="dusk"] .lightfx .glow-win, .scene[data-phase="dusk"] .lightfx .motes, .scene[data-phase="dusk"] .sh-light { display: none !important; }
+/* ===== khung chat: gọn, nút gửi là icon, bàn phím liền một khung với ô nhập ===== */
+.pp[data-p="chat"] #chatForm .btn.sendb { width: 54px; padding: 0; display: inline-flex; align-items: center; justify-content: center; } .sendb svg { display: block; }
+#chatDock { flex: none; }
+/* thu gọn: không hiện danh sách tin (tránh dòng bị cắt), ô nhập nằm sát tab ở trên cùng */
+.sheet:not(.open) .pp[data-p="chat"] #chatList { display: none; }
+.sheet:not(.open) .pp[data-p="chat"] #tabChat { flex: 0 0 auto; justify-content: flex-start; }
+.sheet:not(.open) .pp[data-p="chat"] #chatForm { margin-top: 0; }
+/* bàn phím mở: ô nhập + bàn phím chung một khung họa tiết, kéo dài hết chiều ngang */
+body:not(.kbd-inline) #chatDock { background: none !important; }
+body.kbd-inline #chatDock { border: 2.5px solid #4a2c2a; border-radius: 16px; padding: 8px 6px 6px; margin: 6px 0 0; background-color: #fff3d8; }
+body.kbd-inline #chatDock #chatForm { margin: 0 2px 2px; }
+body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px 0 0; padding: 0; background: none !important; box-shadow: none; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1738,14 +1750,14 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
       <div class="pager" id="pager">
         <div class="pp" data-p="mate"><div class="panel card" id="otherCard"></div></div>
         <div class="pp" data-p="log"><div class="card feed" id="tabLog"></div></div>
-        <div class="pp" data-p="chat"><div class="card feed" id="tabChat"><div id="chatList"></div><form id="chatForm" class="row"><input id="chatIn" maxlength="200" placeholder="Nhắn cho bạn đồng hành…" autocomplete="off"><button class="btn alt">Gửi</button></form><div id="chatKb"></div></div></div>
+        <div class="pp" data-p="chat"><div class="card feed" id="tabChat"><div id="chatList"></div><div id="chatDock"><form id="chatForm" class="row"><input id="chatIn" maxlength="200" placeholder="Nhắn cho bạn đồng hành…" autocomplete="off"><button class="btn alt sendb" aria-label="Gửi"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M4 15.2 27 5.5c.9-.4 1.8.5 1.4 1.4L18.8 28c-.4.9-1.7.9-2.1 0l-3.3-8.1L5 16.6c-.9-.4-.9-1.7 0-1.4Z" fill="#fff" stroke="#4a2c2a" stroke-width="2.4" stroke-linejoin="round"/><path d="m13.4 19.9 6.2-6.4" stroke="#4a2c2a" stroke-width="2.2" stroke-linecap="round"/></svg></button></form><div id="chatKb"></div></div></div></div>
       </div>
     </div>
   </section>
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12bfff"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12c21c"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -13351,7 +13363,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const chatIn = $('#chatIn'); chatIn.dataset.nokb = '1'; window.KBD.bgFn = () => (S && S.equip && S.equip.kb) || 'kb_paw'; if (!window.KBD.desk) { chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none'); }
   const sendChat = async (t) => { t = (t || '').trim(); if (!t) return; chatIn.value = ''; await call('chat', { text: t }); };
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
-  const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; if (window.KBD.isOpen()) return; window.KBD.open({ host: $('#chatKb'), text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); chatIn.classList.add('typing'); { const kb = $('#chatKb'), need = kb.offsetHeight + $('#tabs').offsetHeight + $('#chatForm').offsetHeight + 175; document.documentElement.style.setProperty('--kbSheetMin', need + 'px'); }   // máy ngắn: khung tự cao thêm vừa đủ để còn thấy ~2 tin
+  const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; if (window.KBD.isOpen()) return; sheet.classList.add('open'); window.KBD.open({ host: $('#chatKb'), text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); chatIn.classList.add('typing'); $('#chatDock').style.cssText = window.KBD.bgCss((S && S.equip && S.equip.kb) || 'kb_paw'); { const need = $('#chatDock').offsetHeight + $('#tabs').offsetHeight + 175; document.documentElement.style.setProperty('--kbSheetMin', need + 'px'); }   // máy ngắn: khung tự cao thêm vừa đủ để còn thấy ~2 tin
     setTimeout(() => { const l = $('#chatList'); l.scrollTop = l.scrollHeight; }, 60); };
   $('#chatList').addEventListener('click', () => { if (window.KBD.isOpen()) { window.KBD.close(); chatIn.classList.remove('typing'); } });
   if (!window.KBD.desk) chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
@@ -13644,7 +13656,16 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const chips = () => { const box = $('#nCoats', el); box.innerHTML = br.coats.map((c, i) => `<button class="${i === coatIdx ? 'on' : ''}" data-i="${i}"><i style="background:${c.base}"></i>${esc(c.name)}</button>`).join(''); $$('button', box).forEach(x => x.onclick = () => { if (written) return; coatIdx = +x.dataset.i; st.cfg = Object.assign(P.defaultConfig(br.id, coatIdx), { wear: st.cfg.wear, growth: .08 }); chips(); draw(); }); };
     chips(); const input = $('#nName', el);
     $('#nDice', el).onclick = () => { if (written) return; sfx.pop(); input.value = NAMES[st.zone][Math.floor(Math.random() * NAMES[st.zone].length)]; };
-    setTimeout(() => input.focus({ preventScroll: true }), 700);
+    {   // chỉ bật bàn phím khi trang đặt tên THẬT SỰ đang hiện (trang này được dựng sẵn ở lớp dưới khi còn đứng ở trang trước)
+      let live = false, ticks = 0;
+      const iv = setInterval(() => {
+        if (++ticks > 4000) { clearInterval(iv); return; }
+        const leaf = el.closest('.leaf'); if (!leaf || !el.isConnected) return;
+        const now = !leaf.classList.contains('under') && !leaf.classList.contains('cover');
+        if (now && !live) { live = true; setTimeout(() => { if (el.isConnected && !leaf.classList.contains('under') && !written) input.focus({ preventScroll: true }); }, 450); }
+        else if (!now && live) { live = false; try { input.blur(); if (window.KBD && window.KBD.isOpen()) window.KBD.close(); } catch (e) { } }
+      }, 150);
+    }
     const btn = $('#nWrite', el); b.setNext(false);
     btn.onclick = async () => {
       if (written) { await b.closeBook(); return; }
