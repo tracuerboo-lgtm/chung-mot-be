@@ -357,6 +357,14 @@
     play(name, variant) { if (!R) return; if (q.length > 5) q.shift(); q.push([name === 'sleep' ? 'sleep' : name, variant]); pump(); },
     // đồng bộ trạng thái ngủ/thức (kể cả khi vào lại phòng)
     syncSleep(s) { if (!R) return; if (s === sleeping) return; sleeping = s; if (!q.length && !running) { if (s) { q.push(['sleep']); } else { q.push(['wake']); } pump(); } },
+    // bé chạy theo món đồ chơi vừa được ném / vẫy tới vị trí x (% bề ngang phòng); trả về true nếu bé nhận việc
+    async fetchToy(x, o) {
+      o = o || {}; if (!R || held || sleeping || stopped || running) return false; running = true;
+      try { setEx('happy'); await walkTo(clampX(x, 10, 90), { run: !o.slow }); if (!held && !o.noJump) { await jump(petRect().height * .3, 420); } } catch (e) { /* bỏ qua */ }
+      setEx(''); running = false; return true;
+    },
+    petX() { return cur; },
+    floorY() { return R ? petRect().bottom : null; },
     setMood(m) { mood = m; },
     extras() { return [...ext]; }, ex() { return exOverride; },
     bubbleSay() { const t = R && R.bubble.dataset.say; if (t) { R.bubble.dataset.say = ''; } return t; },

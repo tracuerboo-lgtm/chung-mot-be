@@ -327,6 +327,7 @@
     bed_wood: () => svg('0 0 140 80', SH + shp('rect', 'x="4" y="4" width="16" height="68" rx="6"', '#b86f3a') + shp('rect', 'x="120" y="22" width="16" height="50" rx="6"', '#b86f3a') + shp('path', 'd="M14 44 H126 V68 Q70 76 14 68Z"', '#d9a56e') + shp('path', 'd="M12 38 Q70 20 128 38 Q128 56 70 58 Q12 56 12 38Z"', '#6cb7e6') + `<path d="M24 44 Q70 34 120 44" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>` + shp('ellipse', 'cx="38" cy="36" rx="17" ry="8"', '#fff6e0', 3) + ST('M26 60 H114', .3), 'bed'),
     bed_sofa: () => svg('0 0 140 80', SH + shp('rect', 'x="10" y="6" width="120" height="48" rx="16"', '#7b5fc8') + shp('rect', 'x="2" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('rect', 'x="114" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('path', 'd="M22 46 H118 V68 Q70 76 22 68Z"', '#a58ae8') + shp('ellipse', 'cx="70" cy="46" rx="46" ry="12"', '#e6dcff', 3) + `<circle cx="38" cy="26" r="2.2" fill="#fff" opacity=".5"/><circle cx="70" cy="22" r="2.2" fill="#fff" opacity=".5"/><circle cx="102" cy="26" r="2.2" fill="#fff" opacity=".5"/>`, 'bed'),
   };
+  if (root.REAL) { Object.assign(TOY, root.REAL.toy); Object.assign(BED, root.REAL.bed); }   // bản vẽ giống đồ thật (realart.js)
   const bedSvg = (id) => (BED[id] || BED.bed_round)();
 
 
@@ -348,6 +349,7 @@
     bag: (c, m) => svg('0 0 56 66', shp('path', 'd="M8 10 H48 L52 58 Q28 64 4 58Z"', c) + shp('path', 'd="M8 10 Q28 2 48 10 L48 16 H8Z"', '#fff6e0', 3) + `<path d="M12 12 h32" stroke="${OL}" stroke-width="2" stroke-dasharray="3 3" opacity=".45"/>` + shp('circle', 'cx="28" cy="38" r="16"', '#fff6e0', 3) + MOTIF[m](28, 38, 1.05), 'food'),
     box: (c, m) => svg('0 0 64 60', shp('rect', 'x="6" y="22" width="52" height="34" rx="5"', c) + shp('rect', 'x="3" y="14" width="58" height="12" rx="4"', '#a58ae8', 3.5) + shp('rect', 'x="28" y="14" width="8" height="42"', '#ffd24d', 2.6) + shp('path', 'd="M32 14 Q20 -2 14 8 Q14 16 32 14Z M32 14 Q44 -2 50 8 Q50 16 32 14Z"', '#ffd24d', 3) + MOTIF[m](18, 40, .7), 'food'),
   };
+  if (root.REAL) Object.assign(FOODART, root.REAL.food);
   const foodSvg = (it) => { const a = it && it.art; return a && FOODART[a[0]] ? FOODART[a[0]](a[1], a[2]) : ''; };
 
   /* ---------------- dụng cụ chăm bé (dùng trong hoạt ảnh) ---------------- */

@@ -215,6 +215,38 @@
 .sx3-fall{animation:sx3Fall 3.4s ease-in infinite}
 @keyframes sx3Fall{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}80%{opacity:.9}100%{transform:translateY(60px) translateX(-10px);opacity:0}}
 .pet.static .sx3-slide,.pet.static .sx3-spin,.pet.static .sx3-rise,.pet.static .sx3-fall{animation:none!important}
+
+/* ===== kính & phụ kiện lưng mới (wear4.js) ===== */
+.sx4-sweep, .sx4-look, .sx4-beat, .sx4-hup, .sx4-scan, .sx4-flame, .sx4-rotor, .sx4-spin, .sx4-flutter, .sx4-bob, .sx4-drop, .sx4-hue { transform-box: fill-box; transform-origin: 50% 50%; }
+.sx4-sweep { animation: sx4Sweep 2.6s ease-in-out infinite; }
+@keyframes sx4Sweep { 0%, 35% { transform: translateX(-26px); opacity: 0 } 45% { opacity: 1 } 80%, 100% { transform: translateX(62px); opacity: 0 } }
+.sx4-look { animation: sx4Look 2.8s ease-in-out infinite; }
+.sx4-look.r { animation-delay: .12s; }
+@keyframes sx4Look { 0%, 100% { transform: translate(0, 0) } 20% { transform: translate(-9px, 3px) } 45% { transform: translate(9px, -2px) } 70% { transform: translate(5px, 7px) } }
+.sx4-hue { animation: sx4Hue 4s linear infinite; }
+@keyframes sx4Hue { to { filter: hue-rotate(360deg) drop-shadow(0 0 5px #ff3ad0); } from { filter: hue-rotate(0deg) drop-shadow(0 0 5px #ff3ad0); } }
+.sx4-beat { animation: sx4Beat 1s ease-in-out infinite; }
+.sx4-beat.r { animation-delay: .08s; }
+@keyframes sx4Beat { 0%, 100% { transform: scale(1) } 18% { transform: scale(1.14) } 34% { transform: scale(.97) } 50% { transform: scale(1.08) } }
+.sx4-hup { animation: sx4Hup 2.2s ease-in infinite; }
+@keyframes sx4Hup { 0% { opacity: 0; transform: translateY(8px) scale(.55) } 25% { opacity: 1 } 100% { opacity: 0; transform: translateY(-26px) scale(.55) } }
+.sx4-scan { animation: sx4Scan 1.8s linear infinite; }
+@keyframes sx4Scan { from { transform: translateY(0) } to { transform: translateY(40px) } }
+.sx4-blink { animation: sx4Blink 1s steps(2) infinite; }
+@keyframes sx4Blink { 50% { opacity: .15 } }
+.sx4-flame { transform-origin: 50% 0; animation: sx4Flame .18s ease-in-out infinite alternate; }
+@keyframes sx4Flame { from { transform: scale(1, 1) } to { transform: scale(.85, 1.28) } }
+.sx4-rotor { animation: sx4Rotor .35s linear infinite; }
+@keyframes sx4Rotor { 0% { transform: scaleX(1) } 50% { transform: scaleX(.08) } 100% { transform: scaleX(1) } }
+.sx4-spin { animation: sx3Spin 1.6s linear infinite; }
+.sx4-flutter { transform-origin: 100% 60%; animation: sx4Flutter .5s ease-in-out infinite alternate; }
+.sx4-flutter.r { animation-delay: .06s; }
+@keyframes sx4Flutter { from { transform: rotate(0) scaleY(1) } to { transform: rotate(-9deg) scaleY(.82) } }
+.sx4-bob { animation: sx4Bob 2.4s ease-in-out infinite; }
+@keyframes sx4Bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+.sx4-drop { animation: sx4Drop 1.3s ease-in infinite; }
+@keyframes sx4Drop { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(54px); opacity: 0 } }
+.pet.static .sx4-sweep, .pet.static .sx4-look, .pet.static .sx4-hue, .pet.static .sx4-beat, .pet.static .sx4-hup, .pet.static .sx4-scan, .pet.static .sx4-blink, .pet.static .sx4-flame, .pet.static .sx4-rotor, .pet.static .sx4-spin, .pet.static .sx4-flutter, .pet.static .sx4-bob, .pet.static .sx4-drop { animation: none !important; }
 /* ===== Chung Một Bé — style "nhãn dán hoạt hình": viền nâu dày, màu phẳng, tông kem + tím tro ===== */
 :root {
   --brown: #4b2d29; --brown2: #6b4540; --cream: #fff6e6; --cream2: #ffe9c4; --paper: #fff6e6; --text: #4b2d29; --muted: #8a6b66;
@@ -1695,7 +1727,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a91e"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12b9e8"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2140,6 +2172,12 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
   [['polo', 'Áo polo sọc', 90], ['plaid', 'Áo sơ mi ca-rô', 110], ['denim', 'Áo khoác jean', 140], ['chefcoat', 'Áo đầu bếp', 120], ['knight', 'Giáp hiệp sĩ', 190], ['pirate', 'Áo cướp biển', 130], ['puffer', 'Áo phao ấm', 150], ['tutu', 'Váy tutu ba lê', 160], ['poncho', 'Áo poncho', 120], ['labcoat', 'Áo blouse bác sĩ', 130], ['aodai', 'Áo dài hoa sen', 180], ['kimono', 'Kimono hoa', 170],
     ['rainbow', 'Áo cầu vồng chuyển động', 260], ['galaxy', 'Áo dải ngân hà', 280], ['flame', 'Áo lửa rực cháy', 270], ['iceparka', 'Áo tuyết lấp lánh', 260], ['ledsuit', 'Áo đèn LED neon', 290], ['bubble', 'Áo bong bóng', 250], ['sakura', 'Áo hoa anh đào rơi', 280], ['robot', 'Áo người máy', 270],
   ].forEach(([id, name, price]) => add('wear', 'body', id, name, price));
+  // 15 kính mới (10 tĩnh + 5 có animation) và 10 phụ kiện lưng mới (5 tĩnh + 5 có animation) — wear4.js
+  [['aviator', 'face', 'Kính phi công', 110], ['cateye', 'face', 'Kính mắt mèo', 100], ['square', 'face', 'Kính gọng vuông', 90], ['lennon', 'face', 'Kính tròn gọng vàng', 100], ['threed', 'face', 'Kính 3D', 80], ['halfmoon', 'face', 'Kính đọc sách', 90], ['swim', 'face', 'Kính bơi', 110], ['flower', 'face', 'Kính hoa cúc', 100], ['pixel', 'face', 'Kính pixel ngầu', 120], ['ski', 'face', 'Kính trượt tuyết', 130],
+    ['mirror', 'face', 'Kính gương lấp lánh', 240], ['googly', 'face', 'Kính mắt tròn xoe', 230], ['neon', 'face', 'Kính neon đổi màu', 260], ['heartbeat', 'face', 'Kính trái tim đập', 250], ['radar', 'face', 'Kính radar quét', 270],
+    ['guitar', 'back', 'Đàn guitar', 140], ['surfboard', 'back', 'Ván lướt sóng', 150], ['umbrella', 'back', 'Ô cắm lưng', 120], ['campgear', 'back', 'Ba lô cắm trại', 160], ['lollipop', 'back', 'Kẹo mút khổng lồ', 130],
+    ['jetpack', 'back', 'Ba lô phản lực', 280], ['rotor', 'back', 'Cánh quạt trực thăng', 270], ['pinwheel', 'back', 'Chong chóng quay', 240], ['fairy', 'back', 'Cánh tiên lấp lánh', 290], ['raincloud', 'back', 'Đám mây mưa nhỏ', 250],
+  ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
   // phụ kiện hiếm: chỉ nhận qua nhiệm vụ hành trình (hiện trong cửa hàng nhưng khóa)
   [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
   // bát ăn / bát uống
@@ -4598,6 +4636,30 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "Take good care for 2 days and both be online at least once.",
 "Chưa mở khóa bé thứ hai.": "The second pet isn’t unlocked yet.",
 "Nhà mình đã có hai bé rồi.": "You already have two pets.",
+"Kính phi công": "Aviator glasses",
+"Kính mắt mèo": "Cat-eye glasses",
+"Kính gọng vuông": "Square-frame glasses",
+"Kính tròn gọng vàng": "Gold round glasses",
+"Kính 3D": "3D glasses",
+"Kính đọc sách": "Reading glasses",
+"Kính bơi": "Swim goggles",
+"Kính hoa cúc": "Daisy glasses",
+"Kính pixel ngầu": "Pixel shades",
+"Kính trượt tuyết": "Ski goggles",
+"Kính gương lấp lánh": "Sparkly mirror glasses",
+"Kính mắt tròn xoe": "Googly-eye glasses",
+"Kính neon đổi màu": "Color-changing neon glasses",
+"Kính trái tim đập": "Beating heart glasses",
+"Kính radar quét": "Radar scanner visor",
+"Đàn guitar": "Guitar",
+"Ô cắm lưng": "Umbrella on back",
+"Ba lô cắm trại": "Camping backpack",
+"Kẹo mút khổng lồ": "Giant lollipop",
+"Ba lô phản lực": "Jetpack",
+"Cánh quạt trực thăng": "Helicopter rotor",
+"Chong chóng quay": "Spinning pinwheel",
+"Cánh tiên lấp lánh": "Sparkling fairy wings",
+"Đám mây mưa nhỏ": "Little rain cloud",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5861,6 +5923,30 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "需要连续2天照顾好宝贝，并且两人至少同时在线一次。",
 "Chưa mở khóa bé thứ hai.": "还没有解锁第二只宝贝。",
 "Nhà mình đã có hai bé rồi.": "家里已经有两只宝贝了。",
+"Kính phi công": "飞行员墨镜",
+"Kính mắt mèo": "猫眼眼镜",
+"Kính gọng vuông": "方框眼镜",
+"Kính tròn gọng vàng": "金边圆框眼镜",
+"Kính 3D": "3D眼镜",
+"Kính đọc sách": "老花镜",
+"Kính bơi": "泳镜",
+"Kính hoa cúc": "雏菊眼镜",
+"Kính pixel ngầu": "像素墨镜",
+"Kính trượt tuyết": "滑雪镜",
+"Kính gương lấp lánh": "闪亮镜面眼镜",
+"Kính mắt tròn xoe": "圆溜溜大眼镜",
+"Kính neon đổi màu": "变色霓虹眼镜",
+"Kính trái tim đập": "怦怦心跳眼镜",
+"Kính radar quét": "雷达扫描护目镜",
+"Đàn guitar": "吉他",
+"Ô cắm lưng": "背着的雨伞",
+"Ba lô cắm trại": "露营背包",
+"Kẹo mút khổng lồ": "巨型棒棒糖",
+"Ba lô phản lực": "喷气背包",
+"Cánh quạt trực thăng": "直升机旋翼",
+"Chong chóng quay": "旋转风车",
+"Cánh tiên lấp lánh": "闪亮仙子翅膀",
+"Đám mây mưa nhỏ": "小雨云",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -6453,7 +6539,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Vuốt ve bé 30 lần": "아기를 30번 쓰다듬어주세요",
 "Vuốt ve bé 300 lần": "아기를 300번 쓰다듬어주세요",
 "Vuốt ve bé 70 lần": "아기를 70번 쓰다듬어주세요",
-"Ván lướt sóng": "서핑보드",
+"Ván lướt sóng": "서프보드",
 "Váy xòe": "플레어 스커트",
 "Vòng cổ chuông": "벨 목걸이",
 "Vòng cổ pha lê": "크리스탈 목걸이",
@@ -7124,6 +7210,30 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "2일 동안 잘 돌보고 두 사람이 최소 한 번 함께 접속해야 해요.",
 "Chưa mở khóa bé thứ hai.": "두 번째 아기는 아직 열리지 않았어요.",
 "Nhà mình đã có hai bé rồi.": "이미 두 마리의 아기가 있어요.",
+"Kính phi công": "파일럿 선글라스",
+"Kính mắt mèo": "캣아이 안경",
+"Kính gọng vuông": "사각 안경",
+"Kính tròn gọng vàng": "금테 둥근 안경",
+"Kính 3D": "3D 안경",
+"Kính đọc sách": "독서 안경",
+"Kính bơi": "수영 고글",
+"Kính hoa cúc": "데이지 안경",
+"Kính pixel ngầu": "픽셀 선글라스",
+"Kính trượt tuyết": "스키 고글",
+"Kính gương lấp lánh": "반짝 거울 안경",
+"Kính mắt tròn xoe": "동글동글 눈알 안경",
+"Kính neon đổi màu": "색이 변하는 네온 안경",
+"Kính trái tim đập": "두근두근 하트 안경",
+"Kính radar quét": "레이더 스캔 바이저",
+"Đàn guitar": "기타",
+"Ô cắm lưng": "등에 꽂은 우산",
+"Ba lô cắm trại": "캠핑 배낭",
+"Kẹo mút khổng lồ": "거대 막대사탕",
+"Ba lô phản lực": "제트팩",
+"Cánh quạt trực thăng": "헬리콥터 프로펠러",
+"Chong chóng quay": "빙글빙글 바람개비",
+"Cánh tiên lấp lánh": "반짝이는 요정 날개",
+"Đám mây mưa nhỏ": "작은 비구름",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -8387,6 +8497,30 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "2日間しっかりお世話し、2人とも一度はオンラインになる必要があるよ。",
 "Chưa mở khóa bé thứ hai.": "2匹目はまだ解放されていません。",
 "Nhà mình đã có hai bé rồi.": "もう2匹いるよ。",
+"Kính phi công": "パイロットサングラス",
+"Kính mắt mèo": "キャットアイメガネ",
+"Kính gọng vuông": "四角メガネ",
+"Kính tròn gọng vàng": "金縁まるメガネ",
+"Kính 3D": "3Dメガネ",
+"Kính đọc sách": "読書メガネ",
+"Kính bơi": "スイミングゴーグル",
+"Kính hoa cúc": "デイジーメガネ",
+"Kính pixel ngầu": "ドットサングラス",
+"Kính trượt tuyết": "スキーゴーグル",
+"Kính gương lấp lánh": "キラキラミラーメガネ",
+"Kính mắt tròn xoe": "まんまるおめめメガネ",
+"Kính neon đổi màu": "色が変わるネオンメガネ",
+"Kính trái tim đập": "ドキドキハートメガネ",
+"Kính radar quét": "レーダースキャンバイザー",
+"Đàn guitar": "ギター",
+"Ô cắm lưng": "背中の傘",
+"Ba lô cắm trại": "キャンプリュック",
+"Kẹo mút khổng lồ": "特大ペロペロキャンディ",
+"Ba lô phản lực": "ジェットパック",
+"Cánh quạt trực thăng": "ヘリコプタープロペラ",
+"Chong chóng quay": "くるくる風車",
+"Cánh tiên lấp lánh": "キラキラ妖精の羽",
+"Đám mây mưa nhỏ": "ちいさな雨雲",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -9650,6 +9784,30 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "ต้องดูแลน้องให้ดี 2 วัน และออนไลน์พร้อมกันอย่างน้อย 1 ครั้ง",
 "Chưa mở khóa bé thứ hai.": "ยังไม่ปลดล็อกน้องตัวที่สอง",
 "Nhà mình đã có hai bé rồi.": "บ้านเรามีน้องสองตัวแล้ว",
+"Kính phi công": "แว่นนักบิน",
+"Kính mắt mèo": "แว่นตาแมว",
+"Kính gọng vuông": "แว่นกรอบเหลี่ยม",
+"Kính tròn gọng vàng": "แว่นกลมกรอบทอง",
+"Kính 3D": "แว่น 3D",
+"Kính đọc sách": "แว่นอ่านหนังสือ",
+"Kính bơi": "แว่นตาว่ายน้ำ",
+"Kính hoa cúc": "แว่นดอกเดซี่",
+"Kính pixel ngầu": "แว่นพิกเซลเท่ๆ",
+"Kính trượt tuyết": "แว่นสกี",
+"Kính gương lấp lánh": "แว่นกระจกแวววาว",
+"Kính mắt tròn xoe": "แว่นตาโตกลมโต",
+"Kính neon đổi màu": "แว่นนีออนเปลี่ยนสี",
+"Kính trái tim đập": "แว่นหัวใจเต้น",
+"Kính radar quét": "แว่นเรดาร์สแกน",
+"Đàn guitar": "กีตาร์",
+"Ô cắm lưng": "ร่มเสียบหลัง",
+"Ba lô cắm trại": "เป้ตั้งแคมป์",
+"Kẹo mút khổng lồ": "อมยิ้มยักษ์",
+"Ba lô phản lực": "เจ็ตแพ็ก",
+"Cánh quạt trực thăng": "ใบพัดเฮลิคอปเตอร์",
+"Chong chóng quay": "กังหันหมุน",
+"Cánh tiên lấp lánh": "ปีกนางฟ้าระยิบระยับ",
+"Đám mây mưa nhỏ": "เมฆฝนน้อย",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -10593,6 +10751,130 @@ X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 
 
 </script>
 <script>
+/* 15 kính mới (10 tĩnh + 5 có animation) và 10 phụ kiện lưng mới (5 tĩnh + 5 có animation) — đăng ký vào PETS_X */
+(function (root) {
+  const X = root.PETS_X; if (!X) return;
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const shade = (hex, k) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16); const f = (c) => k >= 0 ? c + (255 - c) * k : c * (1 + k); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => clamp(f(c)).toString(16).padStart(2, '0')).join(''); };
+  const GOLD = '#e8b84a', INK = '#2b2b3a';
+  const shine = (x, y, w, o) => `<path d="M${x} ${y} l${w} ${-w * .5}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${o || .75}" fill="none"/>`;
+
+  /* ================= 15 KÍNH ================= */
+  // --- 10 tĩnh ---
+  X.face.aviator = (ex, y, col, dk) => `<g stroke="${GOLD}" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">${ex.map((cx, i) => `<path d="M${cx - 31} ${y - 14} Q${cx} ${y - 22} ${cx + 31} ${y - 14} Q${cx + 34} ${y + 26} ${cx + 4} ${y + 31} Q${cx - 30} ${y + 26} ${cx - 31} ${y - 14}Z" fill="${shade(col, -.35)}" fill-opacity=".72"/>${shine(cx - 18, y + 2, 14)}`).join('')}<path d="M${ex[0] + 31} ${y - 12} Q200 ${y - 24} ${ex[1] - 31} ${y - 12} M${ex[0] + 30} ${y - 2} Q200 ${y - 10} ${ex[1] - 30} ${y - 2}" fill="none"/><path d="M${ex[0] - 31} ${y - 12} L${ex[0] - 52} ${y - 16} M${ex[1] + 31} ${y - 12} L${ex[1] + 52} ${y - 16}" fill="none"/></g>`;
+  X.face.cateye = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="4.6" stroke-linejoin="round">${ex.map((cx, i) => { const s = i ? 1 : -1; return `<path d="M${cx - s * 30} ${y - 4} Q${cx - s * 26} ${y + 26} ${cx} ${y + 26} Q${cx + s * 26} ${y + 24} ${cx + s * 34} ${y - 8} Q${cx + s * 44} ${y - 24} ${cx + s * 40} ${y - 30} Q${cx + s * 14} ${y - 16} ${cx - s * 24} ${y - 18} Q${cx - s * 30} ${y - 14} ${cx - s * 30} ${y - 4}Z" fill="rgba(255,255,255,.35)"/>`; }).join('')}<path d="M${ex[0] + 26} ${y - 14} Q200 ${y - 22} ${ex[1] - 26} ${y - 14}" fill="none"/></g><g fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="3">${ex.map((cx, i) => { const s = i ? 1 : -1; return `<path d="M${cx + s * 34} ${y - 8} Q${cx + s * 44} ${y - 24} ${cx + s * 40} ${y - 30} L${cx + s * 28} ${y - 20}Z"/>`; }).join('')}</g>`;
+  X.face.square = (ex, y, col, dk) => `<g stroke="${INK}" stroke-width="7" stroke-linejoin="round" fill="rgba(255,255,255,.3)">${ex.map(cx => `<rect x="${cx - 29}" y="${y - 20}" width="58" height="44" rx="10"/>`).join('')}<path d="M${ex[0] + 29} ${y - 6} H${ex[1] - 29}" fill="none"/><path d="M${ex[0] - 29} ${y - 8} L${ex[0] - 48} ${y - 12} M${ex[1] + 29} ${y - 8} L${ex[1] + 48} ${y - 12}" fill="none" stroke-width="5"/></g>${ex.map(cx => shine(cx - 18, y - 6, 16)).join('')}`;
+  X.face.lennon = (ex, y, col, dk) => `<g stroke="${GOLD}" stroke-width="3.6" fill="rgba(255,255,255,.28)">${ex.map(cx => `<circle cx="${cx}" cy="${y}" r="25"/>`).join('')}<path d="M${ex[0] + 25} ${y - 6} Q200 ${y - 16} ${ex[1] - 25} ${y - 6}" fill="none"/><path d="M${ex[0] - 25} ${y - 4} L${ex[0] - 46} ${y - 8} M${ex[1] + 25} ${y - 4} L${ex[1] + 46} ${y - 8}" fill="none"/></g><g stroke="${dk}" stroke-width="1.4" fill="none" opacity=".35">${ex.map(cx => `<circle cx="${cx}" cy="${y}" r="26.4"/>`).join('')}</g>${ex.map(cx => shine(cx - 14, y - 8, 12, .8)).join('')}`;
+  X.face.threed = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M${ex[0] - 38} ${y - 22} H${ex[1] + 38} V${y + 24} H${ex[0] - 38}Z" fill="#fffaf0"/></g><rect x="${ex[0] - 26}" y="${y - 12}" width="52" height="30" rx="7" fill="#ff4a4a" stroke="${dk}" stroke-width="3.2" opacity=".9"/><rect x="${ex[1] - 26}" y="${y - 12}" width="52" height="30" rx="7" fill="#3ac8ff" stroke="${dk}" stroke-width="3.2" opacity=".9"/><path d="M${ex[0] - 38} ${y - 12} L${ex[0] - 52} ${y - 14} M${ex[1] + 38} ${y - 12} L${ex[1] + 52} ${y - 14}" stroke="${dk}" stroke-width="5" stroke-linecap="round"/>`;
+  X.face.halfmoon = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M${ex[0] - 30} ${y - 8} H${ex[1] + 30}" fill="none"/>${ex.map(cx => `<path d="M${cx - 28} ${y - 8} Q${cx - 24} ${y + 26} ${cx} ${y + 26} Q${cx + 24} ${y + 26} ${cx + 28} ${y - 8}Z" fill="rgba(255,255,255,.4)"/>`).join('')}</g><path d="M${ex[0] - 30} ${y - 8} L${ex[0] - 50} ${y - 12} M${ex[1] + 30} ${y - 8} L${ex[1] + 50} ${y - 12}" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>${ex.map(cx => shine(cx - 14, y + 6, 11)).join('')}`;
+  X.face.swim = (ex, y, col, dk) => `<path d="M${ex[0] - 30} ${y - 2} Q130 ${y - 6} 96 ${y + 14} M${ex[1] + 30} ${y - 2} Q270 ${y - 6} 304 ${y + 14}" stroke="${dk}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M${ex[0] - 30} ${y - 2} Q130 ${y - 6} 96 ${y + 14} M${ex[1] + 30} ${y - 2} Q270 ${y - 6} 304 ${y + 14}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/><g stroke="${dk}" stroke-width="4.5">${ex.map(cx => `<ellipse cx="${cx}" cy="${y + 2}" rx="30" ry="24" fill="url(#wg_face_%UID%)"/><ellipse cx="${cx}" cy="${y + 2}" rx="22" ry="17" fill="rgba(190,235,255,.75)" stroke-width="2.6"/>`).join('')}<rect x="${ex[0] + 26}" y="${y - 6}" width="${ex[1] - ex[0] - 52}" height="10" rx="4" fill="url(#wg_face_%UID%)"/></g>${ex.map(cx => shine(cx - 12, y - 4, 12, .85)).join('')}`;
+  X.face.flower = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="3.4" stroke-linejoin="round">${ex.map(cx => Array.from({ length: 8 }, (_, i) => { const a = i * 45; return `<ellipse cx="${cx}" cy="${y - 20}" rx="9" ry="14" transform="rotate(${a} ${cx} ${y})" fill="${i % 2 ? shade(col, .35) : col}"/>`; }).join('') + `<circle cx="${cx}" cy="${y}" r="21" fill="rgba(255,255,255,.55)"/>`).join('')}<path d="M${ex[0] + 20} ${y} Q200 ${y - 8} ${ex[1] - 20} ${y}" fill="none" stroke-width="4"/></g>${ex.map(cx => shine(cx - 10, y - 4, 10)).join('')}`;
+  X.face.pixel = (ex, y, col, dk) => { const P = (x0, y0, rows) => rows.map((r, j) => r.split('').map((c, i) => c === '#' ? `<rect shape-rendering="crispEdges" x="${x0 + i * 8}" y="${y0 + j * 8}" width="8" height="8" fill="#15151f"/>` : '').join('')).join(''); const L = ['########', '########', '########', '.######.', '..####..'], x0 = ex[0] - 32, x1 = ex[1] - 32, yy = y - 16; return `<g>${P(x0, yy, L)}${P(x1, yy, L)}<rect shape-rendering="crispEdges" x="${x0 + 64}" y="${yy}" width="${x1 - x0 - 64}" height="8" fill="#15151f"/><rect shape-rendering="crispEdges" x="${x0 - 8}" y="${yy}" width="8" height="8" fill="#15151f"/><rect shape-rendering="crispEdges" x="${x1 + 64}" y="${yy}" width="8" height="8" fill="#15151f"/><rect shape-rendering="crispEdges" x="${x0 + 8}" y="${yy + 8}" width="8" height="8" fill="#6a6a8a"/><rect shape-rendering="crispEdges" x="${x1 + 8}" y="${yy + 8}" width="8" height="8" fill="#6a6a8a"/></g>`; };
+  X.face.ski = (ex, y, col, dk) => `<path d="M${ex[0] - 42} ${y + 2} Q112 ${y - 6} 92 ${y + 18} M${ex[1] + 42} ${y + 2} Q288 ${y - 6} 308 ${y + 18}" stroke="${dk}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M${ex[0] - 42} ${y + 2} Q112 ${y - 6} 92 ${y + 18} M${ex[1] + 42} ${y + 2} Q288 ${y - 6} 308 ${y + 18}" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${ex[0] - 44} ${y - 22} Q200 ${y - 36} ${ex[1] + 44} ${y - 22} Q${ex[1] + 52} ${y + 30} 200 ${y + 22} Q${ex[0] - 52} ${y + 30} ${ex[0] - 44} ${y - 22}Z" fill="#ff9a3c" fill-opacity=".82" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M${ex[0] - 34} ${y - 14} Q200 ${y - 26} ${ex[1] + 34} ${y - 14}" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/><path d="M196 ${y - 28} Q200 ${y - 12} 204 ${y - 28}" stroke="${dk}" stroke-width="4" fill="none"/>`;
+
+  // --- 5 có animation ---
+  X.face.mirror = (ex, y, col, dk) => `<defs><clipPath id="gm_%UID%">${ex.map(cx => `<rect x="${cx - 28}" y="${y - 20}" width="56" height="44" rx="14"/>`).join('')}</clipPath><linearGradient id="gmg_%UID%" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset=".5" stop-color="#8fb4d8"/><stop offset="1" stop-color="#4a6a9a"/></linearGradient></defs><g stroke="#cfd6e2" stroke-width="5" stroke-linejoin="round">${ex.map(cx => `<rect x="${cx - 28}" y="${y - 20}" width="56" height="44" rx="14" fill="url(#gmg_%UID%)"/>`).join('')}<path d="M${ex[0] + 28} ${y - 8} H${ex[1] - 28}" fill="none"/></g><g clip-path="url(#gm_%UID%)"><g class="sx4-sweep"><path d="M-34 ${y - 26} h14 l-22 56 h-14Z" fill="#fff" opacity=".9" transform="translate(${ex[0]} 0)"/><path d="M-34 ${y - 26} h14 l-22 56 h-14Z" fill="#fff" opacity=".9" transform="translate(${ex[1]} 0)"/></g></g><g stroke="${dk}" stroke-width="2" fill="none" opacity=".5">${ex.map(cx => `<rect x="${cx - 29.5}" y="${y - 21.5}" width="59" height="47" rx="15"/>`).join('')}</g><path d="M${ex[0] - 28} ${y - 8} L${ex[0] - 48} ${y - 12} M${ex[1] + 28} ${y - 8} L${ex[1] + 48} ${y - 12}" stroke="#cfd6e2" stroke-width="5" stroke-linecap="round"/>`;
+  X.face.googly = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="5">${ex.map((cx, i) => `<circle cx="${cx}" cy="${y}" r="31" fill="#fff"/><circle class="sx4-look ${i ? 'r' : ''}" cx="${cx}" cy="${y + 4}" r="13" fill="#15151f" stroke="none"/><circle cx="${cx - 5}" cy="${y - 2}" r="4" fill="#fff" stroke="none"/>`).join('')}<path d="M${ex[0] + 30} ${y - 2} Q200 ${y - 10} ${ex[1] - 30} ${y - 2}" fill="none"/></g>`;
+  X.face.neon = (ex, y, col, dk) => `<g class="sx4-hue" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="3" opacity=".9">${ex.map(cx => `<rect x="${cx - 29}" y="${y - 20}" width="58" height="44" rx="12"/>`).join('')}</g><g stroke="#ff3ad0" stroke-width="7" opacity=".55">${ex.map(cx => `<rect x="${cx - 29}" y="${y - 20}" width="58" height="44" rx="12"/>`).join('')}<path d="M${ex[0] + 29} ${y - 4} H${ex[1] - 29} M${ex[0] - 29} ${y - 6} L${ex[0] - 48} ${y - 10} M${ex[1] + 29} ${y - 6} L${ex[1] + 48} ${y - 10}"/></g><g stroke="#fff" stroke-width="2.4">${ex.map(cx => `<rect x="${cx - 29}" y="${y - 20}" width="58" height="44" rx="12" fill="rgba(20,0,40,.35)"/>`).join('')}</g></g>`;
+  X.face.heartbeat = (ex, y, col, dk) => `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round">${ex.map((cx, i) => `<g class="sx4-beat ${i ? 'r' : ''}"><path d="M${cx} ${y + 24} C${cx - 40} ${y - 2} ${cx - 24} ${y - 32} ${cx} ${y - 12} C${cx + 24} ${y - 32} ${cx + 40} ${y - 2} ${cx} ${y + 24}Z" fill="#ff5a7e" fill-opacity=".9"/></g>`).join('')}<path d="M${ex[0] + 22} ${y - 8} H${ex[1] - 22}" fill="none"/></g>${ex.map(cx => shine(cx - 18, y - 8, 10)).join('')}<g fill="#ff8fb3" stroke="${dk}" stroke-width="1.6">${[[ex[0] - 24, y - 30, 0], [ex[1] + 22, y - 34, 1.1], [200, y - 40, .6]].map(([x, yy, d]) => `<path class="sx4-hup" style="animation-delay:${d}s" transform="translate(${x} ${yy}) scale(.55)" d="M0 8 C-14 -2 -10 -14 0 -6 C10 -14 14 -2 0 8Z"/>`).join('')}</g>`;
+  X.face.radar = (ex, y, col, dk) => `<defs><clipPath id="gr_%UID%"><path d="M${ex[0] - 40} ${y - 18} Q200 ${y - 30} ${ex[1] + 40} ${y - 18} L${ex[1] + 36} ${y + 18} Q200 ${y + 28} ${ex[0] - 36} ${y + 18}Z"/></clipPath></defs><path d="M${ex[0] - 40} ${y - 4} Q112 ${y - 8} 94 ${y + 14} M${ex[1] + 40} ${y - 4} Q288 ${y - 8} 306 ${y + 14}" stroke="${dk}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${ex[0] - 40} ${y - 18} Q200 ${y - 30} ${ex[1] + 40} ${y - 18} L${ex[1] + 36} ${y + 18} Q200 ${y + 28} ${ex[0] - 36} ${y + 18}Z" fill="#0f3a3a" fill-opacity=".85" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#gr_%UID%)"><g stroke="#41ffb0" stroke-width="1.6" opacity=".35" fill="none"><path d="M${ex[0] - 40} ${y} H${ex[1] + 40} M${ex[0] - 40} ${y - 10} H${ex[1] + 40} M${ex[0] - 40} ${y + 10} H${ex[1] + 40}"/></g><rect class="sx4-scan" x="${ex[0] - 44}" y="${y - 22}" width="${ex[1] - ex[0] + 88}" height="7" fill="#41ffb0" opacity=".8"/></g><circle class="sx4-blink" cx="${ex[1] + 28}" cy="${y - 12}" r="4.5" fill="#ff4a4a" stroke="${dk}" stroke-width="2"/>`;
+
+  /* ================= 10 PHỤ KIỆN LƯNG ================= */
+  // --- 5 tĩnh ---
+  X.back.guitar = (col, dk) => `<g transform="translate(306 338) rotate(24)"><rect x="-6" y="-120" width="12" height="82" rx="3" fill="#5a3a22" stroke="${dk}" stroke-width="4"/><rect x="-11" y="-136" width="22" height="22" rx="5" fill="#3a2414" stroke="${dk}" stroke-width="4"/><path d="M-30 -34 Q-44 -16 -34 -2 Q-48 18 -32 40 Q-20 54 0 54 Q20 54 32 40 Q48 18 34 -2 Q44 -16 30 -34 Q10 -40 0 -34 Q-10 -40 -30 -34Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="8" r="9" fill="#2a1a10" stroke="${dk}" stroke-width="3"/><rect x="-14" y="30" width="28" height="7" rx="3" fill="#3a2414"/><path d="M-3 -34 V30 M3 -34 V30" stroke="#f3e6c4" stroke-width="1.4" opacity=".8"/></g>`;
+  X.back.surfboard = (col, dk) => `<g transform="translate(322 300) rotate(16)"><path d="M0 -150 Q34 -98 30 26 Q22 66 0 70 Q-22 66 -30 26 Q-34 -98 0 -150Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M0 -146 V66" stroke="#fff" stroke-width="5" opacity=".7"/><path d="M-27 -30 Q0 -22 27 -30 M-28 -2 Q0 6 28 -2" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/><path d="M-12 70 L-14 84 L0 76 L14 84 L12 70Z" fill="${shade(col, -.3)}" stroke="${dk}" stroke-width="3.5" stroke-linejoin="round"/></g>`;
+  X.back.umbrella = (col, dk) => `<g transform="translate(318 326) rotate(26)"><path d="M0 -120 Q14 -90 14 -20 Q4 -4 0 6 Q-4 -4 -14 -20 Q-14 -90 0 -120Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M-6 -100 Q-4 -40 -8 -16 M6 -100 Q4 -40 8 -16" stroke="${dk}" stroke-width="2.4" fill="none" opacity=".5"/><path d="M-8 -30 H8 L6 -16 H-6Z" fill="${dk}" opacity=".5"/><path d="M0 6 V54 Q0 66 -12 66 Q-22 66 -22 56" fill="none" stroke="${dk}" stroke-width="12" stroke-linecap="round"/><path d="M0 6 V54 Q0 66 -12 66 Q-22 66 -22 56" fill="none" stroke="#7a4b32" stroke-width="6" stroke-linecap="round"/></g>`;
+  X.back.campgear = (col, dk) => `<g transform="translate(28 0)"><rect x="262" y="286" width="72" height="104" rx="20" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><rect x="270" y="328" width="56" height="44" rx="9" fill="${shade(col, -.18)}" stroke="${dk}" stroke-width="3.5"/><path d="M276 340 H320 M276 352 H320" stroke="${dk}" stroke-width="2.4" opacity=".5"/><rect x="258" y="268" width="80" height="26" rx="13" fill="#e8b84a" stroke="${dk}" stroke-width="4.5"/><path d="M272 272 V290 M298 272 V290 M324 272 V290" stroke="${dk}" stroke-width="2.4" opacity=".5"/><g transform="translate(332 346)"><rect x="0" y="-12" width="14" height="26" rx="4" fill="#c9ced6" stroke="${dk}" stroke-width="3.6"/><path d="M2 -12 H12" stroke="${dk}" stroke-width="3.6"/></g></g>`;
+  X.back.lollipop = (col, dk) => `<g transform="translate(316 322) rotate(20)"><path d="M0 -10 V90" stroke="${dk}" stroke-width="11" stroke-linecap="round"/><path d="M0 -10 V90" stroke="#fff6e0" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-58" r="52" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><path d="M0 -58 m0 0 a6 6 0 0 1 12 0 a14 14 0 0 1 -28 0 a22 22 0 0 1 44 0 a30 30 0 0 1 -60 0 a38 38 0 0 1 76 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/><path d="M-30 -86 q8 -12 22 -16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/></g>`;
+  // --- 5 có animation ---
+  X.back.jetpack = (col, dk) => `<g transform="translate(40 0)">${[0, 1].map(i => { const x = 232 + i * 54; return `<rect x="${x}" y="286" width="40" height="86" rx="17" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><rect x="${x + 6}" y="306" width="28" height="9" rx="4" fill="#fff" opacity=".6"/><rect x="${x + 4}" y="366" width="32" height="12" rx="5" fill="#4a4a5a" stroke="${dk}" stroke-width="4"/><g class="sx4-flame" style="animation-delay:${i * .12}s"><path d="M${x + 8} 380 Q${x + 20} 436 ${x + 32} 380 Q${x + 20} 396 ${x + 8} 380Z" fill="#ff8a28" stroke="${dk}" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 14} 382 Q${x + 20} 418 ${x + 26} 382Z" fill="#ffe07a"/></g>`; }).join('')}<path d="M262 306 H286" stroke="${dk}" stroke-width="6"/></g>`;
+  X.back.rotor = (col, dk) => `<g><path d="M284 330 L334 240" stroke="${dk}" stroke-width="12" stroke-linecap="round"/><path d="M284 330 L334 240" stroke="#8a8fa0" stroke-width="6" stroke-linecap="round"/><rect x="262" y="300" width="50" height="40" rx="12" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><g transform="translate(334 236)"><g class="sx4-rotor"><ellipse rx="66" ry="7" fill="${dk}"/><ellipse ry="4.6" rx="62" fill="#dfe6f2"/></g><circle r="7" fill="#ffd24d" stroke="${dk}" stroke-width="3"/></g></g>`;
+  X.back.pinwheel = (col, dk) => `<g><path d="M292 394 L338 276" stroke="${dk}" stroke-width="10" stroke-linecap="round"/><path d="M292 394 L338 276" stroke="#c97f45" stroke-width="5" stroke-linecap="round"/><g transform="translate(340 262)"><g class="sx4-spin"><circle r="46" fill="none"/>${[0, 90, 180, 270].map((a, i) => `<path transform="rotate(${a})" d="M0 0 L0 -44 Q30 -46 34 -14Z" fill="${['url(#wg_back_%UID%)', '#ffd24d', '#5fb3d8', '#ff8fb3'][i]}" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/>`).join('')}</g><circle r="7" fill="#fff6e0" stroke="${dk}" stroke-width="3.6"/></g></g>`;
+  X.back.fairy = (col, dk) => `<g>${[1, -1].map(s => `<g transform="translate(${s > 0 ? 0 : 400} 0) scale(${s} 1)"><g transform="translate(150 316)"><g class="sx4-flutter ${s > 0 ? 'l' : 'r'}"><path d="M0 4 Q-62 -80 -112 -92 Q-120 -40 -52 0Z" fill="${shade(col, .55)}" fill-opacity=".75" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M0 8 Q-70 14 -88 60 Q-52 76 -10 26Z" fill="${shade(col, .35)}" fill-opacity=".75" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-6 0 Q-50 -34 -98 -80 M-6 8 Q-48 20 -76 50" stroke="#fff" stroke-width="2.2" fill="none" opacity=".7"/></g></g></g>`).join('')}${[[78, 250, 0], [60, 300, .7], [330, 262, .3], [346, 308, 1.1], [96, 336, 1.4]].map(([x, y, d]) => `<g transform="translate(${x} ${y}) scale(.9)"><path class="sx-tw" style="animation-delay:${d}s" d="M0 -9 Q1.5 -1.5 9 0 Q1.5 1.5 0 9 Q-1.5 1.5 -9 0 Q-1.5 -1.5 0 -9Z" fill="#fff6a8"/></g>`).join('')}</g>`;
+  X.back.raincloud = (col, dk) => `<g transform="translate(300 242)"><g class="sx4-bob"><path d="M-34 14 Q-46 14 -46 2 Q-46 -10 -32 -10 Q-30 -28 -10 -28 Q4 -38 18 -26 Q42 -26 42 -6 Q52 -2 48 8 Q46 14 34 14Z" fill="#dbe4f0" stroke="${dk}" stroke-width="4.6" stroke-linejoin="round"/><path d="M-30 4 Q-24 -8 -12 -10" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".8"/></g>${[-24, -6, 14, 32].map((x, i) => `<path class="sx4-drop" style="animation-delay:${i * .32}s" d="M${x} 20 q-5 9 0 12 q5 -3 0 -12Z" fill="#6ab8ee" stroke="${dk}" stroke-width="1.8"/>`).join('')}</g><path d="M262 300 Q276 292 282 276" stroke="${dk}" stroke-width="3" fill="none" stroke-dasharray="4 5" opacity=".5"/>`;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Bản vẽ "giống đồ thật" cho đồ chơi, giường mèo và đồ ăn: đổ bóng chuyển màu, chi tiết chất liệu, vẫn giữ viền nâu của game.
+   decor.js nạp đè vào TOY / BED / FOODART nếu có window.REAL. */
+(function (root) {
+  const OL = '#4a2c2a';
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const shade = (hex, k) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16); const f = (c) => k >= 0 ? c + (255 - c) * k : c * (1 + k); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => clamp(f(c)).toString(16).padStart(2, '0')).join(''); };
+  let uid = 0;   // id chuyển màu phải khác nhau ở mỗi bản vẽ (id trùng nằm trong phần tử bị ẩn sẽ làm hình mất màu)
+  const svg = (vb, inner, cls) => { const n = 'x' + (++uid); return `<svg class="dc ${cls || ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner.replace(/ra_([A-Za-z0-9]+)/g, 'ra_$1' + n)}</svg>`; };
+  const LG = (id, a, b, x2, y2) => `<linearGradient id="ra_${id}" x1="0" y1="0" x2="${x2 == null ? 0 : x2}" y2="${y2 == null ? 1 : y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const RG = (id, a, b, cx, cy, r) => `<radialGradient id="ra_${id}" cx="${cx == null ? .35 : cx}" cy="${cy == null ? .3 : cy}" r="${r || .8}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const D = (...s) => `<defs>${s.join('')}</defs>`;
+  const u = (id) => `url(#ra_${id})`;
+  const sh = (cx, cy, rx, ry, o) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#3a1f3a" opacity="${o || .24}"/>`;
+  const P = (d, fill, w, extra) => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${w == null ? 2.4 : w}" stroke-linejoin="round" stroke-linecap="round" ${extra || ''}/>`;
+  const E = (cx, cy, rx, ry, fill, w) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${OL}" stroke-width="${w == null ? 2.4 : w}"/>`;
+  const C = (cx, cy, r, fill, w) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${OL}" stroke-width="${w == null ? 2.4 : w}"/>`;
+  const L = (d, c, w, o) => `<path d="${d}" stroke="${c}" stroke-width="${w || 1.6}" fill="none" stroke-linecap="round" opacity="${o == null ? 1 : o}"/>`;
+  const hi = (d, o) => L(d, '#fff', 2.4, o == null ? .7 : o);
+  const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 2}" fill="#1c1218"/><circle cx="${x - (r || 2) * .35}" cy="${y - (r || 2) * .4}" r="${(r || 2) * .36}" fill="#fff"/>`;
+
+  /* ================= ĐỒ CHƠI ================= */
+  const toy = {
+    toy_ball: () => svg('0 0 40 40', D(RG('ball', '#ff8a80', '#c62f2f', .35, .3, .85)) + sh(20, 36, 13, 2.6) + C(20, 19, 16, u('ball'), 2.6) + L('M6.5 14 Q20 24 33.5 14', '#fff', 2.2, .85) + L('M5.5 25 Q20 15 34.5 25', '#fff', 2.2, .85) + hi('M10 11 Q13 6 19 5', .75), 'toy'),
+    toy_yarn: () => svg('0 0 40 40', D(RG('yarn', '#c9a8ff', '#6a45c0', .35, .3, .85)) + sh(20, 36, 14, 2.6) + C(20, 19, 16, u('yarn'), 2.6) + [['M6 15 Q20 6 34 16', .9], ['M5 22 Q20 12 35 24', .8], ['M8 30 Q22 20 33 11', .7], ['M12 34 Q24 24 36 28', .6], ['M7 9 Q18 22 30 33', .6]].map(([d, o]) => L(d, '#e6d8ff', 1.5, o)).join('') + L('M6 21 Q18 31 34 22', '#4a2f8a', 1.4, .45) + P('M30 31 Q38 34 34 38 Q31 39 30 36', 'none', 2) + hi('M10 11 Q13 6 18 5', .6), 'toy'),
+    toy_mouse: () => svg('0 0 44 40', D(RG('mouse', '#e4e1ea', '#9a95a6', .35, .3, .9)) + sh(22, 36, 17, 2.4) + L('M34 28 Q44 28 41 16', OL, 4.2) + L('M34 28 Q44 28 41 16', '#f4a6b8', 2) + E(21, 24, 17, 12, u('mouse'), 2.6) + C(10, 12, 7, '#d6d1dc', 2.4) + C(10, 12, 3.8, '#f6a7be', 0) + C(24, 11, 7, '#d6d1dc', 2.4) + C(24, 11, 3.8, '#f6a7be', 0) + E(13, 24, 5, 6, '#c8c2d2', 0) + eye(9, 22, 1.9) + C(4.2, 25.5, 2.2, '#f4859f', 1.6) + L('M3 22 L-1 20 M3 25 L-1 26', OL, 1, .8) + hi('M18 16 Q24 13 30 16', .6), 'toy'),
+    toy_duck: () => svg('0 0 40 40', D(RG('duckb', '#ffe98a', '#f2b51c', .35, .3, .9), RG('duckh', '#fff08f', '#f5bd22', .35, .3, .9)) + sh(20, 36, 16, 2.6) + P('M5 22 Q4 36 20 36 Q35 36 35 24 Q34 16 24 18 Q12 16 5 22Z', u('duckb'), 2.6) + P('M12 24 Q20 32 28 24 Q22 20 12 24Z', '#f7c93a', 1.6) + C(24, 12, 9, u('duckh'), 2.6) + P('M31 11 Q38 11 38 15 Q34 18 31 16Z', '#ff9a2e', 2.2) + eye(26, 10, 2) + L('M26 8 Q29 6 32 8', OL, 0, 0) + hi('M18 8 Q21 4 26 4', .8) + L('M9 24 Q12 18 18 20', '#fff', 2, .6), 'toy'),
+    toy_bone: () => svg('0 0 50 30', D(LG('bone', '#fffaf0', '#e6d6b8', 0, 1)) + sh(25, 27, 20, 2.2) + `<g fill="${OL}" stroke="${OL}" stroke-width="5.4" stroke-linejoin="round"><rect x="11" y="9" width="28" height="12" rx="4"/><circle cx="9" cy="9" r="6"/><circle cx="9" cy="21" r="6"/><circle cx="41" cy="9" r="6"/><circle cx="41" cy="21" r="6"/></g><g fill="${u('bone')}"><rect x="11" y="9" width="28" height="12" rx="4"/><circle cx="9" cy="9" r="6"/><circle cx="9" cy="21" r="6"/><circle cx="41" cy="9" r="6"/><circle cx="41" cy="21" r="6"/></g>` + L('M5 9 Q9 4 13 8 M37 8 Q41 4 45 9', '#fff', 1.8, .9) + L('M6 25 Q10 28 14 24 M36 24 Q40 28 44 25', '#b89c70', 1.6, .6) + L('M14 19 H36', '#c9b48a', 1.6, .6), 'toy'),
+    toy_wand: () => svg('0 0 60 60', D(LG('wand', '#d99a5a', '#9a5f2c', 1, 0)) + L('M7 55 L38 15', OL, 6.2) + L('M7 55 L38 15', u('wand'), 3.4) + L('M10 51 L16 43', '#6e4220', 3.4, .65) + L('M38 15 Q42 24 36 31 Q34 38 40 44', '#e8e0d0', 1.4, .9) + `<g transform="translate(40 44)"><path d="M0 0 Q-6 8 -2 12 Q4 10 2 3Z" fill="#c9d4e0" stroke="${OL}" stroke-width="1.6"/></g>` + [['M38 15 Q30 3 22 6 Q30 12 36 17Z', '#ff8fa3'], ['M38 15 Q32 -1 40 -1 Q42 6 40 14Z', '#ffd24d'], ['M38 15 Q50 4 56 10 Q48 12 41 17Z', '#5fb3d8'], ['M38 15 Q52 12 56 22 Q46 20 40 18Z', '#8a6fd6']].map(([d, c]) => P(d, c, 1.8)).join('') + L('M36 14 L31 8 M40 13 L40 4 M41 15 L50 10', '#fff', 1.2, .6), 'toy'),
+    toy_fish: () => svg('0 0 56 36', D(LG('fishp', '#8fd8ff', '#3e93d0', 0, 1)) + sh(28, 33, 20, 2.2) + P('M45 18 L55 8 Q53 18 55 28Z', '#3b88c4', 2.4) + P('M6 18 Q18 2 36 8 Q46 12 49 18 Q46 25 36 28 Q18 34 6 18Z', u('fishp'), 2.6) + P('M10 20 Q24 31 44 22 Q30 28 10 20Z', '#e7f6ff', 0) + P('M26 8 Q30 0 36 6Z', '#3b88c4', 2) + P('M24 25 Q28 32 32 27Z', '#3b88c4', 2) + C(14, 15, 3.6, '#fff', 1.8) + eye(14, 15, 2) + L('M20 11 Q23 18 20 25 M26 11 Q29 18 26 25 M32 12 Q35 18 32 25', '#fff', 1.4, .45) + L('M9 21 Q11 23 14 23', OL, 1.6, .7) + hi('M16 10 Q22 5 30 7', .7), 'toy'),
+    toy_bear: () => svg('0 0 44 46', D(RG('bear', '#e8b078', '#b87a42', .35, .3, .9)) + sh(22, 43, 15, 2.4) + C(9, 11, 6, '#b87a42', 2.4) + C(9, 11, 3, '#e9b98a', 0) + C(35, 11, 6, '#b87a42', 2.4) + C(35, 11, 3, '#e9b98a', 0) + E(22, 33, 14, 11, u('bear'), 2.6) + E(22, 33, 8, 7, '#f0cfa4', 0) + C(22, 17, 12, u('bear'), 2.6) + E(22, 21, 6, 4.6, '#f0cfa4', 0) + E(22, 19.5, 2.2, 1.6, '#3a2218', 0) + eye(16.5, 15, 1.8) + eye(27.5, 15, 1.8) + L('M22 21 V23.5 M19.5 24 Q22 26 24.5 24', OL, 1.3, .9) + C(9, 40, 4.4, '#b87a42', 2.2) + C(35, 40, 4.4, '#b87a42', 2.2) + P('M13 29 Q22 33 31 29 L30 32 Q22 36 14 32Z', '#e0524d', 1.8) + L('M32 30 L36 34', '#e0524d', 3), 'toy'),
+    toy_cheese: () => svg('0 0 48 40', D(LG('chs', '#ffe98a', '#f5b92a', 1, 1)) + sh(24, 36, 20, 2.4) + P('M4 30 V16 L44 6 V30Z', u('chs'), 2.6) + P('M4 16 L44 6 L38 2 L8 10Z', '#fff3b0', 2.4) + P('M44 6 V30 L40 33 V3Z', '#d99a18', 2) + E(14, 24, 3.6, 3, '#e5a31f', 1.6) + E(28, 20, 4.4, 3.6, '#e5a31f', 1.6) + E(36, 25, 2.6, 2.2, '#e5a31f', 1.6) + E(22, 28, 2.4, 1.8, '#e5a31f', 1.4) + hi('M8 20 Q9 14 14 12', .7), 'toy'),
+    toy_star: () => svg('0 0 46 46', D(RG('star', '#fff08f', '#f2b01c', .4, .3, .9)) + sh(23, 43, 14, 2.4) + P('M23 3 L29.6 16.4 L44 18.2 L33.5 28.4 L36 43 L23 36 L10 43 L12.5 28.4 L2 18.2 L16.4 16.4Z', u('star'), 2.8) + L('M23 8 L26.6 16 M12 21 L19 22 M34 21 L27 22', '#d99a18', 1.4, .5) + eye(18, 22, 2) + eye(28, 22, 2) + L('M19 28 Q23 32 27 28', OL, 1.6) + C(14, 27, 2, '#ff9bb0', 0) + C(32, 27, 2, '#ff9bb0', 0) + hi('M13 14 Q18 8 24 7', .75), 'toy'),
+    toy_bell: () => svg('0 0 44 46', D(LG('bell', '#fff08f', '#d99a18', 1, 0)) + sh(22, 43, 14, 2.4) + `<path d="M22 4 a4 4 0 1 1 0.01 0" fill="none" stroke="${OL}" stroke-width="3.2"/>` + P('M7 34 Q9 10 22 8 Q35 10 37 34Z', u('bell'), 2.8) + P('M4 33 H40 V38 Q22 42 4 38Z', '#f0b030', 2.6) + L('M22 38 V30', OL, 2.4) + C(22, 41, 2.8, '#8a5a18', 1.6) + hi('M12 30 Q13 16 19 12', .85) + L('M30 14 Q34 22 34 32', '#b8780f', 1.6, .5), 'toy'),
+    toy_carrot: () => svg('0 0 48 48', D(LG('car', '#ffa13d', '#e0651a', 1, 1)) + sh(24, 45, 15, 2.2) + P('M9 11 L40 22 Q43 26 39 30 L17 43 Q7 41 7 30Z', u('car'), 2.8) + L('M16 17 Q20 18 22 16 M13 25 Q18 26 21 24 M12 33 Q17 34 20 32 M24 26 Q28 27 31 25', '#b84a10', 1.6, .6) + P('M9 11 Q3 6 6 2 Q12 3 13 10Z', '#58b85f', 2) + P('M12 11 Q9 2 17 2 Q18 8 16 13Z', '#6cc57a', 2) + P('M16 13 Q18 4 25 6 Q24 12 19 16Z', '#58b85f', 2) + hi('M12 22 Q14 17 18 16', .65), 'toy'),
+    toy_feather: () => svg('0 0 50 50', D(LG('fth', '#c6ecff', '#58b0e6', 1, 1)) + P('M8 45 Q3 15 36 6 Q47 20 31 39 Q20 46 8 45Z', u('fth'), 2.6) + L('M8 45 L38 9', OL, 2.4) + L('M8 45 L38 9', '#e9f7ff', 1) + [[18, 36, 24, 33], [14, 29, 22, 26], [20, 23, 29, 20], [26, 17, 34, 14], [16, 41, 22, 38], [28, 28, 35, 24]].map(([a, b, c, d]) => L(`M${a} ${b} L${c} ${d}`, '#2f86c0', 1.4, .6)).join('') + [[16, 32, 8, 31], [22, 26, 14, 24], [28, 20, 20, 18], [33, 14, 27, 11]].map(([a, b, c, d]) => L(`M${a} ${b} L${c} ${d}`, '#2f86c0', 1.2, .45)).join('') + hi('M12 38 Q10 24 24 14', .55), 'toy'),
+    toy_rope: () => { const pts = Array.from({ length: 15 }, (_, i) => { const t = i / 14; return [8 + 40 * t, 18 + 6.5 * Math.sin(t * Math.PI * 2)]; }), d = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L'); return svg('0 0 56 36', D(LG('rope', '#f8e2ac', '#c89a4a', 0, 1)) + sh(28, 33, 22, 2.2) + `<path d="${d}" fill="none" stroke="${OL}" stroke-width="10.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${u('rope')}" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>` + pts.slice(1, -1).map(([x, y]) => L(`M${(x - 2).toFixed(1)} ${(y - 3.6).toFixed(1)} L${(x + 2).toFixed(1)} ${(y + 3.6).toFixed(1)}`, '#8a5e24', 1.6, .75)).join('') + L(d, '#fff', 1.4, .35) + C(8, 18, 5.4, '#e0524d', 2.2) + C(48, 18 + 0, 5.4, '#e0524d', 2.2) + hi('M5.5 16 Q6.5 13 9.5 13', .8) + hi('M45.5 16 Q46.5 13 49.5 13', .8), 'toy'); },
+    toy_frisbee: () => svg('0 0 52 36', D(LG('fr', '#a8e6ff', '#3c9fd0', 0, 1), LG('fr2', '#d6f3ff', '#5fb3d8', 0, 1)) + sh(26, 33, 22, 2.4) + `<ellipse cx="26" cy="21" rx="23" ry="10" fill="#2f7fb0" stroke="${OL}" stroke-width="2.6"/><ellipse cx="26" cy="17" rx="23" ry="10" fill="${u('fr')}" stroke="${OL}" stroke-width="2.6"/><ellipse cx="26" cy="17" rx="16" ry="6.6" fill="${u('fr2')}" stroke="#2f7fb0" stroke-width="1.6"/><ellipse cx="26" cy="17" rx="9" ry="3.4" fill="#8fd0ee" stroke="#2f7fb0" stroke-width="1.2"/>` + L('M8 13 Q16 7 28 7', '#fff', 2.4, .75) + L('M13 21 Q26 28 40 21', '#2f7fb0', 1.4, .5), 'toy'),
+    toy_chicken: () => svg('0 0 44 46', D(RG('chk', '#fff3a0', '#f5c21f', .35, .3, .9)) + sh(22, 43, 15, 2.4) + P('M6 30 Q4 18 14 16 Q28 12 36 22 Q41 30 36 36 Q28 42 14 40 Q6 38 6 30Z', u('chk'), 2.8) + P('M20 14 Q24 4 28 12 Q31 6 33 14Z', '#e0524d', 2) + C(27, 17, 8.5, u('chk'), 2.6) + P('M34 17 Q42 16 41 21 Q37 22 34 21Z', '#ff9a2e', 2) + P('M33 22 Q34 28 32 28 Q30 24 31 22Z', '#e0524d', 1.8) + eye(28, 15, 2) + P('M8 28 Q14 22 20 28 Q14 36 8 28Z', '#f2b822', 1.8) + L('M16 42 V45 M26 42 V45', '#ff9a2e', 2.6) + hi('M14 21 Q19 17 25 18', .8), 'toy'),
+    toy_cube: () => svg('0 0 44 44', D(LG('cb', '#ffc26a', '#f08a1c', 1, 1)) + sh(22, 41, 16, 2.4) + P('M6 15 L22 8 L38 15 V35 L22 42 L6 35Z', '#e67a12', 2.6) + P('M6 15 L22 22 L22 42 L6 35Z', u('cb'), 2.6) + P('M38 15 L22 22 L22 42 L38 35Z', '#c9650b', 2.6) + P('M6 15 L22 8 L38 15 L22 22Z', '#ffd98a', 2.6) + `<ellipse cx="22" cy="14.6" rx="4.2" ry="2.1" fill="#ffe9b8" stroke="${OL}" stroke-width="1.6"/>` + L('M11 24 L16 26.5 M11 29 L16 31.5', '#fff', 1.8, .55) + L('M28 27 L33 24.4', '#8a4308', 1.8, .5), 'toy'),
+    toy_robot: () => svg('0 0 44 50', D(LG('rb', '#d8e2f2', '#7f90ac', 1, 1), LG('rb2', '#e7eef9', '#a2b3cc', 0, 1)) + sh(22, 47, 15, 2.4) + L('M22 4 V9', OL, 2.4) + C(22, 4, 2.6, '#ff4a4a', 1.8) + P('M8 24 Q8 18 14 18 H30 Q36 18 36 24 V38 Q36 44 30 44 H14 Q8 44 8 38Z', u('rb'), 2.6) + P('M11 8 H33 Q36 8 36 12 V22 Q36 24 33 24 H11 Q8 24 8 22 V12 Q8 8 11 8Z', u('rb2'), 2.6) + `<rect x="12" y="12" width="20" height="8" rx="4" fill="#1b2a44" stroke="${OL}" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.4" fill="#4fe6ff"/><circle cx="26.5" cy="16" r="2.4" fill="#4fe6ff"/>` + `<rect x="15" y="28" width="14" height="8" rx="2.4" fill="#2c3a58" stroke="${OL}" stroke-width="1.6"/><circle cx="19" cy="32" r="1.6" fill="#ffd24d"/><circle cx="25" cy="32" r="1.6" fill="#ff6a6a"/>` + C(5, 30, 3.4, '#9aa8c0', 2) + C(39, 30, 3.4, '#9aa8c0', 2) + hi('M12 12 Q14 10 20 10', .7), 'toy'),
+  };
+
+  /* ================= GIƯỜNG ================= */
+  const SH = `<ellipse cx="70" cy="73" rx="66" ry="6" fill="#3a1f3a" opacity=".28"/>`;
+  const weave = (cx, cy) => '';
+  const bed = {
+    bed_round: () => svg('0 0 140 80', D(LG('br1', '#f6a9bd', '#df7692', 0, 1), LG('br2', '#fcd0dc', '#f4a2b8', 0, 1), RG('br3', '#fffaf0', '#f1dcc0', .5, .4, .8)) + SH + P('M4 40 Q4 72 70 73 Q136 72 136 40Z', u('br1'), 3) + L('M10 56 Q70 78 130 56', '#c25a7a', 1.8, .4) + P('M4 40 a66 27 0 1 1 132 0 a66 27 0 1 1 -132 0Z', u('br2'), 3) + `<ellipse cx="70" cy="42" rx="49" ry="17" fill="${u('br3')}" stroke="#d98aa2" stroke-width="2"/>` + L('M24 34 Q70 6 116 34', '#fff', 3.2, .5) + L('M30 44 Q70 56 110 44', '#e0c6a4', 1.8, .5) + [[22, 52], [40, 58], [100, 58], [118, 52], [30, 28], [110, 28]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff" opacity=".6"/>`).join(''), 'bed'),
+    bed_box: () => svg('0 0 140 80', D(LG('bb1', '#d9a56e', '#a8703f', 0, 1), LG('bb2', '#e8bc84', '#b9824c', 0, 1), LG('bb3', '#ffeec2', '#f2d38e', 0, 1)) + SH + P('M14 8 H126 L136 42 H4Z', '#9a6234', 3) + P('M4 42 H136 L130 72 H10Z', u('bb1'), 3) + P('M4 42 L-1 27 L14 8Z', '#b98450', 3) + P('M136 42 L141 27 L126 8Z', '#b98450', 3) + L('M16 52 H124 M14 62 H126', '#8a5a2c', 1.6, .45) + P('M8 42 Q70 62 132 42 L136 42 H4Z', u('bb2'), 3) + `<ellipse cx="70" cy="45" rx="52" ry="14" fill="${u('bb3')}" stroke="${OL}" stroke-width="2.6"/>` + L('M30 44 Q70 56 110 44', '#d8b878', 1.8, .6) + `<rect x="54" y="53" width="32" height="10" rx="5" fill="#8a5a2c" stroke="${OL}" stroke-width="2"/><rect x="58" y="56" width="24" height="3" rx="1.5" fill="#5a3a1c"/>` + L('M20 10 L120 10', '#fff', 2, .25) + `<rect x="58" y="22" width="24" height="10" rx="2" fill="#f2e6cf" stroke="${OL}" stroke-width="1.6" opacity=".9"/><path d="M62 27 h16" stroke="#9a6234" stroke-width="2" opacity=".7"/>`, 'bed'),
+    bed_basket: () => svg('0 0 140 80', D(LG('bk1', '#e2b27a', '#b27a42', 0, 1), LG('bk2', '#f2cd98', '#cf9a5c', 0, 1), RG('bk3', '#d6f0f5', '#a6cfdc', .5, .4, .8)) + SH + P('M4 40 Q4 72 70 73 Q136 72 136 40Z', u('bk1'), 3) + Array.from({ length: 9 }, (_, i) => `<path d="M${14 + i * 14} 46 Q${12 + i * 14} 62 ${20 + i * 14} 70" stroke="#7a4b1e" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`).join('') + [48, 56, 64].map((y, i) => `<path d="M8 ${y} Q70 ${y + 22} 132 ${y}" stroke="${i % 2 ? '#8a5a2c' : '#f6dcae'}" stroke-width="2.4" fill="none" opacity=".7"/>`).join('') + P('M4 40 a66 27 0 1 1 132 0 a66 27 0 1 1 -132 0Z', u('bk2'), 3) + Array.from({ length: 16 }, (_, i) => { const a = Math.PI * (i / 15) , x = 70 - Math.cos(a) * 64, y = 40 + Math.sin(a) * 25; return `<path d="M${x.toFixed(1)} ${(y - 3).toFixed(1)} v6" stroke="#8a5a2c" stroke-width="1.8" opacity=".6"/>`; }).join('') + `<ellipse cx="70" cy="42" rx="48" ry="16" fill="${u('bk3')}" stroke="#a8703f" stroke-width="2.4"/>` + L('M22 33 Q70 7 118 33', '#fff', 3, .45), 'bed'),
+    bed_heart: () => svg('0 0 140 80', D(LG('bh1', '#f2759a', '#c9406a', 0, 1), LG('bh2', '#ffa6c2', '#f06a92', 0, 1), RG('bh3', '#fff0f4', '#ffd0de', .5, .4, .8)) + SH + P('M70 75 Q4 66 4 36 Q6 10 36 10 Q60 10 70 26 Q80 10 104 10 Q134 10 136 36 Q136 66 70 75Z', u('bh1'), 3) + P('M70 66 Q6 58 6 34 Q8 10 38 10 Q62 10 70 26 Q78 10 102 10 Q132 10 134 34 Q134 58 70 66Z', u('bh2'), 3) + `<path d="M70 58 Q24 52 22 36 Q23 22 40 22 Q58 22 70 34 Q82 22 100 22 Q117 22 118 36 Q116 52 70 58Z" fill="${u('bh3')}" stroke="#d6577f" stroke-width="2"/>` + L('M14 24 Q20 14 36 14', '#fff', 3.4, .55) + [[30, 30], [110, 30], [70, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".7"/>`).join(''), 'bed'),
+    bed_cloud: () => svg('0 0 140 80', D(LG('bc1', '#a6d6f0', '#6fa8d0', 0, 1), LG('bc2', '#ffffff', '#d4ecfb', 0, 1), RG('bc3', '#ffffff', '#cfe6f6', .5, .4, .8)) + SH + P('M12 52 Q0 42 12 32 Q16 14 36 18 Q46 4 64 12 Q80 2 96 12 Q116 8 122 26 Q140 32 128 52 Q126 72 70 73 Q16 72 12 52Z', u('bc1'), 3) + P('M14 46 Q4 38 14 30 Q18 14 36 18 Q46 6 64 14 Q80 4 96 14 Q114 10 120 26 Q136 32 126 46 Q122 64 70 64 Q18 64 14 46Z', u('bc2'), 3) + `<ellipse cx="70" cy="40" rx="46" ry="15" fill="${u('bc3')}" stroke="#9ec6e0" stroke-width="2"/>` + L('M22 32 Q28 22 42 24 M70 16 Q80 10 92 16', '#fff', 3, .9) + L('M24 52 Q70 66 116 52', '#9ec6e0', 2, .5) + [[34, 56], [100, 58]].map(([x, y]) => `<path d="M${x} ${y} q2 -3 4 0" stroke="#9ec6e0" stroke-width="1.6" fill="none"/>`).join(''), 'bed'),
+    bed_donut: () => svg('0 0 140 80', D(LG('bd1', '#e6a35f', '#b86f2e', 0, 1), LG('bd2', '#ffc2dc', '#f27eb0', 0, 1), RG('bd3', '#fbe2b0', '#e8bf80', .5, .4, .8)) + SH + P('M4 40 Q4 72 70 73 Q136 72 136 40Z', u('bd1'), 3) + L('M12 56 Q70 78 128 56', '#8a4a18', 1.8, .4) + P('M4 40 a66 27 0 1 1 132 0 a66 27 0 1 1 -132 0Z', u('bd2'), 3) + P('M6 40 Q6 52 14 52 Q20 52 20 44 Q24 58 32 58 Q40 58 38 46 Q44 62 52 60 Q58 58 56 48 Q62 66 70 66 Q80 66 78 52 Q84 62 92 60 Q100 58 98 46 Q104 56 112 54 Q120 52 118 42 Q124 50 130 46 Q134 44 134 40 Q130 60 70 70 Q10 60 6 40Z', '#ff9fc6', 0, 'opacity=".0"') + `<ellipse cx="70" cy="42" rx="48" ry="16" fill="${u('bd3')}" stroke="#c9904d" stroke-width="2.2"/>` + L('M24 34 Q70 8 116 34', '#fff', 3.2, .55) + [[20, 34, '#6cc57a'], [34, 20, '#ffd24d'], [58, 12, '#fff'], [88, 13, '#8fd6f5'], [108, 20, '#ffd24d'], [124, 36, '#6cc57a'], [114, 56, '#fff'], [24, 54, '#8fd6f5'], [96, 62, '#ffd24d'], [46, 62, '#6cc57a']].map(([x, y, c], k) => `<rect x="${x}" y="${y}" width="9" height="3.6" rx="1.8" fill="${c}" stroke="${OL}" stroke-width="1" transform="rotate(${k * 37} ${x + 4.5} ${y + 1.8})"/>`).join(''), 'bed'),
+    bed_wood: () => svg('0 0 140 80', D(LG('bw1', '#c98a52', '#9a5f2c', 1, 0), LG('bw2', '#e0b07a', '#bd8650', 0, 1), LG('bw3', '#8fd0f2', '#4b9fd4', 0, 1), LG('bw4', '#ffffff', '#e2edf8', 0, 1)) + SH + P('M4 4 H20 Q24 4 24 8 V68 Q24 72 20 72 H8 Q4 72 4 68Z', u('bw1'), 3) + P('M120 22 H132 Q136 22 136 26 V68 Q136 72 132 72 H124 Q120 72 120 68Z', u('bw1'), 3) + L('M9 12 V64 M129 30 V64', '#7a4b1e', 1.6, .45) + P('M14 44 H126 V68 Q70 77 14 68Z', u('bw2'), 3) + L('M22 52 Q70 60 118 52 M22 60 Q70 68 118 60', '#8a5a2c', 1.4, .4) + P('M12 38 Q70 20 128 38 Q128 56 70 58 Q12 56 12 38Z', u('bw3'), 3) + L('M22 38 Q70 28 118 40', '#fff', 2, .6) + [[40, 44], [64, 48], [88, 46], [104, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".7"/>`).join('') + P('M12 18 Q16 8 36 12 Q42 28 24 34 Q10 32 12 18Z', u('bw4'), 2.6) + L('M18 20 Q22 14 30 16', '#cbd9ea', 1.6, .8), 'bed'),
+    bed_sofa: () => svg('0 0 140 80', D(LG('bs1', '#8f74d8', '#6144b0', 0, 1), LG('bs2', '#b9a2f2', '#8f74d8', 0, 1), LG('bs3', '#efe8ff', '#cfc0f4', 0, 1)) + SH + P('M10 8 Q10 6 14 6 H126 Q130 6 130 8 V54 H10Z', u('bs1'), 3) + [[30, 18], [50, 18], [70, 18], [90, 18], [110, 18], [40, 32], [60, 32], [80, 32], [100, 32]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#ffd24d" stroke="${OL}" stroke-width="1.2"/>`).join('') + [[30, 18, 50, 32], [50, 18, 70, 32], [70, 18, 90, 32], [90, 18, 110, 32], [50, 18, 30, 32], [70, 18, 50, 32]].map(([a, b, c, d]) => L(`M${a} ${b} L${c} ${d}`, '#4a2f8a', 1.2, .35)).join('') + P('M2 28 Q2 24 8 24 Q24 24 24 30 V68 Q24 72 18 72 H8 Q2 72 2 66Z', u('bs2'), 3) + P('M116 30 Q116 24 132 24 Q138 24 138 28 V66 Q138 72 132 72 H122 Q116 72 116 68Z', u('bs2'), 3) + P('M22 46 H118 V68 Q70 77 22 68Z', u('bs2'), 3) + `<ellipse cx="70" cy="46" rx="46" ry="12" fill="${u('bs3')}" stroke="${OL}" stroke-width="2.6"/>` + L('M12 30 Q14 26 20 26', '#fff', 2.4, .6) + P('M30 56 Q32 52 40 54', 'none', 0), 'bed'),
+  };
+
+  /* ================= ĐỒ ĂN ================= */
+  const motif = (m, x, y, s) => ({
+    fish: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0 q7 -7 14 0 q-7 7 -14 0Z M5 0 l7 -5 v10Z" fill="#fff" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-4" cy="-1" r="1.3" fill="${OL}"/></g>`,
+    meat: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 1 Q-11 -8 0 -9 Q11 -9 11 0 Q11 9 0 9 Q-9 9 -10 1Z" fill="#d8504a" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-6 -3 q3 -4 8 -4" stroke="#fff0e0" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`,
+    chicken: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 -4 Q-6 -11 3 -8 Q10 -4 4 4 L-1 5 Q-10 4 -10 -4Z" fill="#e8a05e" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-1 5 L4 11" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/></g>`,
+    mix: `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-6" cy="-3" r="4.4" fill="#e0524d" stroke="${OL}" stroke-width="2"/><circle cx="6" cy="-4" r="4.4" fill="#ffd24d" stroke="${OL}" stroke-width="2"/><circle cx="0" cy="5" r="4.4" fill="#6cc57a" stroke="${OL}" stroke-width="2"/></g>`,
+    leaf: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 5 Q-9 -9 8 -9 Q9 6 -6 8Z" fill="#6cc57a" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-6 6 Q0 0 6 -6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`,
+    milk: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -9 Q9 2 0 9 Q-9 2 0 -9Z" fill="#fff" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 0 q0 4 3 5" stroke="#9fd0e6" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`,
+    star: `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -10 L3 -3 L10 -3 L4.5 2 L6.5 9 L0 5 L-6.5 9 L-4.5 2 L-10 -3 L-3 -3Z" fill="#ffd24d" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/></g>`,
+  }[m] || '');
+  const food = {
+    stick: (c, m) => { const d = shade(c, -.28), l = shade(c, .3); return svg('0 0 60 36', D(LG('stk' + c.slice(1), l, d, 0, 1)) + sh(30, 33, 24, 2.2) + P('M6 9 Q4 9 4 12 V24 Q4 27 6 27 H54 Q56 27 56 24 V12 Q56 9 54 9Z', u('stk' + c.slice(1)), 2.8) + L('M10 14 Q18 12 24 15 M34 13 Q44 11 52 14 M9 22 Q20 25 28 21 M38 23 Q46 25 53 22', shade(c, -.45), 1.5, .55) + L('M8 12 Q14 10 22 11', '#fff', 2, .55) + `<rect x="21" y="6" width="18" height="24" rx="3" fill="#fff6e0" stroke="${OL}" stroke-width="2.4"/><path d="M21 12 H39 M21 24 H39" stroke="#e0b878" stroke-width="1.6"/>` + motif(m, 30, 18, .62), 'food'); },
+    tube: (c, m) => svg('0 0 60 44', D(LG('tbe' + c.slice(1), '#ffffff', '#dfe6f0', 0, 1), LG('tbc' + c.slice(1), shade(c, .3), shade(c, -.2), 0, 1)) + sh(30, 41, 24, 2.2) + P('M12 13 H46 L57 22 L46 31 H12Z', u('tbe' + c.slice(1)), 2.8) + P('M46 13 L57 22 L46 31 Q50 22 46 13Z', u('tbc' + c.slice(1)), 2.4) + `<rect x="3" y="11" width="13" height="22" rx="4" fill="${u('tbc' + c.slice(1))}" stroke="${OL}" stroke-width="2.8"/>` + L('M6 14 V30', '#fff', 1.8, .55) + `<path d="M12 13 V31" stroke="${OL}" stroke-width="2" opacity=".35"/>` + `<rect x="20" y="16" width="22" height="12" rx="3" fill="#fff" opacity=".85"/>` + motif(m, 31, 22, .6) + L('M18 15 H42', '#fff', 1.8, .8), 'food'),
+    biscuit: (c, m) => { const l = shade(c, .28), d = shade(c, -.25); return svg('0 0 60 40', D(RG('bsc' + c.slice(1), l, d, .4, .3, .9)) + sh(30, 37, 24, 2.2) + P('M10 8 a6 6 0 0 0 -2 10 a6 6 0 0 0 0 4 a6 6 0 0 0 2 10 H50 a6 6 0 0 0 2 -10 a6 6 0 0 0 0 -4 a6 6 0 0 0 -2 -10Z', u('bsc' + c.slice(1)), 2.8) + [18, 26, 34, 42].map(x => `<path d="M${x} 11 V29" stroke="${shade(c, -.45)}" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>`).join('') + [[14, 13], [22, 29], [30, 12], [38, 28], [46, 14], [50, 26]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="${shade(c, -.5)}" opacity=".6"/>`).join('') + L('M12 10 Q22 7 34 9', '#fff', 2, .6), 'food'); },
+    can: (c, m) => svg('0 0 50 56', D(LG('cn1', '#f4f7fb', '#b8c2d4', 1, 0), LG('cn2' + c.slice(1), shade(c, .25), shade(c, -.2), 1, 0), LG('cn3', '#eef2f8', '#a7b3c8', 0, 1)) + sh(25, 53, 20, 2.4) + P('M6 12 V46 Q6 52 25 52 Q44 52 44 46 V12Z', u('cn1'), 2.8) + `<path d="M6 17 H44 V41 Q25 46 6 41Z" fill="${u('cn2' + c.slice(1))}" stroke="${OL}" stroke-width="2.4"/>` + L('M10 14 V44', '#fff', 2.2, .55) + motif(m, 25, 29, .8) + `<ellipse cx="25" cy="12" rx="19" ry="6" fill="${u('cn3')}" stroke="${OL}" stroke-width="2.8"/><ellipse cx="25" cy="12" rx="14" ry="3.8" fill="none" stroke="#9aa6bc" stroke-width="1.4"/><path d="M20 12 a5 2.6 0 1 1 10 0" fill="none" stroke="${OL}" stroke-width="2.2"/><circle cx="31" cy="12" r="2.4" fill="#cfd8e8" stroke="${OL}" stroke-width="1.6"/>`, 'food'),
+    bag: (c, m) => svg('0 0 56 66', D(LG('bg1' + c.slice(1), shade(c, .28), shade(c, -.22), 1, 0), LG('bg2', '#fffaf0', '#f0e2c6', 0, 1)) + sh(28, 63, 22, 2.4) + P('M8 12 H48 L52 58 Q28 65 4 58Z', u('bg1' + c.slice(1)), 2.8) + L('M10 16 Q8 36 7 56', '#fff', 2.2, .4) + P('M8 12 Q10 6 16 9 Q22 5 28 9 Q34 5 40 9 Q46 6 48 12 Q28 18 8 12Z', u('bg2'), 2.6) + L('M12 12 Q28 17 44 12', '#d8c8a8', 1.6, .6) + `<circle cx="28" cy="38" r="15" fill="#fffaf0" stroke="${OL}" stroke-width="2.6"/>` + motif(m, 28, 38, 1) + `<path d="M8 12 L4 58 M48 12 L52 58" stroke="${OL}" stroke-width="1" opacity=".2"/>` + [[18, 9], [26, 7], [36, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#a8703f" stroke="${OL}" stroke-width="1"/>`).join(''), 'food'),
+    box: (c, m) => svg('0 0 64 60', D(LG('bx1' + c.slice(1), shade(c, .25), shade(c, -.22), 0, 1), LG('bx2', '#c4aef5', '#8a6fd6', 0, 1), LG('bx3', '#ffe98a', '#f0b82a', 1, 0)) + sh(32, 57, 25, 2.4) + P('M6 22 H58 V52 Q58 56 54 56 H10 Q6 56 6 52Z', u('bx1' + c.slice(1)), 2.8) + P('M3 14 H61 Q63 14 63 18 V24 Q63 26 61 26 H3 Q1 26 1 24 V18 Q1 14 3 14Z', u('bx2'), 2.8) + `<rect x="27" y="14" width="10" height="42" fill="${u('bx3')}" stroke="${OL}" stroke-width="2.4"/>` + P('M32 14 Q18 -2 11 6 Q11 16 32 14Z', u('bx3'), 2.6) + P('M32 14 Q46 -2 53 6 Q53 16 32 14Z', u('bx3'), 2.6) + C(32, 14, 4, '#f0b82a', 2.2) + L('M10 28 V50', '#fff', 2, .45) + motif(m, 17, 41, .72) + motif(m, 47, 41, .72), 'food'),
+  };
+  root.REAL = { toy, bed, food };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Căn nhà của bé: chủ đề, cửa sổ, đồ trang trí, bát ăn/uống, đồ chơi, giường và các dụng cụ chăm bé.
    Mọi hình đều có viền nâu + lớp đổ bóng (url(#dcOv) khai báo một lần trong index.html). */
 (function (root) {
@@ -10922,6 +11204,7 @@ X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 
     bed_wood: () => svg('0 0 140 80', SH + shp('rect', 'x="4" y="4" width="16" height="68" rx="6"', '#b86f3a') + shp('rect', 'x="120" y="22" width="16" height="50" rx="6"', '#b86f3a') + shp('path', 'd="M14 44 H126 V68 Q70 76 14 68Z"', '#d9a56e') + shp('path', 'd="M12 38 Q70 20 128 38 Q128 56 70 58 Q12 56 12 38Z"', '#6cb7e6') + `<path d="M24 44 Q70 34 120 44" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>` + shp('ellipse', 'cx="38" cy="36" rx="17" ry="8"', '#fff6e0', 3) + ST('M26 60 H114', .3), 'bed'),
     bed_sofa: () => svg('0 0 140 80', SH + shp('rect', 'x="10" y="6" width="120" height="48" rx="16"', '#7b5fc8') + shp('rect', 'x="2" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('rect', 'x="114" y="26" width="24" height="46" rx="11"', '#a58ae8') + shp('path', 'd="M22 46 H118 V68 Q70 76 22 68Z"', '#a58ae8') + shp('ellipse', 'cx="70" cy="46" rx="46" ry="12"', '#e6dcff', 3) + `<circle cx="38" cy="26" r="2.2" fill="#fff" opacity=".5"/><circle cx="70" cy="22" r="2.2" fill="#fff" opacity=".5"/><circle cx="102" cy="26" r="2.2" fill="#fff" opacity=".5"/>`, 'bed'),
   };
+  if (root.REAL) { Object.assign(TOY, root.REAL.toy); Object.assign(BED, root.REAL.bed); }   // bản vẽ giống đồ thật (realart.js)
   const bedSvg = (id) => (BED[id] || BED.bed_round)();
 
 
@@ -10943,6 +11226,7 @@ X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 
     bag: (c, m) => svg('0 0 56 66', shp('path', 'd="M8 10 H48 L52 58 Q28 64 4 58Z"', c) + shp('path', 'd="M8 10 Q28 2 48 10 L48 16 H8Z"', '#fff6e0', 3) + `<path d="M12 12 h32" stroke="${OL}" stroke-width="2" stroke-dasharray="3 3" opacity=".45"/>` + shp('circle', 'cx="28" cy="38" r="16"', '#fff6e0', 3) + MOTIF[m](28, 38, 1.05), 'food'),
     box: (c, m) => svg('0 0 64 60', shp('rect', 'x="6" y="22" width="52" height="34" rx="5"', c) + shp('rect', 'x="3" y="14" width="58" height="12" rx="4"', '#a58ae8', 3.5) + shp('rect', 'x="28" y="14" width="8" height="42"', '#ffd24d', 2.6) + shp('path', 'd="M32 14 Q20 -2 14 8 Q14 16 32 14Z M32 14 Q44 -2 50 8 Q50 16 32 14Z"', '#ffd24d', 3) + MOTIF[m](18, 40, .7), 'food'),
   };
+  if (root.REAL) Object.assign(FOODART, root.REAL.food);
   const foodSvg = (it) => { const a = it && it.art; return a && FOODART[a[0]] ? FOODART[a[0]](a[1], a[2]) : ''; };
 
   /* ---------------- dụng cụ chăm bé (dùng trong hoạt ảnh) ---------------- */
@@ -11425,6 +11709,14 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     play(name, variant) { if (!R) return; if (q.length > 5) q.shift(); q.push([name === 'sleep' ? 'sleep' : name, variant]); pump(); },
     // đồng bộ trạng thái ngủ/thức (kể cả khi vào lại phòng)
     syncSleep(s) { if (!R) return; if (s === sleeping) return; sleeping = s; if (!q.length && !running) { if (s) { q.push(['sleep']); } else { q.push(['wake']); } pump(); } },
+    // bé chạy theo món đồ chơi vừa được ném / vẫy tới vị trí x (% bề ngang phòng); trả về true nếu bé nhận việc
+    async fetchToy(x, o) {
+      o = o || {}; if (!R || held || sleeping || stopped || running) return false; running = true;
+      try { setEx('happy'); await walkTo(clampX(x, 10, 90), { run: !o.slow }); if (!held && !o.noJump) { await jump(petRect().height * .3, 420); } } catch (e) { /* bỏ qua */ }
+      setEx(''); running = false; return true;
+    },
+    petX() { return cur; },
+    floorY() { return R ? petRect().bottom : null; },
     setMood(m) { mood = m; },
     extras() { return [...ext]; }, ex() { return exOverride; },
     bubbleSay() { const t = R && R.bubble.dataset.say; if (t) { R.bubble.dataset.say = ''; } return t; },
@@ -11432,6 +11724,73 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   };
   function stop() { stopped = true; clearTimeout(idleT); q = []; }
   root.Stage = Stage;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Cầm đồ chơi và ném cho bé: giữ món đồ chơi trên sàn → kéo đi → thả (vận tốc theo ngón tay) → món đồ bay, nảy, lăn; bé chạy tới nhặt. Cần câu lông vũ thì vẫy, bé chạy theo. */
+(function (root) {
+  'use strict';
+  const H = root.HOME;
+  let busy = false;
+  const css = `.scene .prop.toy{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.scene .prop.toy::before{content:"";position:absolute;inset:-16px}.scene.tt-away .prop.toy{visibility:hidden}.tt-fly{position:absolute;z-index:30;pointer-events:none;will-change:transform;left:0;top:0}.tt-fly .dc{width:100%;display:block;filter:drop-shadow(0 4px 3px rgba(58,31,58,.4))}.tt-hint{position:absolute;z-index:31;left:50%;transform:translateX(-50%);padding:4px 10px;border:2.5px solid #4a2c2a;border-radius:12px;background:#fffaf0;color:#4a2c2a;font:800 12px 'Baloo 2',system-ui,sans-serif;pointer-events:none;white-space:nowrap}`;
+  function ensureCss() { if (document.getElementById('ttCss')) return; const s = document.createElement('style'); s.id = 'ttCss'; s.textContent = css; document.head.append(s); }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const raf = () => new Promise(r => requestAnimationFrame(r));
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+  function heart(scene, x, y) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 40}px;--rot:0deg`; scene.appendChild(d); setTimeout(() => d.remove(), 1900); }
+
+  async function grab(e, prop) {
+    if (busy || e.button > 0) return; const scene = prop.closest('.scene'); if (!scene || !root.Stage) return;
+    const eq = (root.petduoState && root.petduoState() && root.petduoState().equip) || {}, toyId = eq.toy || 'toy_ball'; if (!H.TOY[toyId]) return;
+    busy = true; e.preventDefault(); e.stopPropagation();
+    const S = scene.getBoundingClientRect(), pr = prop.getBoundingClientRect(), w = pr.width, wand = toyId === 'toy_wand';
+    const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); scene.appendChild(fly);
+    scene.classList.add('tt-away');
+    let x = pr.left - S.left + w / 2, y = pr.top - S.top + pr.height / 2; const home = { x, y };
+    const place = (rot) => { fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`; };
+    let rot = 0; place(0);
+    const pts = []; let lastFetch = 0;
+    const pid = e.pointerId, off = { x: e.clientX - S.left - x, y: e.clientY - S.top - y };
+    const move = (ev) => {
+      if (ev.pointerId !== pid) return; const s = scene.getBoundingClientRect();
+      x = clamp(ev.clientX - s.left - off.x, w * .3, s.width - w * .3); y = clamp(ev.clientY - s.top - off.y, w * .3, s.height - w * .4);
+      pts.push([performance.now(), x, y]); while (pts.length > 2 && pts[pts.length - 1][0] - pts[0][0] > 90) pts.shift();
+      rot = clamp((x - home.x) * .12, -30, 30); place(rot);
+      if (wand && performance.now() - lastFetch > 650) { lastFetch = performance.now(); root.Stage.fetchToy(x / s.width * 100, { slow: true, noJump: false }); }
+      ev.preventDefault();
+    };
+    const done = await new Promise((resolve) => {
+      const up = (ev) => { if (ev.pointerId !== pid) return; document.removeEventListener('pointermove', move, true); document.removeEventListener('pointerup', up, true); document.removeEventListener('pointercancel', up, true); resolve(ev); };
+      document.addEventListener('pointermove', move, true); document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+    });
+    const s = scene.getBoundingClientRect(), W = s.width, Hh = s.height;
+    if (wand) { fly.remove(); scene.classList.remove('tt-away'); busy = false; return; }
+    // vận tốc thả (px/giây) từ ~90ms cuối
+    let vx = 0, vy = 0; if (pts.length > 1) { const a = pts[0], b = pts[pts.length - 1], dt = Math.max(16, b[0] - a[0]); vx = (b[1] - a[1]) / dt * 1000; vy = (b[2] - a[2]) / dt * 1000; }
+    const sp = Math.hypot(vx, vy), cap = W * 3.4; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+    const fy = root.Stage.floorY && root.Stage.floorY(), floorY = (fy == null ? Hh * .8 : fy) - w * .38, g = Hh * 2.6, wallL = w * .5, wallR = W - w * .5;
+    let t0 = performance.now(), last = t0, bounces = 0, fetched = false, spin = vx * .25, resting = false;
+    while (!resting) {
+      await raf(); const now = performance.now(), dt = Math.min(.034, (now - last) / 1000); last = now;
+      vy += g * dt; x += vx * dt; y += vy * dt; rot += spin * dt;
+      if (x < wallL) { x = wallL; vx = -vx * .6; } if (x > wallR) { x = wallR; vx = -vx * .6; }
+      if (y > floorY) {
+        y = floorY; if (Math.abs(vy) > Hh * .35) { vy = -vy * .52; vx *= .78; spin *= .7; bounces++; } else { vy = 0; vx *= .9; spin *= .9; if (Math.abs(vx) < W * .03) resting = true; }
+        if (!fetched) { fetched = true; root.Stage.fetchToy(clamp(x / W * 100, 10, 90)); }
+      }
+      if (now - t0 > 5200) resting = true; place(rot);
+    }
+    // bé chạy tới chỗ món đồ nằm (nếu chưa đi) rồi "nhặt": món đồ biến mất rồi hiện lại chỗ cũ
+    const ok = await root.Stage.fetchToy(clamp(x / W * 100, 10, 90));
+    await wait(ok ? 120 : 600);
+    heart(scene, x, y - w); fly.style.transition = 'opacity .35s, transform .35s'; fly.style.opacity = '0'; await wait(380);
+    fly.remove(); scene.classList.remove('tt-away'); busy = false;
+  }
+  function init() { ensureCss(); document.addEventListener('pointerdown', (e) => { const p = e.target && e.target.closest && e.target.closest('.scene .prop.toy'); if (p) grab(e, p); }, true); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  root.ToyThrow = { grab };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

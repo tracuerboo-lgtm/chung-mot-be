@@ -192,3 +192,35 @@
 .sx3-fall{animation:sx3Fall 3.4s ease-in infinite}
 @keyframes sx3Fall{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}80%{opacity:.9}100%{transform:translateY(60px) translateX(-10px);opacity:0}}
 .pet.static .sx3-slide,.pet.static .sx3-spin,.pet.static .sx3-rise,.pet.static .sx3-fall{animation:none!important}
+
+/* ===== kính & phụ kiện lưng mới (wear4.js) ===== */
+.sx4-sweep, .sx4-look, .sx4-beat, .sx4-hup, .sx4-scan, .sx4-flame, .sx4-rotor, .sx4-spin, .sx4-flutter, .sx4-bob, .sx4-drop, .sx4-hue { transform-box: fill-box; transform-origin: 50% 50%; }
+.sx4-sweep { animation: sx4Sweep 2.6s ease-in-out infinite; }
+@keyframes sx4Sweep { 0%, 35% { transform: translateX(-26px); opacity: 0 } 45% { opacity: 1 } 80%, 100% { transform: translateX(62px); opacity: 0 } }
+.sx4-look { animation: sx4Look 2.8s ease-in-out infinite; }
+.sx4-look.r { animation-delay: .12s; }
+@keyframes sx4Look { 0%, 100% { transform: translate(0, 0) } 20% { transform: translate(-9px, 3px) } 45% { transform: translate(9px, -2px) } 70% { transform: translate(5px, 7px) } }
+.sx4-hue { animation: sx4Hue 4s linear infinite; }
+@keyframes sx4Hue { to { filter: hue-rotate(360deg) drop-shadow(0 0 5px #ff3ad0); } from { filter: hue-rotate(0deg) drop-shadow(0 0 5px #ff3ad0); } }
+.sx4-beat { animation: sx4Beat 1s ease-in-out infinite; }
+.sx4-beat.r { animation-delay: .08s; }
+@keyframes sx4Beat { 0%, 100% { transform: scale(1) } 18% { transform: scale(1.14) } 34% { transform: scale(.97) } 50% { transform: scale(1.08) } }
+.sx4-hup { animation: sx4Hup 2.2s ease-in infinite; }
+@keyframes sx4Hup { 0% { opacity: 0; transform: translateY(8px) scale(.55) } 25% { opacity: 1 } 100% { opacity: 0; transform: translateY(-26px) scale(.55) } }
+.sx4-scan { animation: sx4Scan 1.8s linear infinite; }
+@keyframes sx4Scan { from { transform: translateY(0) } to { transform: translateY(40px) } }
+.sx4-blink { animation: sx4Blink 1s steps(2) infinite; }
+@keyframes sx4Blink { 50% { opacity: .15 } }
+.sx4-flame { transform-origin: 50% 0; animation: sx4Flame .18s ease-in-out infinite alternate; }
+@keyframes sx4Flame { from { transform: scale(1, 1) } to { transform: scale(.85, 1.28) } }
+.sx4-rotor { animation: sx4Rotor .35s linear infinite; }
+@keyframes sx4Rotor { 0% { transform: scaleX(1) } 50% { transform: scaleX(.08) } 100% { transform: scaleX(1) } }
+.sx4-spin { animation: sx3Spin 1.6s linear infinite; }
+.sx4-flutter { transform-origin: 100% 60%; animation: sx4Flutter .5s ease-in-out infinite alternate; }
+.sx4-flutter.r { animation-delay: .06s; }
+@keyframes sx4Flutter { from { transform: rotate(0) scaleY(1) } to { transform: rotate(-9deg) scaleY(.82) } }
+.sx4-bob { animation: sx4Bob 2.4s ease-in-out infinite; }
+@keyframes sx4Bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+.sx4-drop { animation: sx4Drop 1.3s ease-in infinite; }
+@keyframes sx4Drop { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(54px); opacity: 0 } }
+.pet.static .sx4-sweep, .pet.static .sx4-look, .pet.static .sx4-hue, .pet.static .sx4-beat, .pet.static .sx4-hup, .pet.static .sx4-scan, .pet.static .sx4-blink, .pet.static .sx4-flame, .pet.static .sx4-rotor, .pet.static .sx4-spin, .pet.static .sx4-flutter, .pet.static .sx4-bob, .pet.static .sx4-drop { animation: none !important; }
