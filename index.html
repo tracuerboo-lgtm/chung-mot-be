@@ -1660,7 +1660,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1291db"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b1291fe"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12528,7 +12528,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     updateBars();
     $$('.act', bar).forEach(b => {
       const id = b.dataset.id; b.dataset.ready = String(performance.now() + (S.cooldowns[id] || 0));
-      if (id === 'sleep') { b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
+      if (id === 'sleep') { b.querySelector('em').textContent = S.sleeping ? '☀️' : '🛌'; b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
       const it = ACTS[r].find(x => x[0] === id); if (it && it[3]) { const c = b.querySelector('.cnt'); if (c) c.textContent = S.inv[it[3]] || 0; }
     });
     tickCooldowns();

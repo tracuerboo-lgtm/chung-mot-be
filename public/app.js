@@ -291,7 +291,7 @@
     updateBars();
     $$('.act', bar).forEach(b => {
       const id = b.dataset.id; b.dataset.ready = String(performance.now() + (S.cooldowns[id] || 0));
-      if (id === 'sleep') { b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
+      if (id === 'sleep') { b.querySelector('em').textContent = S.sleeping ? '☀️' : '🛌'; b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
       const it = ACTS[r].find(x => x[0] === id); if (it && it[3]) { const c = b.querySelector('.cnt'); if (c) c.textContent = S.inv[it[3]] || 0; }
     });
     tickCooldowns();
