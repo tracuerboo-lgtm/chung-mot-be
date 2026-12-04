@@ -1695,7 +1695,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a6b8"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a7de"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12360,7 +12360,8 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 
   /* mọi ô nhập chữ trong game dùng bàn phím riêng */
   const TXT = 'input:not([type]),input[type=text],input[type=password],input[type=search]';
-  const pick = (e) => { const t = e.target; const i = t && t.closest ? t.closest(TXT) : null; return i && !i.dataset.nokb ? i : null; };
+  const DESK = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);   // máy tính có chuột + phím thật: gõ thẳng vào ô, không dùng bàn phím ảo
+  const pick = (e) => { if (DESK) return null; const t = e.target; const i = t && t.closest ? t.closest(TXT) : null; return i && !i.dataset.nokb ? i : null; };
   const prep = (e) => { const i = pick(e); if (i) { i.readOnly = true; i.setAttribute('inputmode', 'none'); } };
   document.addEventListener('pointerdown', prep, true); document.addEventListener('touchstart', prep, true); document.addEventListener('mousedown', prep, true);
   function lift(i) {   // đẩy cả màn hình lên nếu bàn phím che ô đang nhập
@@ -12379,7 +12380,16 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; if (performance.now() < guardUntil) { i.blur(); return; } i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
   document.addEventListener('click', (e) => { const i = pick(e); if (performance.now() < guardUntil) return; if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
   document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.classList.contains('pweye') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
-  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
+  /* máy tính: bàn phím ảo đang mở (đổi tên bé…) vẫn gõ được bằng phím thật */
+  document.addEventListener('keydown', (e) => {
+    if (!el || !st || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const k = e.key;
+    if (k === 'Escape') { e.preventDefault(); guardUntil = performance.now() + 300; close(); return; }
+    if (k === 'Enter') { e.preventDefault(); const b = el.querySelector('[data-a=send]'); if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return; }
+    if (k === 'Backspace') { e.preventDefault(); set([...st.text].slice(0, -1).join('')); return; }
+    if (k.length === 1) { e.preventDefault(); set(st.num || st.o.plain ? st.text + (st.o.upper ? k.toUpperCase() : k) : telexAppend(st.text, k)); }
+  }, true);
+  window.KBD = { desk: DESK, guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();
 
 </script>
@@ -12961,13 +12971,13 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   let dragY = null; sheet.addEventListener('pointerdown', e => { if (e.target.closest('.grab, .tabs')) dragY = e.clientY; });
   document.addEventListener('pointerup', e => { if (dragY == null) return; const dy = e.clientY - dragY; dragY = null; if (dy < -28) setOpen(true); else if (dy > 28) setOpen(false); });
   $('.playframe').addEventListener('pointerdown', () => { if (sheet.classList.contains('open')) setOpen(false); });
-  const chatIn = $('#chatIn'); chatIn.dataset.nokb = '1'; window.KBD.bgFn = () => (S && S.equip && S.equip.kb) || 'kb_paw'; chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none');
+  const chatIn = $('#chatIn'); chatIn.dataset.nokb = '1'; window.KBD.bgFn = () => (S && S.equip && S.equip.kb) || 'kb_paw'; if (!window.KBD.desk) { chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none'); }
   const sendChat = async (t) => { t = (t || '').trim(); if (!t) return; chatIn.value = ''; await call('chat', { text: t }); };
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
   const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; if (window.KBD.isOpen()) return; window.KBD.open({ host: $('#chatKb'), text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); chatIn.classList.add('typing'); { const kb = $('#chatKb'), need = kb.offsetHeight + $('#tabs').offsetHeight + $('#chatForm').offsetHeight + 175; document.documentElement.style.setProperty('--kbSheetMin', need + 'px'); }   // máy ngắn: khung tự cao thêm vừa đủ để còn thấy ~2 tin
     setTimeout(() => { const l = $('#chatList'); l.scrollTop = l.scrollHeight; }, 60); };
   $('#chatList').addEventListener('click', () => { if (window.KBD.isOpen()) { window.KBD.close(); chatIn.classList.remove('typing'); } });
-  chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
+  if (!window.KBD.desk) chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
   $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'chat') window.KBD.close(); }));   // vào tab Chat KHÔNG tự bật bàn phím: chạm ô soạn tin ở đáy mới bật
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
   async function renamePet() { window.KBD.open({ title: 'Đổi tên bé', text: S.pet.name, bg: window.KBD.bgFn(), max: 16, sendLabel: 'Lưu', closeOnSend: true, onSend: async (n) => { if (n && n.trim()) await call('rename', { name: n.trim() }); } }); }

@@ -127,7 +127,8 @@
 
   /* mọi ô nhập chữ trong game dùng bàn phím riêng */
   const TXT = 'input:not([type]),input[type=text],input[type=password],input[type=search]';
-  const pick = (e) => { const t = e.target; const i = t && t.closest ? t.closest(TXT) : null; return i && !i.dataset.nokb ? i : null; };
+  const DESK = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);   // máy tính có chuột + phím thật: gõ thẳng vào ô, không dùng bàn phím ảo
+  const pick = (e) => { if (DESK) return null; const t = e.target; const i = t && t.closest ? t.closest(TXT) : null; return i && !i.dataset.nokb ? i : null; };
   const prep = (e) => { const i = pick(e); if (i) { i.readOnly = true; i.setAttribute('inputmode', 'none'); } };
   document.addEventListener('pointerdown', prep, true); document.addEventListener('touchstart', prep, true); document.addEventListener('mousedown', prep, true);
   function lift(i) {   // đẩy cả màn hình lên nếu bàn phím che ô đang nhập
@@ -146,5 +147,14 @@
   document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; if (performance.now() < guardUntil) { i.blur(); return; } i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
   document.addEventListener('click', (e) => { const i = pick(e); if (performance.now() < guardUntil) return; if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
   document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.classList.contains('pweye') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
-  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
+  /* máy tính: bàn phím ảo đang mở (đổi tên bé…) vẫn gõ được bằng phím thật */
+  document.addEventListener('keydown', (e) => {
+    if (!el || !st || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const k = e.key;
+    if (k === 'Escape') { e.preventDefault(); guardUntil = performance.now() + 300; close(); return; }
+    if (k === 'Enter') { e.preventDefault(); const b = el.querySelector('[data-a=send]'); if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return; }
+    if (k === 'Backspace') { e.preventDefault(); set([...st.text].slice(0, -1).join('')); return; }
+    if (k.length === 1) { e.preventDefault(); set(st.num || st.o.plain ? st.text + (st.o.upper ? k.toUpperCase() : k) : telexAppend(st.text, k)); }
+  }, true);
+  window.KBD = { desk: DESK, guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();
