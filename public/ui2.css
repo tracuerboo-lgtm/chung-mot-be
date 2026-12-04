@@ -237,7 +237,7 @@ body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layou
 
 /* màn chơi: khoá cứng khung hình, không cuộn trang, không co dãn khi thanh địa chỉ Safari ẩn/hiện */
 html:has(body.in-game) { overflow: hidden; height: 100%; overscroll-behavior: none; }
-body.in-game { position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body.in-game { min-height: 0; position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body.in-game #app { height: 100%; }
 body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { overscroll-behavior: contain; }
 
@@ -517,3 +517,8 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 .home-card .row #joinCode, .home-card .row #btnJoin { font-family: var(--font-h); font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; line-height: 1; text-align: center; }
 .home-card .row #joinCode::placeholder { color: #9a7a70; opacity: 1; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
 .home-card .row #btnJoin { -webkit-text-stroke: 0; paint-order: normal; text-shadow: 0 2px 0 rgba(75,45,41,.55); }
+
+/* bàn phím trong khung chat: sát chân khung, không thừa khoảng trống ở đáy */
+body.kbd-inline .pp[data-p="chat"] { padding-bottom: 0; }
+body.kbd-inline .pp[data-p="chat"] #tabChat { padding-bottom: 6px; }
+body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }

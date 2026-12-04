@@ -813,7 +813,7 @@ body[data-layout="combo"].in-game .playframe .tools button .ico, body[data-layou
 
 /* màn chơi: khoá cứng khung hình, không cuộn trang, không co dãn khi thanh địa chỉ Safari ẩn/hiện */
 html:has(body.in-game) { overflow: hidden; height: 100%; overscroll-behavior: none; }
-body.in-game { position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+body.in-game { min-height: 0; position: fixed; inset: 0 0 auto 0; height: var(--appH, 100dvh); width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body.in-game #app { height: 100%; }
 body.in-game .sheet, body.in-game .sheet .body, body.in-game .sheet .pane { overscroll-behavior: contain; }
 
@@ -1093,6 +1093,11 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 .home-card .row #joinCode, .home-card .row #btnJoin { font-family: var(--font-h); font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; line-height: 1; text-align: center; }
 .home-card .row #joinCode::placeholder { color: #9a7a70; opacity: 1; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
 .home-card .row #btnJoin { -webkit-text-stroke: 0; paint-order: normal; text-shadow: 0 2px 0 rgba(75,45,41,.55); }
+
+/* bàn phím trong khung chat: sát chân khung, không thừa khoảng trống ở đáy */
+body.kbd-inline .pp[data-p="chat"] { padding-bottom: 0; }
+body.kbd-inline .pp[data-p="chat"] #tabChat { padding-bottom: 6px; }
+body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1681,7 +1686,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b129a35"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b129c16"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12654,7 +12659,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
   { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5; let pr = 1e5; try { let pe = document.getElementById('vhProbe'); if (!pe) { pe = document.createElement('div'); pe.id = 'vhProbe'; pe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100dvh;visibility:hidden;pointer-events:none'; document.body.appendChild(pe); } pr = pe.getBoundingClientRect().height || 1e5; } catch (e) { pr = 1e5; }
-      const h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch, pr)); /* Safari iOS 26: thanh công cụ nổi đè lên đáy trang mà không co viewport → chừa chỗ để ô chat/nút ở đáy không bị che */
+      let h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch, pr)); /* Safari iOS 26: thanh công cụ nổi đè lên đáy trang mà không co viewport → chừa chỗ để ô chat/nút ở đáy không bị che */
       try { const ua = navigator.userAgent, ios = /iP(hone|od)/.test(ua) && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches); if (ios && window.innerHeight > window.innerWidth && window.innerHeight / Math.max(screen.width, screen.height) > .88) h -= 140; } catch (e) { /* bỏ qua */ }
       document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
     fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); setInterval(() => { if (!document.hidden) fit(); }, 1000); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
