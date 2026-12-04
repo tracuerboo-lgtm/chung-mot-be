@@ -12,7 +12,7 @@
     const draw = () => {
       const list = (root.PD && root.PD.state ? root.PD.state.album : S.album) || [];
       if (!list.length) { grid.innerHTML = '<p class="hint">Chưa có ảnh nào. Bấm "Lưu khoảnh khắc" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.</p>'; return; }
-      grid.innerHTML = [...list].reverse().map(e => `<figure class="pola" data-id="${e.id}"><div class="pic" style="background:linear-gradient(180deg,${e.wall || '#cdeaf0'} 0 66%,${FLOOR[e.floor] || '#e9b86b'} 66%)">${H.petSvg(e.pet, { anim: false })}</div><figcaption><b>${H.esc(e.cap || e.stage + ' ' + e.icon)}</b><small>${dt(e.t)}${e.who ? ' · ' + H.esc(e.who) : ''}</small></figcaption><button class="pdel" title="Xóa ảnh">🗑</button></figure>`).join('');
+      grid.innerHTML = [...list].reverse().map(e => `<figure class="pola" data-id="${e.id}">${e.home && root.HOME && root.HOME.sceneThumb ? `<div class="pic scn">${root.HOME.sceneThumb(e.home, e.eq, e.phase)}${H.petSvg(e.pet, { anim: false })}</div>` : `<div class="pic" style="background:linear-gradient(180deg,${e.wall || '#cdeaf0'} 0 66%,${FLOOR[e.floor] || '#e9b86b'} 66%)">${H.petSvg(e.pet, { anim: false })}</div>`}<figcaption><b>${H.esc(e.cap || e.stage + ' ' + e.icon)}</b><small>${dt(e.t)}${e.who ? ' · ' + H.esc(e.who) : ''}</small></figcaption><button class="pdel" title="Xóa ảnh">🗑</button></figure>`).join('');
       grid.querySelectorAll('.pola').forEach(f => { const e = list.find(x => x.id === f.dataset.id), sv = f.querySelector('svg.pet'); if (sv && e) sv.classList.add('ex-' + (e.face || 'normal')); });
     };
     grid.addEventListener('click', async ev => {
@@ -20,7 +20,7 @@
       if (armed !== f.dataset.id) { armed = f.dataset.id; grid.querySelectorAll('.pdel').forEach(x => x.classList.remove('arm')); b.classList.add('arm'); b.textContent = 'Xóa?'; return; }
       await H.call('album', { act: 'del', id: f.dataset.id }); armed = null; setTimeout(draw, 250);
     });
-    m.querySelector('#alSnap').onclick = () => root.KBD.open({ title: 'Ghi chú cho khoảnh khắc', text: '', bg: root.KBD.bgFn(), max: 60, sendLabel: 'Lưu ảnh', closeOnSend: true, onSend: async (t) => { const r = await H.call('album', { act: 'add', cap: (t || '').trim() }); if (r.error) H.toast(r.error, 'bad'); else { H.toast('Đã lưu vào album 📸', 'good'); setTimeout(draw, 300); } } });
+    m.querySelector('#alSnap').onclick = () => root.KBD.open({ title: 'Ghi chú cho khoảnh khắc', text: '', bg: root.KBD.bgFn(), max: 60, sendLabel: 'Lưu ảnh', closeOnSend: true, onSend: async (t) => { const r = await H.call('album', { act: 'add', cap: (t || '').trim(), phase: H.phase ? H.phase() : 'day' }); if (r.error) H.toast(r.error, 'bad'); else { H.toast('Đã lưu vào album 📸', 'good'); setTimeout(draw, 300); } } });
     draw();
     // làm mới khi dữ liệu phòng đổi (bạn kia cũng chụp)
     const iv = setInterval(() => { if (!document.body.contains(m)) clearInterval(iv); else draw(); }, 4000);

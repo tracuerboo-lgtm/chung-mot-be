@@ -389,11 +389,14 @@
 
   /* ---------- một cửa vào cho server và bản chơi thử ---------- */
   /* ---------- chuỗi ngày cả hai cùng chăm + album khoảnh khắc ---------- */
-  const STREAK_BONUS = { 3: 20, 7: 50, 14: 100, 30: 250 };
+  // thưởng chuỗi ngày: mốc 3 ngày = 200 xu, sau đó cứ 5 ngày một mốc (5, 10, 15, 20…) mỗi mốc 250 xu
+  const streakBonus = (n) => (n === 3 ? 200 : (n >= 5 && n % 5 === 0 ? 250 : 0));
+  const nextMilestone = (n) => (n < 3 ? 3 : (Math.floor(n / 5) + 1) * 5);
   function addAlbum(room, t, growth, o) {
     const al = room.album || (room.album = []), stg = C.GROW.stages[room.stage || 0] || C.GROW.stages[0], lk = look(room);
     al.push({ id: Math.floor(t) + '' + Math.floor(Math.random() * 1000), t, slot: o.slot == null ? -1 : o.slot, who: o.who || '', cap: String(o.cap || '').slice(0, 60), auto: !!o.auto,
-      pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: growth == null ? 1 : Math.round(growth * 100) / 100 }), face: lk.face, stage: stg[1], icon: stg[2], wall: room.home.wall, floor: room.home.floor });
+      pet: Object.assign({}, room.pet, { wear: room.equip.wear, growth: growth == null ? 1 : Math.round(growth * 100) / 100 }), face: lk.face, stage: stg[1], icon: stg[2], wall: room.home.wall, floor: room.home.floor,
+      home: JSON.parse(JSON.stringify(room.home)), eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, phase: ['day', 'dusk', 'night'].includes(o.phase) ? o.phase : 'day' });
     if (al.length > 80) al.splice(0, al.length - 80);
   }
   function streakTick(room, t, d, ctx) {
@@ -401,15 +404,15 @@
     const st = room.streak || (room.streak = { count: 0, best: 0, last: null, claimed: {} });
     if (st.last === d.key) return;
     st.count = st.last === dayKey(t - 864e5) ? st.count + 1 : 1; st.last = d.key; st.best = Math.max(st.best, st.count);
-    const bonus = STREAK_BONUS[st.count] || (st.count > 30 && st.count % 30 === 0 ? 250 : 0);
+    const bonus = streakBonus(st.count);
     if (bonus && !st.claimed[st.count]) { st.claimed[st.count] = 1; room.coins += bonus; pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Hai bạn đã cùng chăm bé ${st.count} ngày liền! Thưởng ${bonus} xu` }); addAlbum(room, t, growthOf(room, t, ctx.gspeed || ctx.speed).g, { auto: true, cap: `${st.count} ngày cùng chăm bé liền` }); }
     else pushLog(room, t, { who: '', slot: -1, system: true, text: `🔥 Chuỗi cùng chăm bé: ${st.count} ngày` });
   }
   function streakView(room, slot, t) {
     const st = room.streak || { count: 0, best: 0, last: null }, k = dayKey(t), d = room.day || { actors: [false, false] };
     const alive = st.last === k || st.last === dayKey(t - 864e5), n = alive ? st.count : 0;
-    const nexts = [3, 7, 14, 30].find(x => x > n) || (Math.floor(n / 30) + 1) * 30;
-    return { count: n, best: st.best || 0, doneToday: st.last === k, me: !!d.actors[slot], partner: !!d.actors[1 - slot], next: nexts, nextBonus: STREAK_BONUS[nexts] || 250, atRisk: alive && st.last !== k };
+    const nexts = nextMilestone(n);
+    return { count: n, best: st.best || 0, doneToday: st.last === k, me: !!d.actors[slot], partner: !!d.actors[1 - slot], next: nexts, nextBonus: streakBonus(nexts), atRisk: alive && st.last !== k };
   }
   function albumRoute(room, slot, b, ctx) {
     const me = room.players[slot];
@@ -417,7 +420,7 @@
     const cap = String(b.cap || '').trim().slice(0, 60), manual = (room.album || []).filter(e => !e.auto && e.slot === slot).length;
     if (manual >= 40) return { error: 'Album của bạn đầy rồi, hãy xóa bớt ảnh cũ nhé.' };
     advance(room, ctx.now, ctx.speed, ctx.gspeed);
-    addAlbum(room, ctx.now, growthOf(room, ctx.now, ctx.gspeed || ctx.speed).g, { slot, who: dn(me), cap });
+    addAlbum(room, ctx.now, growthOf(room, ctx.now, ctx.gspeed || ctx.speed).g, { slot, who: dn(me), cap, phase: b.phase });
     room.bond += .5; return { ok: true };
   }
 

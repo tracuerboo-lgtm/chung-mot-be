@@ -181,3 +181,4 @@
 .tscene .sh-light { opacity: .35; }
 /* ánh sáng chiếu xiên (shader) chỉ có ban ngày: tối hẳn thì tắt, chiều tối rất nhẹ */
 .scene[data-phase="night"] .sh-light { opacity: 0 !important; } .scene[data-phase="dusk"] .sh-light { opacity: .22 !important; }
+.dc.ft { overflow: visible; } .dc.ft .ft-fx > circle, .dc.ft .ft-fx > ellipse { transform-box: fill-box; transform-origin: 50% 50%; }

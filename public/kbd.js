@@ -106,6 +106,7 @@
       <div class="kr"><button type="button" class="kk o w" data-a="num">${st.num ? 'ABC' : '123'}</button><button type="button" class="kk sp" data-a="space">${st.num ? 'dấu cách' : 'Tiếng Việt · Telex'}</button><button type="button" class="kk o w" data-a="send">${SL}</button></div>`;
     const f = el.querySelector('.kf'); f.scrollTop = f.scrollHeight;
   }
+  let guardUntil = 0;   // sau khi bấm Đóng, bỏ qua cú chạm ma (click) rơi xuống ô chat bên dưới để bàn phím không bật lại
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }
   document.addEventListener('pointerdown', (e) => {
     if (!el) return; const b = e.target.closest('.kbd button'); if (!b) return; e.preventDefault();
@@ -115,7 +116,7 @@
     else if (a === 'del') set([...st.text].slice(0, -1).join(''));
     else if (a === 'shift') { if (!st.num) { st.caps = !st.caps; draw(); } }
     else if (a === 'num') { st.num = !st.num; st.caps = false; draw(); }
-    else if (a === 'close') close();
+    else if (a === 'close') { guardUntil = performance.now() + 700; close(); }
     else if (a === 'send') { const o = st.o, t = st.text.trim(), cb = o.onSend; if (o.allowEmpty ? !!cb : (t && cb)) { if (!o.keep) set(''); cb(o.allowEmpty ? st.text : t); if (o.closeOnSend) close(); } }
   }, true);
 
@@ -137,8 +138,8 @@
       onSend: () => { i.dispatchEvent(new Event('change', { bubbles: true })); } });
     setTimeout(() => lift(i), 60);
   }
-  document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
-  document.addEventListener('click', (e) => { const i = pick(e); if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
+  document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; if (performance.now() < guardUntil) { i.blur(); return; } i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
+  document.addEventListener('click', (e) => { const i = pick(e); if (performance.now() < guardUntil) return; if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
   document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
-  window.KBD = { BGS, bgCss, open, close, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
+  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();

@@ -173,6 +173,13 @@
     return `<div class="scene tscene theme-${id}" data-phase="day" style="${st}"><div class="statics">${staticLayers({ theme: id, floor: t.floor, wall: t.wall, slots: { wallL: 'frame_sun', wallR: 'shelf_plant', ceil: 'lamp_pendant', floorL: 'plant_pot', floorR: 'lamp_floor', rug: 'rug_round' } }, { bed: 'bed_round', food: 'bowl_red', water: 'water_blue', toy: 'toy_ball' })}</div></div>`;
   };
 
+  /* ảnh chụp căn phòng thật (dùng cho album): đúng chủ đề, tường, sàn, đồ đặc và buổi sáng/chiều/tối lúc chụp */
+  const sceneThumb = (home, equip, phase) => {
+    home = home || {}; const t = THEME[home.theme] || THEME.cozy, th = THEME[home.theme] ? home.theme : 'cozy';
+    const st = `--wallc:${home.wall || t.wall};--fl1:${t.fl1};--fl2:${t.fl2};--base:${t.base};--curtain:${t.curtain};--p1:${t.p1 || 'transparent'};--p2:${t.p2 || 'transparent'}`;
+    return `<div class="scene tscene theme-${th}" data-phase="${phase || 'day'}" style="${st}"><div class="statics">${staticLayers(home.theme ? home : Object.assign({}, home, { theme: th }), equip || {})}</div><div class="tint"></div></div>`;
+  };
+
   /* ---------------- đồ trang trí ---------------- */
   const petInFrame = (breed, ci) => { const inner = P.renderPet(P.defaultConfig(breed, ci), { view: 'head', anim: false }).replace(/^<svg class="pet[^"]*"/, '<svg class="pet static ex-happy" x="9" y="6" width="50" height="40"'); return `<svg x="11" y="11" width="68" height="48" viewBox="0 0 68 48" overflow="hidden" style="overflow:hidden">${inner}</svg>`; };   // thú cưng nằm gọn trong ô tranh (cắt phần tai/viền thừa)
   const DECOR = {
@@ -409,5 +416,5 @@
   // đổi nhà/đồ mà không động tới bé
   function refresh(el, home, equip) { applyTheme(el, home); el.querySelector('.statics').innerHTML = staticLayers(home, equip); olSoon(el); }
 
-  root.HOME = { THEME, themeThumb, DECOR, TOY, FX, bowlSvg, foodSvg, bedSvg, windowSvg, mount, refresh, refs, applyTheme, hasItem, decorSvg: (id) => (DECOR[id] ? DECOR[id]() : ''), toySvg: (id) => (TOY[id] ? TOY[id]() : '') };
+  root.HOME = { THEME, themeThumb, sceneThumb, DECOR, TOY, FX, bowlSvg, foodSvg, bedSvg, windowSvg, mount, refresh, refs, applyTheme, hasItem, decorSvg: (id) => (DECOR[id] ? DECOR[id]() : ''), toySvg: (id) => (TOY[id] ? TOY[id]() : '') };
 })(typeof window !== 'undefined' ? window : globalThis);

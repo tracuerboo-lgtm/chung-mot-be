@@ -87,7 +87,7 @@
       };
       const drawSub = () => {
         const c = SHOP_CATS.find(x => x[0] === cat), list = c[3];
-        subEl.hidden = !list; subEl.innerHTML = list ? list.map(([k, nm, ic]) => `<button data-s="${k}" class="${k === subs[cat] ? 'on' : ''}">${ic} ${nm}</button>`).join('') : '';
+        subEl.hidden = !list; subEl.innerHTML = list ? list.map(([k, nm]) => `<button data-s="${k}" class="${k === subs[cat] ? 'on' : ''}">${nm}</button>`).join('') : '';
       };
       const drawGrid = () => {
         const items = C.items.filter(i => i.cat === cat && !i.drop && (subs[cat] === 'all' || i.slot === subs[cat]));
