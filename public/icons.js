@@ -77,7 +77,7 @@
   const MAP = {
     '🍖': 'feed', '🥩': 'feed', '🍗': 'feed', '🥣': 'bowl', '🍪': 'treat', '💧': 'water', '💦': 'water', '🛁': 'bath', '🪮': 'brush', '🐟': 'pate', '🦴': 'bone', '🥛': 'milk', '🥫': 'tuna', '🍱': 'pantry', '🧁': 'cake', '🥥': 'coconut',
     '🎾': 'play', '⚽': 'play', '🧸': 'toy', '🤗': 'heart', '💗': 'heart', '💕': 'heart', '💖': 'heart', '💞': 'heart', '❤': 'heart', '💌': 'heart', '🥰': 'heart', '😇': 'heart',
-    '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear', '👗': 'dress', '🛏': 'bed', '⌨': 'keyboard',
+    '🌳': 'tree', '🌲': 'tree', '🌱': 'leaf', '🍃': 'leaf', '🌿': 'leaf', '🪴': 'leaf', '😴': 'sleep', '🛌': 'bed', '💤': 'sleep', '☀': 'wake', '🛍': 'shop', '🛒': 'shop', '👕': 'wear', '👗': 'dress', '🛏': 'bed', '⌨': 'keyboard',
     '💡': 'bulb', '🔒': 'lock', '📋': 'mission', '🎮': 'game', '🏠': 'home', '🏡': 'home', '🪙': 'coin', '⭐': 'star', '🌟': 'star', '🎯': 'star', '✨': 'sparkle', '🎉': 'sparkle', '🫧': 'bubbles',
     '😊': 'mood', '🙂': 'mood', '😄': 'mood', '⚡': 'energy', '🔑': 'key', '🔥': 'flame', '📸': 'camera', '📷': 'camera', '🧹': 'broom', '🎲': 'dice', '🔊': 'sound', '🔇': 'mute', '🔈': 'sound', '🎁': 'gift', '🐾': 'paw', '📖': 'book', '📕': 'book', '📜': 'book', '⏱': 'clock', '🕒': 'clock', '🃏': 'cards', '🐿': 'squirrel', '🐭': 'mouse', '🐁': 'mouse', '✅': 'check', '✔': 'check',
   };

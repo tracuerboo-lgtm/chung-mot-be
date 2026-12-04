@@ -21,7 +21,7 @@
     bath: { role: 'tummy', cd: 300e3 }, brush: { role: 'tummy', cd: 90e3 },
     feed_pate: { role: 'tummy', base: 'feed', item: 'pate' }, treat_bone: { role: 'tummy', base: 'treat', item: 'snack_bone' }, water_milk: { role: 'tummy', base: 'water', item: 'milk' },
     feed_tuna: { role: 'tummy', base: 'feed', item: 'tuna' }, treat_cake: { role: 'tummy', base: 'treat', item: 'cake' }, water_coco: { role: 'tummy', base: 'water', item: 'coconut' },
-    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 20e3 },
+    clean: { role: 'any', cd: 2e3 }, play: { role: 'heart', cd: 60e3 }, cuddle: { role: 'heart', cd: 30e3 }, walk: { role: 'heart', cd: 600e3 }, sleep: { role: 'heart', cd: 20e3 }, nap: { role: 'heart', cd: 3600e3 },
   };
   C.items.filter(i => i.cat === 'food').forEach(i => { ACTIONS['eat_' + i.id] = { role: 'tummy', base: i.kind, item: i.id }; });
   const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -80,6 +80,7 @@
       if (!room.sleeping && napWindow(tm) && room.napDone !== napKey(tm) && tm - Math.max(room.lastAct[0] || 0, room.lastAct[1] || 0, (room.lastIn || [])[0] || 0, (room.lastIn || [])[1] || 0) >= IDLE_NAP && !(present && t - tm < 20 * 60e3)) { room.sleeping = true; room.autoSleep = true; room.forcedSleep = false; }
       else if (room.sleeping && room.autoSleep && !napWindow(tm)) { room.sleeping = false; room.autoSleep = false; }
       const dt = Math.min(1, left); left -= dt; const i = room.sleeping ? 1 : 0;
+      if (room.nap) { if (room.sleeping) { s.energy += 1.25 * dt; room.nap.left -= dt; if (room.nap.left <= 0) { room.sleeping = false; room.nap = null; room.forcedSleep = false; } } else room.nap = null; }   // ngủ trưa ~10 phút: hồi nhanh +15
       for (const k of Object.keys(DECAY)) if (!frozen.has(k) || (k === 'energy' && room.sleeping)) s[k] -= DECAY[k][i] * dt;   // đang ngủ thì năng lượng luôn hồi, kể cả khi chưa có bạn đồng hành
       if (!frozen.has('mood')) for (const k of ['satiety', 'water', 'hygiene']) if (s[k] < 20) s.mood -= 0.09 * dt;
       const np = (room.poops || []).length;   // bé đi vệ sinh bậy: chưa dọn thì bé bẩn dần, để lâu thì bé ốm
@@ -97,7 +98,7 @@
       if (!room.sleeping && (room.pooDue || 0) >= 1) { room.digest = (room.digest || 0) + dt; if (room.digest >= 3) { room.digest = 0; spawnPoop(room); } }
       for (const k of Object.keys(s)) s[k] = clamp(s[k]);
       if (!room.sleeping && s.energy <= 0) { room.sleeping = true; room.forcedSleep = true; }
-      if (room.sleeping && s.energy >= 100) { if (room.autoSleep) room.napDone = napKey(tm); room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; }
+      if (room.sleeping && s.energy >= 100) { if (room.autoSleep) room.napDone = napKey(tm); room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; room.nap = null; }
       const tBad = ['satiety', 'water', 'hygiene'].some(k => s[k] < 15), tGood = ['satiety', 'water', 'hygiene'].every(k => s[k] > 50);
       const hBad = ['mood', 'energy', 'affection'].some(k => s[k] < 15), hGood = ['mood', 'energy', 'affection'].every(k => s[k] > 50);
       if (!frozen.has('satiety')) room.trait.tummy = clamp(room.trait.tummy + (tBad ? -0.7 : tGood ? 0.25 : 0) * dt, -100, 100);
@@ -232,7 +233,7 @@
   function doAction(room, slot, id, ctx) {
     const a = ACTIONS[id], me = room.players[slot];
     if (!a) return { error: 'Hành động không tồn tại.' };
-    if (a.role !== 'any' && a.role !== me.role && !(id === 'sleep' && !room.players[1])) return { error: `Việc này thuộc vai "${ROLES[a.role].name}" — hãy nhờ bạn đồng hành.` };
+    if (a.role !== 'any' && a.role !== me.role && !((id === 'sleep' || id === 'nap') && !room.players[1])) return { error: `Việc này thuộc vai "${ROLES[a.role].name}" — hãy nhờ bạn đồng hành.` };
     const t = ctx.now; advance(room, t, ctx.speed, ctx.gspeed, true); ensureDay(room, t);
     const base = a.base || id, s = room.stats, left = (room.cd[base] || 0) - t;
     if (left > 0) return { error: 'Chờ chút nhé, chưa dùng lại được.', wait: left };
@@ -274,16 +275,20 @@
         s.mood += 26 + bonus; s.energy -= 12; s.satiety -= 5; s.water -= 7; msg = 'chơi đùa với bé' + (bonus ? ` bằng ${toy.name}` : ''); break; }
       case 'cuddle':
         if (sl) return asleepErr('Bé đang ngủ, đừng làm ồn.');
-        s.affection += 22; s.mood += 6; msg = 'vuốt ve bé'; break;
+        s.affection += 22; s.mood += 6; s.energy += 5; msg = 'vuốt ve bé'; break;
       case 'walk':
         if (sl) return asleepErr();
         if (s.energy < 30) return { error: 'Bé mệt quá, chưa đi dạo nổi.' };
         s.mood += 38; s.affection += 8; s.energy -= 22; s.water -= 14; s.satiety -= 9; s.hygiene -= 18;
         msg = 'dắt bé đi dạo (bé khát nước và dính đầy bụi 🌳)'; break;
+      case 'nap':
+        if (sl) return { error: 'Bé đang ngủ rồi mà.' };
+        if (s.energy >= 85) return { error: 'Bé còn khỏe re, chưa buồn ngủ trưa đâu!' };
+        room.sleeping = true; room.autoSleep = false; room.forcedSleep = false; room.nap = { left: 10 }; msg = 'cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi +15 năng lượng)'; anim = 'sleep'; break;
       case 'sleep':
         if (room.sleeping) {
-          if (s.energy < 55) { s.mood -= 10; fxmsg = 'Bé bị đánh thức sớm nên cáu ngủ…'; }
-          room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; msg = 'đánh thức bé dậy'; anim = 'wake';
+          if (s.energy < 55 && !room.nap) { s.mood -= 10; fxmsg = 'Bé bị đánh thức sớm nên cáu ngủ…'; }
+          room.sleeping = false; room.forcedSleep = false; room.autoSleep = false; room.nap = null; msg = 'đánh thức bé dậy'; anim = 'wake';
         } else { room.sleeping = true; room.autoSleep = false; msg = 'ru bé đi ngủ 😴'; anim = 'sleep'; }
         break;
       default: {   // đồ ăn cao cấp trong cửa hàng
@@ -293,7 +298,7 @@
           if (s.satiety >= 96) return { error: 'Bé no căng rồi, không ăn nổi nữa!' };
           if (s.satiety > 70) { s.mood -= 6; fxmsg = 'Bé ăn hơi nhiều, no quá…'; }
         }
-        const fx = C.foodFx(fd, room.pet.form); s.satiety += fx.sat; s.mood += fx.mood; s.hygiene += fx.hyg - (fd.kind === 'feed' ? 1 : 0);
+        const fx = C.foodFx(fd, room.pet.form); s.satiety += fx.sat; s.mood += fx.mood; s.energy += fx.en || 0; s.hygiene += fx.hyg - (fd.kind === 'feed' ? 1 : 0);
         msg = `cho bé ${fd.kind === 'feed' ? 'ăn' : 'thưởng'} ${fd.name} ${fd.em}`;
         if (fx.age) {   // đồ tăng trưởng: tối đa 4 lần/ngày
           const dm = ensureDay(room, t);

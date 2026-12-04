@@ -114,7 +114,7 @@
 
   function foodLine(it) {   // điểm cộng cho loài của bé (mèo hoặc chó)
     const f = C.foodFx(it, S.pet.form), parts = [];
-    if (f.sat) parts.push(`🍖 No +${f.sat}`); if (f.mood) parts.push(`😊 Vui +${f.mood}`); if (f.hyg) parts.push(`🫧 Sạch +${f.hyg}`); if (f.age) parts.push(`🌱 Lớn +${f.age}h`);
+    if (f.sat) parts.push(`🍖 No +${f.sat}`); if (f.mood) parts.push(`😊 Vui +${f.mood}`); if (f.hyg) parts.push(`🫧 Sạch +${f.hyg}`); if (f.en) parts.push(`⚡ Năng lượng +${f.en}`); if (f.age) parts.push(`🌱 Lớn +${f.age}h`);
     const love = it.by && it.by[S.pet.form] && ((it.by[S.pet.form].mood || 0) + (it.by[S.pet.form].sat || 0)) > 0;
     return parts.join(' · ') + (love ? ' · 💖 bé mê món này' : '');
   }

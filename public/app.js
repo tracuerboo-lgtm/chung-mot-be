@@ -247,7 +247,7 @@
   const ROLE = { tummy: { name: 'Quản gia bụng', icon: '🍖', stats: ['satiety', 'water', 'hygiene'] }, heart: { name: 'Bạn đồng hành', icon: '💗', stats: ['mood', 'energy', 'affection'] } };
   const ACTS = {
     tummy: [['feed', '🍖', 'Cho ăn'], ['treat', '🍪', 'Ném bánh quy'], ['water', '💧', 'Uống nước'], ['bath', '🛁', 'Tắm'], ['brush', '🪮', 'Chải lông'], ['clean', '🧹', 'Dọn vệ sinh'], ['feed_pate', '🐟', 'Pate', 'pate'], ['treat_bone', '🦴', 'Xương', 'snack_bone'], ['water_milk', '🥛', 'Sữa', 'milk'], ['feed_tuna', '🥫', 'Cá ngừ', 'tuna'], ['treat_cake', '🧁', 'Bánh kem', 'cake'], ['water_coco', '🥥', 'Nước dừa', 'coconut'], ['pantry', '🍱', 'Đồ ăn', '*food']],
-    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ'], ['clean', '🧹', 'Dọn vệ sinh']],
+    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ'], ['nap', '🛌', 'Ngủ trưa'], ['clean', '🧹', 'Dọn vệ sinh']],
   };
   const POKES = {
     tummy: ['🍖 Bé đói rồi nè!', '💧 Cho bé uống nước giúp mình', '🛁 Bé bốc mùi, tắm giúp mình nha', '🍪 Thưởng bé miếng bánh đi'],

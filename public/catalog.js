@@ -92,9 +92,13 @@
     ['f_chicken_rice', 'feed', 'Cơm gà rau củ', 45, '🍗', { sat: 58, mood: 6 }, { dog: { mood: 6 } }, ['bag', '#f0c070', 'chicken']],
     ['f_growth', 'feed', 'Hạt dinh dưỡng tăng trưởng', 90, '🌱', { sat: 40, mood: 5, age: 6 }, {}, ['bag', '#7fcf7a', 'leaf']],
     ['f_gourmet', 'feed', 'Set đồ ăn thượng hạng', 120, '🎁', { sat: 60, mood: 22, age: 3 }, {}, ['box', '#8a6fd6', 'star']],
+    ['f_oat_cookie', 'treat', 'Bánh yến mạch', 30, '🍪', { sat: 8, mood: 8, en: 10 }, {}, ['biscuit', '#d8b07a', 'mix']],
+    ['f_warm_milk', 'treat', 'Sữa ấm mật ong', 35, '🥛', { sat: 4, mood: 10, en: 14 }, { cat: { en: 2 } }, ['tube', '#f6e3b0', 'milk']],
+    ['f_stew_power', 'feed', 'Thịt hầm tăng lực', 60, '🍲', { sat: 42, mood: 6, en: 18 }, {}, ['can', '#d9803a', 'meat']],
+    ['f_energy_mix', 'feed', 'Hạt nạp năng lượng', 85, '⚡', { sat: 36, mood: 6, en: 26 }, {}, ['bag', '#ffd24d', 'star']],
   ];
   FOODS.forEach(([id, kind, name, price, em, fx, by, art]) => add('food', kind, id, name, price, { consumable: true, kind, em, fx, by, art }));
-  const foodFx = (it, form) => { const o = Object.assign({ sat: 0, mood: 0, hyg: 0, age: 0 }, it.fx); const d = (it.by && it.by[form]) || {}; Object.keys(d).forEach(k => { o[k] = (o[k] || 0) + d[k]; }); return o; };
+  const foodFx = (it, form) => { const o = Object.assign({ sat: 0, mood: 0, hyg: 0, age: 0, en: 0 }, it.fx); const d = (it.by && it.by[form]) || {}; Object.keys(d).forEach(k => { o[k] = (o[k] || 0) + d[k]; }); return o; };
 
   const BY_ID = {}; items.forEach(i => { BY_ID[i.id] = i; });
 
