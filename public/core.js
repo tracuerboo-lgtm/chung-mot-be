@@ -65,7 +65,7 @@
   const napWindow = (tm) => { const h = (((tm + 7 * 3600e3) % 864e5) + 864e5) % 864e5 / 3600e3; return (h >= 11 && h < 14) || h >= 22 || h < 6; };
   const IDLE_NAP = 15 * 60e3;
   const napKey = (tm) => { const x = tm + 7 * 3600e3, day = Math.floor(x / 864e5), h = (x % 864e5) / 3600e3; return h < 6 ? (day - 1) + 'n' : h >= 22 ? day + 'n' : day + 'd'; };   // mỗi khung ngủ một khoá, bé ngủ đủ rồi thì không ngủ lại trong cùng khung
-  function advance(room, t, speed, gspeed, present) {
+  function advance1(room, t, speed, gspeed, present) {
     const gr = growthOf(room, t, gspeed || speed);
     if (room.stage != null && gr.idx > room.stage) { pushLog(room, t, { who: '', slot: -1, system: true, text: `${room.pet.name} đã lớn thành ${gr.name}! ${gr.icon}`, grow: gr.id }); room.stage = gr.idx; addAlbum(room, t, gr.g, { auto: true, cap: `${room.pet.name} lớn thành ${gr.name}` }); }
     room.stage = gr.idx;
@@ -107,6 +107,52 @@
     }
     wk();
   }
+  /* ---------- bé thứ hai: các trường riêng từng bé được hoán đổi vào room để dùng lại toàn bộ luật cũ ---------- */
+  const PET_KEYS = ['pet', 'stats', 'trait', 'bond', 'sleeping', 'forcedSleep', 'autoSleep', 'napDone', 'nap', 'poops', 'unwell', 'digest', 'pooDue', 'stage', 'born', 'bonusAge', 'cd'];
+  const EQ_KEYS = ['wear', 'bed'];
+  function withPet(room, i, fn) {
+    if (!i || !room.p2) return fn();
+    const p2 = room.p2, keep = {}, eqKeep = {};
+    PET_KEYS.forEach(k => { keep[k] = room[k]; room[k] = p2[k]; });
+    EQ_KEYS.forEach(k => { eqKeep[k] = room.equip[k]; room.equip[k] = p2.equip[k]; });
+    try { return fn(); } finally {
+      PET_KEYS.forEach(k => { p2[k] = room[k]; room[k] = keep[k]; });
+      EQ_KEYS.forEach(k => { p2.equip[k] = room.equip[k]; room.equip[k] = eqKeep[k]; });
+    }
+  }
+  function advance(room, t, speed, gspeed, present) {
+    const t0 = room.t; advance1(room, t, speed, gspeed, present);
+    if (room.p2) { const t1 = room.t; room.t = t0; withPet(room, 1, () => advance1(room, t, speed, gspeed, present)); room.t = t1; }
+  }
+
+  /* ---------- mở khóa bé thứ hai ---------- */
+  const TWIN_LV = 12, TWIN_COINS = 150;
+  const bedsOwned = (room) => C.items.filter(i => i.cat === 'bed' && owned(room, i.id)).length;
+  function twinInfo(room) {
+    const tw = room.twin || {}, unlocked = maxLevelOf(room) >= TWIN_LV && room.stage >= 2 && !!room.players[1];
+    const s1 = bedsOwned(room) >= 2, s2 = (tw.days || 0) >= 2 && !!tw.both;
+    return { unlocked, done: !!room.p2, lv: TWIN_LV, reward: TWIN_COINS, days: Math.min(2, tw.days || 0), both: !!tw.both, steps: [s1, s2, !!room.p2] };
+  }
+  function twinTick(room, ctx) {
+    if (room.p2 || !room.players[1] || !twinInfo(room).unlocked) return;
+    const tw = room.twin || (room.twin = { days: 0, last: null, bad: false, seen: false, both: false }), k = dayKey(ctx.now);
+    if (tw.last !== k) { if (tw.last && tw.seen) tw.days = tw.bad ? 0 : (tw.days || 0) + 1; tw.last = k; tw.bad = false; tw.seen = false; }
+    tw.seen = true; if (['satiety', 'water', 'hygiene', 'mood'].some(x => room.stats[x] < 25)) tw.bad = true;
+    if (ctx.online && ctx.online(0) && ctx.online(1)) tw.both = true;
+  }
+  function adoptSecond(room, slot, b, ctx) {
+    const ti = twinInfo(room);
+    if (room.p2) return { error: 'Nhà mình đã có hai bé rồi.' };
+    if (!ti.unlocked) return { error: 'Chưa mở khóa bé thứ hai.' };
+    if (!ti.steps[0]) return { error: 'Hãy mua giường thứ hai trước nhé.' };
+    if (!ti.steps[1]) return { error: 'Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.' };
+    const pet = cleanPet(b.pet), t = ctx.now;
+    room.p2 = { pet, stats: { satiety: 58, water: 62, hygiene: 85, mood: 62, energy: 85, affection: 55 }, trait: { tummy: 0, heart: 0 }, bond: 0, cd: {}, sleeping: false, forcedSleep: false, stage: 0, born: t, poops: [], equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, bed: 'bed_round' } };
+    room.coins += TWIN_COINS;
+    pushLog(room, t, { who: '', slot: -1, system: true, text: `${pet.name} đã về nhà! Thêm một bé nữa, thưởng ${TWIN_COINS} xu 🎉` });
+    return { coins: TWIN_COINS };
+  }
+
   function spawnPoop(room) {
     room.poops = room.poops || [];
     if (room.poops.length >= 4) { room.pooDue = Math.min(room.pooDue, 1); return; }
@@ -210,7 +256,7 @@
   }
 
   /* ---------- view: mỗi người chỉ thấy số của vai mình ---------- */
-  function view(room, slot, ctx) {
+  function view0(room, slot, ctx) {
     const me = room.players[slot], other = room.players[1 - slot], t = ctx.now;
     ensureDay(room, t);
     const myStats = {}, cd = {};
@@ -230,6 +276,14 @@
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
+  }
+
+  const P2_DROP = ['code', 'serverNow', 'speed', 'maxLevel', 'you', 'partner', 'coins', 'inv', 'home', 'streak', 'album', 'missions', 'goals', 'gameCoins', 'gameCap', 'log', 'chat', 'twin'];
+  function view(room, slot, ctx) {
+    const v = view0(room, slot, ctx);
+    v.twin = twinInfo(room);
+    if (room.p2) { const w = withPet(room, 1, () => view0(room, slot, ctx)); P2_DROP.forEach(k => delete w[k]); v.p2 = w; }
+    return v;
   }
 
   /* ---------- hành động chăm bé ---------- */
@@ -442,8 +496,14 @@
     room.bond += .5; return { ok: true };
   }
 
+  const PET_ROUTES = ['action', 'rename', 'equip'];
   function handle(room, slot, route, b, ctx) {
-    room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed, true);
+    room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed, true); twinTick(room, ctx);
+    if (route === 'adopt2') { const r = adoptSecond(room, slot, b || {}, ctx); return r.error ? { json: r } : { json: { ok: true, coins: r.coins }, event: { type: 'adopt2', slot }, save: true }; }
+    const pi = b && +b.pi === 1 && room.p2 ? 1 : 0;
+    return PET_ROUTES.includes(route) ? withPet(room, pi, () => handle1(room, slot, route, b, ctx)) : handle1(room, slot, route, b, ctx);
+  }
+  function handle1(room, slot, route, b, ctx) {
     const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy, wear: r.wear }, event: ev, save: true });
     switch (route) {
       case 'action': { const r = doAction(room, slot, String(b.action), ctx); return done(r, { type: 'action', slot, action: String(b.action), anim: r.anim, variant: r.variant }); }
@@ -480,5 +540,5 @@
     };
   }
 
-  return { ROLES, DECAY, ACTIONS, newRoom, advance, personality, look, view, doAction, handle, cleanPet, defaultHome, ensureDay, owned, pushLog, dayKey };
+  return { ROLES, DECAY, ACTIONS, withPet, twinInfo, newRoom, advance, personality, look, view, doAction, handle, cleanPet, defaultHome, ensureDay, owned, pushLog, dayKey };
 });
