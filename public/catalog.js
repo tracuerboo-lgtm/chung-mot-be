@@ -64,7 +64,7 @@
     ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['sword', 'back', 'Kiếm ninja', 170],
   ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
   // phụ kiện hiếm: chỉ nhận qua nhiệm vụ hành trình (hiện trong cửa hàng nhưng khóa)
-  [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm'], ['rocket', 'back', 'Ba lô tên lửa']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
+  [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
   // bát ăn / bát uống
   [['bowl_red', 'Bát đỏ', 0], ['bowl_blue', 'Bát sứ xanh', 60], ['bowl_gold', 'Bát vàng', 160], ['bowl_fish', 'Bát hình cá', 120], ['bowl_paw', 'Bát dấu chân', 100], ['bowl_green', 'Bát xanh lá', 50], ['bowl_purple', 'Bát tím', 60], ['bowl_heart', 'Bát trái tim', 110], ['bowl_star', 'Bát ngôi sao', 120], ['bowl_dots', 'Bát chấm bi', 80]].forEach(([id, name, price]) => add('bowl', 'food', id, name, price));
   [['water_blue', 'Bát nước xanh', 0], ['water_glass', 'Bát nước thủy tinh', 60], ['water_mug', 'Cốc nước', 80], ['water_pink', 'Bát nước hồng', 70], ['water_fountain', 'Đài phun nước', 180], ['water_mint', 'Cốc bạc hà', 70], ['water_heart', 'Bát nước trái tim', 110], ['water_star', 'Bát nước ngôi sao', 120], ['water_dots', 'Bát nước chấm bi', 80], ['water_orange', 'Bát nước cam', 60]].forEach(([id, name, price]) => add('bowl', 'water', id, name, price));
@@ -152,7 +152,7 @@
     { id: 'g_walk3', m: 'walk', target: 3, label: 'Dắt bé đi dạo 3 lần', reward: 70 },
     { id: 'g_walk10', m: 'walk', target: 10, label: 'Dắt bé đi dạo 10 lần', reward: 130 },
     { id: 'g_walk25', m: 'walk', target: 25, label: 'Dắt bé đi dạo 25 lần', reward: 220 },
-    { id: 'g_walk50', m: 'walk', target: 50, label: 'Dắt bé đi dạo 50 lần', reward: 350, wear: 'rocket' },
+    { id: 'g_walk50', m: 'walk', target: 50, label: 'Dắt bé đi dạo 50 lần', reward: 350 },
     { id: 'g_walk100', m: 'walk', target: 100, label: 'Dắt bé đi dạo 100 lần', reward: 550 },
     { id: 'g_care30', m: 'care', target: 30, label: 'Chăm bé tổng cộng 30 lần', reward: 100 },
     { id: 'g_care100', m: 'care', target: 100, label: 'Chăm bé tổng cộng 100 lần', reward: 200 },
