@@ -5259,11 +5259,12 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } },
   };
-  const sess = {
-    get() { try { return JSON.parse(sessionStorage.getItem('petduo.session')); } catch (e) { return null; } },
-    set(v) { try { sessionStorage.setItem('petduo.session', JSON.stringify(v)); } catch (e) { /* bỏ qua */ } },
-    clear() { try { sessionStorage.removeItem('petduo.session'); } catch (e) { /* bỏ qua */ } },
+  const sess = {   // nhớ phòng trên máy: sessionStorage (theo tab) + localStorage (sống qua khi đóng app)
+    get() { for (const st of ['sessionStorage', 'localStorage']) { try { const v = JSON.parse(window[st].getItem('petduo.session')); if (v && v.room && v.token) return v; } catch (e) { /* bỏ qua */ } } return null; },
+    set(v) { const j = JSON.stringify(v); try { sessionStorage.setItem('petduo.session', j); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('petduo.session', j); } catch (e) { /* bỏ qua */ } },
+    clear() { try { sessionStorage.removeItem('petduo.session'); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem('petduo.session'); } catch (e) { /* bỏ qua */ } },
   };
+
   const api = (p, body) => fetch('/api/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json()).catch(() => ({ error: 'Không kết nối được máy chủ.' }));
   const get = (p) => fetch('/api/' + p).then(r => r.json()).catch(() => ({ error: 'Không kết nối được máy chủ.' }));
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -5617,7 +5618,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   window.ICON.start();
   renderHome();
   const hash = location.hash.replace('#', '').toUpperCase(), saved = sess.get();
-  if (saved && saved.room) enterGame(saved);
+  if (saved && saved.room) { enterGame(saved); setTimeout(() => { if (!S && me === saved) { leaveGame(); show('home'); renderHome(); } }, 15000); }   // phòng cũ không còn: tự về màn hình chính
   else if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
 })();
 
