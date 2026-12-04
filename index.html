@@ -1105,6 +1105,8 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 .pola .pic.scn .tscene, .pola .pic.scn .tscene * { animation: none !important; transition: none !important; }
 .pola .pic.scn svg.pet { width: 104%; bottom: -6%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
 .pola .pic.scn::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 48%, rgba(50,25,20,.3) 100%); }
+.pwrow > span { text-align: left; display: flex; justify-content: space-between; align-items: baseline; }
+.pwrow .forgot { float: none; padding: 2px 0 2px 8px; cursor: pointer; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1609,7 +1611,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
       <p class="sub fit1"><span>Hai người, một bé thú cưng, mỗi người giữ một nửa việc chăm.</span><span>Bé lớn lên theo cách hai bạn chăm.</span></p>
       <p class="adopt" id="adoptInfo" hidden></p>
       <label class="field"><span>Tên của bạn</span><input id="myName" maxlength="14" placeholder="Ví dụ: Mochi" autocomplete="off"></label>
-      <label class="field pwrow"><span>🔒 Mật khẩu phòng</span><input id="myPass" type="password" maxlength="40" placeholder="Đặt hoặc nhập mật khẩu" autocomplete="off"></label>
+      <div class="field pwrow"><span>Mật khẩu phòng</span><input id="myPass" type="password" maxlength="40" placeholder="Đặt hoặc nhập mật khẩu" autocomplete="off"></div>
       <button class="btn big" id="btnNew">📖 Mở sách, đến tiệm thú cưng</button>
       <div class="or">hoặc vào phòng của người ấy</div>
       <div class="row">
@@ -1632,7 +1634,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
       <h3 id="jnTitle"></h3>
       <p id="jnRole" class="sub"></p>
       <label class="field"><span>Tên của bạn</span><input id="jnName" maxlength="14" autocomplete="off"></label>
-      <label class="field pwrow"><span>🔒 Mật khẩu phòng</span><input id="jnPass" type="password" maxlength="40" autocomplete="off"></label>
+      <div class="field pwrow"><span>Mật khẩu phòng</span><input id="jnPass" type="password" maxlength="40" autocomplete="off"></div>
       <button class="btn big" id="btnJoinGo">💞 Vào nuôi bé</button>
       <p class="err" id="jnErr"></p>
     </div>
@@ -1693,7 +1695,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a61d"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a641"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>

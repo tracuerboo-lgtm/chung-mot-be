@@ -529,3 +529,5 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 .pola .pic.scn .tscene, .pola .pic.scn .tscene * { animation: none !important; transition: none !important; }
 .pola .pic.scn svg.pet { width: 104%; bottom: -6%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
 .pola .pic.scn::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 48%, rgba(50,25,20,.3) 100%); }
+.pwrow > span { text-align: left; display: flex; justify-content: space-between; align-items: baseline; }
+.pwrow .forgot { float: none; padding: 2px 0 2px 8px; cursor: pointer; }
