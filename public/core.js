@@ -47,7 +47,7 @@
   function pushLog(room, t, e) { room.log.push(Object.assign({ t }, e)); if (room.log.length > 200) room.log.splice(0, room.log.length - 200); }
   function ensureDay(room, t) {
     const k = dayKey(t);
-    if (!room.day || room.day.key !== k) room.day = { key: k, counts: {}, claimed: {}, gameCoins: 0, actors: [false, false] };
+    if (!room.day || room.day.key !== k) room.day = { key: k, counts: {}, claimed: {}, gameCoins: 0, ads: 0, actors: [false, false] };
     return room.day;
   }
 
@@ -274,12 +274,12 @@
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
       goals: C.GOALS.map(g => ({ id: g.id, m: g.m, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
-      gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
+      gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP, ads: { n: room.day.ads || 0, max: C.AD.daily, coins: C.AD.coins },
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
   }
 
-  const P2_DROP = ['code', 'serverNow', 'speed', 'maxLevel', 'you', 'partner', 'coins', 'inv', 'home', 'streak', 'album', 'missions', 'goals', 'gameCoins', 'gameCap', 'log', 'chat', 'twin'];
+  const P2_DROP = ['code', 'serverNow', 'speed', 'maxLevel', 'you', 'partner', 'coins', 'inv', 'home', 'streak', 'album', 'missions', 'goals', 'gameCoins', 'gameCap', 'ads', 'log', 'chat', 'twin'];
   function view(room, slot, ctx) {
     const v = view0(room, slot, ctx);
     v.twin = twinInfo(room);
@@ -447,6 +447,23 @@
     pushLog(room, ctx.now, { who: dn(room.players[slot]), slot, text: `${dn(room.players[slot])} nhận ${m.reward} xu từ nhiệm vụ “${m.label}” 🎯` });
     return { ok: true, coins: m.reward };
   }
+  /* ---------- quảng cáo thưởng: máy chủ cấp phiên (nonce) rồi chỉ cộng xu khi phiên hợp lệ + đã xem đủ thời gian ---------- */
+  function adStart(room, slot, ctx) {
+    const d = ensureDay(room, ctx.now);
+    if ((d.ads || 0) >= C.AD.daily) return { error: 'Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.' };
+    if (room.adLast && ctx.now - room.adLast < C.AD.cooldownMs) return { error: 'Nghỉ một chút rồi xem tiếp nhé.' };
+    const nonce = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+    room.adNonce = { id: nonce, t: ctx.now, slot }; return { ok: true, nonce };
+  }
+  function adReward(room, slot, b, ctx) {
+    const d = ensureDay(room, ctx.now), n = room.adNonce; room.adNonce = null;
+    if (!n || n.id !== String(b.nonce || '') || n.slot !== slot) return { error: 'Phiên quảng cáo không hợp lệ.' };
+    if (ctx.now - n.t < C.AD.minWatchMs) return { error: 'Cần xem hết quảng cáo mới nhận được xu.' };
+    if ((d.ads || 0) >= C.AD.daily) return { error: 'Hôm nay đã xem đủ quảng cáo rồi.' };
+    d.ads = (d.ads || 0) + 1; room.adLast = ctx.now; room.coins += C.AD.coins;
+    pushLog(room, ctx.now, { who: dn(room.players[slot]), slot, text: `${dn(room.players[slot])} xem quảng cáo, cả nhà nhận ${C.AD.coins} xu ▶` });
+    return { ok: true, coins: C.AD.coins };
+  }
   function gameResult(room, slot, b, ctx) {
     const g = C.GAMES[b.game]; if (!g) return { error: 'Mini game không có.' }; if (g.only && room.pet.form !== g.only) return { error: 'Mini game này không dành cho bé nhà mình.' };
     const mlv = maxLevelOf(room); if (mlv < C.GAME_SYSTEM_LV) return { error: `Mini game mở khi một trong hai người đạt cấp ${C.GAME_SYSTEM_LV}.` }; if (mlv < (g.lv || 0)) return { error: `${g.name} mở khóa ở cấp ${g.lv}.` };
@@ -522,6 +539,8 @@
       case 'profile': { const r = setProfile(room, slot, b, ctx); return done(r, { type: 'profile', slot }); }
       case 'goal': { const r = claimGoal(room, slot, String(b.goal), ctx); return done(r, { type: 'claim', slot }); }
       case 'claim': { const r = claim(room, slot, String(b.mission), ctx); return done(r, { type: 'claim', slot }); }
+      case 'adstart': { const r = adStart(room, slot, ctx); return r.error ? { json: r } : { json: { ok: true, nonce: r.nonce }, save: true }; }
+      case 'adreward': { const r = adReward(room, slot, b, ctx); return done(r, { type: 'claim', slot }); }
       case 'album': { const r = albumRoute(room, slot, b, ctx); return done(r, { type: 'album', slot }); }
       case 'game': { const r = gameResult(room, slot, b, ctx); return done(r, { type: 'game', slot }); }
     }

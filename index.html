@@ -1169,6 +1169,17 @@ body:not(.kbd-inline) #chatDock { background: none !important; }
 body.kbd-inline #chatDock { border: 2.5px solid #4a2c2a; border-radius: 16px; padding: 8px 6px 6px; margin: 6px 0 0; background-color: #fff3d8; }
 body.kbd-inline #chatDock #chatForm { margin: 0 2px 2px; }
 body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px 0 0; padding: 0; background: none !important; box-shadow: none; }
+/* ===== quảng cáo thưởng (bản thử) ===== */
+.adov { position: fixed; inset: 0; z-index: 100000; background: rgba(40,20,36,.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.adcardx { width: min(340px, 100%); background: linear-gradient(180deg, #fffaf0, #fbe9cf); border: 3px solid #4a2c2a; border-radius: 22px; box-shadow: 0 5px 0 #4a2c2a, 0 20px 30px rgba(0,0,0,.35); padding: 12px 14px 14px; text-align: center; }
+.adtag { display: inline-block; font: 800 11px var(--font-h, inherit); letter-spacing: .04em; color: #4a2c2a; background: #ffd24d; border: 2px solid #4a2c2a; border-radius: 10px; padding: 2px 8px; }
+.adbody { margin: 10px 0 8px; min-height: 150px; border-radius: 16px; border: 2.5px solid #4a2c2a; background: linear-gradient(135deg, #ffe0a8, #ff9db5 55%, #9fd6ee); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; color: #4a2c2a; }
+.adbody b { font-size: 15px; line-height: 1.25; } .adbody small { font-size: 12.5px; opacity: .8; }
+.adpet { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffc9a0 60%, #e89a5c); border: 3px solid #4a2c2a; animation: adbounce 1s ease-in-out infinite alternate; } @keyframes adbounce { to { transform: translateY(-8px) scale(1.05); } }
+.adbar { height: 10px; border: 2px solid #4a2c2a; border-radius: 6px; background: #fff; overflow: hidden; } .adbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd24d, #ff9d3d); }
+.adrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 36px; } .adcnt { font-weight: 800; color: #4a2c2a; flex: 1; } .adrow .btn { min-width: 90px; }
+.mission.adcard { background: linear-gradient(180deg, #eaf8ff, #cfeeff); } .mission.adcard .btn { min-width: 74px; }
+.adrow [hidden] { display: none !important; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1757,7 +1768,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12c32f"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12c521"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2352,6 +2363,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 15 } };
   const GAME_SYSTEM_LV = 5; // hệ thống mini game mở khi một trong hai người chăm đạt cấp này
   const GAME_DAILY_CAP = 150;
+  const AD = { daily: 5, coins: 40, minWatchMs: 4000, cooldownMs: 15000 };   // quảng cáo thưởng: số lượt/ngày, xu mỗi lượt, thời gian xem tối thiểu, nghỉ giữa các lượt
   const START_COINS = 120;
   // lớn lên theo thời gian thật: g = tuổi / days; mỗi mốc [id, tên, icon, g bắt đầu]
   const GROW = { days: 30, stages: [['baby', 'Sơ sinh', '🍼', 0], ['kid', 'Bé con', '🐣', .1], ['teen', 'Thiếu niên', '🐾', .33], ['adult', 'Trưởng thành', '⭐', .7]] };
@@ -2368,7 +2380,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, AD, START_COINS, GROW };
 });
 
 </script>
@@ -2422,7 +2434,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   function pushLog(room, t, e) { room.log.push(Object.assign({ t }, e)); if (room.log.length > 200) room.log.splice(0, room.log.length - 200); }
   function ensureDay(room, t) {
     const k = dayKey(t);
-    if (!room.day || room.day.key !== k) room.day = { key: k, counts: {}, claimed: {}, gameCoins: 0, actors: [false, false] };
+    if (!room.day || room.day.key !== k) room.day = { key: k, counts: {}, claimed: {}, gameCoins: 0, ads: 0, actors: [false, false] };
     return room.day;
   }
 
@@ -2649,12 +2661,12 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
       goals: C.GOALS.map(g => ({ id: g.id, m: g.m, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
-      gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
+      gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP, ads: { n: room.day.ads || 0, max: C.AD.daily, coins: C.AD.coins },
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
   }
 
-  const P2_DROP = ['code', 'serverNow', 'speed', 'maxLevel', 'you', 'partner', 'coins', 'inv', 'home', 'streak', 'album', 'missions', 'goals', 'gameCoins', 'gameCap', 'log', 'chat', 'twin'];
+  const P2_DROP = ['code', 'serverNow', 'speed', 'maxLevel', 'you', 'partner', 'coins', 'inv', 'home', 'streak', 'album', 'missions', 'goals', 'gameCoins', 'gameCap', 'ads', 'log', 'chat', 'twin'];
   function view(room, slot, ctx) {
     const v = view0(room, slot, ctx);
     v.twin = twinInfo(room);
@@ -2822,6 +2834,23 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
     pushLog(room, ctx.now, { who: dn(room.players[slot]), slot, text: `${dn(room.players[slot])} nhận ${m.reward} xu từ nhiệm vụ “${m.label}” 🎯` });
     return { ok: true, coins: m.reward };
   }
+  /* ---------- quảng cáo thưởng: máy chủ cấp phiên (nonce) rồi chỉ cộng xu khi phiên hợp lệ + đã xem đủ thời gian ---------- */
+  function adStart(room, slot, ctx) {
+    const d = ensureDay(room, ctx.now);
+    if ((d.ads || 0) >= C.AD.daily) return { error: 'Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.' };
+    if (room.adLast && ctx.now - room.adLast < C.AD.cooldownMs) return { error: 'Nghỉ một chút rồi xem tiếp nhé.' };
+    const nonce = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+    room.adNonce = { id: nonce, t: ctx.now, slot }; return { ok: true, nonce };
+  }
+  function adReward(room, slot, b, ctx) {
+    const d = ensureDay(room, ctx.now), n = room.adNonce; room.adNonce = null;
+    if (!n || n.id !== String(b.nonce || '') || n.slot !== slot) return { error: 'Phiên quảng cáo không hợp lệ.' };
+    if (ctx.now - n.t < C.AD.minWatchMs) return { error: 'Cần xem hết quảng cáo mới nhận được xu.' };
+    if ((d.ads || 0) >= C.AD.daily) return { error: 'Hôm nay đã xem đủ quảng cáo rồi.' };
+    d.ads = (d.ads || 0) + 1; room.adLast = ctx.now; room.coins += C.AD.coins;
+    pushLog(room, ctx.now, { who: dn(room.players[slot]), slot, text: `${dn(room.players[slot])} xem quảng cáo, cả nhà nhận ${C.AD.coins} xu ▶` });
+    return { ok: true, coins: C.AD.coins };
+  }
   function gameResult(room, slot, b, ctx) {
     const g = C.GAMES[b.game]; if (!g) return { error: 'Mini game không có.' }; if (g.only && room.pet.form !== g.only) return { error: 'Mini game này không dành cho bé nhà mình.' };
     const mlv = maxLevelOf(room); if (mlv < C.GAME_SYSTEM_LV) return { error: `Mini game mở khi một trong hai người đạt cấp ${C.GAME_SYSTEM_LV}.` }; if (mlv < (g.lv || 0)) return { error: `${g.name} mở khóa ở cấp ${g.lv}.` };
@@ -2897,6 +2926,8 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
       case 'profile': { const r = setProfile(room, slot, b, ctx); return done(r, { type: 'profile', slot }); }
       case 'goal': { const r = claimGoal(room, slot, String(b.goal), ctx); return done(r, { type: 'claim', slot }); }
       case 'claim': { const r = claim(room, slot, String(b.mission), ctx); return done(r, { type: 'claim', slot }); }
+      case 'adstart': { const r = adStart(room, slot, ctx); return r.error ? { json: r } : { json: { ok: true, nonce: r.nonce }, save: true }; }
+      case 'adreward': { const r = adReward(room, slot, b, ctx); return done(r, { type: 'claim', slot }); }
       case 'album': { const r = albumRoute(room, slot, b, ctx); return done(r, { type: 'album', slot }); }
       case 'game': { const r = gameResult(room, slot, b, ctx); return done(r, { type: 'game', slot }); }
     }
@@ -3170,7 +3201,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   /* ---------- fetch giả ---------- */
   const realFetch = window.fetch ? window.fetch.bind(window) : null;
   const reply = (o) => ({ ok: true, json: () => Promise.resolve(o) });
-  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album', 'adopt2'];
+  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album', 'adstart', 'adreward', 'adopt2'];
   const cleanName = (n) => (typeof n === 'string' ? n.trim().slice(0, 14) : '') || 'Bạn';
   // đếm số phòng đã tạo (dùng khi bộ đếm chung chưa có): thử get() của collection, không có thì đọc 1 lần qua onSnapshot
   async function countRooms() {
@@ -4724,6 +4755,20 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Gâu! Hôm nay vui ghê!": "Woof! Today is so fun!",
 "Bé ổn, nhưng đừng quên bé nhé, meo.": "I am okay, but don’t forget about me, meow.",
 "Bé ổn, nhưng đừng quên bé nhé, gâu.": "I am okay, but don’t forget about me, woof.",
+"Quảng cáo thử nghiệm": "Test ad",
+"Đây là quảng cáo giả để thử tính năng": "This is a fake ad for testing the feature",
+"Xem hết để nhận xu cho cả nhà": "Watch it all to earn coins for your home",
+"Thoát": "Exit",
+"Nhận thưởng": "Claim reward",
+"Xem quảng cáo nhận xu": "Watch an ad for coins",
+"Lượt hôm nay: {0}/{1}": "Today: {0}/{1}",
+"Hết lượt": "No more today",
+"Cần xem hết quảng cáo để nhận xu nhé.": "Watch the whole ad to get coins.",
+"Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.": "You have watched all of today’s ads. Come back tomorrow!",
+"Nghỉ một chút rồi xem tiếp nhé.": "Take a short break, then watch again.",
+"Phiên quảng cáo không hợp lệ.": "Invalid ad session.",
+"Cần xem hết quảng cáo mới nhận được xu.": "You need to watch the whole ad to get coins.",
+"Hôm nay đã xem đủ quảng cáo rồi.": "You have watched all of today’s ads.",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -6044,6 +6089,20 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Gâu! Hôm nay vui ghê!": "汪！今天好开心！",
 "Bé ổn, nhưng đừng quên bé nhé, meo.": "我挺好的，但别忘了我哦，喵。",
 "Bé ổn, nhưng đừng quên bé nhé, gâu.": "我挺好的，但别忘了我哦，汪。",
+"Quảng cáo thử nghiệm": "测试广告",
+"Đây là quảng cáo giả để thử tính năng": "这是用于测试功能的模拟广告",
+"Xem hết để nhận xu cho cả nhà": "看完即可为全家获得金币",
+"Thoát": "退出",
+"Nhận thưởng": "领取奖励",
+"Xem quảng cáo nhận xu": "看广告领金币",
+"Lượt hôm nay: {0}/{1}": "今日次数：{0}/{1}",
+"Hết lượt": "次数已用完",
+"Cần xem hết quảng cáo để nhận xu nhé.": "需要看完广告才能获得金币。",
+"Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.": "今天的广告已经看完啦，明天再来吧。",
+"Nghỉ một chút rồi xem tiếp nhé.": "休息一下再继续看吧。",
+"Phiên quảng cáo không hợp lệ.": "广告会话无效。",
+"Cần xem hết quảng cáo mới nhận được xu.": "需要看完广告才能获得金币。",
+"Hôm nay đã xem đủ quảng cáo rồi.": "今天的广告已经看完了。",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -7364,6 +7423,20 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Gâu! Hôm nay vui ghê!": "멍! 오늘 정말 즐거워요!",
 "Bé ổn, nhưng đừng quên bé nhé, meo.": "저는 괜찮지만 잊지 말아 주세요, 야옹.",
 "Bé ổn, nhưng đừng quên bé nhé, gâu.": "저는 괜찮지만 잊지 말아 주세요, 멍.",
+"Quảng cáo thử nghiệm": "테스트 광고",
+"Đây là quảng cáo giả để thử tính năng": "기능 테스트용 가짜 광고예요",
+"Xem hết để nhận xu cho cả nhà": "끝까지 보면 우리 집에 코인이 들어와요",
+"Thoát": "나가기",
+"Nhận thưởng": "보상 받기",
+"Xem quảng cáo nhận xu": "광고 보고 코인 받기",
+"Lượt hôm nay: {0}/{1}": "오늘 횟수: {0}/{1}",
+"Hết lượt": "횟수 소진",
+"Cần xem hết quảng cáo để nhận xu nhé.": "광고를 끝까지 봐야 코인을 받아요.",
+"Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.": "오늘 광고를 모두 봤어요. 내일 다시 오세요!",
+"Nghỉ một chút rồi xem tiếp nhé.": "잠깐 쉬었다가 다시 봐 주세요.",
+"Phiên quảng cáo không hợp lệ.": "광고 세션이 올바르지 않아요.",
+"Cần xem hết quảng cáo mới nhận được xu.": "광고를 끝까지 봐야 코인을 받을 수 있어요.",
+"Hôm nay đã xem đủ quảng cáo rồi.": "오늘 광고를 모두 봤어요.",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -8684,6 +8757,20 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Gâu! Hôm nay vui ghê!": "ワン！今日は楽しいね！",
 "Bé ổn, nhưng đừng quên bé nhé, meo.": "元気だけど、忘れないでね、ニャ。",
 "Bé ổn, nhưng đừng quên bé nhé, gâu.": "元気だけど、忘れないでね、ワン。",
+"Quảng cáo thử nghiệm": "テスト広告",
+"Đây là quảng cáo giả để thử tính năng": "機能テスト用のダミー広告です",
+"Xem hết để nhận xu cho cả nhà": "最後まで見ると、おうち全体にコインがもらえるよ",
+"Thoát": "閉じる",
+"Nhận thưởng": "報酬を受け取る",
+"Xem quảng cáo nhận xu": "広告を見てコインをもらう",
+"Lượt hôm nay: {0}/{1}": "今日の回数：{0}/{1}",
+"Hết lượt": "今日は終了",
+"Cần xem hết quảng cáo để nhận xu nhé.": "広告を最後まで見るとコインがもらえるよ。",
+"Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.": "今日の広告は全部見たよ。また明日ね！",
+"Nghỉ một chút rồi xem tiếp nhé.": "少し休んでからまた見てね。",
+"Phiên quảng cáo không hợp lệ.": "広告セッションが無効です。",
+"Cần xem hết quảng cáo mới nhận được xu.": "広告を最後まで見ないとコインはもらえないよ。",
+"Hôm nay đã xem đủ quảng cáo rồi.": "今日の広告は全部見たよ。",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -10004,6 +10091,20 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Gâu! Hôm nay vui ghê!": "โฮ่ง! วันนี้สนุกจัง!",
 "Bé ổn, nhưng đừng quên bé nhé, meo.": "หนูสบายดี แต่อย่าลืมหนูนะ เหมียว",
 "Bé ổn, nhưng đừng quên bé nhé, gâu.": "หนูสบายดี แต่อย่าลืมหนูนะ โฮ่ง",
+"Quảng cáo thử nghiệm": "โฆษณาทดสอบ",
+"Đây là quảng cáo giả để thử tính năng": "นี่คือโฆษณาจำลองเพื่อทดสอบฟีเจอร์",
+"Xem hết để nhận xu cho cả nhà": "ดูจนจบเพื่อรับเหรียญให้ทั้งบ้าน",
+"Thoát": "ออก",
+"Nhận thưởng": "รับรางวัล",
+"Xem quảng cáo nhận xu": "ดูโฆษณาเพื่อรับเหรียญ",
+"Lượt hôm nay: {0}/{1}": "วันนี้: {0}/{1}",
+"Hết lượt": "หมดสิทธิ์วันนี้",
+"Cần xem hết quảng cáo để nhận xu nhé.": "ต้องดูโฆษณาจนจบจึงจะได้เหรียญนะ",
+"Hôm nay đã xem đủ quảng cáo rồi, mai quay lại nhé.": "วันนี้ดูโฆษณาครบแล้ว พรุ่งนี้มาใหม่นะ",
+"Nghỉ một chút rồi xem tiếp nhé.": "พักสักครู่แล้วดูต่อนะ",
+"Phiên quảng cáo không hợp lệ.": "เซสชันโฆษณาไม่ถูกต้อง",
+"Cần xem hết quảng cáo mới nhận được xu.": "ต้องดูโฆษณาจนจบจึงจะได้เหรียญ",
+"Hôm nay đã xem đủ quảng cáo rồi.": "วันนี้ดูโฆษณาครบแล้ว",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -11991,6 +12092,36 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
 
 </script>
 <script>
+/* Lớp quảng cáo thưởng. Hiện chỉ có bản THỬ NGHIỆM (đếm ngược 5 giây, không phải quảng cáo thật).
+   Khi làm app iOS: thay showRewarded() bằng AdMob (Capacitor) và giữ nguyên phần còn lại. */
+(function (root) {
+  'use strict';
+  const T = (s) => (root.I18N && root.I18N.t ? root.I18N.t(s) : s);
+  const Ads = {
+    enabled: !!root.ADS_ENABLED, provider: 'mock', MOCK_SECONDS: 5,
+    /* trả về Promise<boolean>: true = đã xem hết, false = thoát giữa chừng */
+    showRewarded() {
+      return new Promise((resolve) => {
+        const ov = document.createElement('div'); ov.className = 'adov';
+        ov.innerHTML = `<div class="adcardx"><div class="adtag">${T('Quảng cáo thử nghiệm')}</div>
+          <div class="adbody"><div class="adpet"></div><b>${T('Đây là quảng cáo giả để thử tính năng')}</b><small>${T('Xem hết để nhận xu cho cả nhà')}</small></div>
+          <div class="adbar"><i></i></div>
+          <div class="adrow"><button class="btn mini alt" data-x>${T('Thoát')}</button><span class="adcnt"></span><button class="btn mini" data-ok hidden>${T('Nhận thưởng')}</button></div></div>`;
+        document.body.appendChild(ov);
+        const cnt = ov.querySelector('.adcnt'), bar = ov.querySelector('.adbar i'), ok = ov.querySelector('[data-ok]'), x = ov.querySelector('[data-x]');
+        const total = Ads.MOCK_SECONDS * 1000, t0 = performance.now(); let done = false;
+        const tick = () => { if (!ov.isConnected) return; const p = Math.min(1, (performance.now() - t0) / total); bar.style.width = (p * 100) + '%'; cnt.textContent = p < 1 ? Math.ceil((1 - p) * Ads.MOCK_SECONDS) + 's' : ''; if (p >= 1) { done = true; ok.hidden = false; x.hidden = true; return; } requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+        const end = (v) => { ov.remove(); resolve(v); };
+        x.onclick = () => end(false); ok.onclick = () => end(done);
+      });
+    },
+  };
+  root.Ads = Ads;
+})(window);
+
+</script>
+<script>
 /* Phân của bé trên sàn nhà: hiện khi bé đi bậy, và hoạt ảnh dọn (hốt đi) + xịt chai khử mùi ~1 giây.
    Chỉ vẽ lại theo danh sách S.poops, nên cả hai người chơi cùng thấy. */
 (function (root) {
@@ -12408,7 +12539,9 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
         pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal'; pCol.hidden = tab !== 'col';
       };
       const drawDay = () => {
-        pDay.innerHTML = `<p class="hint">Nhiệm vụ làm mới mỗi ngày. Hai người cùng làm, xu chung nhé!</p>` + S.missions.map(m => {
+        const ad = S.ads, adOn = window.Ads && window.Ads.enabled && ad, adLeft = adOn ? ad.max - ad.n : 0;
+        const adCard = adOn ? `<div class="mission adcard"><div><b>Xem quảng cáo nhận xu</b><small>Lượt hôm nay: ${ad.n}/${ad.max}</small></div><div class="mr">${adLeft > 0 ? `<button class="btn mini" data-ad>▶ ${COIN}${ad.coins}</button>` : '<em>Hết lượt</em>'}</div></div>` : '';
+        pDay.innerHTML = adCard + `<p class="hint">Nhiệm vụ làm mới mỗi ngày. Hai người cùng làm, xu chung nhé!</p>` + S.missions.map(m => {
           const done = m.progress >= m.target, role = m.role === 'tummy' ? '🍖 Quản gia bụng' : m.role === 'heart' ? '💗 Bạn đồng hành' : '🤝 Cả hai';
           return `<div class="mission ${m.claimed ? 'claimed' : ''}"><div><b>${esc(m.label)}</b><small>${role}</small><div class="bar"><i style="width:${m.progress / m.target * 100}%"></i></div></div><div class="mr"><span>${m.progress}/${m.target}</span>${mrHtml(m.claimed, done, 'data-claim', m.id, m.reward)}</div></div>`;
         }).join('') + `<p class="hint">Xu từ mini game hôm nay: ${S.gameCoins}/${S.gameCap}</p>`;
@@ -12428,6 +12561,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}${r.wear ? ' Nhận phụ kiện hiếm: ' + ((C.BY_ID[r.wear] || {}).name || '') + '! 🎁' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
       body.addEventListener('click', async (e) => {
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
+        const adb = e.target.closest('[data-ad]'); if (adb) { if (adb.disabled) return; adb.disabled = true; try { const st = await call('adstart', {}); if (st.error) { PD.toast(st.error, 'bad'); return; } const seen = await window.Ads.showRewarded(); if (!seen) { PD.toast('Cần xem hết quảng cáo để nhận xu nhé.', 'bad'); return; } const r = await call('adreward', { nonce: st.nonce }); if (r.error) PD.toast(r.error, 'bad'); else PD.toast(`+${r.coins} xu! ▶`, 'good'); } finally { adb.disabled = false; } return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
         const gb = e.target.closest('[data-goal]'); if (gb) { if (!gb.disabled) claimGoal(gb); return; }
         const card = e.target.closest('.mission.goal.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }

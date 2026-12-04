@@ -186,7 +186,7 @@
   /* ---------- fetch giả ---------- */
   const realFetch = window.fetch ? window.fetch.bind(window) : null;
   const reply = (o) => ({ ok: true, json: () => Promise.resolve(o) });
-  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album', 'adopt2'];
+  const ROUTES = ['action', 'chat', 'poke', 'rename', 'buy', 'equip', 'home', 'claim', 'goal', 'profile', 'game', 'album', 'adstart', 'adreward', 'adopt2'];
   const cleanName = (n) => (typeof n === 'string' ? n.trim().slice(0, 14) : '') || 'Bạn';
   // đếm số phòng đã tạo (dùng khi bộ đếm chung chưa có): thử get() của collection, không có thì đọc 1 lần qua onSnapshot
   async function countRooms() {

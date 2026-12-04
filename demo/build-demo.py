@@ -15,11 +15,13 @@ html = read(pub / 'index.html')
 fonts = re.search(r'<link href="(https://fonts\.googleapis\.com[^"]+)" rel="stylesheet">', html).group(1)
 body = html[html.index('<svg width="0"'):html.index('<script src=')]
 css = ''.join(read(pub / f) for f in ('pet.css', 'style.css', 'scene.css', 'ui2.css', 'book.css', 'games.css'))
-order = [pub / 'icons.js', pub / 'avatars.js', pub / 'music.js', pub / 'catalog.js', pub / 'core.js', root / 'demo' / shim, pub / 'i18n.js', pub / 'lang-en.js', pub / 'lang-zh.js', pub / 'lang-ko.js', pub / 'lang-ja.js', pub / 'lang-th.js', pub / 'push.js', pub / 'pets.js', pub / 'wear2.js', pub / 'wear3.js', pub / 'wear4.js', pub / 'realart.js', pub / 'decor.js', pub / 'bathfx.js', pub / 'stage.js', pub / 'throw.js', pub / 'poop.js', pub / 'album.js', pub / 'fishtank.js', pub / 'shop.js', pub / 'games.js', pub / 'kbd.js', pub / 'recover.js', pub / 'twin.js', pub / 'app.js', pub / 'scenes.js', pub / 'book.js']
+order = [pub / 'icons.js', pub / 'avatars.js', pub / 'music.js', pub / 'catalog.js', pub / 'core.js', root / 'demo' / shim, pub / 'i18n.js', pub / 'lang-en.js', pub / 'lang-zh.js', pub / 'lang-ko.js', pub / 'lang-ja.js', pub / 'lang-th.js', pub / 'push.js', pub / 'pets.js', pub / 'wear2.js', pub / 'wear3.js', pub / 'wear4.js', pub / 'realart.js', pub / 'decor.js', pub / 'bathfx.js', pub / 'stage.js', pub / 'throw.js', pub / 'ads.js', pub / 'poop.js', pub / 'album.js', pub / 'fishtank.js', pub / 'shop.js', pub / 'games.js', pub / 'kbd.js', pub / 'recover.js', pub / 'twin.js', pub / 'app.js', pub / 'scenes.js', pub / 'book.js']
 if public:
     import json
     order.insert(order.index(root / 'demo' / shim), root / 'demo' / 'firebase-shim.js')
 js = ''.join(f'<script>\n{read(p)}\n</script>\n' for p in order)
+if mode == 'online':   # chỉ bản artifact thử quảng cáo thưởng (bản chính thức chưa bật)
+    js = '<script>window.ADS_ENABLED = 1;</script>\n' + js
 if public:
     cfg = json.loads((root / 'worker' / 'config.json').read_text(encoding='utf8'))
     js = f'<script>window.PETDUO_FIREBASE = {json.dumps(FB)}; window.PETDUO_PUSH_API = {json.dumps(cfg["api"])}; window.PETDUO_VAPID = {json.dumps(cfg["vapid"])};</script>\n' + js

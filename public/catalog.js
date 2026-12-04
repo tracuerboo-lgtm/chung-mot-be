@@ -217,6 +217,7 @@
   const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 15 } };
   const GAME_SYSTEM_LV = 5; // hệ thống mini game mở khi một trong hai người chăm đạt cấp này
   const GAME_DAILY_CAP = 150;
+  const AD = { daily: 5, coins: 40, minWatchMs: 4000, cooldownMs: 15000 };   // quảng cáo thưởng: số lượt/ngày, xu mỗi lượt, thời gian xem tối thiểu, nghỉ giữa các lượt
   const START_COINS = 120;
   // lớn lên theo thời gian thật: g = tuổi / days; mỗi mốc [id, tên, icon, g bắt đầu]
   const GROW = { days: 30, stages: [['baby', 'Sơ sinh', '🍼', 0], ['kid', 'Bé con', '🐣', .1], ['teen', 'Thiếu niên', '🐾', .33], ['adult', 'Trưởng thành', '⭐', .7]] };
@@ -233,5 +234,5 @@
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, AD, START_COINS, GROW };
 });

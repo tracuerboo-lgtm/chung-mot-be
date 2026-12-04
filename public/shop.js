@@ -248,7 +248,9 @@
         pDay.hidden = tab !== 'day'; pGoal.hidden = tab !== 'goal'; pCol.hidden = tab !== 'col';
       };
       const drawDay = () => {
-        pDay.innerHTML = `<p class="hint">Nhiệm vụ làm mới mỗi ngày. Hai người cùng làm, xu chung nhé!</p>` + S.missions.map(m => {
+        const ad = S.ads, adOn = window.Ads && window.Ads.enabled && ad, adLeft = adOn ? ad.max - ad.n : 0;
+        const adCard = adOn ? `<div class="mission adcard"><div><b>Xem quảng cáo nhận xu</b><small>Lượt hôm nay: ${ad.n}/${ad.max}</small></div><div class="mr">${adLeft > 0 ? `<button class="btn mini" data-ad>▶ ${COIN}${ad.coins}</button>` : '<em>Hết lượt</em>'}</div></div>` : '';
+        pDay.innerHTML = adCard + `<p class="hint">Nhiệm vụ làm mới mỗi ngày. Hai người cùng làm, xu chung nhé!</p>` + S.missions.map(m => {
           const done = m.progress >= m.target, role = m.role === 'tummy' ? '🍖 Quản gia bụng' : m.role === 'heart' ? '💗 Bạn đồng hành' : '🤝 Cả hai';
           return `<div class="mission ${m.claimed ? 'claimed' : ''}"><div><b>${esc(m.label)}</b><small>${role}</small><div class="bar"><i style="width:${m.progress / m.target * 100}%"></i></div></div><div class="mr"><span>${m.progress}/${m.target}</span>${mrHtml(m.claimed, done, 'data-claim', m.id, m.reward)}</div></div>`;
         }).join('') + `<p class="hint">Xu từ mini game hôm nay: ${S.gameCoins}/${S.gameCap}</p>`;
@@ -268,6 +270,7 @@
       const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}${r.wear ? ' Nhận phụ kiện hiếm: ' + ((C.BY_ID[r.wear] || {}).name || '') + '! 🎁' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
       body.addEventListener('click', async (e) => {
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
+        const adb = e.target.closest('[data-ad]'); if (adb) { if (adb.disabled) return; adb.disabled = true; try { const st = await call('adstart', {}); if (st.error) { PD.toast(st.error, 'bad'); return; } const seen = await window.Ads.showRewarded(); if (!seen) { PD.toast('Cần xem hết quảng cáo để nhận xu nhé.', 'bad'); return; } const r = await call('adreward', { nonce: st.nonce }); if (r.error) PD.toast(r.error, 'bad'); else PD.toast(`+${r.coins} xu! ▶`, 'good'); } finally { adb.disabled = false; } return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
         const gb = e.target.closest('[data-goal]'); if (gb) { if (!gb.disabled) claimGoal(gb); return; }
         const card = e.target.closest('.mission.goal.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
