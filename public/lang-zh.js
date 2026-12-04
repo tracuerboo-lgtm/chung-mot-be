@@ -1205,6 +1205,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Chưa lưu được, thử lại nhé.": "保存失败，请重试。",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠回复能量 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "让宝贝小睡一会儿 🛌（约10分钟，额外恢复能量）",
+"Đi ngủ": "睡觉",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",

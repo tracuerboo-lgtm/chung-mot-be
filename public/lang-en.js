@@ -1193,6 +1193,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Chưa lưu được, thử lại nhé.": "Couldn’t save, please try again.",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ Sleep energy recovery ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "let the pet take a short nap 🛌 (about 10 minutes, extra energy)",
+"Đi ngủ": "Go to sleep",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",

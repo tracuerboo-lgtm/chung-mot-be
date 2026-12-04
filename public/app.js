@@ -266,7 +266,7 @@
   const ROLE = { tummy: { name: 'Quản gia bụng', icon: '🍖', stats: ['satiety', 'water', 'hygiene'] }, heart: { name: 'Bạn đồng hành', icon: '💗', stats: ['mood', 'energy', 'affection'] } };
   const ACTS = {
     tummy: [['feed', '🍖', 'Cho ăn'], ['treat', '🍪', 'Ném bánh quy'], ['water', '💧', 'Uống nước'], ['bath', '🛁', 'Tắm'], ['brush', '🪮', 'Chải lông'], ['clean', '🧹', 'Dọn vệ sinh'], ['feed_pate', '🐟', 'Pate', 'pate'], ['treat_bone', '🦴', 'Xương', 'snack_bone'], ['water_milk', '🥛', 'Sữa', 'milk'], ['feed_tuna', '🥫', 'Cá ngừ', 'tuna'], ['treat_cake', '🧁', 'Bánh kem', 'cake'], ['water_coco', '🥥', 'Nước dừa', 'coconut'], ['pantry', '🍱', 'Đồ ăn', '*food']],
-    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ'], ['nap', '🛌', 'Ngủ trưa'], ['clean', '🧹', 'Dọn vệ sinh']],
+    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '🛌', 'Đi ngủ'], ['clean', '🧹', 'Dọn vệ sinh']],
   };
   const POKES = {
     tummy: ['🍖 Bé đói rồi nè!', '💧 Cho bé uống nước giúp mình', '🛁 Bé bốc mùi, tắm giúp mình nha', '🍪 Thưởng bé miếng bánh đi'],
@@ -291,7 +291,7 @@
     updateBars();
     $$('.act', bar).forEach(b => {
       const id = b.dataset.id; b.dataset.ready = String(performance.now() + (S.cooldowns[id] || 0));
-      if (id === 'sleep') { b.querySelector('em').textContent = S.sleeping ? '☀️' : '😴'; b.title = S.sleeping ? 'Đánh thức' : 'Ru ngủ'; }
+      if (id === 'sleep') { b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
       const it = ACTS[r].find(x => x[0] === id); if (it && it[3]) { const c = b.querySelector('.cnt'); if (c) c.textContent = S.inv[it[3]] || 0; }
     });
     tickCooldowns();

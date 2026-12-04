@@ -1660,7 +1660,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1290a9"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b1291db"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -4465,6 +4465,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Chưa lưu được, thử lại nhé.": "Couldn’t save, please try again.",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ Sleep energy recovery ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "let the pet take a short nap 🛌 (about 10 minutes, extra energy)",
+"Đi ngủ": "Go to sleep",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5695,6 +5696,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Chưa lưu được, thử lại nhé.": "保存失败，请重试。",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠回复能量 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "让宝贝小睡一会儿 🛌（约10分钟，额外恢复能量）",
+"Đi ngủ": "睡觉",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -6925,6 +6927,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Chưa lưu được, thử lại nhé.": "저장하지 못했어요. 다시 시도해 주세요.",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 잠잘 때 에너지 회복 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "아기를 잠깐 낮잠 재웠어요 🛌 (약 10분, 에너지 추가 회복)",
+"Đi ngủ": "재우기",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -8155,6 +8158,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Chưa lưu được, thử lại nhé.": "保存できませんでした。もう一度試してね。",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ 睡眠中のエネルギー回復 ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ペットを少しお昼寝させた 🛌（約10分、エネルギーが回復）",
+"Đi ngủ": "ねんね",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -9385,6 +9389,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Chưa lưu được, thử lại nhé.": "บันทึกไม่ได้ ลองใหม่นะ",
 "⚡ Hồi năng lượng khi ngủ ×{0}": "⚡ ฟื้นพลังงานตอนนอน ×{0}",
 "cho bé chợp mắt một lát 🛌 (khoảng 10 phút, hồi thêm năng lượng)": "ให้น้องงีบสักครู่ 🛌 (ประมาณ 10 นาที ฟื้นพลังงานเพิ่ม)",
+"Đi ngủ": "เข้านอน",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -12498,7 +12503,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const ROLE = { tummy: { name: 'Quản gia bụng', icon: '🍖', stats: ['satiety', 'water', 'hygiene'] }, heart: { name: 'Bạn đồng hành', icon: '💗', stats: ['mood', 'energy', 'affection'] } };
   const ACTS = {
     tummy: [['feed', '🍖', 'Cho ăn'], ['treat', '🍪', 'Ném bánh quy'], ['water', '💧', 'Uống nước'], ['bath', '🛁', 'Tắm'], ['brush', '🪮', 'Chải lông'], ['clean', '🧹', 'Dọn vệ sinh'], ['feed_pate', '🐟', 'Pate', 'pate'], ['treat_bone', '🦴', 'Xương', 'snack_bone'], ['water_milk', '🥛', 'Sữa', 'milk'], ['feed_tuna', '🥫', 'Cá ngừ', 'tuna'], ['treat_cake', '🧁', 'Bánh kem', 'cake'], ['water_coco', '🥥', 'Nước dừa', 'coconut'], ['pantry', '🍱', 'Đồ ăn', '*food']],
-    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '😴', 'Ru ngủ'], ['nap', '🛌', 'Ngủ trưa'], ['clean', '🧹', 'Dọn vệ sinh']],
+    heart: [['play', '🎾', 'Chơi đùa'], ['cuddle', '🤗', 'Vuốt ve'], ['walk', '🌳', 'Đi dạo'], ['sleep', '🛌', 'Đi ngủ'], ['clean', '🧹', 'Dọn vệ sinh']],
   };
   const POKES = {
     tummy: ['🍖 Bé đói rồi nè!', '💧 Cho bé uống nước giúp mình', '🛁 Bé bốc mùi, tắm giúp mình nha', '🍪 Thưởng bé miếng bánh đi'],
@@ -12523,7 +12528,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     updateBars();
     $$('.act', bar).forEach(b => {
       const id = b.dataset.id; b.dataset.ready = String(performance.now() + (S.cooldowns[id] || 0));
-      if (id === 'sleep') { b.querySelector('em').textContent = S.sleeping ? '☀️' : '😴'; b.title = S.sleeping ? 'Đánh thức' : 'Ru ngủ'; }
+      if (id === 'sleep') { b.title = S.sleeping ? 'Đánh thức' : 'Đi ngủ'; }
       const it = ACTS[r].find(x => x[0] === id); if (it && it[3]) { const c = b.querySelector('.cnt'); if (c) c.textContent = S.inv[it[3]] || 0; }
     });
     tickCooldowns();
