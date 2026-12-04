@@ -54,7 +54,7 @@
   // quần áo & phụ kiện cho bé
   [['crown', 'head', 'Vương miện', 150], ['flower', 'head', 'Hoa cài tai', 60], ['hat_noel', 'head', 'Mũ Noel', 80], ['cap', 'head', 'Mũ lưỡi trai', 70], ['propeller', 'head', 'Mũ chong chóng', 90], ['sleepcap', 'head', 'Mũ ngủ', 80], ['party', 'head', 'Mũ sinh nhật', 60], ['chef', 'head', 'Mũ đầu bếp', 100],
     ['glasses', 'face', 'Kính tròn', 70], ['sunglasses', 'face', 'Kính râm', 90], ['heartglasses', 'face', 'Kính trái tim', 100],
-    ['collar', 'neck', 'Vòng cổ chuông', 0], ['bow', 'neck', 'Nơ cổ', 40], ['bandana', 'neck', 'Khăn bandana', 50], ['scarf', 'neck', 'Khăn len', 70], ['bell', 'neck', 'Dây chuyền chuông', 60],
+    ['collar', 'neck', 'Vòng cổ chuông', 0], ['collar_duo', 'neck', 'Vòng cổ đôi', 120], ['bow', 'neck', 'Nơ cổ', 40], ['bandana', 'neck', 'Khăn bandana', 50], ['scarf', 'neck', 'Khăn len', 70], ['bell', 'neck', 'Dây chuyền chuông', 60],
     ['tshirt', 'body', 'Áo thun', 80], ['hoodie', 'body', 'Áo hoodie', 140], ['overalls', 'body', 'Yếm', 130], ['dress', 'body', 'Váy xòe', 150], ['sailor', 'body', 'Áo thủy thủ', 120],
     ['cape', 'back', 'Áo choàng', 160], ['wings', 'back', 'Cánh thiên thần', 200], ['backpack', 'back', 'Ba lô nhỏ', 110],
     ['beret', 'head', 'Mũ nồi', 80], ['cowboy', 'head', 'Mũ cao bồi', 110], ['witch', 'head', 'Mũ phù thủy', 120], ['tophat', 'head', 'Mũ chóp cao', 130], ['bunnyears', 'head', 'Bờm tai thỏ', 90], ['halo', 'head', 'Vòng thiên thần', 140], ['strawhat', 'head', 'Nón rơm', 70], ['wreathhead', 'head', 'Vòng hoa đội đầu', 100],

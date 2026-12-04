@@ -351,6 +351,8 @@
     onChange: null, POS,
     mount(refs, scene, eq, state) { stop(); stRef = state; R = refs; el = scene; held = false; inScene = false; bindGrab(scene); equip = eq || {}; stopped = false; cur = 50; q = []; running = false; ext.clear(); exOverride = ''; sleeping = !!(state && state.sleeping); if (sleeping) { cur = POS.bed; R.petBox.style.left = POS.bed + '%'; bedPose(true); ext.add('curled'); } scheduleIdle(); },
     setEquip(eq) { equip = eq || {}; },
+    setBedX(x) { POS.bed = x; },
+    place(x) { if (!R || held) return; R.petBox.getAnimations().forEach(a => { try { a.cancel(); } catch (e) { /* bỏ qua */ } }); R.petBox.style.left = x + '%'; cur = x; },
     interact(id) { const n = decEl(id), d = INTER[id]; if (!R || !d || !n || running) return Promise.resolve(); running = true; return Promise.resolve(d.f(n)).catch(() => {}).then(() => { running = false; }); },
     play(name, variant) { if (!R) return; if (q.length > 5) q.shift(); q.push([name === 'sleep' ? 'sleep' : name, variant]); pump(); },
     // đồng bộ trạng thái ngủ/thức (kể cả khi vào lại phòng)

@@ -1686,7 +1686,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a13c"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a46e"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2118,7 +2118,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
   // quần áo & phụ kiện cho bé
   [['crown', 'head', 'Vương miện', 150], ['flower', 'head', 'Hoa cài tai', 60], ['hat_noel', 'head', 'Mũ Noel', 80], ['cap', 'head', 'Mũ lưỡi trai', 70], ['propeller', 'head', 'Mũ chong chóng', 90], ['sleepcap', 'head', 'Mũ ngủ', 80], ['party', 'head', 'Mũ sinh nhật', 60], ['chef', 'head', 'Mũ đầu bếp', 100],
     ['glasses', 'face', 'Kính tròn', 70], ['sunglasses', 'face', 'Kính râm', 90], ['heartglasses', 'face', 'Kính trái tim', 100],
-    ['collar', 'neck', 'Vòng cổ chuông', 0], ['bow', 'neck', 'Nơ cổ', 40], ['bandana', 'neck', 'Khăn bandana', 50], ['scarf', 'neck', 'Khăn len', 70], ['bell', 'neck', 'Dây chuyền chuông', 60],
+    ['collar', 'neck', 'Vòng cổ chuông', 0], ['collar_duo', 'neck', 'Vòng cổ đôi', 120], ['bow', 'neck', 'Nơ cổ', 40], ['bandana', 'neck', 'Khăn bandana', 50], ['scarf', 'neck', 'Khăn len', 70], ['bell', 'neck', 'Dây chuyền chuông', 60],
     ['tshirt', 'body', 'Áo thun', 80], ['hoodie', 'body', 'Áo hoodie', 140], ['overalls', 'body', 'Yếm', 130], ['dress', 'body', 'Váy xòe', 150], ['sailor', 'body', 'Áo thủy thủ', 120],
     ['cape', 'back', 'Áo choàng', 160], ['wings', 'back', 'Cánh thiên thần', 200], ['backpack', 'back', 'Ba lô nhỏ', 110],
     ['beret', 'head', 'Mũ nồi', 80], ['cowboy', 'head', 'Mũ cao bồi', 110], ['witch', 'head', 'Mũ phù thủy', 120], ['tophat', 'head', 'Mũ chóp cao', 130], ['bunnyears', 'head', 'Bờm tai thỏ', 90], ['halo', 'head', 'Vòng thiên thần', 140], ['strawhat', 'head', 'Nón rơm', 70], ['wreathhead', 'head', 'Vòng hoa đội đầu', 100],
@@ -2446,7 +2446,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
     if (!ti.steps[1]) return { error: 'Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.' };
     const pet = cleanPet(b.pet), t = ctx.now;
     room.p2 = { pet, stats: { satiety: 58, water: 62, hygiene: 85, mood: 62, energy: 85, affection: 55 }, trait: { tummy: 0, heart: 0 }, bond: 0, cd: {}, sleeping: false, forcedSleep: false, stage: 0, born: t, poops: [], equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, bed: 'bed_round' } };
-    room.coins += TWIN_COINS;
+    room.coins += TWIN_COINS; room.inv.collar_duo = (room.inv.collar_duo || 0) + 2;
     pushLog(room, t, { who: '', slot: -1, system: true, text: `${pet.name} đã về nhà! Thêm một bé nữa, thưởng ${TWIN_COINS} xu 🎉` });
     return { coins: TWIN_COINS };
   }
@@ -4566,6 +4566,29 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Bạn đồng hành tên là gì?": "What is your partner’s name?",
 "Máy này chưa lưu mật khẩu phòng.": "This device hasn’t saved the room password.",
 "Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "Forgot it? On the login screen tap “Forgot password?” and answer 3 questions: your pet’s name, the part you take care of, and your partner’s name.",
+"Nhà mình có thể đón bé thứ hai!": "Your home can welcome a second pet!",
+"Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.": "You two take great care of your pet. Finish a small quest to bring home another one.",
+"Xem nhiệm vụ": "View quest",
+"Đón bé thứ hai": "Welcome a second pet",
+"Làm đủ 3 bước để bé mới về nhà.": "Complete 3 steps to bring the new pet home.",
+"Chuẩn bị chỗ ở": "Prepare a home",
+"Mua một chiếc giường nữa trong Cửa hàng": "Buy another bed in the Shop",
+"Chăm bé thật tốt": "Take great care of your pet",
+"Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần": "Keep the stats healthy for 2 days in a row, and both be online at least once",
+"Chọn bé mới": "Choose the new pet",
+"Mở khóa khi xong bước 2": "Unlocks after step 2",
+"Ngày": "Day",
+"Cùng online": "Online together",
+"Phần thưởng": "Reward",
+"xu": "coins",
+"Vòng cổ đôi": "Matching collars",
+"Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.": "Pick a breed and name the new pet. Your roles stay the same.",
+"Tên bé mới": "New pet name",
+"Đón bé về nhà": "Bring them home",
+"Hãy mua giường thứ hai trước nhé.": "Please buy a second bed first.",
+"Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "Take good care for 2 days and both be online at least once.",
+"Chưa mở khóa bé thứ hai.": "The second pet isn’t unlocked yet.",
+"Nhà mình đã có hai bé rồi.": "You already have two pets.",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5806,6 +5829,29 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Bạn đồng hành tên là gì?": "你的同伴叫什么名字？",
 "Máy này chưa lưu mật khẩu phòng.": "此设备没有保存房间密码。",
 "Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "忘记了？在登录页面点“忘记密码？”，回答3个问题：宝贝的名字、你负责的部分和同伴的名字。",
+"Nhà mình có thể đón bé thứ hai!": "你们的家可以迎接第二只宝贝啦！",
+"Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.": "你们把宝贝照顾得很好。完成小任务，再接一只宝贝回家吧。",
+"Xem nhiệm vụ": "查看任务",
+"Đón bé thứ hai": "迎接第二只宝贝",
+"Làm đủ 3 bước để bé mới về nhà.": "完成3个步骤，让新宝贝回家。",
+"Chuẩn bị chỗ ở": "准备住处",
+"Mua một chiếc giường nữa trong Cửa hàng": "在商店再买一张床",
+"Chăm bé thật tốt": "把宝贝照顾好",
+"Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần": "连续2天保持各项指数良好，并且两人至少同时在线一次",
+"Chọn bé mới": "选择新宝贝",
+"Mở khóa khi xong bước 2": "完成第2步后解锁",
+"Ngày": "天",
+"Cùng online": "同时在线",
+"Phần thưởng": "奖励",
+"xu": "金币",
+"Vòng cổ đôi": "情侣项圈",
+"Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.": "选择品种并给新宝贝起名。你们的角色不变。",
+"Tên bé mới": "新宝贝的名字",
+"Đón bé về nhà": "接回家",
+"Hãy mua giường thứ hai trước nhé.": "请先买第二张床。",
+"Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "需要连续2天照顾好宝贝，并且两人至少同时在线一次。",
+"Chưa mở khóa bé thứ hai.": "还没有解锁第二只宝贝。",
+"Nhà mình đã có hai bé rồi.": "家里已经有两只宝贝了。",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -7046,6 +7092,29 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Bạn đồng hành tên là gì?": "짝꿍 이름이 뭐예요?",
 "Máy này chưa lưu mật khẩu phòng.": "이 기기에는 방 비밀번호가 저장되어 있지 않아요.",
 "Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "잊으셨나요? 로그인 화면에서 “비밀번호를 잊으셨나요?”를 누르고 3가지에 답하세요: 아기 이름, 내가 맡은 역할, 짝꿍 이름.",
+"Nhà mình có thể đón bé thứ hai!": "우리 집에 두 번째 아기를 맞이할 수 있어요!",
+"Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.": "두 분이 아기를 정말 잘 돌봤어요. 작은 퀘스트를 완료하고 아기를 한 마리 더 데려오세요.",
+"Xem nhiệm vụ": "퀘스트 보기",
+"Đón bé thứ hai": "두 번째 아기 맞이하기",
+"Làm đủ 3 bước để bé mới về nhà.": "3단계를 모두 완료하면 새 아기가 집에 와요.",
+"Chuẩn bị chỗ ở": "잠자리 준비",
+"Mua một chiếc giường nữa trong Cửa hàng": "상점에서 침대를 하나 더 사세요",
+"Chăm bé thật tốt": "아기를 잘 돌보기",
+"Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần": "2일 연속 상태를 좋게 유지하고, 두 사람이 최소 한 번 함께 접속하기",
+"Chọn bé mới": "새 아기 고르기",
+"Mở khóa khi xong bước 2": "2단계 완료 후 열려요",
+"Ngày": "일",
+"Cùng online": "함께 접속",
+"Phần thưởng": "보상",
+"xu": "코인",
+"Vòng cổ đôi": "커플 목걸이",
+"Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.": "새 아기의 품종과 이름을 정하세요. 두 사람의 역할은 그대로예요.",
+"Tên bé mới": "새 아기 이름",
+"Đón bé về nhà": "집에 데려오기",
+"Hãy mua giường thứ hai trước nhé.": "먼저 두 번째 침대를 사 주세요.",
+"Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "2일 동안 잘 돌보고 두 사람이 최소 한 번 함께 접속해야 해요.",
+"Chưa mở khóa bé thứ hai.": "두 번째 아기는 아직 열리지 않았어요.",
+"Nhà mình đã có hai bé rồi.": "이미 두 마리의 아기가 있어요.",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -8286,6 +8355,29 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Bạn đồng hành tên là gì?": "相棒の名前は？",
 "Máy này chưa lưu mật khẩu phòng.": "この端末にはルームのパスワードが保存されていません。",
 "Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "忘れた？ログイン画面で「パスワードを忘れた？」を押し、ペットの名前・担当・相棒の名前の3つに答えてね。",
+"Nhà mình có thể đón bé thứ hai!": "おうちに2匹目のペットを迎えられるよ！",
+"Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.": "二人とも上手にお世話できてるね。小さなミッションをクリアして、もう1匹迎えよう。",
+"Xem nhiệm vụ": "ミッションを見る",
+"Đón bé thứ hai": "2匹目を迎える",
+"Làm đủ 3 bước để bé mới về nhà.": "3つのステップを終えると新しい子が来るよ。",
+"Chuẩn bị chỗ ở": "おうちの準備",
+"Mua một chiếc giường nữa trong Cửa hàng": "ショップでベッドをもう1つ買う",
+"Chăm bé thật tốt": "しっかりお世話する",
+"Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần": "2日連続でステータスを良好に保ち、2人とも一度はオンラインになる",
+"Chọn bé mới": "新しい子を選ぶ",
+"Mở khóa khi xong bước 2": "ステップ2の後に解放",
+"Ngày": "日",
+"Cùng online": "同時オンライン",
+"Phần thưởng": "報酬",
+"xu": "コイン",
+"Vòng cổ đôi": "おそろいの首輪",
+"Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.": "新しい子の種類と名前を決めてね。2人の役割はそのままだよ。",
+"Tên bé mới": "新しい子の名前",
+"Đón bé về nhà": "おうちに迎える",
+"Hãy mua giường thứ hai trước nhé.": "まず2つ目のベッドを買ってね。",
+"Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "2日間しっかりお世話し、2人とも一度はオンラインになる必要があるよ。",
+"Chưa mở khóa bé thứ hai.": "2匹目はまだ解放されていません。",
+"Nhà mình đã có hai bé rồi.": "もう2匹いるよ。",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -9526,6 +9618,29 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Bạn đồng hành tên là gì?": "เพื่อนคู่หูชื่ออะไร?",
 "Máy này chưa lưu mật khẩu phòng.": "เครื่องนี้ยังไม่ได้บันทึกรหัสผ่านห้อง",
 "Quên mật khẩu? Ở màn hình đăng nhập, bấm “Quên mật khẩu?” rồi trả lời 3 câu: tên bé, phần bạn chăm và tên bạn đồng hành.": "ลืมใช่ไหม? ที่หน้าล็อกอินกด “ลืมรหัสผ่าน?” แล้วตอบ 3 ข้อ: ชื่อน้อง ส่วนที่คุณดูแล และชื่อเพื่อนคู่หู",
+"Nhà mình có thể đón bé thứ hai!": "บ้านของเราเลี้ยงน้องตัวที่สองได้แล้ว!",
+"Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.": "พวกคุณดูแลน้องได้ดีมาก ทำภารกิจเล็กๆ เพื่อรับน้องอีกตัวกลับบ้านนะ",
+"Xem nhiệm vụ": "ดูภารกิจ",
+"Đón bé thứ hai": "รับน้องตัวที่สอง",
+"Làm đủ 3 bước để bé mới về nhà.": "ทำให้ครบ 3 ขั้นตอนเพื่อรับน้องใหม่กลับบ้าน",
+"Chuẩn bị chỗ ở": "เตรียมที่อยู่",
+"Mua một chiếc giường nữa trong Cửa hàng": "ซื้อเตียงอีกหนึ่งหลังในร้านค้า",
+"Chăm bé thật tốt": "ดูแลน้องให้ดี",
+"Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần": "รักษาค่าสถานะให้ดี 2 วันติด และออนไลน์พร้อมกันอย่างน้อย 1 ครั้ง",
+"Chọn bé mới": "เลือกน้องใหม่",
+"Mở khóa khi xong bước 2": "ปลดล็อกเมื่อทำขั้นที่ 2 เสร็จ",
+"Ngày": "วัน",
+"Cùng online": "ออนไลน์พร้อมกัน",
+"Phần thưởng": "รางวัล",
+"xu": "เหรียญ",
+"Vòng cổ đôi": "ปลอกคอคู่",
+"Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.": "เลือกสายพันธุ์และตั้งชื่อน้องใหม่ บทบาทของพวกคุณยังเหมือนเดิม",
+"Tên bé mới": "ชื่อน้องใหม่",
+"Đón bé về nhà": "รับน้องกลับบ้าน",
+"Hãy mua giường thứ hai trước nhé.": "ซื้อเตียงหลังที่สองก่อนนะ",
+"Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.": "ต้องดูแลน้องให้ดี 2 วัน และออนไลน์พร้อมกันอย่างน้อย 1 ครั้ง",
+"Chưa mở khóa bé thứ hai.": "ยังไม่ปลดล็อกน้องตัวที่สอง",
+"Nhà mình đã có hai bé rồi.": "บ้านเรามีน้องสองตัวแล้ว",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -10439,7 +10554,8 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
   const dots = (arr, f) => arr.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
 
   /* ===== 12 BỘ TĨNH ===== */
-  X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 ${y} Q200 ${y + 26} 310 ${y}" stroke="#fff" stroke-width="9" fill="none" opacity=".85"/>`).join('')) + `<path d="M150 290 L174 322 L200 308 L226 322 L250 290 Q200 314 150 290Z" fill="#fff" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M200 308 V340" stroke="${dk}" stroke-width="3.5"/>${btn(200, 324, '#fff', dk)}`;
+  X.neck.collar_duo = (col, dk) => `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M122 288 Q200 328 278 288" fill="none" stroke="#ff8fb3" stroke-width="13"/><path d="M122 288 Q200 328 278 288" fill="none" stroke="${dk}" stroke-width="3" opacity=".35"/><path d="M200 322 C186 312 184 298 194 296 C198 295 200 299 200 301 C200 299 202 295 206 296 C216 298 214 312 200 322Z" fill="#ff5d7e"/></g>`;
+X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 ${y} Q200 ${y + 26} 310 ${y}" stroke="#fff" stroke-width="9" fill="none" opacity=".85"/>`).join('')) + `<path d="M150 290 L174 322 L200 308 L226 322 L250 290 Q200 314 150 290Z" fill="#fff" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M200 308 V340" stroke="${dk}" stroke-width="3.5"/>${btn(200, 324, '#fff', dk)}`;
   X.body.plaid = (col, dk) => clip(base() + [118, 150, 182, 214, 246, 278].map(x => `<path d="M${x} 296 V404" stroke="#fff" stroke-width="7" opacity=".4"/>`).join('') + [330, 354, 378].map(y => `<path d="M90 ${y} Q200 ${y + 24} 310 ${y}" stroke="${shade(col, -.35)}" stroke-width="8" fill="none" opacity=".45"/>`).join('')) + `<path d="M146 290 L176 326 L200 310 L224 326 L254 290 Q200 316 146 290Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M200 312 V404" stroke="${dk}" stroke-width="3.5" opacity=".7"/>${[338, 366, 392].map(y => btn(200, y, '#fff', dk)).join('')}`;
   X.body.denim = (col, dk) => clip(base() + `<path d="M200 310 V404" stroke="${shade(col, -.4)}" stroke-width="4"/><path d="M96 336 Q200 360 304 336" stroke="${shade(col, .35)}" stroke-width="3" stroke-dasharray="7 6" fill="none"/>` + [[126, 340], [244, 340]].map(([x, y]) => `<rect x="${x}" y="${y}" width="32" height="30" rx="5" fill="${shade(col, -.12)}" stroke="${dk}" stroke-width="3.5"/><path d="M${x + 3} ${y + 8} H${x + 29}" stroke="${shade(col, .4)}" stroke-width="2.5" stroke-dasharray="5 4"/>`).join('')) + `<path d="M140 290 L172 330 L200 312 L228 330 L260 290 Q200 316 140 290Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/>${btn(200, 350, '#ffd24d', dk)}${btn(200, 376, '#ffd24d', dk)}`;
   X.body.chefcoat = (col, dk) => clip(`<path d="${BP}" fill="#fff"/><path d="M200 312 L200 404" stroke="#cfd3dc" stroke-width="3"/><path d="M200 316 Q150 336 142 404 M200 316 Q250 336 258 404" stroke="#cfd3dc" stroke-width="3" fill="none"/>`) + `<path d="M${94} 290 Q200 322 306 290" stroke="${dk}" stroke-width="3.5" fill="none" opacity=".4"/>${[338, 358, 378].map(y => btn(176, y, col, dk) + btn(224, y, col, dk)).join('')}<path d="M176 294 L200 330 L224 294 Q200 310 176 294Z" fill="${col}" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/>`;
@@ -11294,6 +11410,8 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     onChange: null, POS,
     mount(refs, scene, eq, state) { stop(); stRef = state; R = refs; el = scene; held = false; inScene = false; bindGrab(scene); equip = eq || {}; stopped = false; cur = 50; q = []; running = false; ext.clear(); exOverride = ''; sleeping = !!(state && state.sleeping); if (sleeping) { cur = POS.bed; R.petBox.style.left = POS.bed + '%'; bedPose(true); ext.add('curled'); } scheduleIdle(); },
     setEquip(eq) { equip = eq || {}; },
+    setBedX(x) { POS.bed = x; },
+    place(x) { if (!R || held) return; R.petBox.getAnimations().forEach(a => { try { a.cancel(); } catch (e) { /* bỏ qua */ } }); R.petBox.style.left = x + '%'; cur = x; },
     interact(id) { const n = decEl(id), d = INTER[id]; if (!R || !d || !n || running) return Promise.resolve(); running = true; return Promise.resolve(d.f(n)).catch(() => {}).then(() => { running = false; }); },
     play(name, variant) { if (!R) return; if (q.length > 5) q.shift(); q.push([name === 'sleep' ? 'sleep' : name, variant]); pump(); },
     // đồng bộ trạng thái ngủ/thức (kể cả khi vào lại phòng)
@@ -12362,6 +12480,140 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 
 </script>
 <script>
+/* Bé thứ hai: nút chuyển bé (góc trái dưới), bé còn lại đi lại trong phòng, hai giường, thông báo mở khóa, nhiệm vụ & chọn bé mới.
+   Dữ liệu từ server: st.p2 (bé thứ hai), st.twin ({unlocked, done, steps, days, both, lv, reward}). */
+(function (root) {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const T = (s) => (root.I18N && root.I18N.tr) ? root.I18N.tr(s) : s;
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } } };
+  const P = () => root.PETS, H = () => root.HOME;
+  const low = (st) => st && st.stats && ['satiety', 'water', 'hygiene', 'mood', 'energy', 'affection'].some(k => st.stats[k] < 30);
+  const bedW = (pet) => (pet && pet.form === 'dog' ? 1.2 : 1);   // giường chó lớn hơn giường mèo ~20%
+  const BED_CENTER = [72, 28];   // bé 1 (đứng phải) · bé 2 (đứng trái)
+  let ctx = null, ghost = null, ghostT = null, gx = 28, lastPi = -1, fab = null, fanOpen = false, lastKey = '';
+
+  function css() {
+    if ($('#twCss')) return; const s = document.createElement('style'); s.id = 'twCss';
+    s.textContent = `.twin .petwrap > .pet-box{width:44%}
+.petwrap > .pet-box.ghost{z-index:1;transition:left 2.6s linear}.petwrap > .pet-box.ghost .pet{pointer-events:none}
+.twfab,.twop{position:absolute;left:10px;bottom:10px;z-index:14;width:49px;height:49px;border-radius:50%;border:2px solid var(--brown,#4a2c2a);background:linear-gradient(180deg,#ffe08a,#ffc94a);box-shadow:0 2.5px 0 var(--brown,#4a2c2a),0 6px 10px rgba(0,0,0,.25);display:grid;place-items:center;padding:0;font-family:inherit;font-weight:800;font-size:24px;line-height:1;color:var(--brown,#4a2c2a)}
+.twfab .im,.twop .im{width:41px;height:41px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--brown,#4a2c2a);display:block}.twfab .im svg,.twop .im svg{width:150%;height:150%;margin:-9px -10px;display:block}
+.twop{left:13px;bottom:13px;z-index:13;width:44px;height:44px;background:#fff;opacity:0;transform:translate(0,0);pointer-events:none;transition:transform .28s ease-out,opacity .2s}.twop .im{width:36px;height:36px}
+.twop.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3,0 2.5px 0 var(--brown,#4a2c2a)}
+.twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy))}
+.twop em{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-family:inherit;font-weight:800;font-size:11px;line-height:1.3;font-style:normal;background:#fffaf0;border:2px solid var(--brown,#4a2c2a);border-radius:9px;padding:0 6px;white-space:nowrap}
+.twbd{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff6f91;border:1.5px solid var(--brown,#4a2c2a);color:#fff;font-family:inherit;font-weight:800;font-size:10px;line-height:12px;text-align:center}
+.twfab.pulse{animation:twp 1.6s ease-in-out infinite}@keyframes twp{50%{transform:scale(1.08)}}
+.twv{position:fixed;inset:0;z-index:80;background:rgba(40,20,20,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.twc{width:100%;max-width:350px;max-height:92%;overflow:auto;background:linear-gradient(180deg,#fffaf0,#fbe9cf);border:3px solid #4a2c2a;border-radius:24px;padding:18px 16px;box-shadow:0 10px 0 rgba(74,44,42,.35);color:#4a2c2a}
+.twc h3{margin:0 0 4px;font-size:21px}.twc p{margin:4px 0 10px;font-size:14px;line-height:1.4;color:#7a5a4a}
+.twb{display:block;width:100%;height:50px;border:3px solid #4a2c2a;border-radius:18px;background:linear-gradient(180deg,#ffa95a,#e8803a);color:#fff;font-family:inherit;font-weight:800;font-size:18px;box-shadow:0 4px 0 #4a2c2a;text-shadow:0 2px 0 rgba(74,44,42,.5);margin-top:8px}.twb.alt{background:linear-gradient(180deg,#6fd0e6,#3a9bbb)}.twb[disabled]{filter:grayscale(.8);opacity:.6}
+.tws{display:flex;gap:10px;align-items:center;padding:9px 10px;border:3px solid #4a2c2a;border-radius:16px;background:#fff;margin:8px 0}.tws .n{flex:none;width:30px;height:30px;border-radius:50%;background:#ffd27a;border:2.5px solid #4a2c2a;display:grid;place-items:center;font-weight:800}
+.tws.done{background:#e8f8e4}.tws.done .n{background:#7ed87e}.tws b{display:block;font-size:15px}.tws small{color:#7a5a4a;font-weight:600;font-size:12.5px}
+.twg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;max-height:210px;overflow:auto}.twg button{border:3px solid #4a2c2a;border-radius:14px;background:#fff;padding:0;aspect-ratio:1;overflow:hidden}.twg button.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3}.twg svg{width:100%;height:100%;display:block;transform:scale(.86);transform-origin:50% 62%}
+.twn{display:block;width:100%;height:46px;border:3px solid #4a2c2a;border-radius:16px;background:#fff;font-family:inherit;font-weight:800;font-size:16px;color:#4a2c2a;text-align:left;padding:0 14px}`;
+    document.head.append(s);
+  }
+  function cfgOf(st, i) { return i === 1 && st.p2 ? st.p2.pet : st.pet; }
+  const head = (cfg) => P().renderPet(Object.assign({}, cfg, { growth: 1 }), { view: 'head', anim: false });
+  function overlay(inner) { css(); close(); const o = document.createElement('div'); o.className = 'twv'; o.id = 'twv'; o.innerHTML = '<div class="twc">' + inner + '</div>'; document.body.append(o); o.addEventListener('pointerdown', (e) => { if (e.target === o) close(); }); return o; }
+  function close() { const o = $('#twv'); if (o) o.remove(); }
+
+  /* ---- hai giường ---- */
+  function beds(st, scene) {
+    const two = !!st.p2, set = (el, c, w) => { el.style.left = (c - w / 2) + '%'; el.style.width = w + '%'; el.style.bottom = '33%'; };
+    const b1 = scene.querySelector('.statics .prop.bed:not(.bed2)'), b2 = scene.querySelector('.statics .prop.bed2'), hb = H();
+    if (!two) { if (b2) b2.remove(); if (b1) set(b1, 37, 36 * bedW(st.pet)); return; }
+    const w0 = 32 * bedW(st.pet), w1 = 32 * bedW(st.p2.pet);
+    if (b1) { if (st.equip && st.equip.bed != null) b1.innerHTML = hb.bedSvg(st.equip.bed); set(b1, BED_CENTER[0], w0); }
+    let e2 = b2; if (!e2 && b1) { e2 = b1.cloneNode(false); e2.className = 'prop bed bed2'; b1.after(e2); }
+    if (e2) { e2.innerHTML = hb.bedSvg(st.p2.equip.bed); set(e2, BED_CENTER[1], w1); }
+  }
+
+  /* ---- bé còn lại đi lại trong phòng ---- */
+  function ghostSync(st, pi, scene) {
+    const pw = scene.querySelector('.petwrap'); if (!pw) return;
+    if (!st.p2) { if (ghost) { ghost.remove(); ghost = null; clearTimeout(ghostT); } return; }
+    const oi = 1 - pi, oc = cfgOf(st, oi), os = oi === 1 ? st.p2 : st;
+    if (!ghost || !pw.contains(ghost)) { ghost = document.createElement('div'); ghost.className = 'pet-box ghost'; ghost.innerHTML = '<div class="pet-art"></div>'; pw.append(ghost); gx = oi === 1 ? 28 : 72; ghost.style.left = gx + '%'; wander(); }
+    const key = JSON.stringify([oc, oi]); if (ghost.dataset.k !== key) { ghost.dataset.k = key; ghost.querySelector('.pet-art').innerHTML = P().renderPet(oc, { anim: true }); gx = oi === 1 ? 28 : 72; ghost.style.left = gx + '%'; }
+    const svg = ghost.querySelector('svg.pet'); if (svg) svg.classList.toggle('curled', !!os.sleeping);
+    ghost.dataset.sleep = os.sleeping ? '1' : ''; ghost.style.opacity = os.sleeping ? '.92' : '';
+    if (os.sleeping) { ghost.style.left = BED_CENTER[oi === 1 ? 1 : 0] + '%'; ghost.style.bottom = '36%'; } else if (ghost.style.bottom) ghost.style.bottom = '';
+  }
+  function wander() {
+    clearTimeout(ghostT); if (!ghost) return;
+    ghostT = setTimeout(() => {
+      if (!ghost) return;
+      if (!ghost.dataset.sleep) { const nx = Math.max(14, Math.min(86, gx + (Math.random() - .5) * 60)), svg = ghost.querySelector('svg.pet'); if (Math.abs(nx - gx) > 6) { if (svg) svg.classList.add('walking'); ghost.style.setProperty('--lean', (nx > gx ? 5 : -5) + 'deg'); gx = nx; ghost.style.left = gx + '%'; setTimeout(() => { if (svg) svg.classList.remove('walking'); if (ghost) ghost.style.setProperty('--lean', '0deg'); }, 2600); } }
+      wander();
+    }, 3500 + Math.random() * 4500);
+  }
+
+  /* ---- nút chuyển bé ---- */
+  function fabSync(st, pi) {
+    const pf = ctx.pf; if (!pf) return;
+    pf.querySelectorAll('.twfab,.twop').forEach(e => e.remove()); fab = null;
+    const ti = st.twin || {};
+    if (st.p2) {
+      fab = document.createElement('button'); fab.className = 'twfab' + (fanOpen ? ' open' : ''); fab.setAttribute('aria-label', 'Chọn bé');
+      const other = pi === 0 ? st.p2 : st; fab.innerHTML = fanOpen ? '<span>✕</span>' : `<span class="im">${head(cfgOf(st, pi))}</span>${low(other) ? '<span class="twbd">!</span>' : ''}`;
+      fab.onclick = (e) => { e.stopPropagation(); fanOpen = !fanOpen; fabSync(st, pi); };
+      pf.append(fab);
+      [0, 1].forEach((i) => { const o = document.createElement('button'), th = [8, 52][i] * Math.PI / 180, R = 76, c = cfgOf(st, i), sx = i === 1 ? st.p2 : st; o.className = 'twop' + (i === pi ? ' on' : ''); o.style.setProperty('--dx', (R * Math.cos(th)).toFixed(1) + 'px'); o.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
+        o.innerHTML = `<span class="im">${head(c)}</span><em>${esc(c.name)}</em>${i !== pi && low(sx) ? '<span class="twbd">!</span>' : ''}`; o.onclick = (e) => { e.stopPropagation(); fanOpen = false; if (i !== pi) ctx.onPick(i); else fabSync(st, pi); }; pf.append(o); });
+    } else if (ti.unlocked && !ti.done) {
+      fab = document.createElement('button'); fab.className = 'twfab pulse'; fab.innerHTML = '<span>🐾</span>'; fab.setAttribute('aria-label', 'Đón bé thứ hai'); fab.onclick = (e) => { e.stopPropagation(); openMission(); }; pf.append(fab);
+    }
+  }
+
+  /* ---- thông báo mở khóa, nhiệm vụ, chọn bé mới ---- */
+  function openUnlock() {
+    const o = overlay(`<div style="text-align:center"><div style="font-size:54px;line-height:1">🎉</div><h3>${esc(T('Nhà mình có thể đón bé thứ hai!'))}</h3><p>${esc(T('Hai bạn đã chăm bé rất giỏi. Làm nhiệm vụ nhỏ để đón thêm một bé nữa về nhà.'))}</p></div><button class="twb" id="twGo">${esc(T('Xem nhiệm vụ'))}</button><button class="twb alt" id="twLater" style="height:42px;font-size:15px">${esc(T('Để sau'))}</button>`);
+    $('#twGo', o).onclick = () => { close(); openMission(); }; $('#twLater', o).onclick = close;
+  }
+  function openMission() {
+    const st = ctx && ctx.st(), ti = st && st.twin; if (!ti) return;
+    const [a, b, c] = ti.steps, row = (n, ok, t, d, extra) => `<div class="tws ${ok ? 'done' : ''}" style="${!ok && n === 3 && !(a && b) ? 'opacity:.6' : ''}"><span class="n">${ok ? '✓' : n}</span><div style="flex:1"><b>${esc(T(t))}</b><small>${esc(T(d))}</small>${extra || ''}</div></div>`;
+    const o = overlay(`<h3>🐾 ${esc(T('Đón bé thứ hai'))}</h3><p>${esc(T('Làm đủ 3 bước để bé mới về nhà.'))}</p>
+      ${row(1, a, 'Chuẩn bị chỗ ở', 'Mua một chiếc giường nữa trong Cửa hàng')}
+      ${row(2, b, 'Chăm bé thật tốt', 'Giữ các chỉ số ổn trong 2 ngày liền, cả hai cùng online ít nhất 1 lần', `<div style="height:9px;border:2px solid #4a2c2a;border-radius:6px;background:#fff;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${Math.min(100, ti.days * 50)}%;background:#4fbf6a"></i></div><small>${esc(T('Ngày'))} ${ti.days}/2 · ${esc(T('Cùng online'))}: ${ti.both ? '✓' : '—'}</small>`)}
+      ${row(3, c, 'Chọn bé mới', 'Mở khóa khi xong bước 2')}
+      <p style="margin:10px 0 0">${esc(T('Phần thưởng'))}: <b>${ti.reward} ${esc(T('xu'))}</b> + ${esc(T('Vòng cổ đôi'))} 🎀</p>
+      <button class="twb" id="twPick" ${a && b ? '' : 'disabled'}>${esc(T('Chọn bé mới'))}</button><button class="twb alt" id="twX" style="height:42px;font-size:15px">${esc(T('Đóng'))}</button>`);
+    $('#twX', o).onclick = close; $('#twPick', o).onclick = () => { if (a && b) { close(); openChoose(); } };
+  }
+  function openChoose() {
+    const Pe = P(), ids = Pe.BREEDS.map(b => b.id); let sel = ids[0], name = 'Bé Cún';
+    const o = overlay(`<h3>💞 ${esc(T('Đón bé thứ hai'))}</h3><p>${esc(T('Chọn giống và đặt tên cho bé mới. Vai của hai bạn giữ nguyên.'))}</p><div id="twPv" style="width:150px;height:130px;margin:0 auto"></div><div class="twg" id="twG">${ids.map(id => `<button type="button" data-b="${id}">${head(Pe.defaultConfig(id, 0))}</button>`).join('')}</div><button class="twn" id="twN"></button><button class="twb" id="twOk">${esc(T('Đón bé về nhà'))} 🏠</button><button class="twb alt" id="twX" style="height:42px;font-size:15px">${esc(T('Đóng'))}</button><div id="twE" style="color:#d0453f;font-weight:800;font-size:14px;min-height:18px;margin-top:6px"></div>`);
+    const draw = () => { $('#twPv', o).innerHTML = Pe.renderPet(Object.assign(Pe.defaultConfig(sel, 0), { name }), {}); o.querySelectorAll('#twG button').forEach(b => b.classList.toggle('on', b.dataset.b === sel)); $('#twN', o).textContent = name; };
+    draw();
+    $('#twG', o).onclick = (e) => { const b = e.target.closest('button'); if (b) { sel = b.dataset.b; draw(); } };
+    $('#twN', o).onclick = () => { if (root.KBD) root.KBD.open({ title: T('Tên bé mới'), text: name, bg: root.KBD.bgFn && root.KBD.bgFn(), max: 16, sendLabel: T('Lưu'), closeOnSend: true, onSend: (n) => { if (n && n.trim()) { name = n.trim().slice(0, 16); draw(); } } }); };
+    $('#twX', o).onclick = close;
+    $('#twOk', o).onclick = async () => { const b = $('#twOk', o); b.disabled = true; const r = await ctx.call('adopt2', { pet: Object.assign(Pe.defaultConfig(sel, 0), { name }) }); b.disabled = false; if (r && r.error) { $('#twE', o).textContent = T(r.error); return; } close(); if (root.PD && root.PD.toast) root.PD.toast(`${name} đã về nhà! 🎉`, 'good', 5000); };
+  }
+
+  /* ---- gọi mỗi lần vẽ lại màn chơi ---- */
+  function sync(c) {
+    ctx = c; css(); const st = c.st(), pi = c.pi();
+    c.scene.classList.toggle('twin', !!st.p2);
+    beds(st, c.scene); ghostSync(st, pi, c.scene);
+    if (root.Stage) { root.Stage.setBedX(st.p2 ? BED_CENTER[pi] : 37); if (st.p2 && pi !== lastPi) root.Stage.place(BED_CENTER[pi]); }
+    lastPi = st.p2 ? pi : -1;
+    const k = JSON.stringify([!!st.p2, pi, fanOpen, st.twin && st.twin.unlocked, st.twin && st.twin.done, low(st), st.p2 ? low(st.p2) : 0, st.pet.name, st.p2 && st.p2.pet.name, st.pet.breed, st.p2 && st.p2.pet.breed]);
+    if (k !== lastKey || (!c.pf.querySelector('.twfab,.twop') && (st.p2 || (st.twin && st.twin.unlocked && !st.twin.done)))) { lastKey = k; fabSync(st, pi); }
+    if (st.twin && st.twin.unlocked && !st.twin.done && !store.get('petduo.twin.seen.' + st.code, 0) && !$('#twv')) { store.set('petduo.twin.seen.' + st.code, 1); setTimeout(openUnlock, 1200); }
+    if (!c.pf.dataset.twc) { c.pf.dataset.twc = 1; c.pf.addEventListener('click', (e) => { if (fanOpen && !e.target.closest('.twfab,.twop')) { fanOpen = false; lastKey = ''; fabSync(ctx.st(), ctx.pi()); } }, true); }
+  }
+  function reset() { fanOpen = false; lastKey = ''; lastPi = -1; if (ghost) { ghost.remove(); ghost = null; } clearTimeout(ghostT); }
+  root.Twin = { sync, reset, openMission, openChoose, close };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Chung Một Bé — client chính */
 (function () {
   'use strict';
@@ -12473,14 +12725,16 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     enterGame({ room: r.room, token: r.token, slot: r.slot, name: myName() });
     toast('Bé đã về nhà! Gửi mã phòng ' + r.room + ' cho bạn đồng hành nhé 💌', 'good', 5200); return { ok: true };
   }
-  const call = (route, body) => api(route, Object.assign({ room: me.room, token: me.token }, body || {}));
+  const call = (route, body) => api(route, Object.assign({ room: me.room, token: me.token, pi }, body || {}));
+  const effS = (st) => (pi === 1 && st.p2 ? Object.assign({}, st, st.p2) : st);   // bé thứ hai: phủ riêng chỉ số/đồ của bé đang chọn lên trạng thái chung
+  const setPi = (i) => { if (!S0 || !S0.p2) return; pi = i; lastStage = null; if (me) store.set('petduo.pi.' + me.room, i); S = effS(S0); render(); };
 
   /* ---------------- TRONG GAME ---------------- */
-  let lastLevel = null, lastStage = null, S = null, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
+  let lastLevel = null, lastStage = null, S = null, S0 = null, pi = 0, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
   const sceneEl = $('#scene');
 
-  function enterGame(m) { setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
-  function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
+  function enterGame(m) { pi = store.get('petduo.pi.' + m.room, 0) === 1 ? 1 : 0; setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
+  function leaveGame() { if (window.Twin) window.Twin.reset(); S0 = null; pi = 0; lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
@@ -12502,7 +12756,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     es = new EventSource(`/api/events?room=${me.room}&token=${me.token}`);
     es.addEventListener('state', ev => {
       sceneEl.classList.remove('offline');
-      const st = JSON.parse(ev.data), evt = st.event; S = st; recvAt = performance.now();
+      const st = JSON.parse(ev.data), evt = st.event; S0 = st; if (!st.p2) pi = 0; S = effS(st); recvAt = performance.now();
       if (!me.saved) { me.saved = true; rememberRoom(st); }
       render(); if (evt) onEvent(evt); if (window.Push) { Push.sync(S); const b = $('#btnNotif'); if (b && b._paint) b._paint(); }
     });
@@ -12594,6 +12848,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
+    if (window.Twin && S0) window.Twin.sync({ scene: sceneEl, pf: $('.playframe'), st: () => S0, pi: () => pi, onPick: setPi, call });
     if (window.Poop) window.Poop.sync(sceneEl, S.poops || []);
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
     lastStage = S.stage.id;

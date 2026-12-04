@@ -148,7 +148,7 @@
     if (!ti.steps[1]) return { error: 'Cần chăm bé thật tốt 2 ngày và cả hai bạn cùng online ít nhất một lần.' };
     const pet = cleanPet(b.pet), t = ctx.now;
     room.p2 = { pet, stats: { satiety: 58, water: 62, hygiene: 85, mood: 62, energy: 85, affection: 55 }, trait: { tummy: 0, heart: 0 }, bond: 0, cd: {}, sleeping: false, forcedSleep: false, stage: 0, born: t, poops: [], equip: { wear: { neck: { id: 'collar', c: '#e0524d' } }, bed: 'bed_round' } };
-    room.coins += TWIN_COINS;
+    room.coins += TWIN_COINS; room.inv.collar_duo = (room.inv.collar_duo || 0) + 2;
     pushLog(room, t, { who: '', slot: -1, system: true, text: `${pet.name} đã về nhà! Thêm một bé nữa, thưởng ${TWIN_COINS} xu 🎉` });
     return { coins: TWIN_COINS };
   }

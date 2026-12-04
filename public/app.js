@@ -109,14 +109,16 @@
     enterGame({ room: r.room, token: r.token, slot: r.slot, name: myName() });
     toast('Bé đã về nhà! Gửi mã phòng ' + r.room + ' cho bạn đồng hành nhé 💌', 'good', 5200); return { ok: true };
   }
-  const call = (route, body) => api(route, Object.assign({ room: me.room, token: me.token }, body || {}));
+  const call = (route, body) => api(route, Object.assign({ room: me.room, token: me.token, pi }, body || {}));
+  const effS = (st) => (pi === 1 && st.p2 ? Object.assign({}, st, st.p2) : st);   // bé thứ hai: phủ riêng chỉ số/đồ của bé đang chọn lên trạng thái chung
+  const setPi = (i) => { if (!S0 || !S0.p2) return; pi = i; lastStage = null; if (me) store.set('petduo.pi.' + me.room, i); S = effS(S0); render(); };
 
   /* ---------------- TRONG GAME ---------------- */
-  let lastLevel = null, lastStage = null, S = null, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
+  let lastLevel = null, lastStage = null, S = null, S0 = null, pi = 0, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
   const sceneEl = $('#scene');
 
-  function enterGame(m) { setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
-  function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
+  function enterGame(m) { pi = store.get('petduo.pi.' + m.room, 0) === 1 ? 1 : 0; setTimeout(() => { if (window.Recover) window.Recover.afterEnter(m); }, 3500); [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
+  function leaveGame() { if (window.Twin) window.Twin.reset(); S0 = null; pi = 0; lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
@@ -138,7 +140,7 @@
     es = new EventSource(`/api/events?room=${me.room}&token=${me.token}`);
     es.addEventListener('state', ev => {
       sceneEl.classList.remove('offline');
-      const st = JSON.parse(ev.data), evt = st.event; S = st; recvAt = performance.now();
+      const st = JSON.parse(ev.data), evt = st.event; S0 = st; if (!st.p2) pi = 0; S = effS(st); recvAt = performance.now();
       if (!me.saved) { me.saved = true; rememberRoom(st); }
       render(); if (evt) onEvent(evt); if (window.Push) { Push.sync(S); const b = $('#btnNotif'); if (b && b._paint) b._paint(); }
     });
@@ -230,6 +232,7 @@
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
+    if (window.Twin && S0) window.Twin.sync({ scene: sceneEl, pf: $('.playframe'), st: () => S0, pi: () => pi, onPick: setPi, call });
     if (window.Poop) window.Poop.sync(sceneEl, S.poops || []);
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
     lastStage = S.stage.id;
