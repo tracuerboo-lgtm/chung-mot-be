@@ -362,7 +362,6 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .lang-home { position: absolute; top: 10px; left: 10px; z-index: 4; width: 40px; height: 40px; font-size: 22px; line-height: 1; display: grid; place-items: center; padding: 0; }
 .lang-home .lg-t { display: block; line-height: 0; }
 .flag { width: 26px; height: 17.3px; border-radius: 3px; box-shadow: 0 0 0 1.5px rgba(58,31,58,.55); display: block; }
-.tools button[data-langbtn] { font-size: inherit; }
 .langpop { position: fixed; z-index: 99999; min-width: 170px; padding: 6px; border: 2.5px solid var(--brown); border-radius: 18px; background: var(--cream); box-shadow: 0 3px 0 var(--brown), 0 12px 24px rgba(58,31,58,.25); display: grid; gap: 4px; }
 .langpop button { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; background: transparent; color: var(--brown); font: 700 15px/1.2 inherit; font-family: inherit; padding: 9px 10px; cursor: pointer; text-align: left; }
 .langpop button b { min-width: 30px; line-height: 0; display: grid; place-items: center; }
@@ -1604,7 +1603,6 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
         <button id="tbShop" title="Cửa hàng" aria-label="Cửa hàng">🛍️</button>
         <button id="tbWear" title="Tủ đồ" aria-label="Tủ đồ">👕</button>
         <button id="tbHome" title="Chỉnh nhà" aria-label="Chỉnh nhà">🏠</button>
-        <button id="tbLang" data-langbtn title="Ngôn ngữ" aria-label="Ngôn ngữ">🌐</button>
         <button id="tbMission" title="Nhiệm vụ" aria-label="Nhiệm vụ">📋<i class="dotn" id="dotMission" hidden></i></button>
               <button id="tbLight" title="Bật / tắt đèn phòng" aria-label="Bật / tắt đèn phòng" hidden>💡</button>
       </div>
@@ -1627,7 +1625,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b127751"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12783a"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
