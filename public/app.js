@@ -48,7 +48,7 @@
       btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + esc(r.petName) + ' <small style="margin:0">· bạn là ' + esc(r.me) + '</small></span><small>' + esc(r.room) + '</small><i class="rcx" role="button" aria-label="Xoá phòng khỏi danh sách">✕</i>';
       const x = btn.querySelector('.rcx');
       x.onclick = (e) => { e.stopPropagation(); if (!x.classList.contains('ask')) { x.classList.add('ask'); x.textContent = 'Xoá?'; setTimeout(() => { x.classList.remove('ask'); x.textContent = '✕'; }, 3000); return; } store.set('petduo.recent', store.get('petduo.recent', []).filter(q => q.room !== r.room)); if (sess.get() && sess.get().room === r.room) sess.clear(); renderHome(); };
-      btn.onclick = () => { if (ONLINE() && !$('#myPass').value) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
+      btn.onclick = () => { if (ONLINE() && !$('#myPass').value && !(window.petduoHasPw && window.petduoHasPw(r.room))) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
     });
     $('#homeErr').textContent = '';
   }
@@ -377,6 +377,6 @@
   renderHome();
   const hash = location.hash.replace('#', '').toUpperCase(), saved = sess.get();
   window.addEventListener('petduo:nokey', (e) => { if (me && me.room === e.detail && !S) { leaveGame(); show('home'); renderHome(); } });   // máy này chưa có mật khẩu phòng: về màn hình chính để nhập lại
-  if (saved && saved.room) { enterGame(saved); setTimeout(() => { if (!S && me === saved) { leaveGame(); show('home'); renderHome(); } }, 15000); }   // phòng cũ không còn: tự về màn hình chính
-  else if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
+  // mở lại link: luôn vào màn hình đăng nhập; phòng đã vào trước đó nằm trong danh sách, bấm vào là vào luôn (mật khẩu đã lưu trên máy)
+  if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
 })();

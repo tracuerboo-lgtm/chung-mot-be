@@ -40,6 +40,7 @@
   /* mật khẩu phòng lưu ở cả phiên và máy: thoát Safari / mở lại tab vẫn vào được phòng mà không phải nhập lại */
   const pwGet = (code) => { let v = null; try { v = sessionStorage.getItem(PWK(code)); } catch (e) { v = null; } if (!v) { try { v = localStorage.getItem(PWK(code)); } catch (e) { v = null; } } return v; };
   const pwSet = (code, pw) => { try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } try { localStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } };
+  window.petduoHasPw = (code) => !!pwGet(code);
   const pwDel = (code) => { try { sessionStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } };
   async function deriveKey(code, pw) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -201,7 +202,7 @@
     if (name === 'join') {
       const code = String(b.room || '').toUpperCase().trim(), nm = cleanName(b.name); const s = await db.doc('rooms/' + code).get();
       if (!s.exists) return reply({ error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' });
-      const pw = String(b.password || ''); if (!pw) return reply({ error: 'Nhập mật khẩu của phòng nhé.' });
+      const pw = String(b.password || '') || pwGet(code) || ''; if (!pw) return reply({ error: 'Nhập mật khẩu của phòng nhé.' });   // chọn phòng trong danh sách: dùng mật khẩu đã lưu trên máy
       await setPassword(code, pw);
       try { await open(code, s.data()); } catch (e) { pwDel(code); delete keys[code]; return reply({ error: BADPW }); }
       const res = await mutate(code, (room) => {

@@ -1619,7 +1619,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12689e"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b1268d7"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2814,6 +2814,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   /* mật khẩu phòng lưu ở cả phiên và máy: thoát Safari / mở lại tab vẫn vào được phòng mà không phải nhập lại */
   const pwGet = (code) => { let v = null; try { v = sessionStorage.getItem(PWK(code)); } catch (e) { v = null; } if (!v) { try { v = localStorage.getItem(PWK(code)); } catch (e) { v = null; } } return v; };
   const pwSet = (code, pw) => { try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } try { localStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } };
+  window.petduoHasPw = (code) => !!pwGet(code);
   const pwDel = (code) => { try { sessionStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } try { localStorage.removeItem(PWK(code)); } catch (e) { /* bỏ qua */ } };
   async function deriveKey(code, pw) {
     const base = await crypto.subtle.importKey('raw', enc8.encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -2975,7 +2976,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     if (name === 'join') {
       const code = String(b.room || '').toUpperCase().trim(), nm = cleanName(b.name); const s = await db.doc('rooms/' + code).get();
       if (!s.exists) return reply({ error: 'Không tìm thấy phòng này. Kiểm tra lại mã nhé.' });
-      const pw = String(b.password || ''); if (!pw) return reply({ error: 'Nhập mật khẩu của phòng nhé.' });
+      const pw = String(b.password || '') || pwGet(code) || ''; if (!pw) return reply({ error: 'Nhập mật khẩu của phòng nhé.' });   // chọn phòng trong danh sách: dùng mật khẩu đã lưu trên máy
       await setPassword(code, pw);
       try { await open(code, s.data()); } catch (e) { pwDel(code); delete keys[code]; return reply({ error: BADPW }); }
       const res = await mutate(code, (room) => {
@@ -11308,7 +11309,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
       btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + esc(r.petName) + ' <small style="margin:0">· bạn là ' + esc(r.me) + '</small></span><small>' + esc(r.room) + '</small><i class="rcx" role="button" aria-label="Xoá phòng khỏi danh sách">✕</i>';
       const x = btn.querySelector('.rcx');
       x.onclick = (e) => { e.stopPropagation(); if (!x.classList.contains('ask')) { x.classList.add('ask'); x.textContent = 'Xoá?'; setTimeout(() => { x.classList.remove('ask'); x.textContent = '✕'; }, 3000); return; } store.set('petduo.recent', store.get('petduo.recent', []).filter(q => q.room !== r.room)); if (sess.get() && sess.get().room === r.room) sess.clear(); renderHome(); };
-      btn.onclick = () => { if (ONLINE() && !$('#myPass').value) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
+      btn.onclick = () => { if (ONLINE() && !$('#myPass').value && !(window.petduoHasPw && window.petduoHasPw(r.room))) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
     });
     $('#homeErr').textContent = '';
   }
@@ -11637,8 +11638,8 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   renderHome();
   const hash = location.hash.replace('#', '').toUpperCase(), saved = sess.get();
   window.addEventListener('petduo:nokey', (e) => { if (me && me.room === e.detail && !S) { leaveGame(); show('home'); renderHome(); } });   // máy này chưa có mật khẩu phòng: về màn hình chính để nhập lại
-  if (saved && saved.room) { enterGame(saved); setTimeout(() => { if (!S && me === saved) { leaveGame(); show('home'); renderHome(); } }, 15000); }   // phòng cũ không còn: tự về màn hình chính
-  else if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
+  // mở lại link: luôn vào màn hình đăng nhập; phòng đã vào trước đó nằm trong danh sách, bấm vào là vào luôn (mật khẩu đã lưu trên máy)
+  if (/^[A-Z0-9]{4,6}$/.test(hash)) { $('#joinCode').value = hash; if (nameIn.value) $('#btnJoin').click(); }
 })();
 
 </script>
