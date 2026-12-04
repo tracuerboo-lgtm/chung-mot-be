@@ -386,10 +386,6 @@
   }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
-  /* hiệu ứng thị sai nhẹ */
-  let pmR = null, pmE = null, pmQ = 0; window.addEventListener('resize', () => { pmR = null; });
-  sceneEl.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pmE = e; if (pmQ) return; pmQ = requestAnimationFrame(() => { pmQ = 0; if (!pmR) pmR = sceneEl.getBoundingClientRect(); sceneEl.style.setProperty('--px', ((pmE.clientX - pmR.left) / pmR.width - .5) * 2); sceneEl.style.setProperty('--py', ((pmE.clientY - pmR.top) / pmR.height - .5) * 2); }); }, { passive: true });
-  sceneEl.addEventListener('pointerleave', () => { sceneEl.style.setProperty('--px', 0); sceneEl.style.setProperty('--py', 0); });
   sceneEl.addEventListener('click', e => { if (!refs) return; const r = refs.petBox.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { petSound('touch'); const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${e.clientX - sceneEl.getBoundingClientRect().left}px;top:${e.clientY - sceneEl.getBoundingClientRect().top}px;--dx:0px;--rot:0deg`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1900); } });
 
   const PD = { store, show, toast, petSvg, createRoom, call, myName, get state() { return S; } };

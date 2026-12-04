@@ -416,7 +416,7 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .wall.pat-fence { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 20px, rgba(74,44,42,.18) 20px 22px); }
 .wall::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 35%, rgba(58,31,58,.2) 62%), radial-gradient(120% 80% at 50% 30%, transparent 55%, rgba(58,31,58,.28)); }
 .wall::after { content: ""; position: absolute; left: 0; right: 0; top: 56%; height: 6%; background: linear-gradient(180deg, color-mix(in srgb, var(--base) 82%, #fff), var(--base) 60%, color-mix(in srgb, var(--base) 78%, #3a1f3a)); border-top: 2px solid var(--brown); border-bottom: 2px solid var(--brown); }
-.deco { transform: translate(calc(var(--px) * -4px), calc(var(--py) * -3px)); }
+
 .win-wrap { position: absolute; left: 20%; top: 2%; width: 60%; }
 .lamp { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 45% at 50% 62%, rgba(255,214,120,.5), transparent 70%); transition: opacity 1s; }
 .scene[data-phase="night"] .lamp { opacity: 1; } .scene[data-phase="dusk"] .lamp { opacity: .5; }
@@ -433,8 +433,8 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .fl-tile::before { background: conic-gradient(rgba(255,255,255,.34) 25%, transparent 0 50%, rgba(255,255,255,.34) 0 75%, transparent 0) 0 0 / 64px 40px; }
 .fl-carpet::before { background: radial-gradient(circle, rgba(74,44,42,.2) 1.4px, transparent 2px) 0 0 / 9px 9px; }
 .fl-grass { background: linear-gradient(180deg, #5cb44e, #8fd16a 55%, #5cb44e); } .fl-grass::before { background: radial-gradient(ellipse 5px 10px at 50% 100%, rgba(40,110,50,.5), transparent 70%) 0 0 / 22px 26px; }
-.rugl { transform: translate(calc(var(--px) * 3px), 0); }
-.props { transform: translate(calc(var(--px) * 4px), calc(var(--py) * 2px)); }
+
+
 
 /* bé + hiệu ứng */
 .petwrap > .pet-box { position: absolute; left: 50%; bottom: 15%; width: 54%; aspect-ratio: 400 / 320; height: auto; transform: translateX(-50%); }
@@ -1695,7 +1695,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a7de"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a91e"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -13021,10 +13021,6 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   $('#tbMission').onclick = withState(() => window.Shop.openMissions()); $('#tbGame').onclick = withState(() => window.Shop.openGames()); $('#tbHome').onclick = withState(() => window.Shop.openHome());
 
-  /* hiệu ứng thị sai nhẹ */
-  let pmR = null, pmE = null, pmQ = 0; window.addEventListener('resize', () => { pmR = null; });
-  sceneEl.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pmE = e; if (pmQ) return; pmQ = requestAnimationFrame(() => { pmQ = 0; if (!pmR) pmR = sceneEl.getBoundingClientRect(); sceneEl.style.setProperty('--px', ((pmE.clientX - pmR.left) / pmR.width - .5) * 2); sceneEl.style.setProperty('--py', ((pmE.clientY - pmR.top) / pmR.height - .5) * 2); }); }, { passive: true });
-  sceneEl.addEventListener('pointerleave', () => { sceneEl.style.setProperty('--px', 0); sceneEl.style.setProperty('--py', 0); });
   sceneEl.addEventListener('click', e => { if (!refs) return; const r = refs.petBox.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { petSound('touch'); const d = document.createElement('span'); d.className = 'ptc'; d.textContent = '💗'; d.style.cssText = `position:absolute;left:${e.clientX - sceneEl.getBoundingClientRect().left}px;top:${e.clientY - sceneEl.getBoundingClientRect().top}px;--dx:0px;--rot:0deg`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1900); } });
 
   const PD = { store, show, toast, petSvg, createRoom, call, myName, get state() { return S; } };

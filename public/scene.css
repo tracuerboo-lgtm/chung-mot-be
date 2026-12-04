@@ -24,7 +24,7 @@
 .wall.pat-fence { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 20px, rgba(74,44,42,.18) 20px 22px); }
 .wall::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 35%, rgba(58,31,58,.2) 62%), radial-gradient(120% 80% at 50% 30%, transparent 55%, rgba(58,31,58,.28)); }
 .wall::after { content: ""; position: absolute; left: 0; right: 0; top: 56%; height: 6%; background: linear-gradient(180deg, color-mix(in srgb, var(--base) 82%, #fff), var(--base) 60%, color-mix(in srgb, var(--base) 78%, #3a1f3a)); border-top: 2px solid var(--brown); border-bottom: 2px solid var(--brown); }
-.deco { transform: translate(calc(var(--px) * -4px), calc(var(--py) * -3px)); }
+
 .win-wrap { position: absolute; left: 20%; top: 2%; width: 60%; }
 .lamp { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 45% at 50% 62%, rgba(255,214,120,.5), transparent 70%); transition: opacity 1s; }
 .scene[data-phase="night"] .lamp { opacity: 1; } .scene[data-phase="dusk"] .lamp { opacity: .5; }
@@ -41,8 +41,8 @@
 .fl-tile::before { background: conic-gradient(rgba(255,255,255,.34) 25%, transparent 0 50%, rgba(255,255,255,.34) 0 75%, transparent 0) 0 0 / 64px 40px; }
 .fl-carpet::before { background: radial-gradient(circle, rgba(74,44,42,.2) 1.4px, transparent 2px) 0 0 / 9px 9px; }
 .fl-grass { background: linear-gradient(180deg, #5cb44e, #8fd16a 55%, #5cb44e); } .fl-grass::before { background: radial-gradient(ellipse 5px 10px at 50% 100%, rgba(40,110,50,.5), transparent 70%) 0 0 / 22px 26px; }
-.rugl { transform: translate(calc(var(--px) * 3px), 0); }
-.props { transform: translate(calc(var(--px) * 4px), calc(var(--py) * 2px)); }
+
+
 
 /* bé + hiệu ứng */
 .petwrap > .pet-box { position: absolute; left: 50%; bottom: 15%; width: 54%; aspect-ratio: 400 / 320; height: auto; transform: translateX(-50%); }
