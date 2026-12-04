@@ -148,3 +148,6 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 
 .home-card { position: relative; } .snd-home { position: absolute; top: 10px; right: 10px; z-index: 4; width: 40px; height: 40px; }
 #btnNew { white-space: nowrap; font-size: clamp(14px, 5vw, 22px); padding-left: 8px; padding-right: 8px; }
+
+.recent .rcx { flex: none; font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; color: #8a6a66; background: #f6e9e4; border: 2px solid var(--brown); border-radius: 999px; padding: 5px 8px; margin-left: 6px; cursor: pointer; }
+.recent .rcx.ask { background: #ff8fa3; color: #fff; }

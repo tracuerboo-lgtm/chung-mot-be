@@ -303,6 +303,9 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 
 .home-card { position: relative; } .snd-home { position: absolute; top: 10px; right: 10px; z-index: 4; width: 40px; height: 40px; }
 #btnNew { white-space: nowrap; font-size: clamp(14px, 5vw, 22px); padding-left: 8px; padding-right: 8px; }
+
+.recent .rcx { flex: none; font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; color: #8a6a66; background: #f6e9e4; border: 2px solid var(--brown); border-radius: 999px; padding: 5px 8px; margin-left: 6px; cursor: pointer; }
+.recent .rcx.ask { background: #ff8fa3; color: #fff; }
 /* ===== Cảnh nhà của bé: nhiều lớp, có ánh sáng + đổ bóng ===== */
 .scene {
   --px: 0; --py: 0; --sky1: #8fd6f5; --sky2: #cdeefb; --hill: #7fcf7a; --hill2: #5cb464; --wallc: #cdeaf0; --base: #e9a98f; --fl1: #f8cd74; --fl2: #e9b052; --curtain: #f28c3c;
@@ -5296,7 +5299,9 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const box = $('#recent'); box.innerHTML = '';
     store.get('petduo.recent', []).slice(0, 4).forEach(r => {
       const btn = document.createElement('button');
-      btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + esc(r.petName) + ' <small style="margin:0">· bạn là ' + esc(r.me) + '</small></span><small>' + esc(r.room) + '</small>';
+      btn.innerHTML = '<span class="pet-box">' + petSvg(r.cfg, { view: 'head', anim: false }) + '</span><span>' + esc(r.petName) + ' <small style="margin:0">· bạn là ' + esc(r.me) + '</small></span><small>' + esc(r.room) + '</small><i class="rcx" role="button" aria-label="Xoá phòng khỏi danh sách">✕</i>';
+      const x = btn.querySelector('.rcx');
+      x.onclick = (e) => { e.stopPropagation(); if (!x.classList.contains('ask')) { x.classList.add('ask'); x.textContent = 'Xoá?'; setTimeout(() => { x.classList.remove('ask'); x.textContent = '✕'; }, 3000); return; } store.set('petduo.recent', store.get('petduo.recent', []).filter(q => q.room !== r.room)); if (sess.get() && sess.get().room === r.room) sess.clear(); renderHome(); };
       btn.onclick = () => { if (ONLINE() && !$('#myPass').value) { $('#homeErr').textContent = 'Nhập mật khẩu phòng ' + r.room + ' rồi bấm lại nhé.'; $('#myPass').focus(); return; } joinRoom(r.room, r.me, true); }; box.appendChild(btn);
     });
     $('#homeErr').textContent = '';
