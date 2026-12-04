@@ -1786,7 +1786,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b130dae"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b130ea4"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12114,7 +12114,8 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     const eq = (root.petduoState && root.petduoState() && root.petduoState().equip) || {}, toyId = eq.toy || 'toy_ball'; if (!H.TOY[toyId]) return;
     busy = true; e.preventDefault(); e.stopPropagation();
     const S = scene.getBoundingClientRect(), pr = prop.getBoundingClientRect(), w = pr.width, wand = toyId === 'toy_wand';
-    const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); scene.appendChild(fly);
+    const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); fly.querySelectorAll('ellipse').forEach(el => { if ((el.getAttribute('fill') || '').toLowerCase() === '#3a1f3a') el.remove(); });   // bóng dẹt vẽ sẵn trong hình đồ chơi: bỏ khi đang cầm/bay
+    scene.appendChild(fly);
     scene.classList.add('tt-away');
     let x = pr.left - S.left + w / 2, y = pr.top - S.top + pr.height / 2; const home = { x, y };
     // bóng chỉ nằm trên mặt sàn: ở đúng chỗ bên dưới món đồ, nhỏ và nhạt dần khi món đồ bay cao

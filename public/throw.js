@@ -16,7 +16,8 @@
     const eq = (root.petduoState && root.petduoState() && root.petduoState().equip) || {}, toyId = eq.toy || 'toy_ball'; if (!H.TOY[toyId]) return;
     busy = true; e.preventDefault(); e.stopPropagation();
     const S = scene.getBoundingClientRect(), pr = prop.getBoundingClientRect(), w = pr.width, wand = toyId === 'toy_wand';
-    const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); scene.appendChild(fly);
+    const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); fly.querySelectorAll('ellipse').forEach(el => { if ((el.getAttribute('fill') || '').toLowerCase() === '#3a1f3a') el.remove(); });   // bóng dẹt vẽ sẵn trong hình đồ chơi: bỏ khi đang cầm/bay
+    scene.appendChild(fly);
     scene.classList.add('tt-away');
     let x = pr.left - S.left + w / 2, y = pr.top - S.top + pr.height / 2; const home = { x, y };
     // bóng chỉ nằm trên mặt sàn: ở đúng chỗ bên dưới món đồ, nhỏ và nhạt dần khi món đồ bay cao
