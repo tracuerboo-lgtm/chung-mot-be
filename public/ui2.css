@@ -478,7 +478,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 /* khung dưới luôn nằm TRÊN bàn phím riêng (trước đây bị bàn phím che mất tin mới) */
 body[data-layout="combo"].in-game.kbd-open .sheet.open { bottom: var(--kbh, 0px); height: min(calc(var(--appH, 100dvh) * .49), calc(var(--appH, 100dvh) - var(--kbh, 0px) - 56px)); max-height: none; }
 /* Tab Chat: tin nhắn cuộn ở trên, ô soạn tin cố định ở đáy khung; chạm ô soạn tin mới bật bàn phím riêng */
-.pp[data-p="chat"] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 2px; }
+.pp[data-p="chat"] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
 .pp[data-p="chat"] #tabChat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 8px 10px 8px; }
 .pp[data-p="chat"] #chatList { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 2px; }
 .pp[data-p="chat"] #chatList:empty { display: block; }

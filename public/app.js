@@ -102,7 +102,7 @@
   let lastLevel = null, lastStage = null, S = null, es = null, me = null, recvAt = 0, petKey = '', homeKey = '', refs = null, tab = 'log', unread = 0;
   const sceneEl = $('#scene');
 
-  function enterGame(m) { window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
+  function enterGame(m) { [200, 800, 2000].forEach(t => setTimeout(() => window.dispatchEvent(new Event('resize')), t)); window.PDMusic.play('game'); me = m; sess.set(m); S = null; lastLevel = null; lastStage = null; petKey = ''; homeKey = ''; refs = null; unread = 0; show('game'); setTab('mate', true); connect(); }
   function leaveGame() { lastStreak = null; lastBoth = null; window.PDMusic.stop(); if (es) { es.close(); es = null; } if (window.Stage) window.Stage.stop(); me = null; sess.clear(); S = null; refs = null; }
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
@@ -341,8 +341,8 @@
     const paint = () => { const y = window.scrollY, max = Math.max(0, root.scrollHeight - window.innerHeight); root.style.backgroundColor = y <= 1 ? '#fff2dc' : mauve; };
     paint(); window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); }
   /* chiều cao thật đang nhìn thấy của màn hình (Safari iPhone: thanh địa chỉ co/giãn) — mọi khung chơi tính theo giá trị này */
-  { const fit = () => { const vv = window.visualViewport, h = Math.round(vv && vv.height ? vv.height : window.innerHeight); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
-    fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
+  { const fit = () => { const vv = window.visualViewport, ch = document.documentElement.clientHeight || 1e5, h = Math.round(Math.min(vv && vv.height ? vv.height : 1e5, window.innerHeight, ch)); document.documentElement.style.setProperty('--appH', h + 'px'); if (document.body.classList.contains('in-game')) window.scrollTo(0, 0); };   // chỉ khoá cuộn khi đang chơi; màn đăng nhập cuộn tự do
+    fit(); [300, 900, 2200, 4500].forEach(t => setTimeout(fit, t)); window.addEventListener('pageshow', () => { fit(); setTimeout(fit, 400); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fit(); setTimeout(fit, 400); } }); window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250)); if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); }
   /* bố cục nút: side (cột hai bên) | combo (dải chăm bé dưới khung + nút tròn xổ vòng cung) */
   {
     const pf = $('.playframe'), fab = $('#menuFab'), bar = $('#actbar'), tools = $('.tools');
