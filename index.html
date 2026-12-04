@@ -1072,6 +1072,23 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 .pweye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #8a6a5a; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pweye.on { color: #e0524d; }
 .pweye:active { background: rgba(0,0,0,.06); }
+
+/* khu vực "vào phòng của người ấy": mọi thành phần cùng chiều cao 54px, cùng bo góc */
+.home-card .row { gap: 10px; align-items: stretch; }
+.home-card #joinCode { height: 54px; padding: 0 12px; font-size: 20px; letter-spacing: 3px; flex: 1 1 auto; border-radius: 16px; }
+.home-card #btnJoin { flex: none; height: 54px; min-width: 116px; padding: 0 16px; font-size: 19px; line-height: 1; white-space: nowrap; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; }
+.recent { gap: 10px; margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
+.recent button { box-sizing: border-box; max-width: 100%; }
+.recent button { min-height: 54px; padding: 6px 8px 6px 10px; border-radius: 16px; gap: 10px; text-align: left; }
+.recent button > span:nth-child(2) { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.recent button > span:nth-child(2) small { font-size: 13px; letter-spacing: 0; }
+.recent button > small { flex: none; margin-left: 0; font-size: 13px; letter-spacing: 1.5px; padding: 4px 9px; border-radius: 10px; background: #fbe9cf; color: #7a5a4a; border: 2px solid rgba(75,45,41,.25); }
+.recent .pet-box { width: 38px; height: 38px; }
+.recent .rcx { flex: none; width: 30px; height: 30px; padding: 0; margin-left: 0; display: grid; place-items: center; font-size: 14px; }
+/* ô mã phòng và nút vào phòng: cùng rộng, cùng cao, cùng bóng đổ */
+.home-card .row #joinCode, .home-card .row #btnJoin { flex: 0 0 calc(50% - 5px); min-width: 0; width: calc(50% - 5px); padding-left: 8px; padding-right: 8px; height: 54px; box-sizing: border-box; border: 2px solid var(--brown); border-radius: 16px; margin: 0; box-shadow: 0 3.5px 0 var(--brown); }
+.home-card .row #joinCode:focus { box-shadow: 0 3.5px 0 var(--orange); }
+.home-card .row #btnJoin:active { transform: translateY(3px); box-shadow: 0 .5px 0 var(--brown); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1660,7 +1677,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b1291fe"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b1292a9"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
