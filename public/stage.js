@@ -175,6 +175,90 @@
   }
   const SCENES = { feed: sEat, water: sDrink, treat: sTreat, brush: sBrush, bath: sBath, play: sPlay, cuddle: sCuddle, walk: sWalk, sleep: sSleep, wake: sWake };
 
+
+  /* ----- tương tác với đồ vật trong phòng: bé thỉnh thoảng ra xem, nhảy lên, nằm vào, cào… (càng nhiều đồ càng nhiều trò) ----- */
+  let stRef = null;
+  const isCat = () => !!(stRef && stRef.pet && stRef.pet.form === 'cat');
+  const decEl = (id) => el && el.querySelector('.dec.' + id);
+  const clampX = (x, a, b) => Math.max(a, Math.min(b, x));
+  const stop_ = () => held || stopped || q.length;                      // có việc khác thì bỏ dở
+  async function holdFor(ms) { const t0 = Date.now(); while (Date.now() - t0 < ms && !stop_()) await wait(150); }
+  // đứng cạnh đồ vật (phía trong phòng) và quay đầu nhìn nó
+  async function nearItem(n) {
+    const r = rel(n), W = sceneRect().width, p = petRect(), left = r.cx < W / 2;
+    const x = clampX((r.cx + (left ? 1 : -1) * (r.width + p.width) * .32) / W * 100, 16, 84);
+    await walkTo(x); if (held) return left;
+    setExt(left ? 'lookl' : 'lookr', true); return left;
+  }
+  const unlook = () => { setExt('lookl', false); setExt('lookr', false); };
+  // nhảy lên đồ vật (mặt trên ở `frac` chiều cao đồ vật, lệch ngang `dxf`), ngồi một lúc rồi nhảy xuống
+  async function climbOn(n, frac, dxf, stay, em) {
+    const r = rel(n), W = sceneRect().width;
+    await walkTo(clampX((r.cx + (dxf || 0) * r.width) / W * 100, 14, 86)); if (stop_()) return;
+    const r2 = rel(n), p = petRect(), dy = p.bottom - (r2.top + frac * r2.height);
+    if (dy < 10) { await jump(p.height * .3, 480); return; }
+    const T = (y, sc) => `translateX(-50%) translateY(${y}px) scale(${sc || '1,1'})`;
+    setEx('happy');
+    await anim(R.petBox, [{ transform: T(0, '1.05,.9') }, { transform: T(-dy * 1.28, '.96,1.07'), offset: .55 }, { transform: T(-dy, '1.06,.92') }], { duration: 640, easing: 'ease-out' });
+    if (held) return;
+    await anim(R.petBox, [{ transform: T(-dy, '1.06,.92') }, { transform: T(-dy, '1,1') }], { duration: 160 });
+    if (em) { const q2 = petRect(); emoji(em, q2.cx, q2.top, 2); }
+    setEx('love'); await holdFor(stay || 4200); if (held) return; setEx('happy');
+    await anim(R.petBox, [{ transform: T(-dy, '1,1') }, { transform: T(-dy * 1.12, '.97,1.05'), offset: .25 }, { transform: T(0, '1.08,.88') }], { duration: 560, easing: 'ease-in' });
+    R.petBox.getAnimations().forEach(a => a.cancel()); R.petBox.style.transform = 'translateX(-50%)';
+    await anim(R.petBox, [{ transform: T(0, '1.08,.86') }, { transform: T(0, '.97,1.05'), offset: .55 }, { transform: T(0, '1,1') }], { duration: 300 });
+    R.petBox.getAnimations().forEach(a => a.cancel()); R.petBox.style.transform = 'translateX(-50%)'; setEx('');
+  }
+  // nằm cuộn tròn ngay tại đồ vật
+  async function restAt(n, ms) {
+    const r = rel(n), W = sceneRect().width; await walkTo(clampX(r.cx / W * 100, 14, 86)); if (stop_()) return;
+    setExt('curled', true); setEx('love'); const p = petRect(); emoji(['💤'], p.cx, p.top, 2); await holdFor(ms || 4000); setExt('curled', false); setEx('');
+  }
+  async function peek(n, em, fish) {
+    await nearItem(n); if (held) { unlook(); return; }
+    const p = petRect(); emoji(em, p.cx, p.top, 2); setEx('happy');
+    if (fish && root.FishTank) { await wait(500); root.FishTank.poke(); }
+    await holdFor(2200); unlook(); setEx('');
+  }
+  async function scratch(n) {
+    await nearItem(n); if (held) { unlook(); return; }
+    unlook(); setExt('stretch', true); setEx('happy');
+    for (let i = 0; i < 6 && !stop_(); i++) await anim(R.petBox, [{ transform: 'translateX(-50%) rotate(-5deg) scale(1,1.05)' }, { transform: 'translateX(-50%) rotate(5deg) scale(1,1.05)' }], { duration: 170 });
+    R.petBox.getAnimations().forEach(a => a.cancel()); R.petBox.style.transform = 'translateX(-50%)'; setExt('stretch', false);
+    const p = petRect(); emoji(['✨'], p.cx, p.top, 2); setEx('');
+  }
+  async function toybox(n) {
+    await nearItem(n); if (held) { unlook(); return; } unlook();
+    for (let i = 0; i < 2 && !stop_(); i++) await jump(petRect().height * .28, 420);
+    const p = petRect(); emoji(['🧸', '⚽', '💗'], p.cx, p.top, 3); setEx('');
+  }
+  // bảng: id đồ vật -> trò (w: độ hay gặp). Mèo mới leo được cây; bé khác chỉ ra ngó
+  const INTER = {
+    cat_tree: { w: 4, f: (n) => isCat() ? climbOn(n, .24, .14, 5200, ['😸']) : peek(n, ['👀']) },
+    armchair: { w: 3, f: (n) => climbOn(n, .42, 0, 4600, ['💗']) },
+    beanbag: { w: 3, f: (n) => climbOn(n, .2, 0, 4600, ['💗']) },
+    chest: { w: 2, f: (n) => climbOn(n, .1, 0, 3600, ['✨']) },
+    cushion: { w: 2, f: (n) => restAt(n, 4200) },
+    basket: { w: 3, f: (n) => restAt(n, 4600) },
+    tent: { w: 2, f: (n) => restAt(n, 4200) },
+    dog_house: { w: 3, f: (n) => restAt(n, 4600) },
+    fishtank: { w: 4, f: (n) => peek(n, ['🐟', '💧'], true) },
+    scratcher: { w: 3, f: (n) => isCat() ? scratch(n) : peek(n, ['❓']) },
+    toybox: { w: 3, f: (n) => toybox(n) },
+    plant_pot: { w: 1, f: (n) => peek(n, ['🌿']) }, cactus: { w: 1, f: (n) => peek(n, ['🌵']) },
+    globe: { w: 2, f: (n) => peek(n, ['🌍']) }, bookcase: { w: 1, f: (n) => peek(n, ['📚']) },
+    lamp_floor: { w: 1, f: (n) => peek(n, ['💡']) }, xmas_tree: { w: 2, f: (n) => peek(n, ['🎄', '✨']) },
+    vase_flower: { w: 1, f: (n) => peek(n, ['🌸']) }, trophy: { w: 1, f: (n) => peek(n, ['🏆']) },
+    rocking_horse: { w: 3, f: (n) => climbOn(n, .3, 0, 3800, ['🎠']) },
+    mirror: { w: 2, f: (n) => peek(n, ['😚', '💗']) }, mirror_heart: { w: 2, f: (n) => peek(n, ['😚', '💗']) },
+    frame_cat: { w: 1, f: (n) => peek(n, ['🐱']) }, frame_dog: { w: 1, f: (n) => peek(n, ['🐶']) },
+  };
+  function itemIdles() {
+    const out = [];
+    for (const id of Object.keys(INTER)) { const n = decEl(id); if (n) out.push({ w: INTER[id].w, f: () => INTER[id].f(decEl(id) || n) }); }
+    return out;
+  }
+
   /* ----- hành vi khi rảnh ----- */
   const IDLE = [
     { w: 5, f: async () => { await walkTo(rnd(26, 74)); } },
@@ -187,7 +271,7 @@
     { w: 1, f: async () => { setExt('act-shake', true); await wait(700); setExt('act-shake', false); } },
     { w: 2, f: async () => { await jump(petRect().height * .35, 520); } },
   ];
-  function pickIdle() { const m = mood; const list = IDLE.filter((x, i) => !(m === 'sad' && (i === 5 || i === 8)) && !(m === 'sick' && i !== 2)); const tot = list.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot; for (const x of list) { if ((r -= x.w) <= 0) return x; } return list[0]; }
+  function pickIdle() { const m = mood; const list = IDLE.filter((x, i) => !(m === 'sad' && (i === 5 || i === 8)) && !(m === 'sick' && i !== 2)); if (m !== 'sick') itemIdles().forEach(x => { if (!(m === 'sad' && x.w > 2)) list.push(Object.assign({ w: x.w * 1.4 }, { f: x.f })); }); const tot = list.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot; for (const x of list) { if ((r -= x.w) <= 0) return x; } return list[0]; }
   function scheduleIdle() { clearTimeout(idleT); if (stopped) return; idleT = setTimeout(async () => { if (!running && !q.length && !sleeping && R) { running = true; try { await pickIdle().f(); } catch (e) { /* bỏ qua */ } running = false; } scheduleIdle(); }, rnd(2800, 6500)); }
 
   /* ----- hàng đợi ----- */
@@ -263,8 +347,9 @@
 
   const Stage = {
     onChange: null, POS,
-    mount(refs, scene, eq, state) { stop(); R = refs; el = scene; held = false; inScene = false; bindGrab(scene); equip = eq || {}; stopped = false; cur = 50; q = []; running = false; ext.clear(); exOverride = ''; sleeping = !!(state && state.sleeping); if (sleeping) { cur = POS.bed; R.petBox.style.left = POS.bed + '%'; bedPose(true); ext.add('curled'); } scheduleIdle(); },
+    mount(refs, scene, eq, state) { stop(); stRef = state; R = refs; el = scene; held = false; inScene = false; bindGrab(scene); equip = eq || {}; stopped = false; cur = 50; q = []; running = false; ext.clear(); exOverride = ''; sleeping = !!(state && state.sleeping); if (sleeping) { cur = POS.bed; R.petBox.style.left = POS.bed + '%'; bedPose(true); ext.add('curled'); } scheduleIdle(); },
     setEquip(eq) { equip = eq || {}; },
+    interact(id) { const n = decEl(id), d = INTER[id]; if (!R || !d || !n || running) return Promise.resolve(); running = true; return Promise.resolve(d.f(n)).catch(() => {}).then(() => { running = false; }); },
     play(name, variant) { if (!R) return; if (q.length > 5) q.shift(); q.push([name === 'sleep' ? 'sleep' : name, variant]); pump(); },
     // đồng bộ trạng thái ngủ/thức (kể cả khi vào lại phòng)
     syncSleep(s) { if (!R) return; if (s === sleeping) return; sleeping = s; if (!q.length && !running) { if (s) { q.push(['sleep']); } else { q.push(['wake']); } pump(); } },

@@ -1,4 +1,4 @@
-/* Bể cá tương tác: chạm vào bể cá có 2 kiểu (ngẫu nhiên): cá bơi loạn · cá nhảy khỏi bể, nước tung tóe */
+/* Bể cá tương tác: chạm vào bể cá: một chú cá nhảy khỏi bể, nước tung tóe */
 (function (root) {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', OL = '#4a2c2a';
@@ -11,26 +11,6 @@
   const done = (ms, fn) => { const my = token; setTimeout(() => { if (my === token) fn(); }, ms); };
   const reset = () => { token++; if (cleanup) { try { cleanup(); } catch (e) { /* bỏ qua */ } cleanup = null; } busy = false; };
   const fishes = (t) => [...t.querySelectorAll('.ft-s')].map(s => ({ s, outer: s.parentNode }));
-
-  /* 1. cá bơi tung tăng loạn xạ */
-  function scatter(t) {
-    reset(); busy = true; const run = [], bubs = [];
-    fishes(t).forEach(({ s, outer }, i) => {
-      const ty = outer.getAttribute('transform') || '', pts = [], N = 9; let px = 0;
-      for (let k = 0; k < N; k++) { const x = rnd(-30, 30), y = rnd(-16, 20); pts.push({ x, y, f: x >= px ? 1 : -1 }); px = x; }
-      const kf = pts.map((p, k) => ({ transform: `translate(${p.x}px, ${p.y}px) scaleX(${p.f})`, offset: k / (N - 1), easing: 'ease-in-out' }));
-      run.push(anim(s, kf, { duration: 2000 + i * 120, easing: 'linear' }));
-    });
-    const g = fxLayer(t);
-    for (let i = 0; i < 9; i++) {
-      const c = el('circle', { cx: rnd(18, 92), cy: rnd(52, 70), r: rnd(1.2, 2.6), fill: '#fff', 'fill-opacity': '.4', stroke: '#fff', 'stroke-opacity': '.9', 'stroke-width': '.9' }, g);
-      anim(c, [{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${rnd(-4, 4)}px,-${rnd(30, 48)}px) scale(1.15)`, opacity: 0 }], { duration: rnd(900, 1500), delay: rnd(0, 700) });
-      bubs.push(c); done(2400, () => c.remove());
-    }
-    cleanup = () => { run.forEach(a => a && a.cancel()); bubs.forEach(c => c.remove()); };
-    anim(t.querySelector('.ft-wave'), [{ opacity: .35 }, { opacity: .7 }, { opacity: .35 }], { duration: 700, iterations: 3, fill: 'none' });
-    done(2300, () => { run.forEach(a => a && a.cancel()); busy = false; });
-  }
 
   /* 2. một chú cá nhảy vọt khỏi bể, nước văng tung tóe */
   function jump(t) {
@@ -55,8 +35,7 @@
   function onTap(scene) {
     const t = tankOf(scene); if (!t) return;
     if (busy) return;
-    const k = Math.random() < .5 ? 'scatter' : 'jump'; const kind = k === lastKind ? (k === 'jump' ? 'scatter' : 'jump') : k; lastKind = kind;
-    kind === 'jump' ? jump(t) : scatter(t);
+    jump(t);
   }
 
   function bind() {
@@ -66,6 +45,8 @@
     scene.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); }, true);
     scene.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - st < 500 && inTank(e)) onTap(scene); }, true);
   }
-  root.FishTank = { bind };
+  /* bé ra xem bể cá thì có chú cá nhảy lên chào */
+  function poke() { const sc = document.getElementById('scene'); const t = sc && tankOf(sc); if (t && !busy) jump(t); return !!t; }
+  root.FishTank = { bind, poke };
   if (document.readyState !== 'loading') bind(); else document.addEventListener('DOMContentLoaded', bind);
 })(window);
