@@ -49,7 +49,7 @@
   async function setPassword(code, pw) { keys[code] = await deriveKey(code, pw); try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } }
   async function seal(code, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys[code], enc8.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
   async function open(code, d) { if (!d || !d.ct) throw new Error('old'); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, keys[code], unb64(d.ct)); return JSON.parse(dec8.decode(pt)); }
-  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
+  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
 
   /* ===== Chế độ thử đã TẮT. Phòng nào từng được mở khóa để thử sẽ tự trả về như cũ (xu, cấp, đồ sở hữu, đồ đang mặc, nhà) ở lần xem/thao tác kế tiếp ===== */
   try { localStorage.removeItem('petduo.test'); } catch (e) { /* bỏ qua */ }

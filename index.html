@@ -958,6 +958,11 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 .pola .pic.scn { aspect-ratio: 4 / 4.5; display: block; position: relative; }
 .pola .pic.scn .tscene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
 .pola .pic.scn svg.pet { position: absolute; left: 50%; bottom: 7%; width: 66%; max-width: none; height: auto; margin: 0; transform: translateX(-50%); z-index: 3; }
+
+/* ảnh bé ở màn hình vào phòng: có cả phòng của bé phía sau */
+#jnPet .jnscn { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.jnscn .tscene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
+.jnscn svg.pet { position: absolute; left: 50%; bottom: 4%; height: 78%; width: auto; max-width: none; height: auto; margin: 0; transform: translateX(-50%); z-index: 3; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -2661,7 +2666,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   async function setPassword(code, pw) { keys[code] = await deriveKey(code, pw); try { sessionStorage.setItem(PWK(code), pw); } catch (e) { /* bỏ qua */ } }
   async function seal(code, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys[code], enc8.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
   async function open(code, d) { if (!d || !d.ct) throw new Error('old'); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, keys[code], unb64(d.ct)); return JSON.parse(dec8.decode(pt)); }
-  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
+  const metaOf = (room) => ({ pet: Object.assign({}, room.pet, { wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
 
   /* ===== Chế độ thử đã TẮT. Phòng nào từng được mở khóa để thử sẽ tự trả về như cũ (xu, cấp, đồ sở hữu, đồ đang mặc, nhà) ở lần xem/thao tác kế tiếp ===== */
   try { localStorage.removeItem('petduo.test'); } catch (e) { /* bỏ qua */ }
@@ -5325,7 +5330,8 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   let joinTarget = null;
   function showJoinPreview(code, info, rejoin) {
     joinTarget = { code, rejoin, pet: info.pet };
-    $('#jnPet').innerHTML = petSvg(info.pet, { anim: false }); $('#jnTitle').textContent = info.pet.name;
+    const pv = petSvg(info.pet, { anim: false });
+    $('#jnPet').innerHTML = info.home && window.HOME && window.HOME.sceneThumb ? `<div class="jnscn">${window.HOME.sceneThumb(info.home, info.eq, phase())}${pv}</div>` : pv; $('#jnTitle').textContent = info.pet.name;
     const other = info.hostRole === 'tummy' ? 'heart' : 'tummy', nm = (r) => r === 'tummy' ? '🍖 Quản gia bụng' : '💗 Bạn đồng hành';
     $('#jnRole').innerHTML = rejoin ? 'Bạn đã ở trong phòng này. Vào lại thôi!' : `${esc(info.hostName)} đang nuôi bé với vai <b>${nm(info.hostRole)}</b>.<br>Bạn sẽ giữ vai <b>${nm(other)}</b>.`;
     $('#jnName').value = myName(); $('#jnPass').value = $('#myPass').value; $('#jnErr').textContent = ''; show('join');

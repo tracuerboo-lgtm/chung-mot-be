@@ -117,7 +117,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/peek') { // xem thử phòng trước khi vào (chỉ lấy tên bé + vai còn trống)
       const room = rooms.get((url.searchParams.get('room') || '').toUpperCase().trim());
       if (!room) return json(res, 404, { error: 'Không tìm thấy phòng.' });
-      return json(res, 200, { pet: Object.assign({}, room.pet, { wear: room.equip.wear }), hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
+      return json(res, 200, { pet: Object.assign({}, room.pet, { wear: room.equip.wear }), home: room.home, eq: { bed: room.equip.bed, food: room.equip.food, water: room.equip.water, toy: room.equip.toy }, hostName: room.players[0].name, hostRole: room.players[0].role, full: !!room.players[1], playerNames: room.players.filter(Boolean).map(p => p.name) });
     }
     const m = /^\/api\/(\w+)$/.exec(url.pathname);
     if (req.method === 'POST' && m && ROUTES.has(m[1])) {
