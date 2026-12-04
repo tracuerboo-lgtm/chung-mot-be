@@ -140,7 +140,7 @@
     lastPi = st.p2 ? pi : -1;
     const k = JSON.stringify([!!st.p2, pi, fanOpen, st.twin && st.twin.unlocked, st.twin && st.twin.done, low(st), st.p2 ? low(st.p2) : 0, st.pet.name, st.p2 && st.p2.pet.name, st.pet.breed, st.p2 && st.p2.pet.breed]);
     if (k !== lastKey || !c.pf.querySelector('.twfab')) { lastKey = k; fabSync(st, pi); }
-    if (st.twin && st.twin.unlocked && !st.twin.done && !store.get('petduo.twin.seen.' + st.code, 0) && !$('#twv')) { store.set('petduo.twin.seen.' + st.code, 1); setTimeout(openUnlock, 1200); }
+    if (st.twin && st.twin.unlocked && !st.twin.done && !store.get('petduo.twin.seen.' + st.code, 0) && !$('#twv')) { store.set('petduo.twin.seen.' + st.code, 1); setTimeout(() => { if (root.Unlock) root.Unlock.show('twin'); else openUnlock(); }, 1200); }
     if (!c.pf.dataset.twc) { c.pf.dataset.twc = 1; c.pf.addEventListener('click', (e) => { if (fanOpen && !e.target.closest('.twfab,.twop')) toggleFan(ctx.st(), ctx.pi()); }, true); }
   }
   function reset() { fanOpen = false; lastKey = ''; lastPi = -1; if (ghost) { ghost.remove(); ghost = null; } clearTimeout(ghostT); }

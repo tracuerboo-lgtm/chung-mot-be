@@ -234,6 +234,7 @@
       if (hk !== homeKey) { homeKey = hk; window.HOME.refresh(sceneEl, S.home, S.equip); window.Stage.setEquip(S.equip); }
       const pk = JSON.stringify(S.pet); if (pk !== petKey) { petKey = pk; refs.art.innerHTML = petSvg(S.pet); }
     }
+    if (window.Unlock && S0) window.Unlock.check(S0);
     if (window.Twin && S0) window.Twin.sync({ scene: sceneEl, pf: $('.playframe'), st: () => S0, pi: () => pi, onPick: setPi, call });
     if (window.Poop) window.Poop.sync(sceneEl, S.poops || []);
     if (lastStage != null && S.stage.id !== lastStage) { toast(`${S.pet.name} đã lớn thành ${S.stage.name}! ${S.stage.icon}`, 'good', 5500); if (refs) { const r = refs.petBox.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect(); for (let i = 0; i < 6; i++) { const d = document.createElement('span'); d.className = 'ptc'; d.textContent = ['✨', '⭐', '💗'][i % 3]; d.style.cssText = `position:absolute;left:${r.left - sr.left + r.width / 2 + (Math.random() - .5) * 90}px;top:${r.top - sr.top + r.height * .3}px;--dx:${(Math.random() - .5) * 60}px;--rot:${(Math.random() - .5) * 40}deg;animation-delay:${i * .1}s`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 2400); } } }
