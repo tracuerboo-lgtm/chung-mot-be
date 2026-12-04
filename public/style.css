@@ -170,3 +170,6 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .mission.track .tk-pips i { min-width: 14px; height: 8px; border-radius: 4px; background: #eadfce; border: 1.5px solid var(--brown); font-style: normal; font-size: 9px; line-height: 8px; text-align: center; }
 .mission.track .tk-pips i.on { background: #6cc57a; } .mission.track .tk-pips i.cur { background: #ffd24d; }
 .mission.track .tk-pips i.rare { height: 16px; line-height: 14px; border-radius: 8px; padding: 0 2px; font-size: 10px; }
+
+.mission.track .tk-pips i.rare { min-width: 0; height: auto; padding: 0; border: 0; background: transparent; border-radius: 0; font-size: 17px; line-height: 8px; color: #b9a98f; }
+.mission.track .tk-pips i.rare.on { color: #4fae63; } .mission.track .tk-pips i.rare.cur { color: #f2b705; }
