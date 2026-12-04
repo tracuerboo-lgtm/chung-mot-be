@@ -1784,7 +1784,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b130b3d"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b130c2e"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -13265,7 +13265,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 .twfab .im,.twop .im{width:41px;height:41px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--brown,#4a2c2a);display:block}.twfab .im,.twop .im{position:relative}.twfab .im svg,.twop .im svg{position:absolute;left:50%;top:50%;width:100%;height:100%;margin:0;transform:translate(-50%,-50%);transform-origin:50% 50%;display:block}.twfab>.tx{display:block;width:22px;height:22px}
 .twop{left:10px;bottom:10px;z-index:13;width:49px;height:49px;background:#fff;opacity:0;transform:translate(0,0) scale(.4);pointer-events:none;transition:transform .28s ease-out,opacity .2s}.twop .im{width:41px;height:41px}
 .twop em{top:50%!important;left:100%!important;transform:translate(7px,-50%)!important}.twop.add{background:#fffaf0;border-style:dashed;font-size:28px;color:#b08a6a}.twop.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3,0 2.5px 0 var(--brown,#4a2c2a)}
-.twop.lock{background:#ececec;border-style:solid;opacity:0}.twop .lk{width:26px;height:26px;display:block;margin:auto}.twfab.open ~ .twop.lock{opacity:.95}.twop{filter:url(#shade);transition:transform .42s cubic-bezier(.2,.9,.3,1.25),opacity .2s}.twfab.open ~ .twop:nth-of-type(n){transition-delay:0s}.twfab{filter:url(#shade)}.twfab.spin{animation:twspin .38s cubic-bezier(.2,.9,.3,1.3)}@keyframes twspin{from{transform:rotate(-90deg) scale(.8)}to{transform:none}}.twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy)) scale(1)}
+.twop.lock{background:#fff;border-style:solid;opacity:0}.twop.lock .im.sil{background:radial-gradient(circle at 50% 38%,#f4f1ee,#d9d3ce)}.twop.lock .im.sil svg{filter:brightness(0);opacity:.38}.twop .qm{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font:900 19px/1 var(--font-h,inherit);color:#fff;-webkit-text-stroke:2.5px #8a7f78;paint-order:stroke fill;text-shadow:0 1px 0 rgba(0,0,0,.12);animation:twq 1.8s ease-in-out infinite}@keyframes twq{50%{transform:translate(-50%,-58%) scale(1.12)}}.twop .lk{width:26px;height:26px;display:block;margin:auto}.twfab.open ~ .twop.lock{opacity:.95}.twop{filter:url(#shade);transition:transform .42s cubic-bezier(.2,.9,.3,1.25),opacity .2s}.twfab.open ~ .twop:nth-of-type(n){transition-delay:0s}.twfab{filter:url(#shade)}.twfab.spin{animation:twspin .38s cubic-bezier(.2,.9,.3,1.3)}@keyframes twspin{from{transform:rotate(-90deg) scale(.8)}to{transform:none}}.twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy)) scale(1)}
 .twop em{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-family:inherit;font-weight:800;font-size:11px;line-height:1.3;font-style:normal;background:#fffaf0;border:2px solid var(--brown,#4a2c2a);border-radius:9px;padding:0 6px;white-space:nowrap}
 .twbd{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff6f91;border:1.5px solid var(--brown,#4a2c2a);color:#fff;font-family:inherit;font-weight:800;font-size:10px;line-height:12px;text-align:center}
 .twfab.pulse{animation:twp 1.6s ease-in-out infinite}@keyframes twp{50%{transform:scale(1.08)}}
@@ -13278,6 +13278,10 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
 .twg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;max-height:210px;overflow:auto}.twg button{border:3px solid #4a2c2a;border-radius:14px;background:#fff;padding:0;aspect-ratio:1;overflow:hidden}.twg button.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3}.twg svg{width:100%;height:100%;display:block;transform:scale(.86);transform-origin:50% 62%}
 .twn{display:block;width:100%;height:46px;border:3px solid #4a2c2a;border-radius:16px;background:#fff;font-family:inherit;font-weight:800;font-size:16px;color:#4a2c2a;text-align:left;padding:0 14px}`;
     document.head.append(s);
+  }
+  function hintHead(st) {   // bóng bé bí ẩn: gợi ý một bé khác loài với bé hiện tại
+    const Pe = P(), cur = Pe.BREEDS.find(b => b.id === st.pet.breed), other = Pe.BREEDS.find(b => !cur || b.form !== cur.form) || Pe.BREEDS[0];
+    return head(Pe.defaultConfig(other.id, 0));
   }
   function cfgOf(st, i) { return i === 1 && st.p2 ? st.p2.pet : st.pet; }
   const head = (cfg) => P().renderPet(Object.assign({}, cfg, { growth: 1 }), { view: 'head', anim: false }).replace(/viewBox="[^"]*"/, 'viewBox="72 84 256 256"');   // khung vuông, mặt bé nằm đúng tâm hình tròn
@@ -13341,7 +13345,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
       const o0 = document.createElement('button'); o0.className = 'twop on'; o0.style.setProperty('--dx', (62 * Math.cos(4 * Math.PI / 180)).toFixed(1) + 'px'); o0.style.setProperty('--dy', (-62 * Math.sin(4 * Math.PI / 180)).toFixed(1) + 'px');
       o0.innerHTML = `<span class="im">${head(cfgOf(st, 0))}</span><em>${esc(cfgOf(st, 0).name)}</em>`; o0.onclick = (e) => { e.stopPropagation(); fanOpen = false; fabSync(st, pi); }; pf.append(o0);
       const o1 = document.createElement('button'); o1.className = 'twop add'; o1.style.setProperty('--dx', (62 * Math.cos(62 * Math.PI / 180)).toFixed(1) + 'px'); o1.style.setProperty('--dy', (-62 * Math.sin(62 * Math.PI / 180)).toFixed(1) + 'px');
-      if (!ti.unlocked) o1.classList.add('lock'); o1.innerHTML = (ti.unlocked ? '<span>+</span>' : `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="#a9a9a9" stroke="#6f6f6f" stroke-width="1.6"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.5" fill="#6f6f6f"/></svg>`) + `<em>${esc(T('Bé thứ hai'))}</em>`; o1.onclick = (e) => { e.stopPropagation(); if (ti.unlocked && ti.steps) { fanOpen = false; fabSync(st, pi); openMission(); } else if (root.PD && root.PD.toast) root.PD.toast(T('Đạt level 12 để mở khóa bé thứ hai'), 'bad'); }; pf.append(o1);
+      if (!ti.unlocked) o1.classList.add('lock'); o1.innerHTML = ti.unlocked ? '<span>+</span>' : `<span class="im sil">${hintHead(st)}<b class="qm">?</b></span>`; o1.onclick = (e) => { e.stopPropagation(); if (ti.unlocked && ti.steps) { fanOpen = false; fabSync(st, pi); openMission(); } else if (root.PD && root.PD.toast) root.PD.toast(T('Đạt level 12 để mở khóa bé thứ hai'), 'bad'); }; pf.append(o1);
     }
   }
 
