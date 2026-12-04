@@ -522,3 +522,10 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 body.kbd-inline .pp[data-p="chat"] { padding-bottom: 0; }
 body.kbd-inline .pp[data-p="chat"] #tabChat { padding-bottom: 6px; }
 body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* ảnh kỷ niệm: kiểu chụp chân dung — zoom sát bé, góc máy nghiêng, hậu cảnh mờ (xoá phông), không chuyển động */
+.pola .pic.scn { aspect-ratio: 4 / 4.6; background: #e9d9c4; }
+.pola .pic.scn .tscene { transform: scale(1.5) rotate(-4deg); transform-origin: 50% 72%; filter: blur(3.4px) saturate(1.08) brightness(1.03); }
+.pola .pic.scn .tscene, .pola .pic.scn .tscene * { animation: none !important; transition: none !important; }
+.pola .pic.scn svg.pet { width: 104%; bottom: -6%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
+.pola .pic.scn::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 48%, rgba(50,25,20,.3) 100%); }

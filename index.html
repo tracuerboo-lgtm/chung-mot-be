@@ -1098,6 +1098,13 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 body.kbd-inline .pp[data-p="chat"] { padding-bottom: 0; }
 body.kbd-inline .pp[data-p="chat"] #tabChat { padding-bottom: 6px; }
 body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* ảnh kỷ niệm: kiểu chụp chân dung — zoom sát bé, góc máy nghiêng, hậu cảnh mờ (xoá phông), không chuyển động */
+.pola .pic.scn { aspect-ratio: 4 / 4.6; background: #e9d9c4; }
+.pola .pic.scn .tscene { transform: scale(1.5) rotate(-4deg); transform-origin: 50% 72%; filter: blur(3.4px) saturate(1.08) brightness(1.03); }
+.pola .pic.scn .tscene, .pola .pic.scn .tscene * { animation: none !important; transition: none !important; }
+.pola .pic.scn svg.pet { width: 104%; bottom: -6%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
+.pola .pic.scn::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 48%, rgba(50,25,20,.3) 100%); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1644,8 +1651,8 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 <button class="trow" id="btnMusic" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Nhạc nền</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnFx" role="switch" aria-checked="true"><span class="ti"></span><span class="tl">Hiệu ứng</span><span class="sw"><i></i></span></button>
 <button class="trow" id="btnCode" title="Chép mã phòng"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><rect x="9" y="21" width="30" height="21" rx="6" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="31" r="3.2" fill="#4a2c2a"/><path d="M24 33v4" stroke="#4a2c2a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tl">Phòng: <b id="roomCode">-----</b></span><span class="cp"><svg viewBox="0 0 48 48" width="16" height="16"><rect x="15" y="15" width="24" height="26" rx="5" fill="none" stroke="#4a2c2a" stroke-width="3.4"/><path d="M33 10H14a5 5 0 0 0-5 5v20" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/></svg></span></button>
-<button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
 <button class="trow" id="btnRec" hidden><span class="ti">🔑</span><span class="tl">Mật khẩu phòng</span><span class="cp"></span></button>
+<button class="trow" id="btnAlbum"><span class="ti">📸</span><span class="tl">Album kỷ niệm</span><span class="cp" id="albCount"></span></button>
 <button class="trow" id="btnNotif" hidden><span class="ti">🔔</span><span class="tl">Thông báo</span><span class="cp"></span></button>
 <button class="trow" id="btnHelp"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="24" cy="24" r="18" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M19 19q0-6 5.5-6t5.5 5.5q0 3-3.5 5t-2.5 4" fill="none" stroke="#4a2c2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24.5" cy="35" r="2.2" fill="#4a2c2a"/></svg></span><span class="tl">Hướng dẫn chơi</span></button>
 <button class="trow" id="btnInvite"><span class="ti"><svg viewBox="0 0 48 48" width="22" height="22"><circle cx="18" cy="17" r="6.5" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3"/><path d="M6 38q0-10 12-10t12 10z" fill="#ffd24d" stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round"/><path d="M37 14v14M30 21h14" stroke="#4a2c2a" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="tl">Mời bạn bè</span></button>
@@ -1686,7 +1693,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a46e"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a61d"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -10259,7 +10266,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
     if (k === 'tag') return `<g><path d="M120 288 Q200 332 280 288" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 288 Q200 332 280 288" stroke="#d6d0e0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M178 332 a8 8 0 0 1 4 -14 a8 8 0 0 1 12 -2 H206 a8 8 0 0 1 12 2 a8 8 0 0 1 4 14 a8 8 0 0 1 -4 14 a8 8 0 0 1 -12 2 H194 a8 8 0 0 1 -12 -2 a8 8 0 0 1 -4 -14Z" transform="translate(0 4)" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="200" cy="336" r="3.5" fill="${dk}"/></g>`;
     return '';
   }
-  function accHead(cfg, eyeX, eyeY) {   // mũ + kính: trả về {hat, face}
+  function accHead(cfg, eyeX, eyeY, noseY) {   // mũ + kính: trả về {hat, face}
     const dk = OL; let out = '', fout = '';
     const k = wearId(cfg, 'head'), col = wearCol(cfg, 'head');
     if (X.head[k]) out += X.head[k](col, dk);
@@ -10285,7 +10292,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
     if (f === 'heartglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".85">${eyeX.map(cx => `<path d="M${cx} ${eyeY + 22} C${cx - 36} ${eyeY - 2} ${cx - 22} ${eyeY - 30} ${cx} ${eyeY - 12} C${cx + 22} ${eyeY - 30} ${cx + 36} ${eyeY - 2} ${cx} ${eyeY + 22}Z"/>`).join('')}<path d="M${eyeX[0] + 24} ${eyeY - 6} H${eyeX[1] - 24}" fill="none"/></g>`;
     if (f === 'monocle') fout += `<g fill="rgba(255,255,255,.4)" stroke="${dk}" stroke-width="5"><circle cx="${eyeX[1]}" cy="${eyeY}" r="28"/></g><path d="M${eyeX[1] + 20} ${eyeY + 20} Q${eyeX[1] + 34} ${eyeY + 50} ${eyeX[1] + 26} ${eyeY + 80}" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M${eyeX[1] - 14} ${eyeY - 14} q8 -8 18 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     if (f === 'starglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".9">${eyeX.map(cx => { const y = eyeY, r = 32, pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .5 : r; return `${(cx + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }); return `<path d="M${pts.join(' L')}Z"/>`; }).join('')}<path d="M${eyeX[0] + 22} ${eyeY - 2} H${eyeX[1] - 22}" fill="none"/></g>`;
-    if (f === 'mustache') fout += `<g transform="translate(200 ${eyeY + 34})"><path d="M0 -2 Q-16 -16 -34 -4 Q-42 2 -48 -8 Q-50 10 -30 12 Q-12 12 0 4 Q12 12 30 12 Q50 10 48 -8 Q42 2 34 -4 Q16 -16 0 -2Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    if (f === 'mustache') fout += `<g transform="translate(200 ${(noseY == null ? eyeY + 12 : noseY + 8)}) scale(.92)"><path d="M0 -2 Q-16 -16 -34 -4 Q-42 2 -48 -8 Q-50 10 -30 12 Q-12 12 0 4 Q12 12 30 12 Q50 10 48 -8 Q42 2 34 -4 Q16 -16 0 -2Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/></g>`;
     if (X.face[f]) fout += X.face[f](eyeX, eyeY, fc, dk);
     return { hat: out, face: fout };
   }
@@ -10436,7 +10443,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
     }
     const smileLine = b.smile ? `<path d="M176 ${mouthY - 2} Q170 ${mouthY - 14} 163 ${mouthY - 9}M224 ${mouthY - 2} Q230 ${mouthY - 14} 237 ${mouthY - 9}" stroke="#2b1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>` : '';
     const wrinkle = b.wrinkles ? `<path d="M176 140 Q200 132 224 140 M184 152 Q200 146 216 152" stroke="${hairless ? accent : shade(base, -.4)}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>` : '';
-    const worn = accHead(cfg, eyeXs, eyeY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
+    const worn = accHead(cfg, eyeXs, eyeY, noseY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
 
     const whiskers = '';
     const headG = `
@@ -11497,13 +11504,13 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   const dt = (t) => { const d = new Date(t + 7 * 3600e3); return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`; };
   function open(S, H) {
     const m = document.createElement('div'); m.className = 'modal';
-    m.innerHTML = '<div class="modal-card"><header><h2>Album kỷ niệm</h2><button class="icon-btn" id="alClose" aria-label="Đóng">✕</button></header><div class="modal-body albbody"><button class="btn" id="alSnap">📸 Lưu khoảnh khắc này</button><div class="albgrid" id="alGrid"></div></div></div>';
+    m.innerHTML = '<div class="modal-card"><header><h2>Album kỷ niệm</h2><button class="icon-btn" id="alClose" aria-label="Đóng">✕</button></header><div class="modal-body albbody"><button class="btn" id="alSnap">📸 Chụp ảnh khoảnh khắc này</button><div class="albgrid" id="alGrid"></div></div></div>';
     document.body.appendChild(m);
     const close = () => m.remove(), grid = m.querySelector('#alGrid'); let armed = null;
     m.querySelector('#alClose').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); });
     const draw = () => {
       const list = (root.PD && root.PD.state ? root.PD.state.album : S.album) || [];
-      if (!list.length) { grid.innerHTML = '<p class="hint">Chưa có ảnh nào. Bấm "Lưu khoảnh khắc" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.</p>'; return; }
+      if (!list.length) { grid.innerHTML = '<p class="hint">Chưa có ảnh nào. Bấm "Chụp ảnh" để chụp bé cùng bộ đồ và biểu cảm hôm nay. Bé lớn lên hay giữ chuỗi ngày dài, game cũng tự lưu ảnh.</p>'; return; }
       grid.innerHTML = [...list].reverse().map(e => `<figure class="pola" data-id="${e.id}">${e.home && root.HOME && root.HOME.sceneThumb ? `<div class="pic scn">${root.HOME.sceneThumb(e.home, e.eq, e.phase)}${H.petSvg(e.pet, { anim: false })}</div>` : `<div class="pic" style="background:linear-gradient(180deg,${e.wall || '#cdeaf0'} 0 66%,${FLOOR[e.floor] || '#e9b86b'} 66%)">${H.petSvg(e.pet, { anim: false })}</div>`}<figcaption><b>${H.esc(e.cap || e.stage + ' ' + e.icon)}</b><small>${dt(e.t)}${e.who ? ' · ' + H.esc(e.who) : ''}</small></figcaption><button class="pdel" title="Xóa ảnh">🗑</button></figure>`).join('');
       grid.querySelectorAll('.pola').forEach(f => { const e = list.find(x => x.id === f.dataset.id), sv = f.querySelector('svg.pet'); if (sv && e) sv.classList.add('ex-' + (e.face || 'normal')); });
     };
@@ -11512,7 +11519,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       if (armed !== f.dataset.id) { armed = f.dataset.id; grid.querySelectorAll('.pdel').forEach(x => x.classList.remove('arm')); b.classList.add('arm'); b.textContent = 'Xóa?'; return; }
       await H.call('album', { act: 'del', id: f.dataset.id }); armed = null; setTimeout(draw, 250);
     });
-    m.querySelector('#alSnap').onclick = () => root.KBD.open({ title: 'Ghi chú cho khoảnh khắc', text: '', bg: root.KBD.bgFn(), max: 60, sendLabel: 'Lưu ảnh', closeOnSend: true, onSend: async (t) => { const r = await H.call('album', { act: 'add', cap: (t || '').trim(), phase: H.phase ? H.phase() : 'day' }); if (r.error) H.toast(r.error, 'bad'); else { H.toast('Đã lưu vào album 📸', 'good'); setTimeout(draw, 300); } } });
+    m.querySelector('#alSnap').onclick = async () => { const b = m.querySelector('#alSnap'); if (b.disabled) return; b.disabled = true; const r = await H.call('album', { act: 'add', cap: '', phase: H.phase ? H.phase() : 'day' }); b.disabled = false; if (r.error) H.toast(r.error, 'bad'); else { H.toast('Đã chụp ảnh vào album 📸', 'good'); setTimeout(draw, 300); } };
     draw();
     // làm mới khi dữ liệu phòng đổi (bạn kia cũng chụp)
     const iv = setInterval(() => { if (!document.body.contains(m)) clearInterval(iv); else draw(); }, 4000);
@@ -12738,7 +12745,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   { const mbtn = $('#btnMenu'), tp = $('#tPanel'), setMenu = on => { tp.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     mbtn.onclick = e => { e.stopPropagation(); setMenu(tp.hidden); };
     document.addEventListener('click', e => { if (!tp.hidden && !e.target.closest('#tPanel') && !e.target.closest('#btnMenu')) setMenu(false); }); }
-  $('#btnInvite').onclick = () => { const url = location.origin + location.pathname + (S ? '#' + S.code : ''), box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+  $('#btnInvite').onclick = () => { const url = location.origin + location.pathname, box = $('#tLink'); box.textContent = url; box.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Đã chép link game, gửi cho bạn bè nhé!', 'good')).catch(() => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
   $('#streakPill').onclick = () => { const st = S.streak || {}, ok = v => v ? '✔' : '✖'; toast(st.count ? [T(`🔥 ${st.count} ngày liền (kỷ lục ${st.best}).`), T(`Hôm nay: bạn ${ok(st.me)} · bạn ấy ${ok(st.partner)}.`), T(`Cả hai cùng chăm trong ngày thì chuỗi tăng, mốc ${st.next} ngày thưởng ${st.nextBonus} xu.`)].join(' ') : 'Cả hai cùng chăm bé trong một ngày để bắt đầu chuỗi 🔥. Chuỗi càng dài, thưởng càng to!', '', 6000); };
   if (window.Push) Push.bindMenu($('#btnNotif'), () => ({ S, me }), toast);
   $('#btnAlbum').onclick = () => { $('#tPanel').hidden = true; $('#btnMenu').setAttribute('aria-expanded', false); if (S) window.Album.open(S, { call, toast, petSvg, esc, phase }); };

@@ -485,7 +485,7 @@
     if (k === 'tag') return `<g><path d="M120 288 Q200 332 280 288" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 288 Q200 332 280 288" stroke="#d6d0e0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M178 332 a8 8 0 0 1 4 -14 a8 8 0 0 1 12 -2 H206 a8 8 0 0 1 12 2 a8 8 0 0 1 4 14 a8 8 0 0 1 -4 14 a8 8 0 0 1 -12 2 H194 a8 8 0 0 1 -12 -2 a8 8 0 0 1 -4 -14Z" transform="translate(0 4)" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="200" cy="336" r="3.5" fill="${dk}"/></g>`;
     return '';
   }
-  function accHead(cfg, eyeX, eyeY) {   // mũ + kính: trả về {hat, face}
+  function accHead(cfg, eyeX, eyeY, noseY) {   // mũ + kính: trả về {hat, face}
     const dk = OL; let out = '', fout = '';
     const k = wearId(cfg, 'head'), col = wearCol(cfg, 'head');
     if (X.head[k]) out += X.head[k](col, dk);
@@ -511,7 +511,7 @@
     if (f === 'heartglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".85">${eyeX.map(cx => `<path d="M${cx} ${eyeY + 22} C${cx - 36} ${eyeY - 2} ${cx - 22} ${eyeY - 30} ${cx} ${eyeY - 12} C${cx + 22} ${eyeY - 30} ${cx + 36} ${eyeY - 2} ${cx} ${eyeY + 22}Z"/>`).join('')}<path d="M${eyeX[0] + 24} ${eyeY - 6} H${eyeX[1] - 24}" fill="none"/></g>`;
     if (f === 'monocle') fout += `<g fill="rgba(255,255,255,.4)" stroke="${dk}" stroke-width="5"><circle cx="${eyeX[1]}" cy="${eyeY}" r="28"/></g><path d="M${eyeX[1] + 20} ${eyeY + 20} Q${eyeX[1] + 34} ${eyeY + 50} ${eyeX[1] + 26} ${eyeY + 80}" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M${eyeX[1] - 14} ${eyeY - 14} q8 -8 18 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     if (f === 'starglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".9">${eyeX.map(cx => { const y = eyeY, r = 32, pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .5 : r; return `${(cx + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }); return `<path d="M${pts.join(' L')}Z"/>`; }).join('')}<path d="M${eyeX[0] + 22} ${eyeY - 2} H${eyeX[1] - 22}" fill="none"/></g>`;
-    if (f === 'mustache') fout += `<g transform="translate(200 ${eyeY + 34})"><path d="M0 -2 Q-16 -16 -34 -4 Q-42 2 -48 -8 Q-50 10 -30 12 Q-12 12 0 4 Q12 12 30 12 Q50 10 48 -8 Q42 2 34 -4 Q16 -16 0 -2Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    if (f === 'mustache') fout += `<g transform="translate(200 ${(noseY == null ? eyeY + 12 : noseY + 8)}) scale(.92)"><path d="M0 -2 Q-16 -16 -34 -4 Q-42 2 -48 -8 Q-50 10 -30 12 Q-12 12 0 4 Q12 12 30 12 Q50 10 48 -8 Q42 2 34 -4 Q16 -16 0 -2Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/></g>`;
     if (X.face[f]) fout += X.face[f](eyeX, eyeY, fc, dk);
     return { hat: out, face: fout };
   }
@@ -662,7 +662,7 @@
     }
     const smileLine = b.smile ? `<path d="M176 ${mouthY - 2} Q170 ${mouthY - 14} 163 ${mouthY - 9}M224 ${mouthY - 2} Q230 ${mouthY - 14} 237 ${mouthY - 9}" stroke="#2b1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>` : '';
     const wrinkle = b.wrinkles ? `<path d="M176 140 Q200 132 224 140 M184 152 Q200 146 216 152" stroke="${hairless ? accent : shade(base, -.4)}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>` : '';
-    const worn = accHead(cfg, eyeXs, eyeY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
+    const worn = accHead(cfg, eyeXs, eyeY, noseY); worn.hat = worn.hat.replace(/%UID%/g, uid); worn.face = worn.face.replace(/%UID%/g, uid);
 
     const whiskers = '';
     const headG = `
