@@ -1101,9 +1101,9 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 
 /* ảnh kỷ niệm: kiểu chụp chân dung — zoom sát bé, góc máy nghiêng, hậu cảnh mờ (xoá phông), không chuyển động */
 .pola .pic.scn { aspect-ratio: 4 / 4.6; background: #e9d9c4; }
-.pola .pic.scn .tscene { transform: scale(1.5) rotate(-4deg); transform-origin: 50% 72%; filter: blur(3.4px) saturate(1.08) brightness(1.03); }
+.pola .pic.scn .tscene { transform: scale(1.5) rotate(-4deg); transform-origin: 50% 72%; filter: blur(1.4px) saturate(1.08) brightness(1.03); }
 .pola .pic.scn .tscene, .pola .pic.scn .tscene * { animation: none !important; transition: none !important; }
-.pola .pic.scn svg.pet { width: 104%; bottom: -6%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
+.pola .pic.scn svg.pet { width: 165%; bottom: -1%; transform: translateX(-50%) rotate(-5deg); transform-origin: 50% 85%; filter: drop-shadow(0 4px 5px rgba(60,30,20,.35)); }
 .pola .pic.scn::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 48%, rgba(50,25,20,.3) 100%); }
 .pwrow > span { text-align: left; display: flex; justify-content: space-between; align-items: baseline; }
 .pwrow .forgot { float: none; padding: 2px 0 2px 8px; cursor: pointer; }
@@ -1695,7 +1695,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { bottom: -8px; border-
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12a641"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12a69b"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -3400,7 +3400,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Tính cách của bé": "Baby's personality",
 "Tủ đồ": "Closet",
 "Vào nuôi chung": "Come in and raise them together",
-"Vào phòng": "Enter the room",
+"Vào phòng": "Enter",
 "Ví dụ: Mochi": "For example: Mochi",
 "hoặc vào phòng của người ấy": "or go into that person's room",
 "Đặt hoặc nhập mật khẩu": "Set or enter a password",

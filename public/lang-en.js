@@ -28,7 +28,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Tính cách của bé": "Baby's personality",
 "Tủ đồ": "Closet",
 "Vào nuôi chung": "Come in and raise them together",
-"Vào phòng": "Enter the room",
+"Vào phòng": "Enter",
 "Ví dụ: Mochi": "For example: Mochi",
 "hoặc vào phòng của người ấy": "or go into that person's room",
 "Đặt hoặc nhập mật khẩu": "Set or enter a password",
