@@ -1309,6 +1309,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Phiên quảng cáo không hợp lệ.": "广告会话无效。",
 "Cần xem hết quảng cáo mới nhận được xu.": "需要看完广告才能获得金币。",
 "Hôm nay đã xem đủ quảng cáo rồi.": "今天的广告已经看完了。",
+"Bé thứ hai": "第二只宝贝",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",

@@ -1309,6 +1309,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Phiên quảng cáo không hợp lệ.": "광고 세션이 올바르지 않아요.",
 "Cần xem hết quảng cáo mới nhận được xu.": "광고를 끝까지 봐야 코인을 받을 수 있어요.",
 "Hôm nay đã xem đủ quảng cáo rồi.": "오늘 광고를 모두 봤어요.",
+"Bé thứ hai": "두 번째 아기",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",

@@ -19,7 +19,7 @@
 .twfab,.twop{position:absolute;left:10px;bottom:10px;z-index:14;width:49px;height:49px;border-radius:50%;border:2px solid var(--brown,#4a2c2a);background:linear-gradient(180deg,#ffe08a,#ffc94a);box-shadow:0 2.5px 0 var(--brown,#4a2c2a),0 6px 10px rgba(0,0,0,.25);display:grid;place-items:center;padding:0;font-family:inherit;font-weight:800;font-size:24px;line-height:1;color:var(--brown,#4a2c2a)}
 .twfab .im,.twop .im{width:41px;height:41px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--brown,#4a2c2a);display:block}.twfab .im svg,.twop .im svg{width:150%;height:150%;margin:-9px -10px;display:block}
 .twop{left:13px;bottom:13px;z-index:13;width:44px;height:44px;background:#fff;opacity:0;transform:translate(0,0);pointer-events:none;transition:transform .28s ease-out,opacity .2s}.twop .im{width:36px;height:36px}
-.twop.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3,0 2.5px 0 var(--brown,#4a2c2a)}
+.twop.add{background:#fffaf0;border-style:dashed;font-size:28px;color:#b08a6a}.twop.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3,0 2.5px 0 var(--brown,#4a2c2a)}
 .twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy))}
 .twop em{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-family:inherit;font-weight:800;font-size:11px;line-height:1.3;font-style:normal;background:#fffaf0;border:2px solid var(--brown,#4a2c2a);border-radius:9px;padding:0 6px;white-space:nowrap}
 .twbd{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff6f91;border:1.5px solid var(--brown,#4a2c2a);color:#fff;font-family:inherit;font-weight:800;font-size:10px;line-height:12px;text-align:center}
@@ -82,8 +82,15 @@
       pf.append(fab);
       [0, 1].forEach((i) => { const o = document.createElement('button'), th = [8, 52][i] * Math.PI / 180, R = 76, c = cfgOf(st, i), sx = i === 1 ? st.p2 : st; o.className = 'twop' + (i === pi ? ' on' : ''); o.style.setProperty('--dx', (R * Math.cos(th)).toFixed(1) + 'px'); o.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
         o.innerHTML = `<span class="im">${head(c)}</span><em>${esc(c.name)}</em>${i !== pi && low(sx) ? '<span class="twbd">!</span>' : ''}`; o.onclick = (e) => { e.stopPropagation(); fanOpen = false; if (i !== pi) ctx.onPick(i); else fabSync(st, pi); }; pf.append(o); });
-    } else if (ti.unlocked && !ti.done) {
-      fab = document.createElement('button'); fab.className = 'twfab pulse'; fab.innerHTML = '<span>🐾</span>'; fab.setAttribute('aria-label', 'Đón bé thứ hai'); fab.onclick = (e) => { e.stopPropagation(); openMission(); }; pf.append(fab);
+    } else {   // chưa có bé thứ hai: vẫn hiện nút chuyển bé, chỉ có bé hiện tại + ô "+" (bé thứ hai) để mở nhiệm vụ đón bé
+      fab = document.createElement('button'); fab.className = 'twfab' + (fanOpen ? ' open' : '') + (ti.unlocked && !ti.done && !fanOpen ? ' pulse' : ''); fab.setAttribute('aria-label', 'Chọn bé');
+      fab.innerHTML = fanOpen ? '<span>✕</span>' : `<span class="im">${head(cfgOf(st, 0))}</span>${ti.unlocked && !ti.done ? '<span class="twbd">!</span>' : ''}`;
+      fab.onclick = (e) => { e.stopPropagation(); fanOpen = !fanOpen; fabSync(st, pi); };
+      pf.append(fab);
+      const o0 = document.createElement('button'); o0.className = 'twop on'; o0.style.setProperty('--dx', (76 * Math.cos(8 * Math.PI / 180)).toFixed(1) + 'px'); o0.style.setProperty('--dy', (-76 * Math.sin(8 * Math.PI / 180)).toFixed(1) + 'px');
+      o0.innerHTML = `<span class="im">${head(cfgOf(st, 0))}</span><em>${esc(cfgOf(st, 0).name)}</em>`; o0.onclick = (e) => { e.stopPropagation(); fanOpen = false; fabSync(st, pi); }; pf.append(o0);
+      const o1 = document.createElement('button'); o1.className = 'twop add'; o1.style.setProperty('--dx', (76 * Math.cos(52 * Math.PI / 180)).toFixed(1) + 'px'); o1.style.setProperty('--dy', (-76 * Math.sin(52 * Math.PI / 180)).toFixed(1) + 'px');
+      o1.innerHTML = `<span>+</span><em>${esc(T('Bé thứ hai'))}</em>`; o1.onclick = (e) => { e.stopPropagation(); fanOpen = false; fabSync(st, pi); if (ti.steps) openMission(); else if (root.PD && root.PD.toast) root.PD.toast(T('Chưa mở khóa bé thứ hai.'), 'bad'); }; pf.append(o1);
     }
   }
 
@@ -122,7 +129,7 @@
     if (root.Stage) { root.Stage.setBedX(st.p2 ? BED_CENTER[pi] : 37); if (st.p2 && pi !== lastPi) root.Stage.place(BED_CENTER[pi]); }
     lastPi = st.p2 ? pi : -1;
     const k = JSON.stringify([!!st.p2, pi, fanOpen, st.twin && st.twin.unlocked, st.twin && st.twin.done, low(st), st.p2 ? low(st.p2) : 0, st.pet.name, st.p2 && st.p2.pet.name, st.pet.breed, st.p2 && st.p2.pet.breed]);
-    if (k !== lastKey || (!c.pf.querySelector('.twfab,.twop') && (st.p2 || (st.twin && st.twin.unlocked && !st.twin.done)))) { lastKey = k; fabSync(st, pi); }
+    if (k !== lastKey || !c.pf.querySelector('.twfab')) { lastKey = k; fabSync(st, pi); }
     if (st.twin && st.twin.unlocked && !st.twin.done && !store.get('petduo.twin.seen.' + st.code, 0) && !$('#twv')) { store.set('petduo.twin.seen.' + st.code, 1); setTimeout(openUnlock, 1200); }
     if (!c.pf.dataset.twc) { c.pf.dataset.twc = 1; c.pf.addEventListener('click', (e) => { if (fanOpen && !e.target.closest('.twfab,.twop')) { fanOpen = false; lastKey = ''; fabSync(ctx.st(), ctx.pi()); } }, true); }
   }

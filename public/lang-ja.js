@@ -1309,6 +1309,7 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Phiên quảng cáo không hợp lệ.": "広告セッションが無効です。",
 "Cần xem hết quảng cáo mới nhận được xu.": "広告を最後まで見ないとコインはもらえないよ。",
 "Hôm nay đã xem đủ quảng cáo rồi.": "今日の広告は全部見たよ。",
+"Bé thứ hai": "2匹目",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
