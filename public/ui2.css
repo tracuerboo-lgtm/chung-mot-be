@@ -576,3 +576,15 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 /* đồ chơi: bóng chỉ nằm trên sàn (không có bóng đổ dính vào món đồ) */
 .scene .prop.toy svg { filter: url(#shadeNS); }
 .prop.toy { contain: layout style; } .prop.toy::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -3%; height: 17%; border-radius: 50%; background: radial-gradient(ellipse, rgba(58,31,58,.34), rgba(58,31,58,.12) 55%, transparent 72%); z-index: -1; pointer-events: none; }
+/* hiệu ứng chụp ảnh: nháy trắng + màn trập */
+.shutter { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: #fff; animation: shflash .6s ease-out forwards; }
+.shutter i { position: absolute; background: #1b1b1b; animation: shblade .32s ease-in-out forwards; }
+.shutter .sh-t { left: 0; right: 0; top: 0; height: 50%; transform: translateY(-100%); } .shutter .sh-b { left: 0; right: 0; bottom: 0; height: 50%; transform: translateY(100%); } .shutter .sh-l { display: none; }
+@keyframes shflash { 0% { opacity: 0 } 18% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes shblade { 0% { transform: translateY(0) } 45% { transform: translateY(0) } 100% { } }
+.shutter .sh-t { animation-name: shT } .shutter .sh-b { animation-name: shB }
+@keyframes shT { 0% { transform: translateY(-100%) } 30% { transform: translateY(0) } 55% { transform: translateY(0) } 100% { transform: translateY(-100%) } }
+@keyframes shB { 0% { transform: translateY(100%) } 30% { transform: translateY(0) } 55% { transform: translateY(0) } 100% { transform: translateY(100%) } }
+/* XP bên cạnh xu: chữ xu nhỏ lại ~30% */
+.coinpop { font-size: 21px; } .coinpop .coin { width: .9em; height: .9em; } .coinpop .xpp { color: #bff5ff; font-size: .92em; margin-left: 4px; }
+.xpchip { display: inline-block; margin-right: 4px; font-weight: 800; font-size: 11px; color: #1d7fa0; background: #def6ff; border: 1.5px solid #1d7fa0; border-radius: 8px; padding: 0 5px; vertical-align: middle; }

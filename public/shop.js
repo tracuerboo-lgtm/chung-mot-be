@@ -232,7 +232,7 @@
     openPanel('Nhiệm vụ', body => {
       body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div><div id="pCol" class="mpane"><p class="hint" id="cHint"></p><div id="cl"></div></div>';
       const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body), pCol = $('#pCol', body), cl = $('#cl', body), cHint = $('#cHint', body);
-      const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
+      const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<small class="xpchip">+${attr === 'data-goal' ? 25 : 12} XP</small><button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
       const isCol = (g) => !!(g.wear || g.toy);
       const colCard = g => { const done = g.progress >= g.target, tag = g.wear ? `🎁 Phụ kiện hiếm: ${esc(g.wearName || '')}` : '🧸 Đồ chơi hiếm ngẫu nhiên'; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}"><div><b>${esc(g.label)}</b><small class="toytag">${tag}</small><div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
       const trackCard = ([m, emo, title], T) => {

@@ -20,7 +20,7 @@
 .twfab .im,.twop .im{width:41px;height:41px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--brown,#4a2c2a);display:block}.twfab .im,.twop .im{position:relative}.twfab .im svg,.twop .im svg{position:absolute;left:50%;top:50%;width:100%;height:100%;margin:0;transform:translate(-50%,-50%);transform-origin:50% 50%;display:block}.twfab>.tx{display:block;width:22px;height:22px}
 .twop{left:10px;bottom:10px;z-index:13;width:49px;height:49px;background:#fff;opacity:0;transform:translate(0,0);pointer-events:none;transition:transform .28s ease-out,opacity .2s}.twop .im{width:41px;height:41px}
 .twop em{top:50%!important;left:100%!important;transform:translate(7px,-50%)!important}.twop.add{background:#fffaf0;border-style:dashed;font-size:28px;color:#b08a6a}.twop.on{background:#ffd27a;box-shadow:0 0 0 3px #ff8fb3,0 2.5px 0 var(--brown,#4a2c2a)}
-.twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy))}
+.twop.lock{background:#ececec;border-style:solid;opacity:0}.twop .lk{width:26px;height:26px;display:block;margin:auto}.twfab.open ~ .twop.lock{opacity:.95}.twring{position:absolute;left:10px;bottom:10px;width:49px;height:49px;z-index:12;pointer-events:none;opacity:0;transform:scale(.4) rotate(-120deg);transform-origin:50% 50%;transition:transform .42s cubic-bezier(.2,.9,.3,1.2),opacity .2s}.twring i{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:3px dashed rgba(255,255,255,.75);box-shadow:0 0 0 2px rgba(74,44,42,.25),inset 0 0 14px rgba(255,224,138,.5)}.twfab.open ~ .twring,.twring.on{opacity:1;transform:scale(1) rotate(0)}.twop{filter:url(#shade);transition:transform .42s cubic-bezier(.2,.9,.3,1.25),opacity .2s}.twfab.open ~ .twop:nth-of-type(n){transition-delay:0s}.twfab{filter:url(#shade)}.twfab.open ~ .twop{opacity:1;pointer-events:auto;transform:translate(var(--dx),var(--dy))}
 .twop em{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-family:inherit;font-weight:800;font-size:11px;line-height:1.3;font-style:normal;background:#fffaf0;border:2px solid var(--brown,#4a2c2a);border-radius:9px;padding:0 6px;white-space:nowrap}
 .twbd{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff6f91;border:1.5px solid var(--brown,#4a2c2a);color:#fff;font-family:inherit;font-weight:800;font-size:10px;line-height:12px;text-align:center}
 .twfab.pulse{animation:twp 1.6s ease-in-out infinite}@keyframes twp{50%{transform:scale(1.08)}}
@@ -71,6 +71,7 @@
   }
 
   /* ---- nút chuyển bé ---- */
+  function ring() { const r = document.createElement('div'); r.className = 'twring' + (fanOpen ? ' on' : ''); r.innerHTML = '<i></i>'; ctx.pf.append(r); }
   function fabSync(st, pi) {
     const pf = ctx.pf; if (!pf) return;
     pf.querySelectorAll('.twfab,.twop').forEach(e => e.remove()); fab = null;
@@ -79,18 +80,18 @@
       fab = document.createElement('button'); fab.className = 'twfab' + (fanOpen ? ' open' : ''); fab.setAttribute('aria-label', 'Chọn bé');
       const other = pi === 0 ? st.p2 : st; fab.innerHTML = fanOpen ? '<svg class="tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="#4a2c2a" stroke-width="4.2" stroke-linecap="round" fill="none"/></svg>' : `<span class="im">${head(cfgOf(st, pi))}</span>${low(other) ? '<span class="twbd">!</span>' : ''}`;
       fab.onclick = (e) => { e.stopPropagation(); fanOpen = !fanOpen; fabSync(st, pi); };
-      pf.append(fab);
+      pf.append(fab); ring();
       [0, 1].forEach((i) => { const o = document.createElement('button'), th = [4, 62][i] * Math.PI / 180, R = 62, c = cfgOf(st, i), sx = i === 1 ? st.p2 : st; o.className = 'twop' + (i === pi ? ' on' : ''); o.style.setProperty('--dx', (R * Math.cos(th)).toFixed(1) + 'px'); o.style.setProperty('--dy', (-R * Math.sin(th)).toFixed(1) + 'px');
         o.innerHTML = `<span class="im">${head(c)}</span><em>${esc(c.name)}</em>${i !== pi && low(sx) ? '<span class="twbd">!</span>' : ''}`; o.onclick = (e) => { e.stopPropagation(); fanOpen = false; if (i !== pi) ctx.onPick(i); else fabSync(st, pi); }; pf.append(o); });
     } else {   // chưa có bé thứ hai: vẫn hiện nút chuyển bé, chỉ có bé hiện tại + ô "+" (bé thứ hai) để mở nhiệm vụ đón bé
       fab = document.createElement('button'); fab.className = 'twfab' + (fanOpen ? ' open' : '') + (ti.unlocked && !ti.done && !fanOpen ? ' pulse' : ''); fab.setAttribute('aria-label', 'Chọn bé');
       fab.innerHTML = fanOpen ? '<svg class="tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="#4a2c2a" stroke-width="4.2" stroke-linecap="round" fill="none"/></svg>' : `<span class="im">${head(cfgOf(st, 0))}</span>${ti.unlocked && !ti.done ? '<span class="twbd">!</span>' : ''}`;
       fab.onclick = (e) => { e.stopPropagation(); fanOpen = !fanOpen; fabSync(st, pi); };
-      pf.append(fab);
+      pf.append(fab); ring();
       const o0 = document.createElement('button'); o0.className = 'twop on'; o0.style.setProperty('--dx', (62 * Math.cos(4 * Math.PI / 180)).toFixed(1) + 'px'); o0.style.setProperty('--dy', (-62 * Math.sin(4 * Math.PI / 180)).toFixed(1) + 'px');
       o0.innerHTML = `<span class="im">${head(cfgOf(st, 0))}</span><em>${esc(cfgOf(st, 0).name)}</em>`; o0.onclick = (e) => { e.stopPropagation(); fanOpen = false; fabSync(st, pi); }; pf.append(o0);
       const o1 = document.createElement('button'); o1.className = 'twop add'; o1.style.setProperty('--dx', (62 * Math.cos(62 * Math.PI / 180)).toFixed(1) + 'px'); o1.style.setProperty('--dy', (-62 * Math.sin(62 * Math.PI / 180)).toFixed(1) + 'px');
-      o1.innerHTML = `<span>+</span><em>${esc(T('Bé thứ hai'))}</em>`; o1.onclick = (e) => { e.stopPropagation(); fanOpen = false; fabSync(st, pi); if (ti.steps) openMission(); else if (root.PD && root.PD.toast) root.PD.toast(T('Chưa mở khóa bé thứ hai.'), 'bad'); }; pf.append(o1);
+      if (!ti.unlocked) o1.classList.add('lock'); o1.innerHTML = (ti.unlocked ? '<span>+</span>' : `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="#a9a9a9" stroke="#6f6f6f" stroke-width="1.6"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.5" fill="#6f6f6f"/></svg>`) + `<em>${esc(T('Bé thứ hai'))}</em>`; o1.onclick = (e) => { e.stopPropagation(); if (ti.unlocked && ti.steps) { fanOpen = false; fabSync(st, pi); openMission(); } else if (root.PD && root.PD.toast) root.PD.toast(T('Đạt level 12 để mở khóa bé thứ hai'), 'bad'); }; pf.append(o1);
     }
   }
 

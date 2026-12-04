@@ -1310,6 +1310,7 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Cần xem hết quảng cáo mới nhận được xu.": "광고를 끝까지 봐야 코인을 받을 수 있어요.",
 "Hôm nay đã xem đủ quảng cáo rồi.": "오늘 광고를 모두 봤어요.",
 "Bé thứ hai": "두 번째 아기",
+"Đạt level 12 để mở khóa bé thứ hai": "레벨 12에 달성하면 두 번째 펫이 열려요",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",

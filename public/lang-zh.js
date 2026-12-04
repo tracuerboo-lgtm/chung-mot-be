@@ -1310,6 +1310,7 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Cần xem hết quảng cáo mới nhận được xu.": "需要看完广告才能获得金币。",
 "Hôm nay đã xem đủ quảng cáo rồi.": "今天的广告已经看完了。",
 "Bé thứ hai": "第二只宝贝",
+"Đạt level 12 để mở khóa bé thứ hai": "达到12级解锁第二只宠物",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",

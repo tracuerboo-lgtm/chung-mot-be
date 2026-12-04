@@ -1298,6 +1298,7 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Cần xem hết quảng cáo mới nhận được xu.": "You need to watch the whole ad to get coins.",
 "Hôm nay đã xem đủ quảng cáo rồi.": "You have watched all of today’s ads.",
 "Bé thứ hai": "Second pet",
+"Đạt level 12 để mở khóa bé thứ hai": "Reach level 12 to unlock the second pet",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",

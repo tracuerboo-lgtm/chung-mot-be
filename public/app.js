@@ -308,8 +308,8 @@
   function tickCooldowns() { const t = performance.now(); $$('#actbar .act').forEach(b => { const left = Math.max(0, +b.dataset.ready - t); b.classList.toggle('wait', left > 0); b.querySelector('.cd').textContent = left > 0 ? (left > 59000 ? Math.ceil(left / 60000) + 'p' : Math.ceil(left / 1000) + 's') : ''; }); }
   setInterval(() => { if (S) { updateBars(); tickCooldowns(); const ag = $('#ageV'); if (ag) ag.textContent = ageText(); } }, 1000);
   setInterval(() => { if (S) { sceneEl.dataset.phase = phase(); applyLights(); } }, 60000);
-  async function doAct(id) { const r = await call('action', { action: id }); if (r.error) toast(r.error, 'bad'); else if (r.coins) floatCoins(r.coins); }
-  function floatCoins(n) { const d = document.createElement('div'); d.className = 'coinpop'; d.innerHTML = `+${n} <span class="coin"></span>`; sceneEl.appendChild(d); setTimeout(() => d.remove(), 1500); }
+  async function doAct(id) { const r = await call('action', { action: id }); if (r.error) toast(r.error, 'bad'); else if (r.coins || r.xp) floatCoins(r.coins, r.xp); }
+  function floatCoins(n, xp) { const d = document.createElement('div'); d.className = 'coinpop'; d.innerHTML = (n ? `+${n} <span class="coin"></span>` : '') + (xp ? ` <span class="xpp">+${xp} XP</span>` : ''); sceneEl.appendChild(d); setTimeout(() => d.remove(), 1500); }
 
   function renderOther() {
     const card = $('#otherCard');

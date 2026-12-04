@@ -203,7 +203,7 @@
   const profView = (room, slot) => { const p = prof(room, slot); if (!p) return null; const lv = PF.levelOf(p.xp), a = PF.xpTotal(lv), b = lv >= PF.MAX_LEVEL ? a : PF.xpTotal(lv + 1); return { nick: dn(p), avatar: p.avatar, frame: p.frame, level: lv, xp: p.xp, xpFrom: a, xpTo: b, title: PF.titleOf(lv) }; };
   const maxLevelOf = (room) => Math.max(...[0, 1].map(i => { const p = prof(room, i); return p ? PF.levelOf(p.xp) : 1; }));
   function addXp(room, slot, amount, ctx) {
-    const p = prof(room, slot); if (!p || !(amount > 0)) return;
+    const p = prof(room, slot); if (!p || !(amount > 0)) return; if (ctx) ctx.xpg = (ctx.xpg || 0) + Math.round(amount);
     const before = PF.levelOf(p.xp); p.xp += Math.round(amount); const after = PF.levelOf(p.xp);
     for (let lv = before + 1; lv <= after; lv++) {
       const r = PF.levelReward(lv); room.coins += r.coins; let toyTxt = '';
@@ -525,7 +525,7 @@
     return PET_ROUTES.includes(route) ? withPet(room, pi, () => handle1(room, slot, route, b, ctx)) : handle1(room, slot, route, b, ctx);
   }
   function handle1(room, slot, route, b, ctx) {
-    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy, wear: r.wear }, event: ev, save: true });
+    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, xp: ctx.xpg || 0, toy: r.toy, wear: r.wear }, event: ev, save: true });
     switch (route) {
       case 'action': { const r = doAction(room, slot, String(b.action), ctx); return done(r, { type: 'action', slot, action: String(b.action), anim: r.anim, variant: r.variant }); }
       case 'chat': {
