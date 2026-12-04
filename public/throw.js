@@ -3,7 +3,7 @@
   'use strict';
   const H = root.HOME;
   let busy = false;
-  const css = `.scene .prop.toy{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.scene .prop.toy::before{content:"";position:absolute;inset:-16px}.scene.tt-away .prop.toy{visibility:hidden}.tt-fly{position:absolute;z-index:30;pointer-events:none;will-change:transform;left:0;top:0}.tt-fly .dc{width:100%;display:block;filter:drop-shadow(0 4px 3px rgba(58,31,58,.4))}.tt-hint{position:absolute;z-index:31;left:50%;transform:translateX(-50%);padding:4px 10px;border:2.5px solid #4a2c2a;border-radius:12px;background:#fffaf0;color:#4a2c2a;font:800 12px 'Baloo 2',system-ui,sans-serif;pointer-events:none;white-space:nowrap}`;
+  const css = `.scene .prop.toy{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.scene .prop.toy::before{content:"";position:absolute;inset:-16px}.scene.tt-away .prop.toy{visibility:hidden}.tt-fly{position:absolute;z-index:30;pointer-events:none;will-change:transform;left:0;top:0}.tt-fly .dc{width:100%;display:block;filter:none}.tt-gs{position:absolute;z-index:2;left:0;top:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,rgba(58,31,58,.6),rgba(58,31,58,.24) 55%,transparent 74%);will-change:transform,opacity}.tt-hint{position:absolute;z-index:31;left:50%;transform:translateX(-50%);padding:4px 10px;border:2.5px solid #4a2c2a;border-radius:12px;background:#fffaf0;color:#4a2c2a;font:800 12px 'Baloo 2',system-ui,sans-serif;pointer-events:none;white-space:nowrap}`;
   function ensureCss() { if (document.getElementById('ttCss')) return; const s = document.createElement('style'); s.id = 'ttCss'; s.textContent = css; document.head.append(s); }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const raf = () => new Promise(r => requestAnimationFrame(r));
@@ -19,7 +19,14 @@
     const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); scene.appendChild(fly);
     scene.classList.add('tt-away');
     let x = pr.left - S.left + w / 2, y = pr.top - S.top + pr.height / 2; const home = { x, y };
-    const place = (rot) => { fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`; };
+    // bóng chỉ nằm trên mặt sàn: ở đúng chỗ bên dưới món đồ, nhỏ và nhạt dần khi món đồ bay cao
+    const fy0 = root.Stage.floorY && root.Stage.floorY(), gy = (fy0 == null ? S.height * .8 : fy0);
+    const gs = document.createElement('i'); gs.className = 'tt-gs'; gs.style.width = (w * .95) + 'px'; gs.style.height = (w * .24) + 'px'; scene.appendChild(gs);
+    const place = (rot) => {
+      fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`;
+      const h = Math.max(0, gy - w * .38 - y), k = 1 / (1 + h / (S.height * .35));
+      gs.style.transform = `translate(${x - w * .475}px, ${gy - w * .14}px) scale(${(.55 + .45 * k).toFixed(3)})`; gs.style.opacity = (.5 + .5 * k).toFixed(3);
+    };
     let rot = 0; place(0);
     const pts = []; let lastFetch = 0;
     const pid = e.pointerId, off = { x: e.clientX - S.left - x, y: e.clientY - S.top - y };
@@ -36,7 +43,7 @@
       document.addEventListener('pointermove', move, true); document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
     });
     const s = scene.getBoundingClientRect(), W = s.width, Hh = s.height;
-    if (wand) { fly.remove(); scene.classList.remove('tt-away'); busy = false; return; }
+    if (wand) { fly.remove(); gs.remove(); scene.classList.remove('tt-away'); busy = false; return; }
     // vận tốc thả (px/giây) từ ~90ms cuối
     let vx = 0, vy = 0; if (pts.length > 1) { const a = pts[0], b = pts[pts.length - 1], dt = Math.max(16, b[0] - a[0]); vx = (b[1] - a[1]) / dt * 1000; vy = (b[2] - a[2]) / dt * 1000; }
     const sp = Math.hypot(vx, vy), cap = W * 3.4; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
@@ -55,8 +62,8 @@
     // bé chạy tới chỗ món đồ nằm (nếu chưa đi) rồi "nhặt": món đồ biến mất rồi hiện lại chỗ cũ
     const ok = await root.Stage.fetchToy(clamp(x / W * 100, 10, 90));
     await wait(ok ? 120 : 600);
-    heart(scene, x, y - w); fly.style.transition = 'opacity .35s, transform .35s'; fly.style.opacity = '0'; await wait(380);
-    fly.remove(); scene.classList.remove('tt-away'); busy = false;
+    heart(scene, x, y - w); fly.style.transition = 'opacity .35s, transform .35s'; fly.style.opacity = '0'; gs.style.transition = 'opacity .35s'; gs.style.opacity = '0'; await wait(380);
+    fly.remove(); gs.remove(); scene.classList.remove('tt-away'); busy = false;
   }
   function init() { ensureCss(); document.addEventListener('pointerdown', (e) => { const p = e.target && e.target.closest && e.target.closest('.scene .prop.toy'); if (p) grab(e, p); }, true); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

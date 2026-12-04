@@ -573,3 +573,6 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 .mission.adcard { background: linear-gradient(180deg, #eaf8ff, #cfeeff); } .mission.adcard .btn { min-width: 74px; }
 .adrow [hidden] { display: none !important; }
 .adcardx:has(.advid) { width: min(300px, 100%); } .adbody:has(.advid) { padding: 0; min-height: 0; background: #000; overflow: hidden; } .advid { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 62vh; object-fit: cover; background: #000; }
+/* đồ chơi: bóng chỉ nằm trên sàn (không có bóng đổ dính vào món đồ) */
+.scene .prop.toy svg { filter: url(#shadeNS); }
+.prop.toy { contain: layout style; } .prop.toy::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -3%; height: 17%; border-radius: 50%; background: radial-gradient(ellipse, rgba(58,31,58,.34), rgba(58,31,58,.12) 55%, transparent 72%); z-index: -1; pointer-events: none; }

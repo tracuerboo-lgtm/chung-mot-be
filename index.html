@@ -1181,6 +1181,9 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 .mission.adcard { background: linear-gradient(180deg, #eaf8ff, #cfeeff); } .mission.adcard .btn { min-width: 74px; }
 .adrow [hidden] { display: none !important; }
 .adcardx:has(.advid) { width: min(300px, 100%); } .adbody:has(.advid) { padding: 0; min-height: 0; background: #000; overflow: hidden; } .advid { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 62vh; object-fit: cover; background: #000; }
+/* đồ chơi: bóng chỉ nằm trên sàn (không có bóng đổ dính vào món đồ) */
+.scene .prop.toy svg { filter: url(#shadeNS); }
+.prop.toy { contain: layout style; } .prop.toy::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -3%; height: 17%; border-radius: 50%; background: radial-gradient(ellipse, rgba(58,31,58,.34), rgba(58,31,58,.12) 55%, transparent 72%); z-index: -1; pointer-events: none; }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1634,7 +1637,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shade" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".13"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shade" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#4a2c2a" flood-opacity=".13"/></filter><filter id="shadeNS" x="-5%" y="-5%" width="110%" height="118%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".55" specularExponent="26" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="lit"/><feComposite in="spec" in2="lit" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="m1"/><feComposite in="m1" in2="SourceAlpha" operator="in" result="m2"/></filter></defs></svg>
 
 <!-- lớp đổ bóng dùng chung cho đồ vật trong nhà -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1769,7 +1772,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b12c621"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b12c9e9"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -12031,7 +12034,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
   'use strict';
   const H = root.HOME;
   let busy = false;
-  const css = `.scene .prop.toy{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.scene .prop.toy::before{content:"";position:absolute;inset:-16px}.scene.tt-away .prop.toy{visibility:hidden}.tt-fly{position:absolute;z-index:30;pointer-events:none;will-change:transform;left:0;top:0}.tt-fly .dc{width:100%;display:block;filter:drop-shadow(0 4px 3px rgba(58,31,58,.4))}.tt-hint{position:absolute;z-index:31;left:50%;transform:translateX(-50%);padding:4px 10px;border:2.5px solid #4a2c2a;border-radius:12px;background:#fffaf0;color:#4a2c2a;font:800 12px 'Baloo 2',system-ui,sans-serif;pointer-events:none;white-space:nowrap}`;
+  const css = `.scene .prop.toy{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.scene .prop.toy::before{content:"";position:absolute;inset:-16px}.scene.tt-away .prop.toy{visibility:hidden}.tt-fly{position:absolute;z-index:30;pointer-events:none;will-change:transform;left:0;top:0}.tt-fly .dc{width:100%;display:block;filter:none}.tt-gs{position:absolute;z-index:2;left:0;top:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,rgba(58,31,58,.6),rgba(58,31,58,.24) 55%,transparent 74%);will-change:transform,opacity}.tt-hint{position:absolute;z-index:31;left:50%;transform:translateX(-50%);padding:4px 10px;border:2.5px solid #4a2c2a;border-radius:12px;background:#fffaf0;color:#4a2c2a;font:800 12px 'Baloo 2',system-ui,sans-serif;pointer-events:none;white-space:nowrap}`;
   function ensureCss() { if (document.getElementById('ttCss')) return; const s = document.createElement('style'); s.id = 'ttCss'; s.textContent = css; document.head.append(s); }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const raf = () => new Promise(r => requestAnimationFrame(r));
@@ -12047,7 +12050,14 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     const fly = document.createElement('div'); fly.className = 'tt-fly'; fly.style.width = w + 'px'; fly.innerHTML = H.toySvg(toyId); scene.appendChild(fly);
     scene.classList.add('tt-away');
     let x = pr.left - S.left + w / 2, y = pr.top - S.top + pr.height / 2; const home = { x, y };
-    const place = (rot) => { fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`; };
+    // bóng chỉ nằm trên mặt sàn: ở đúng chỗ bên dưới món đồ, nhỏ và nhạt dần khi món đồ bay cao
+    const fy0 = root.Stage.floorY && root.Stage.floorY(), gy = (fy0 == null ? S.height * .8 : fy0);
+    const gs = document.createElement('i'); gs.className = 'tt-gs'; gs.style.width = (w * .95) + 'px'; gs.style.height = (w * .24) + 'px'; scene.appendChild(gs);
+    const place = (rot) => {
+      fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`;
+      const h = Math.max(0, gy - w * .38 - y), k = 1 / (1 + h / (S.height * .35));
+      gs.style.transform = `translate(${x - w * .475}px, ${gy - w * .14}px) scale(${(.55 + .45 * k).toFixed(3)})`; gs.style.opacity = (.5 + .5 * k).toFixed(3);
+    };
     let rot = 0; place(0);
     const pts = []; let lastFetch = 0;
     const pid = e.pointerId, off = { x: e.clientX - S.left - x, y: e.clientY - S.top - y };
@@ -12064,7 +12074,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       document.addEventListener('pointermove', move, true); document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
     });
     const s = scene.getBoundingClientRect(), W = s.width, Hh = s.height;
-    if (wand) { fly.remove(); scene.classList.remove('tt-away'); busy = false; return; }
+    if (wand) { fly.remove(); gs.remove(); scene.classList.remove('tt-away'); busy = false; return; }
     // vận tốc thả (px/giây) từ ~90ms cuối
     let vx = 0, vy = 0; if (pts.length > 1) { const a = pts[0], b = pts[pts.length - 1], dt = Math.max(16, b[0] - a[0]); vx = (b[1] - a[1]) / dt * 1000; vy = (b[2] - a[2]) / dt * 1000; }
     const sp = Math.hypot(vx, vy), cap = W * 3.4; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
@@ -12083,8 +12093,8 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
     // bé chạy tới chỗ món đồ nằm (nếu chưa đi) rồi "nhặt": món đồ biến mất rồi hiện lại chỗ cũ
     const ok = await root.Stage.fetchToy(clamp(x / W * 100, 10, 90));
     await wait(ok ? 120 : 600);
-    heart(scene, x, y - w); fly.style.transition = 'opacity .35s, transform .35s'; fly.style.opacity = '0'; await wait(380);
-    fly.remove(); scene.classList.remove('tt-away'); busy = false;
+    heart(scene, x, y - w); fly.style.transition = 'opacity .35s, transform .35s'; fly.style.opacity = '0'; gs.style.transition = 'opacity .35s'; gs.style.opacity = '0'; await wait(380);
+    fly.remove(); gs.remove(); scene.classList.remove('tt-away'); busy = false;
   }
   function init() { ensureCss(); document.addEventListener('pointerdown', (e) => { const p = e.target && e.target.closest && e.target.closest('.scene .prop.toy'); if (p) grab(e, p); }, true); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
