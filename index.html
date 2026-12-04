@@ -1065,6 +1065,13 @@ body[data-layout="combo"].in-game.kbd-open .sheet.open { bottom: var(--kbh, 0px)
 #chatKb:empty { display: none; }
 body.kbd-inline #chatIn { border-color: #ff8fb3; box-shadow: 0 0 0 3px rgba(255,143,179,.35); }
 body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(--appH, 100dvh) * .49), var(--kbSheetMin, 0px)); }
+
+/* nút mắt ẩn/hiện mật khẩu */
+.pwwrap { position: relative; display: block; }
+.pwwrap > input { padding-right: 52px !important; }
+.pweye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #8a6a5a; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pweye.on { color: #e0524d; }
+.pweye:active { background: rgba(0,0,0,.06); }
 /* ===== Quyển sách mở đầu ===== */
 #s-intro.active { display: block; }
 .bk-desk { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #b9a09f 0 40%, #8d767a 100%); }
@@ -1652,7 +1659,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b128ae7"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b128bf8"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -11876,16 +11883,16 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     if (d > 0) app.style.transform = 'translateY(' + -Math.min(d, Math.max(0, r.top - 70)) + 'px)';
   }
   function openFor(i) {
-    const code = i.classList.contains('code-in'), pw = i.type === 'password';
-    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', mask: pw, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, 
+    const code = i.classList.contains('code-in'), pw = i.type === 'password' || i.dataset.pw === '1';
+    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', get mask() { return i.type === 'password'; }, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, 
       onChange: (v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); },
       onSend: () => { i.dispatchEvent(new Event('change', { bubbles: true })); } });
     setTimeout(() => lift(i), 60);
   }
   document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; if (performance.now() < guardUntil) { i.blur(); return; } i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
   document.addEventListener('click', (e) => { const i = pick(e); if (performance.now() < guardUntil) return; if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
-  document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
-  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
+  document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.classList.contains('pweye') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
+  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();
 
 </script>
@@ -11930,6 +11937,17 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   const petSvg = (cfg, opt) => P.renderPet(cfg, opt);
 
   /* ---------------- TRANG CHỦ ---------------- */
+  /* nút mắt ẩn/hiện mật khẩu cho mọi ô mật khẩu */
+  $$('input[type=password]').forEach(inp => {
+    inp.dataset.pw = '1'; const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Hiện mật khẩu'); w.append(b);
+    const EYE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
+    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? OFF : EYE; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
+    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, stop, true));
+    b.addEventListener('click', (e) => { stop(e); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); });
+    paint();
+  });
   const nameIn = $('#myName'); nameIn.value = store.get('petduo.name', '');
   function myName() { const n = nameIn.value.trim() || store.get('petduo.name', '') || 'Bạn'; if (nameIn.value.trim()) store.set('petduo.name', n); return n; }
   function renderHome() {

@@ -137,14 +137,14 @@
     if (d > 0) app.style.transform = 'translateY(' + -Math.min(d, Math.max(0, r.top - 70)) + 'px)';
   }
   function openFor(i) {
-    const code = i.classList.contains('code-in'), pw = i.type === 'password';
-    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', mask: pw, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, 
+    const code = i.classList.contains('code-in'), pw = i.type === 'password' || i.dataset.pw === '1';
+    open({ text: i.value, bg: window.KBD.bgFn && window.KBD.bgFn(), placeholder: i.placeholder || '', max: i.maxLength > 0 ? i.maxLength : 60, plain: code || pw, upper: code || i.getAttribute('autocapitalize') === 'characters', get mask() { return i.type === 'password'; }, sendLabel: 'Xong', allowEmpty: true, keep: true, closeOnSend: true, 
       onChange: (v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); },
       onSend: () => { i.dispatchEvent(new Event('change', { bubbles: true })); } });
     setTimeout(() => lift(i), 60);
   }
   document.addEventListener('focusin', (e) => { const i = pick(e); if (!i) return; if (performance.now() < guardUntil) { i.blur(); return; } i.readOnly = true; i.setAttribute('inputmode', 'none'); if (!el) openFor(i); else if (st && st.o.__for !== i) openFor(i); if (st) st.o.__for = i; i.blur(); }, true);
   document.addEventListener('click', (e) => { const i = pick(e); if (performance.now() < guardUntil) return; if (i && (!el || st.o.__for !== i)) { openFor(i); st.o.__for = i; } }, true);
-  document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
-  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
+  document.addEventListener('pointerdown', (e) => { if (!el) return; const path = e.composedPath ? e.composedPath() : []; if (path.some(n => n.classList && (n.classList.contains('kbd') || n.classList.contains('pweye') || n.id === 'tabChat')) || pick(e)) return; close(); }, true);
+  window.KBD = { guard: () => performance.now() < guardUntil, BGS, bgCss, open, close, redraw: () => { if (el) draw(); }, isOpen: () => !!el, telexAppend, thumb: (id) => `<div class="kbthumb" style="${bgCss(id)}"><i></i><i></i><i></i><i></i><i></i></div>` };
 })();

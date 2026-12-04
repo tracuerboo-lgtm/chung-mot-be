@@ -38,6 +38,17 @@
   const petSvg = (cfg, opt) => P.renderPet(cfg, opt);
 
   /* ---------------- TRANG CHỦ ---------------- */
+  /* nút mắt ẩn/hiện mật khẩu cho mọi ô mật khẩu */
+  $$('input[type=password]').forEach(inp => {
+    inp.dataset.pw = '1'; const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.append(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Hiện mật khẩu'); w.append(b);
+    const EYE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>', OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>';
+    const paint = () => { const show = inp.type !== 'password'; b.innerHTML = show ? OFF : EYE; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
+    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => b.addEventListener(ev, stop, true));
+    b.addEventListener('click', (e) => { stop(e); inp.type = inp.type === 'password' ? 'text' : 'password'; paint(); if (window.KBD) window.KBD.redraw(); });
+    paint();
+  });
   const nameIn = $('#myName'); nameIn.value = store.get('petduo.name', '');
   function myName() { const n = nameIn.value.trim() || store.get('petduo.name', '') || 'Bạn'; if (nameIn.value.trim()) store.set('petduo.name', n); return n; }
   function renderHome() {

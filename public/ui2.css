@@ -489,3 +489,10 @@ body[data-layout="combo"].in-game.kbd-open .sheet.open { bottom: var(--kbh, 0px)
 #chatKb:empty { display: none; }
 body.kbd-inline #chatIn { border-color: #ff8fb3; box-shadow: 0 0 0 3px rgba(255,143,179,.35); }
 body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(--appH, 100dvh) * .49), var(--kbSheetMin, 0px)); }
+
+/* nút mắt ẩn/hiện mật khẩu */
+.pwwrap { position: relative; display: block; }
+.pwwrap > input { padding-right: 52px !important; }
+.pweye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #8a6a5a; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pweye.on { color: #e0524d; }
+.pweye:active { background: rgba(0,0,0,.06); }
