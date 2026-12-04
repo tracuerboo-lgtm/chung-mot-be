@@ -22,10 +22,11 @@
     // bóng chỉ nằm trên mặt sàn: ở đúng chỗ bên dưới món đồ, nhỏ và nhạt dần khi món đồ bay cao
     const fy0 = root.Stage.floorY && root.Stage.floorY(), gy = (fy0 == null ? S.height * .8 : fy0);
     const gs = document.createElement('i'); gs.className = 'tt-gs'; gs.style.width = (w * .95) + 'px'; gs.style.height = (w * .24) + 'px'; scene.appendChild(gs);
+    let held = true;
     const place = (rot) => {
       fly.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${rot || 0}deg)`;
       const h = Math.max(0, gy - w * .38 - y), k = 1 / (1 + h / (S.height * .35));
-      gs.style.transform = `translate(${x - w * .475}px, ${gy - w * .14}px) scale(${(.55 + .45 * k).toFixed(3)})`; gs.style.opacity = (.5 + .5 * k).toFixed(3);
+      gs.style.transform = `translate(${x - w * .475}px, ${gy - w * .14}px) scale(${(.55 + .45 * k).toFixed(3)})`; gs.style.opacity = held ? '0' : (Math.max(0, 1 - h / (w * .9)) * (.5 + .5 * k)).toFixed(3);   // cầm trên tay: không có bóng; chỉ hiện khi sát mặt đất
     };
     let rot = 0; place(0);
     const pts = []; let lastFetch = 0;
@@ -42,7 +43,7 @@
       const up = (ev) => { if (ev.pointerId !== pid) return; document.removeEventListener('pointermove', move, true); document.removeEventListener('pointerup', up, true); document.removeEventListener('pointercancel', up, true); resolve(ev); };
       document.addEventListener('pointermove', move, true); document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
     });
-    const s = scene.getBoundingClientRect(), W = s.width, Hh = s.height;
+    held = false; const s = scene.getBoundingClientRect(), W = s.width, Hh = s.height;
     if (wand) { fly.remove(); gs.remove(); scene.classList.remove('tt-away'); busy = false; return; }
     // vận tốc thả (px/giây) từ ~90ms cuối
     let vx = 0, vy = 0; if (pts.length > 1) { const a = pts[0], b = pts[pts.length - 1], dt = Math.max(16, b[0] - a[0]); vx = (b[1] - a[1]) / dt * 1000; vy = (b[2] - a[2]) / dt * 1000; }
