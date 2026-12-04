@@ -5221,6 +5221,8 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   }
   let guardUntil = 0;   // sau khi bấm Đóng, bỏ qua cú chạm ma (click) rơi xuống ô chat bên dưới để bàn phím không bật lại
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }
+  /* cú chạm vào Xong/Đóng không được lọt xuống nút nằm dưới bàn phím (vd. "Mở sách") sau khi bàn phím biến mất */
+  document.addEventListener('click', (e) => { if (performance.now() < guardUntil && !(e.target.closest && e.target.closest('.kbd'))) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('pointerdown', (e) => {
     if (!el) return; const b = e.target.closest('.kbd button'); if (!b) return; e.preventDefault();
     if (b.dataset.k != null) { set(st.num || st.o.plain ? st.text + b.dataset.k : telexAppend(st.text, b.dataset.k)); if (st.caps) { st.caps = false; draw(); } return; }
@@ -5230,7 +5232,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     else if (a === 'shift') { if (!st.num) { st.caps = !st.caps; draw(); } }
     else if (a === 'num') { st.num = !st.num; st.caps = false; draw(); }
     else if (a === 'close') { guardUntil = performance.now() + 700; close(); }
-    else if (a === 'send') { const o = st.o, t = st.text.trim(), cb = o.onSend; if (o.allowEmpty ? !!cb : (t && cb)) { if (!o.keep) set(''); cb(o.allowEmpty ? st.text : t); if (o.closeOnSend) close(); } }
+    else if (a === 'send') { guardUntil = performance.now() + 700; const o = st.o, t = st.text.trim(), cb = o.onSend; if (o.allowEmpty ? !!cb : (t && cb)) { if (!o.keep) set(''); cb(o.allowEmpty ? st.text : t); if (o.closeOnSend) close(); } }
   }, true);
 
   /* mọi ô nhập chữ trong game dùng bàn phím riêng */
