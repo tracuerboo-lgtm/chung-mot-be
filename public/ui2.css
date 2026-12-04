@@ -469,6 +469,6 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
 /* màn vào phòng: bé to như cũ, phía sau là căn phòng thật (đúng kích thước/tỉ lệ khung chơi) làm mờ */
 #jnPet { position: relative; }
-#jnPet .jnbg { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--rr, 1.24); transform: translateY(var(--jy, -36%)) scale(1.06); transform-origin: 50% 60%; filter: blur(3.5px) saturate(1.05); opacity: .92; pointer-events: none; }
+#jnPet .jnbg { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--rr, 1.24); transform: translateY(var(--jy, -36%)) scale(1.06); transform-origin: 50% 60%; pointer-events: none; }
 #jnPet .jnbg .tscene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; container-type: size; --u: .9cqh; }
 #jnPet > svg.pet { position: relative; z-index: 2; }
