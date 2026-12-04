@@ -179,7 +179,7 @@
     const l = lifeOf(room), cn = l.counts;
     switch (m) {
       case 'stage': return growthOf(room, t, gs).idx;
-      case 'days': return Math.floor(growthOf(room, t, gs).g * C.GROW.days);
+      case 'days': return Math.floor(Math.max(0, (t - room.born) * gs + (room.bonusAge || 0)) / 864e5);
       case 'bond': return bondLevel(room.bond);
       case 'wealth': return room.coins;
       case 'toys': return C.items.filter(i => i.drop && (room.inv[i.id] || 0) > 0).length;
@@ -192,13 +192,15 @@
     const l = lifeOf(room); if (l.claimed[gid]) return { error: 'Đã nhận thưởng rồi.' };
     if (goalValue(room, g.m, ctx.now, ctx.gspeed || ctx.speed) < g.target) return { error: 'Chưa hoàn thành nhiệm vụ.' };
     l.claimed[gid] = true; room.coins += g.reward; addXp(room, slot, 25, ctx); let toy = null, extra = 0;
+    let wear = null;
+    if (g.wear && C.BY_ID[g.wear]) { wear = g.wear; room.inv[wear] = 1; }
     if (g.toy) {
       const L = C.items.filter(i => i.drop && !owned(room, i.id));
       if (L.length) { toy = L[Math.floor(Math.random() * L.length)].id; room.inv[toy] = 1; } else { extra = 60; room.coins += extra; }
     }
     const who = dn(room.players[slot]);
-    pushLog(room, ctx.now, { who, slot, text: `${who} hoàn thành nhiệm vụ "${g.label}" 🏆${toy ? ` và nhận ${C.BY_ID[toy].name}` : ''}` });
-    return { ok: true, coins: g.reward + extra, toy };
+    pushLog(room, ctx.now, { who, slot, text: `${who} hoàn thành nhiệm vụ "${g.label}" 🏆${toy ? ` và nhận ${C.BY_ID[toy].name}` : ''}${wear ? ` và nhận phụ kiện hiếm ${C.BY_ID[wear].name}` : ''}` });
+    return { ok: true, coins: g.reward + extra, toy, wear };
   }
   function missionProgress(room, m) {
     const d = room.day || { counts: {}, actors: [false, false] };
@@ -223,7 +225,7 @@
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
-      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
+      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
@@ -326,6 +328,7 @@
   function buy(room, slot, id, ctx) {
     const it = C.BY_ID[id]; if (!it) return { error: 'Không có món này.' };
     if (it.free) return { error: 'Món này tặng sẵn rồi.' };
+    if (it.quest) return { error: 'Món này chỉ nhận được khi hoàn thành nhiệm vụ.' };
     if (!it.consumable && owned(room, id)) return { error: 'Bạn đã có món này rồi.' };
     if (room.coins < it.price) return { error: `Chưa đủ xu (cần ${it.price}, đang có ${room.coins}).` };
     room.coins -= it.price; room.inv[id] = (room.inv[id] || 0) + 1; bump(room, 'buy');
@@ -440,7 +443,7 @@
 
   function handle(room, slot, route, b, ctx) {
     room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed, true);
-    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy }, event: ev, save: true });
+    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy, wear: r.wear }, event: ev, save: true });
     switch (route) {
       case 'action': { const r = doAction(room, slot, String(b.action), ctx); return done(r, { type: 'action', slot, action: String(b.action), anim: r.anim, variant: r.variant }); }
       case 'chat': {

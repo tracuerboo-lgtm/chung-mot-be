@@ -152,3 +152,5 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 
 .recent .rcx { flex: none; font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; color: #8a6a66; background: #f6e9e4; border: 2px solid var(--brown); border-radius: 999px; padding: 5px 8px; margin-left: 6px; cursor: pointer; }
 .recent .rcx.ask { background: #ff8fa3; color: #fff; }
+
+.btn.mini.quest { white-space: normal; font-size: 11px; line-height: 1.2; padding: 6px 8px; background: #e4d8c6; color: #4a3a2a; font-weight: 700; box-shadow: none; }

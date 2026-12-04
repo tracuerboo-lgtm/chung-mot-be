@@ -153,6 +153,49 @@
 .pet.static .bln{animation:none}
 .hglow{animation:hglow 3.2s ease-in-out infinite}
 @keyframes hglow{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ---- phụ kiện hiếm (wear2.js) ---- */
+.sx-tw, .sx-shoot, .sx-bob, .sx-neon, .sx-flap, .sx-ant, .sx-scan, .sx-led, .sx-fth, .sx-glint, .sx-wave, .sx-breath, .sx-dw, .sx-ff, .sx-glow, .sx-fl, .sx-fire, .sx-puff { transform-box: fill-box; }
+.sx-tw { transform-origin: 50% 50%; animation: sxTw 1.8s ease-in-out infinite; }
+@keyframes sxTw { 0%,100% { opacity: .35; transform: scale(.6) } 50% { opacity: 1; transform: scale(1.15) } }
+.sx-shoot { animation: sxShoot 3.6s ease-in infinite; }
+@keyframes sxShoot { 0% { transform: translate(-30px,-26px); opacity: 0 } 12% { opacity: 1 } 40% { transform: translate(40px,34px); opacity: 0 } 100% { transform: translate(40px,34px); opacity: 0 } }
+.sx-bob { transform-origin: 50% 100%; animation: sxBob 1.6s ease-in-out infinite; }
+@keyframes sxBob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+.sx-neon { animation: sxNeon 2.2s ease-in-out infinite; }
+@keyframes sxNeon { 0%,100% { opacity: .75; filter: drop-shadow(0 0 3px currentColor) } 50% { opacity: 1; filter: drop-shadow(0 0 9px #fff) } }
+.sx-flap { animation: sxFlap .16s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.sx-flap.r { animation-delay: .08s }
+@keyframes sxFlap { from { transform: scaleY(1) rotate(0) } to { transform: scaleY(.45) rotate(-6deg) } }
+.sx-ant { transform-origin: 50% 100%; animation: sxAnt 1.4s ease-in-out infinite; }
+.sx-ant.r { animation-delay: .35s }
+@keyframes sxAnt { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(7deg) } }
+.sx-scan { animation: sxScan 2.4s linear infinite; }
+@keyframes sxScan { from { transform: translateX(0) } to { transform: translateX(150px) } }
+.sx-led { animation: sxLed 1.2s steps(2, end) infinite; }
+.sx-led.b { animation-delay: .4s } .sx-led.c { animation-delay: .8s }
+@keyframes sxLed { 0% { opacity: 1 } 50% { opacity: .25 } }
+.sx-fth { transform-origin: 0% 100%; animation: sxFth 2.8s ease-in-out infinite; }
+@keyframes sxFth { 0%,100% { transform: rotate(0) } 50% { transform: rotate(7deg) } }
+.sx-glint { animation: sxGlint 2.6s ease-in-out infinite; }
+@keyframes sxGlint { 0%,60%,100% { opacity: .2 } 75% { opacity: 1 } }
+.sx-wave { transform-origin: 0% 50%; animation: sxWave 1.5s ease-in-out infinite; }
+@keyframes sxWave { 0%,100% { transform: skewY(-6deg) rotate(-4deg) } 50% { transform: skewY(7deg) rotate(6deg) } }
+.sx-breath { transform-origin: 50% 100%; animation: sxBreath 3s ease-in-out infinite; }
+@keyframes sxBreath { 0%,100% { transform: scale(1) } 50% { transform: scale(1.03,1.02) } }
+.sx-dw { transform-origin: 100% 100%; animation: sxDw 1.1s ease-in-out infinite; }
+@keyframes sxDw { 0%,100% { transform: translate(132px,316px) rotate(8deg) } 50% { transform: translate(132px,316px) rotate(-14deg) } }
+.sx-ff { transform-origin: 100% 100%; animation: sxFf .22s ease-in-out infinite alternate; }
+@keyframes sxFf { from { transform: translate(134px,318px) rotate(10deg) } to { transform: translate(134px,318px) rotate(-12deg) } }
+.sx-glow { animation: sxGlow 1.8s ease-in-out infinite; }
+@keyframes sxGlow { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+.sx-fl { animation: sxFl 3.4s ease-in-out infinite; }
+@keyframes sxFl { 0%,100% { transform: translate(0,0); opacity: .4 } 50% { transform: translate(-8px,-14px); opacity: 1 } }
+.sx-fire { transform-origin: 50% 0%; animation: sxFire .14s ease-in-out infinite alternate; }
+@keyframes sxFire { from { transform: scaleY(1) scaleX(1) } to { transform: scaleY(1.22) scaleX(.86) } }
+.sx-puff { animation: sxPuff 1.2s ease-out infinite; }
+@keyframes sxPuff { from { transform: translateY(-12px) scale(.5); opacity: .8 } to { transform: translateY(14px) scale(1.4); opacity: 0 } }
+.pet.static [class^="sx-"], .pet.static [class*=" sx-"] { animation: none !important; }
 /* ===== Chung Một Bé — style "nhãn dán hoạt hình": viền nâu dày, màu phẳng, tông kem + tím tro ===== */
 :root {
   --brown: #4b2d29; --brown2: #6b4540; --cream: #fff6e6; --cream2: #ffe9c4; --paper: #fff6e6; --text: #4b2d29; --muted: #8a6b66;
@@ -307,6 +350,8 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 
 .recent .rcx { flex: none; font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; color: #8a6a66; background: #f6e9e4; border: 2px solid var(--brown); border-radius: 999px; padding: 5px 8px; margin-left: 6px; cursor: pointer; }
 .recent .rcx.ask { background: #ff8fa3; color: #fff; }
+
+.btn.mini.quest { white-space: normal; font-size: 11px; line-height: 1.2; padding: 6px 8px; background: #e4d8c6; color: #4a3a2a; font-weight: 700; box-shadow: none; }
 /* ===== Cảnh nhà của bé: nhiều lớp, có ánh sáng + đổ bóng ===== */
 .scene {
   --px: 0; --py: 0; --sky1: #8fd6f5; --sky2: #cdeefb; --hill: #7fcf7a; --hill2: #5cb464; --wallc: #cdeaf0; --base: #e9a98f; --fl1: #f8cd74; --fl2: #e9b052; --curtain: #f28c3c;
@@ -1550,7 +1595,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b125a2e"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b125bdb"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -1991,6 +2036,8 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     ['sweater', 'body', 'Áo len', 130], ['raincoat', 'body', 'Áo mưa', 120], ['tuxedo', 'body', 'Vest lịch lãm', 180], ['hero', 'body', 'Áo siêu nhân', 110], ['pajama', 'body', 'Đồ ngủ ngôi sao', 120],
     ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['sword', 'back', 'Kiếm ninja', 170],
   ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
+  // phụ kiện hiếm: chỉ nhận qua nhiệm vụ hành trình (hiện trong cửa hàng nhưng khóa)
+  [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm'], ['rocket', 'back', 'Ba lô tên lửa']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
   // bát ăn / bát uống
   [['bowl_red', 'Bát đỏ', 0], ['bowl_blue', 'Bát sứ xanh', 60], ['bowl_gold', 'Bát vàng', 160], ['bowl_fish', 'Bát hình cá', 120], ['bowl_paw', 'Bát dấu chân', 100], ['bowl_green', 'Bát xanh lá', 50], ['bowl_purple', 'Bát tím', 60], ['bowl_heart', 'Bát trái tim', 110], ['bowl_star', 'Bát ngôi sao', 120], ['bowl_dots', 'Bát chấm bi', 80]].forEach(([id, name, price]) => add('bowl', 'food', id, name, price));
   [['water_blue', 'Bát nước xanh', 0], ['water_glass', 'Bát nước thủy tinh', 60], ['water_mug', 'Cốc nước', 80], ['water_pink', 'Bát nước hồng', 70], ['water_fountain', 'Đài phun nước', 180], ['water_mint', 'Cốc bạc hà', 70], ['water_heart', 'Bát nước trái tim', 110], ['water_star', 'Bát nước ngôi sao', 120], ['water_dots', 'Bát nước chấm bi', 80], ['water_orange', 'Bát nước cam', 60]].forEach(([id, name, price]) => add('bowl', 'water', id, name, price));
@@ -2045,28 +2092,85 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   const GOALS = [
     { id: 'g_feed1', m: 'feed', target: 1, label: 'Lần đầu cho bé ăn', reward: 15 },
     { id: 'g_feed10', m: 'feed', target: 10, label: 'Cho bé ăn 10 lần', reward: 50 },
+    { id: 'g_feed30', m: 'feed', target: 30, label: 'Cho bé ăn 30 lần', reward: 90 },
+    { id: 'g_feed60', m: 'feed', target: 60, label: 'Cho bé ăn 60 lần', reward: 140 },
+    { id: 'g_feed100', m: 'feed', target: 100, label: 'Cho bé ăn 100 lần', reward: 200, wear: 'beehat' },
+    { id: 'g_feed200', m: 'feed', target: 200, label: 'Cho bé ăn 200 lần', reward: 320 },
+    { id: 'g_feed400', m: 'feed', target: 400, label: 'Cho bé ăn 400 lần', reward: 500, toy: true },
     { id: 'g_water5', m: 'water', target: 5, label: 'Cho bé uống nước 5 lần', reward: 30 },
+    { id: 'g_water20', m: 'water', target: 20, label: 'Cho bé uống nước 20 lần', reward: 60 },
+    { id: 'g_water50', m: 'water', target: 50, label: 'Cho bé uống nước 50 lần', reward: 110 },
+    { id: 'g_water100', m: 'water', target: 100, label: 'Cho bé uống nước 100 lần', reward: 180, wear: 'crystal' },
+    { id: 'g_water200', m: 'water', target: 200, label: 'Cho bé uống nước 200 lần', reward: 300 },
     { id: 'g_bath3', m: 'bath', target: 3, label: 'Tắm cho bé 3 lần', reward: 40 },
+    { id: 'g_bath10', m: 'bath', target: 10, label: 'Tắm cho bé 10 lần', reward: 80 },
+    { id: 'g_bath25', m: 'bath', target: 25, label: 'Tắm cho bé 25 lần', reward: 150 },
+    { id: 'g_bath50', m: 'bath', target: 50, label: 'Tắm cho bé 50 lần', reward: 250, wear: 'windscarf' },
+    { id: 'g_bath100', m: 'bath', target: 100, label: 'Tắm cho bé 100 lần', reward: 400 },
     { id: 'g_brush3', m: 'brush', target: 3, label: 'Chải lông cho bé 3 lần', reward: 40 },
+    { id: 'g_brush10', m: 'brush', target: 10, label: 'Chải lông cho bé 10 lần', reward: 80 },
+    { id: 'g_brush25', m: 'brush', target: 25, label: 'Chải lông cho bé 25 lần', reward: 150 },
+    { id: 'g_brush50', m: 'brush', target: 50, label: 'Chải lông cho bé 50 lần', reward: 250, wear: 'neoncat' },
+    { id: 'g_brush100', m: 'brush', target: 100, label: 'Chải lông cho bé 100 lần', reward: 400 },
     { id: 'g_play5', m: 'play', target: 5, label: 'Chơi đùa với bé 5 lần', reward: 50 },
+    { id: 'g_play15', m: 'play', target: 15, label: 'Chơi đùa với bé 15 lần', reward: 90 },
+    { id: 'g_play40', m: 'play', target: 40, label: 'Chơi đùa với bé 40 lần', reward: 170 },
+    { id: 'g_play80', m: 'play', target: 80, label: 'Chơi đùa với bé 80 lần', reward: 280, wear: 'firefly' },
+    { id: 'g_play150', m: 'play', target: 150, label: 'Chơi đùa với bé 150 lần', reward: 450 },
     { id: 'g_cuddle10', m: 'cuddle', target: 10, label: 'Vuốt ve bé 10 lần', reward: 50 },
+    { id: 'g_cuddle30', m: 'cuddle', target: 30, label: 'Vuốt ve bé 30 lần', reward: 100 },
+    { id: 'g_cuddle70', m: 'cuddle', target: 70, label: 'Vuốt ve bé 70 lần', reward: 180 },
+    { id: 'g_cuddle150', m: 'cuddle', target: 150, label: 'Vuốt ve bé 150 lần', reward: 300 },
+    { id: 'g_cuddle300', m: 'cuddle', target: 300, label: 'Vuốt ve bé 300 lần', reward: 500, toy: true },
     { id: 'g_walk3', m: 'walk', target: 3, label: 'Dắt bé đi dạo 3 lần', reward: 70 },
+    { id: 'g_walk10', m: 'walk', target: 10, label: 'Dắt bé đi dạo 10 lần', reward: 130 },
+    { id: 'g_walk25', m: 'walk', target: 25, label: 'Dắt bé đi dạo 25 lần', reward: 220 },
+    { id: 'g_walk50', m: 'walk', target: 50, label: 'Dắt bé đi dạo 50 lần', reward: 350, wear: 'rocket' },
+    { id: 'g_walk100', m: 'walk', target: 100, label: 'Dắt bé đi dạo 100 lần', reward: 550 },
     { id: 'g_care30', m: 'care', target: 30, label: 'Chăm bé tổng cộng 30 lần', reward: 100 },
+    { id: 'g_care100', m: 'care', target: 100, label: 'Chăm bé tổng cộng 100 lần', reward: 200 },
+    { id: 'g_care250', m: 'care', target: 250, label: 'Chăm bé tổng cộng 250 lần', reward: 350 },
+    { id: 'g_care500', m: 'care', target: 500, label: 'Chăm bé tổng cộng 500 lần', reward: 600, wear: 'dragonwing' },
+    { id: 'g_care1000', m: 'care', target: 1000, label: 'Chăm bé tổng cộng 1.000 lần', reward: 1000, toy: true },
     { id: 'g_bond2', m: 'bond', target: 2, label: 'Gắn kết đạt cấp 2', reward: 40 },
     { id: 'g_bond4', m: 'bond', target: 4, label: 'Gắn kết đạt cấp 4', reward: 100 },
+    { id: 'g_bond6', m: 'bond', target: 6, label: 'Gắn kết đạt cấp 6', reward: 180 },
+    { id: 'g_bond8', m: 'bond', target: 8, label: 'Gắn kết đạt cấp 8', reward: 300 },
+    { id: 'g_bond10', m: 'bond', target: 10, label: 'Gắn kết đạt cấp 10', reward: 500, toy: true },
     { id: 'g_days3', m: 'days', target: 3, label: 'Nuôi bé tròn 3 ngày', reward: 60 },
     { id: 'g_days7', m: 'days', target: 7, label: 'Nuôi bé tròn 7 ngày', reward: 120 },
+    { id: 'g_days14', m: 'days', target: 14, label: 'Nuôi bé tròn 14 ngày', reward: 200 },
+    { id: 'g_days21', m: 'days', target: 21, label: 'Nuôi bé tròn 21 ngày', reward: 300 },
+    { id: 'g_days30', m: 'days', target: 30, label: 'Nuôi bé tròn 30 ngày', reward: 450, wear: 'masquerade' },
+    { id: 'g_days60', m: 'days', target: 60, label: 'Nuôi bé tròn 60 ngày', reward: 700 },
+    { id: 'g_days100', m: 'days', target: 100, label: 'Nuôi bé tròn 100 ngày', reward: 1200, toy: true },
     { id: 'g_kid', m: 'stage', target: 1, label: 'Bé lớn thành Bé con', reward: 80 },
     { id: 'g_teen', m: 'stage', target: 2, label: 'Bé lớn thành Thiếu niên', reward: 200, toy: true },
+    { id: 'g_adult', m: 'stage', target: 3, label: 'Bé lớn thành Trưởng thành', reward: 400, wear: 'starhat' },
     { id: 'g_game1', m: 'game', target: 1, label: 'Lần đầu chơi mini game', reward: 25 },
     { id: 'g_game5', m: 'game', target: 5, label: 'Chơi 5 ván mini game', reward: 70 },
     { id: 'g_game15', m: 'game', target: 15, label: 'Chơi 15 ván mini game', reward: 150, toy: true },
+    { id: 'g_game30', m: 'game', target: 30, label: 'Chơi 30 ván mini game', reward: 220 },
+    { id: 'g_game60', m: 'game', target: 60, label: 'Chơi 60 ván mini game', reward: 350, wear: 'vr' },
+    { id: 'g_game100', m: 'game', target: 100, label: 'Chơi 100 ván mini game', reward: 500 },
     { id: 'g_cook3', m: 'g_cook', target: 3, label: 'Chơi Đầu bếp siêu cấp 3 ván', reward: 60 },
+    { id: 'g_cook10', m: 'g_cook', target: 10, label: 'Chơi Đầu bếp siêu cấp 10 ván', reward: 120 },
+    { id: 'g_cook25', m: 'g_cook', target: 25, label: 'Chơi Đầu bếp siêu cấp 25 ván', reward: 220 },
     { id: 'g_buy1', m: 'buy', target: 1, label: 'Mua món đồ đầu tiên', reward: 30 },
     { id: 'g_buy5', m: 'buy', target: 5, label: 'Mua 5 món ở cửa hàng', reward: 100 },
+    { id: 'g_buy10', m: 'buy', target: 10, label: 'Mua 10 món ở cửa hàng', reward: 160 },
+    { id: 'g_buy20', m: 'buy', target: 20, label: 'Mua 20 món ở cửa hàng', reward: 260 },
+    { id: 'g_buy40', m: 'buy', target: 40, label: 'Mua 40 món ở cửa hàng', reward: 420 },
     { id: 'g_equip1', m: 'equip', target: 1, label: 'Lần đầu thay đồ cho bé', reward: 25 },
+    { id: 'g_equip10', m: 'equip', target: 10, label: 'Thay đồ cho bé 10 lần', reward: 70 },
+    { id: 'g_equip30', m: 'equip', target: 30, label: 'Thay đồ cho bé 30 lần', reward: 140 },
     { id: 'g_home1', m: 'home', target: 1, label: 'Lần đầu sắp xếp lại nhà', reward: 25 },
+    { id: 'g_home10', m: 'home', target: 10, label: 'Sắp xếp lại nhà 10 lần', reward: 70 },
+    { id: 'g_home30', m: 'home', target: 30, label: 'Sắp xếp lại nhà 30 lần', reward: 140 },
     { id: 'g_chat5', m: 'chat', target: 5, label: 'Nhắn 5 tin cho bạn đồng hành', reward: 40 },
+    { id: 'g_chat20', m: 'chat', target: 20, label: 'Nhắn 20 tin cho bạn đồng hành', reward: 80 },
+    { id: 'g_chat50', m: 'chat', target: 50, label: 'Nhắn 50 tin cho bạn đồng hành', reward: 140 },
+    { id: 'g_chat100', m: 'chat', target: 100, label: 'Nhắn 100 tin cho bạn đồng hành', reward: 220 },
   ];
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
@@ -2276,7 +2380,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     const l = lifeOf(room), cn = l.counts;
     switch (m) {
       case 'stage': return growthOf(room, t, gs).idx;
-      case 'days': return Math.floor(growthOf(room, t, gs).g * C.GROW.days);
+      case 'days': return Math.floor(Math.max(0, (t - room.born) * gs + (room.bonusAge || 0)) / 864e5);
       case 'bond': return bondLevel(room.bond);
       case 'wealth': return room.coins;
       case 'toys': return C.items.filter(i => i.drop && (room.inv[i.id] || 0) > 0).length;
@@ -2289,13 +2393,15 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     const l = lifeOf(room); if (l.claimed[gid]) return { error: 'Đã nhận thưởng rồi.' };
     if (goalValue(room, g.m, ctx.now, ctx.gspeed || ctx.speed) < g.target) return { error: 'Chưa hoàn thành nhiệm vụ.' };
     l.claimed[gid] = true; room.coins += g.reward; addXp(room, slot, 25, ctx); let toy = null, extra = 0;
+    let wear = null;
+    if (g.wear && C.BY_ID[g.wear]) { wear = g.wear; room.inv[wear] = 1; }
     if (g.toy) {
       const L = C.items.filter(i => i.drop && !owned(room, i.id));
       if (L.length) { toy = L[Math.floor(Math.random() * L.length)].id; room.inv[toy] = 1; } else { extra = 60; room.coins += extra; }
     }
     const who = dn(room.players[slot]);
-    pushLog(room, ctx.now, { who, slot, text: `${who} hoàn thành nhiệm vụ "${g.label}" 🏆${toy ? ` và nhận ${C.BY_ID[toy].name}` : ''}` });
-    return { ok: true, coins: g.reward + extra, toy };
+    pushLog(room, ctx.now, { who, slot, text: `${who} hoàn thành nhiệm vụ "${g.label}" 🏆${toy ? ` và nhận ${C.BY_ID[toy].name}` : ''}${wear ? ` và nhận phụ kiện hiếm ${C.BY_ID[wear].name}` : ''}` });
+    return { ok: true, coins: g.reward + extra, toy, wear };
   }
   function missionProgress(room, m) {
     const d = room.day || { counts: {}, actors: [false, false] };
@@ -2320,7 +2426,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
-      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
+      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
@@ -2423,6 +2529,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   function buy(room, slot, id, ctx) {
     const it = C.BY_ID[id]; if (!it) return { error: 'Không có món này.' };
     if (it.free) return { error: 'Món này tặng sẵn rồi.' };
+    if (it.quest) return { error: 'Món này chỉ nhận được khi hoàn thành nhiệm vụ.' };
     if (!it.consumable && owned(room, id)) return { error: 'Bạn đã có món này rồi.' };
     if (room.coins < it.price) return { error: `Chưa đủ xu (cần ${it.price}, đang có ${room.coins}).` };
     room.coins -= it.price; room.inv[id] = (room.inv[id] || 0) + 1; bump(room, 'buy');
@@ -2537,7 +2644,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 
   function handle(room, slot, route, b, ctx) {
     room.players[slot].lastSeen = ctx.now; advance(room, ctx.now, ctx.speed, ctx.gspeed, true);
-    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy }, event: ev, save: true });
+    const done = (r, ev) => (r.error ? { json: r } : { json: { ok: true, coins: r.coins, toy: r.toy, wear: r.wear }, event: ev, save: true });
     switch (route) {
       case 'action': { const r = doAction(room, slot, String(b.action), ctx); return done(r, { type: 'action', slot, action: String(b.action), anim: r.anim, variant: r.variant }); }
       case 'chat': {
@@ -3305,6 +3412,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   }
 
   /* ---- quần áo & phụ kiện: cfg.wear = {head, face, neck, body, back: {id, c}} ---- */
+  const X = root.PETS_X = root.PETS_X || { head: {}, face: {}, neck: {}, body: {}, back: {} };   // phụ kiện bổ sung (wear2.js)
   const wearId = (cfg, slot) => (cfg.wear && cfg.wear[slot] && cfg.wear[slot].id) || '';
   const wearCol = (cfg, slot) => (cfg.wear && cfg.wear[slot] && cfg.wear[slot].c) || '#e0524d';
 
@@ -3316,6 +3424,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   const angelHalo = () => `<g transform="translate(200 99)"><g class="hglow" fill="none" stroke="#ffe27a" stroke-linecap="round"><ellipse rx="35" ry="11.5" stroke-width="30" opacity=".10"/><ellipse rx="35" ry="11.5" stroke-width="22" opacity=".16"/><ellipse rx="35" ry="11.5" stroke-width="15" opacity=".26"/></g><ellipse rx="35" ry="11.5" fill="none" stroke="#e39a62" stroke-width="10.6"/><ellipse rx="35" ry="11.5" fill="none" stroke="#fbbd5f" stroke-width="6.8"/><path d="M-26 -4 Q-10 -9 10 -9" stroke="#fff59a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="-9" rx="4" ry="2.8" fill="#fff"/></g>`;
   function accBack(cfg) {   // vẽ SAU đuôi, TRƯỚC thân
     const k = wearId(cfg, 'back'), col = wearCol(cfg, 'back'), dk = OL;
+    if (X.back[k]) return X.back[k](col, dk);
     if (k === 'cape') return `<path d="M128 286 Q76 322 82 366 Q100 378 118 368 Q140 382 160 370 Q180 382 200 372 Q220 382 240 370 Q260 382 282 368 Q300 378 318 366 Q324 322 272 286Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M130 292 Q96 324 100 372 L116 368 Q112 332 140 296Z M170 300 Q158 334 160 372 L178 372 Q176 338 186 304Z M230 300 Q242 334 240 372 L222 372 Q224 338 214 304Z M270 292 Q304 324 300 372 L284 368 Q288 332 260 296Z" fill="${shade(col, -.3)}" opacity=".38"/><path d="M146 296 Q126 332 128 372 M200 306 Q198 340 200 374 M254 296 Q274 332 272 372" stroke="${shade(col, .3)}" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/><path d="M170 300 Q158 334 160 370 M230 300 Q242 334 240 370 M118 310 Q104 340 108 366 M282 310 Q296 340 292 366" stroke="${shade(col, -.4)}" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><path d="M128 286 Q200 312 272 286 Q200 296 128 286Z" fill="#000" opacity=".22"/>`;
     if (k === 'wings') return `<defs><linearGradient id="angG_%UID%" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="440"><stop offset="0" stop-color="#fffefa"/><stop offset=".55" stop-color="#fdf3de"/><stop offset="1" stop-color="#ecdcc2"/></linearGradient><linearGradient id="angS_%UID%" gradientUnits="userSpaceOnUse" x1="478" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#b9a58a" stop-opacity=".45"/><stop offset="1" stop-color="#b9a58a" stop-opacity="0"/></linearGradient></defs>` + `<g transform="translate(0 -26)"><g transform="translate(262 356) scale(.38)"><g class="wing wr">${featherWing('#fdf6e6', '#d9d0dc')}</g></g></g><g transform="translate(400 0) scale(-1 1)"><g transform="translate(0 -26)"><g transform="translate(262 356) scale(.38)"><g class="wing wr">${featherWing('#fdf6e6', '#d9d0dc')}</g></g></g></g>`;
     if (k === 'backpack') return `<rect x="268" y="292" width="62" height="92" rx="18" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><rect x="274" y="332" width="28" height="26" rx="7" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="3.5"/>`;
@@ -3333,6 +3442,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     return strap + accBodyCore(cfg, k, col, dk) + front;
   }
   function accBodyCore(cfg, k, col, dk) {
+    if (X.body[k]) return X.body[k](col, dk);
     if (k === 'tshirt') return `<g clip-path="url(#cb_%UID%)"><path d="M100 288 Q200 312 300 288 L304 360 Q200 376 96 360Z" fill="url(#wg_body_%UID%)"/><path d="M98 318 Q200 340 302 318M98 340 Q200 362 302 340" stroke="#fff" stroke-width="7" fill="none" opacity=".55"/></g><path d="M150 288 Q200 318 250 288" stroke="${dk}" stroke-width="5" fill="${shade(col, -.2)}"/>`;
     if (k === 'hoodie') return `<path d="M120 290 Q200 340 280 290 Q262 270 200 272 Q138 270 120 290Z" fill="${shade(col, -.15)}" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#cb_%UID%)"><path d="M98 290 Q200 322 302 290 L306 394 L94 394Z" fill="url(#wg_body_%UID%)"/><rect x="156" y="344" width="88" height="36" rx="12" fill="${shade(col, -.15)}" stroke="${dk}" stroke-width="4"/></g><path d="M186 316 V346M214 316 V346" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
     if (k === 'overalls') return `<g clip-path="url(#cb_%UID%)"><path d="M120 330 Q200 344 280 330 L300 400 L100 400Z" fill="url(#wg_body_%UID%)"/></g><path d="M146 294 L158 334M254 294 L242 334" stroke="${col}" stroke-width="14" stroke-linecap="round"/><path d="M146 294 L158 334M254 294 L242 334" stroke="${dk}" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle cx="160" cy="338" r="6" fill="#ffd24d" stroke="${dk}" stroke-width="3"/><circle cx="240" cy="338" r="6" fill="#ffd24d" stroke="${dk}" stroke-width="3"/>`;
@@ -3347,22 +3457,24 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   }
   function accNeck(cfg) {   // cổ: vẽ trên cùng của thân
     const k = wearId(cfg, 'neck'), col = wearCol(cfg, 'neck'), dk = OL;
+    if (X.neck[k]) return X.neck[k](col, dk);
     if (k === 'collar') return `<g><path d="M112 290 Q200 324 288 290" stroke="${dk}" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M112 290 Q200 324 288 290" stroke="${col}" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="200" cy="318" r="11" fill="#ffd24d" stroke="${dk}" stroke-width="4"/><path d="M195 316h10" stroke="${dk}" stroke-width="2.5" stroke-linecap="round"/></g>`;
-    if (k === 'bow') return `<g transform="translate(200 306)"><path d="M0 0 L-40 -20 Q-50 0 -40 20Z M0 0 L40 -20 Q50 0 40 20Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle r="11" fill="${shade(col, -.12)}" stroke="${dk}" stroke-width="4.5"/></g>`;
-    if (k === 'bandana') return `<g><path d="M126 288 Q200 322 274 288 L200 362Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="184" cy="316" r="4" fill="#fff"/><circle cx="216" cy="316" r="4" fill="#fff"/><circle cx="200" cy="338" r="4" fill="#fff"/></g>`;
-    if (k === 'scarf') return `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M124 288 Q200 326 276 288 L280 312 Q200 350 120 312Z" fill="url(#wg_neck_%UID%)"/><path d="M236 318 L262 380 L236 384 L222 330Z" fill="${shade(col, -.15)}"/><path d="M130 296 Q200 332 270 296M126 306 Q200 342 274 306" stroke="#fff" stroke-width="3.5" fill="none" opacity=".6"/></g>`;
-    if (k === 'bell') return `<g><path d="M122 288 Q200 332 278 288" stroke="${dk}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M122 288 Q200 332 278 288" stroke="${col}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M186 322 q14 -16 28 0 v10 h-28Z" fill="#ffd24d" stroke="${dk}" stroke-width="4"/><circle cx="200" cy="334" r="4" fill="${dk}"/></g>`;
-    if (k === 'tie') return `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M130 292 Q200 322 270 292" fill="none" stroke-width="16" stroke-linecap="round"/><path d="M130 292 Q200 322 270 292" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M188 308 L212 308 L208 322 L192 322Z" fill="url(#wg_neck_%UID%)"/><path d="M192 322 L208 322 L218 366 L200 380 L182 366Z" fill="url(#wg_neck_%UID%)"/><path d="M190 340 L210 334 M188 354 L212 348" stroke="#fff" stroke-width="3.5" opacity=".6" fill="none"/></g>`;
-    if (k === 'pearls') return `<g>${Array.from({ length: 9 }, (_, i) => { const t = i / 8; return `<circle cx="${(134 + 132 * t).toFixed(1)}" cy="${(294 + 56 * t * (1 - t)).toFixed(1)}" r="9" fill="#fff6f0" stroke="${dk}" stroke-width="3.5"/><circle cx="${(131 + 132 * t).toFixed(1)}" cy="${(291 + 56 * t * (1 - t)).toFixed(1)}" r="2.6" fill="#fff"/>`; }).join('')}<circle cx="200" cy="330" r="10" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="3.5"/></g>`;
-    if (k === 'medal') return `<g><path d="M146 290 L200 336 M254 290 L200 336" stroke="${dk}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M146 290 L200 336 M254 290 L200 336" stroke="url(#wg_neck_%UID%)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="200" cy="352" r="20" fill="#ffd24d" stroke="${dk}" stroke-width="4.5"/><path d="M200 338 l5 10 l11 1 l-8 7 l2 11 l-10 -6 l-10 6 l2 -11 l-8 -7 l11 -1Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
-    if (k === 'lei') return `<g>${Array.from({ length: 8 }, (_, i) => { const t = i / 7, x = 136 + 128 * t, y = 296 + 50 * t * (1 - t), c = ['#ff8fb0', '#ffd24d', 'url(#wg_neck_%UID%)', '#fff'][i % 4]; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5.6" ry="8" fill="${c}" stroke="${dk}" stroke-width="2.8" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#ffe07a" stroke="${dk}" stroke-width="2.4"/></g>`; }).join('')}</g>`;
-    if (k === 'tag') return `<g><path d="M122 288 Q200 332 278 288" stroke="${dk}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M122 288 Q200 332 278 288" stroke="#d6d0e0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M178 332 a8 8 0 0 1 4 -14 a8 8 0 0 1 12 -2 H206 a8 8 0 0 1 12 2 a8 8 0 0 1 4 14 a8 8 0 0 1 -4 14 a8 8 0 0 1 -12 2 H194 a8 8 0 0 1 -12 -2 a8 8 0 0 1 -4 -14Z" transform="translate(0 4)" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="200" cy="336" r="3.5" fill="${dk}"/></g>`;
+    if (k === 'bow') return `<path d="M122 288 Q200 322 278 288" stroke="${dk}" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M122 288 Q200 322 278 288" stroke="${shade(col, -.08)}" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(200 312) scale(1.08)"><path d="M0 0 L-40 -20 Q-50 0 -40 20Z M0 0 L40 -20 Q50 0 40 20Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle r="11" fill="${shade(col, -.12)}" stroke="${dk}" stroke-width="4.5"/></g>`;
+    if (k === 'bandana') return `<g><path d="M122 286 Q200 322 278 286 L200 362Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="158" cy="304" r="4" fill="#fff"/><circle cx="242" cy="304" r="4" fill="#fff"/><circle cx="184" cy="324" r="4" fill="#fff"/><circle cx="216" cy="324" r="4" fill="#fff"/><circle cx="200" cy="348" r="4" fill="#fff"/></g>`;
+    if (k === 'scarf') return `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M118 286 Q200 326 282 286 L286 312 Q200 352 114 312Z" fill="url(#wg_neck_%UID%)"/><path d="M240 322 L266 384 L240 388 L226 334Z" fill="${shade(col, -.15)}"/><path d="M124 296 Q200 334 276 296M120 306 Q200 344 280 306" stroke="#fff" stroke-width="3.5" fill="none" opacity=".6"/></g>`;
+    if (k === 'bell') return `<g><path d="M120 288 Q200 332 280 288" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 288 Q200 332 280 288" stroke="${col}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M186 326 q14 -16 28 0 v10 h-28Z" fill="#ffd24d" stroke="${dk}" stroke-width="4"/><circle cx="200" cy="338" r="4" fill="${dk}"/></g>`;
+    if (k === 'tie') return `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M122 290 Q200 324 278 290" fill="none" stroke-width="17" stroke-linecap="round"/><path d="M122 290 Q200 324 278 290" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><path d="M188 308 L212 308 L208 322 L192 322Z" fill="url(#wg_neck_%UID%)"/><path d="M192 322 L208 322 L218 366 L200 380 L182 366Z" fill="url(#wg_neck_%UID%)"/><path d="M190 340 L210 334 M188 354 L212 348" stroke="#fff" stroke-width="3.5" opacity=".6" fill="none"/></g>`;
+    if (k === 'pearls') return `<g>${Array.from({ length: 11 }, (_, i) => { const t = i / 10; return `<circle cx="${(120 + 160 * t).toFixed(1)}" cy="${(290 + 58 * t * (1 - t)).toFixed(1)}" r="9" fill="#fff6f0" stroke="${dk}" stroke-width="3.5"/><circle cx="${(117 + 160 * t).toFixed(1)}" cy="${(287 + 58 * t * (1 - t)).toFixed(1)}" r="2.6" fill="#fff"/>`; }).join('')}<circle cx="200" cy="340" r="11" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="3.5"/></g>`;
+    if (k === 'medal') return `<g><path d="M124 288 L200 338 M276 288 L200 338" stroke="${dk}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M124 288 L200 338 M276 288 L200 338" stroke="url(#wg_neck_%UID%)" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="200" cy="352" r="20" fill="#ffd24d" stroke="${dk}" stroke-width="4.5"/><path d="M200 338 l5 10 l11 1 l-8 7 l2 11 l-10 -6 l-10 6 l2 -11 l-8 -7 l11 -1Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+    if (k === 'lei') return `<g>${Array.from({ length: 10 }, (_, i) => { const t = i / 9, x = 122 + 156 * t, y = 292 + 56 * t * (1 - t), c = ['#ff8fb0', '#ffd24d', 'url(#wg_neck_%UID%)', '#fff'][i % 4]; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5.6" ry="8" fill="${c}" stroke="${dk}" stroke-width="2.8" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#ffe07a" stroke="${dk}" stroke-width="2.4"/></g>`; }).join('')}</g>`;
+    if (k === 'tag') return `<g><path d="M120 288 Q200 332 280 288" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 288 Q200 332 280 288" stroke="#d6d0e0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M178 332 a8 8 0 0 1 4 -14 a8 8 0 0 1 12 -2 H206 a8 8 0 0 1 12 2 a8 8 0 0 1 4 14 a8 8 0 0 1 -4 14 a8 8 0 0 1 -12 2 H194 a8 8 0 0 1 -12 -2 a8 8 0 0 1 -4 -14Z" transform="translate(0 4)" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="200" cy="336" r="3.5" fill="${dk}"/></g>`;
     return '';
   }
   function accHead(cfg, eyeX, eyeY) {   // mũ + kính: trả về {hat, face}
     const dk = OL; let out = '', fout = '';
     const k = wearId(cfg, 'head'), col = wearCol(cfg, 'head');
     if (wearId(cfg, 'back') === 'wings') out += angelHalo();
+    if (X.head[k]) out += X.head[k](col, dk);
     if (k === 'crown') out += `<g transform="translate(200 112)"><path d="M-36 8 L-40 -26 L-20 -8 L0 -32 L20 -8 L40 -26 L36 8Z" fill="#ffd24d" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="-40" cy="-26" r="5" fill="url(#wg_head_%UID%)"/><circle cx="0" cy="-32" r="5.5" fill="url(#wg_head_%UID%)"/><circle cx="40" cy="-26" r="5" fill="url(#wg_head_%UID%)"/></g>`;
     if (k === 'flower') out += `<g transform="translate(140 130)">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-12" rx="9" ry="12" fill="url(#wg_head_%UID%)" stroke="${dk}" stroke-width="3.5" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#ffe07a" stroke="${dk}" stroke-width="3.5"/></g>`;
     if (k === 'hat_noel') out += `<g transform="translate(208 116) rotate(8)"><path d="M-48 6 Q-34 -54 16 -60 Q34 -62 40 -38 Q44 -10 52 6Z" fill="#e0443f" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-54 8 Q0 -2 56 8 Q56 22 0 20 Q-54 22 -54 8Z" fill="#fff" stroke="${dk}" stroke-width="4.5"/><circle cx="40" cy="-44" r="10" fill="#fff" stroke="${dk}" stroke-width="4.5"/></g>`;
@@ -3386,6 +3498,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     if (f === 'monocle') fout += `<g fill="rgba(255,255,255,.4)" stroke="${dk}" stroke-width="5"><circle cx="${eyeX[1]}" cy="${eyeY}" r="28"/></g><path d="M${eyeX[1] + 20} ${eyeY + 20} Q${eyeX[1] + 34} ${eyeY + 50} ${eyeX[1] + 26} ${eyeY + 80}" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M${eyeX[1] - 14} ${eyeY - 14} q8 -8 18 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     if (f === 'starglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".9">${eyeX.map(cx => { const y = eyeY, r = 32, pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .5 : r; return `${(cx + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }); return `<path d="M${pts.join(' L')}Z"/>`; }).join('')}<path d="M${eyeX[0] + 22} ${eyeY - 2} H${eyeX[1] - 22}" fill="none"/></g>`;
     if (f === 'mustache') fout += `<g transform="translate(200 ${eyeY + 34})"><path d="M0 -2 Q-16 -16 -34 -4 Q-42 2 -48 -8 Q-50 10 -30 12 Q-12 12 0 4 Q12 12 30 12 Q50 10 48 -8 Q42 2 34 -4 Q16 -16 0 -2Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    if (X.face[f]) fout += X.face[f](eyeX, eyeY, fc, dk);
     return { hat: out, face: fout };
   }
 
@@ -3592,6 +3705,40 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   }
 
   root.PETS = { BREEDS, BREED_BY_ID, PATTERNS, ACCESSORIES, EYE, renderPet, defaultConfig, shade, mix, lum };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* phụ kiện hiếm có animation (nhận từ nhiệm vụ hành trình) — đăng ký vào PETS_X của pets.js */
+(function (root) {
+  const X = root.PETS_X; if (!X) return;
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const shade = (hex, k) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16); const f = (c) => k >= 0 ? c + (255 - c) * k : c * (1 + k); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => clamp(f(c)).toString(16).padStart(2, '0')).join(''); };
+  const star = (r, ir) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? ir : r; return (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1); }).join(' ');
+  const sp = (x, y, s, d, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="sx-tw" style="animation-delay:${d}s" d="M0 -9 Q1.5 -1.5 9 0 Q1.5 1.5 0 9 Q-1.5 1.5 -9 0 Q-1.5 -1.5 0 -9Z" fill="${c || '#fff'}"/></g>`;
+
+  /* ---- ĐẦU ---- */
+  X.head.starhat = (col, dk) => `<g transform="translate(200 120) rotate(-7)"><path d="M-50 8 Q-34 -58 12 -104 Q20 -44 50 8Z" fill="url(#wg_head_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-62 8 Q0 -6 62 8 Q56 24 0 22 Q-56 24 -62 8Z" fill="${shade(col, -.18)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-24 -10 L-10 4M4 -42 L16 -4" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/><g class="sx-tw" style="animation-delay:.2s"><polygon points="${star(11, 5)}" transform="translate(-14 -24)" fill="#ffe07a" stroke="${dk}" stroke-width="2.5" stroke-linejoin="round"/></g><g class="sx-tw" style="animation-delay:.9s"><polygon points="${star(8, 3.6)}" transform="translate(22 -14)" fill="#fff" stroke="${dk}" stroke-width="2.2" stroke-linejoin="round"/></g><g class="sx-shoot"><path d="M-40 -44 L-4 -22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><polygon points="${star(9, 4)}" transform="translate(0 -20)" fill="#ffe07a" stroke="${dk}" stroke-width="2.4" stroke-linejoin="round"/></g><circle class="sx-bob" cx="14" cy="-106" r="6" fill="#ffe07a" stroke="${dk}" stroke-width="3"/></g>`;
+  X.head.neoncat = (col, dk) => { const ear = (s) => `<g transform="translate(${200 + s * 46} 96) rotate(${s * 14})"><path d="M-22 22 L${s * -2} -34 L22 22Z" fill="${shade(col, -.35)}" stroke="${col}" stroke-width="7" stroke-linejoin="round"/><path d="M-12 14 L${s * -1} -16 L12 14Z" fill="${col}" opacity=".55"/></g>`; return `<g class="sx-neon"><path d="M150 112 Q200 70 250 112" stroke="${col}" stroke-width="22" fill="none" opacity=".16" stroke-linecap="round"/><path d="M150 112 Q200 70 250 112" stroke="${dk}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M150 112 Q200 70 250 112" stroke="${shade(col, .5)}" stroke-width="6" fill="none" stroke-linecap="round"/>${ear(-1)}${ear(1)}<path d="M158 104 Q200 70 242 104" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/></g>${sp(120, 84, .8, .3, col)}${sp(284, 80, .7, 1.1, '#fff')}`; };
+  X.head.beehat = (col, dk) => `<g transform="translate(200 118)"><g class="sx-flap l"><ellipse cx="-62" cy="-30" rx="26" ry="14" transform="rotate(-24 -62 -30)" fill="#e9f7ff" fill-opacity=".85" stroke="${dk}" stroke-width="3.5"/></g><g class="sx-flap r"><ellipse cx="62" cy="-30" rx="26" ry="14" transform="rotate(24 62 -30)" fill="#e9f7ff" fill-opacity=".85" stroke="${dk}" stroke-width="3.5"/></g><path d="M-52 8 Q-50 -48 0 -50 Q50 -48 52 8Q0 -6 -52 8Z" fill="#ffd24d" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-44 -16 Q0 -28 44 -16 M-50 -2 Q0 -14 50 -2" stroke="#3b2a1e" stroke-width="9" fill="none" opacity=".9"/><path d="M-30 -42 Q-10 -48 4 -46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/><g class="sx-ant l"><path d="M-14 -48 Q-24 -78 -34 -84" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-36" cy="-86" r="7" fill="#ffd24d" stroke="${dk}" stroke-width="3.5"/></g><g class="sx-ant r"><path d="M14 -48 Q24 -78 34 -84" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="-86" r="7" fill="#ffd24d" stroke="${dk}" stroke-width="3.5"/></g></g>`;
+
+  /* ---- MẶT ---- */
+  X.face.vr = (eyeX, eyeY, col, dk) => { const x0 = eyeX[0] - 46, x1 = eyeX[1] + 46, w = x1 - x0; return `<g><path d="M${x0 + 4} ${eyeY - 4} Q${x0 - 30} ${eyeY - 16} ${x0 - 40} ${eyeY - 34}M${x1 - 4} ${eyeY - 4} Q${x1 + 30} ${eyeY - 16} ${x1 + 40} ${eyeY - 34}" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="${x0}" y="${eyeY - 30}" width="${w}" height="60" rx="22" fill="#2a2638" stroke="${dk}" stroke-width="5"/><rect x="${x0 + 8}" y="${eyeY - 22}" width="${w - 16}" height="44" rx="15" fill="${shade(col, -.35)}" opacity=".9"/><clipPath id="vrc_%UID%"><rect x="${x0 + 8}" y="${eyeY - 22}" width="${w - 16}" height="44" rx="15"/></clipPath><g clip-path="url(#vrc_%UID%)"><rect class="sx-scan" x="${x0 + 8}" y="${eyeY - 22}" width="14" height="44" rx="6" fill="#fff" opacity=".55"/></g><path d="M${x0 + 14} ${eyeY - 14} H${x1 - 14}" stroke="${shade(col, .4)}" stroke-width="2" opacity=".6"/><circle cx="${eyeX[0]}" cy="${eyeY}" r="9" fill="#fff" opacity=".85"/><circle cx="${eyeX[1]}" cy="${eyeY}" r="9" fill="#fff" opacity=".85"/><circle cx="${eyeX[0]}" cy="${eyeY}" r="4.5" fill="${dk}"/><circle cx="${eyeX[1]}" cy="${eyeY}" r="4.5" fill="${dk}"/><path d="M${x0 + 12} ${eyeY - 25} Q${(x0 + x1) / 2} ${eyeY - 33} ${x1 - 12} ${eyeY - 25}" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/><rect class="sx-led" x="${(x0 + x1) / 2 - 4}" y="${eyeY + 20}" width="8" height="5" rx="2.5" fill="#6bff9c"/></g>`; };
+  X.face.masquerade = (eyeX, eyeY, col, dk) => { const x0 = eyeX[0] - 42, x1 = eyeX[1] + 42, cx = (eyeX[0] + eyeX[1]) / 2; return `<g><path d="M${x0} ${eyeY - 6} Q${x0 + 8} ${eyeY - 34} ${eyeX[0] + 4} ${eyeY - 26} Q${cx} ${eyeY - 14} ${eyeX[1] - 4} ${eyeY - 26} Q${x1 - 8} ${eyeY - 34} ${x1} ${eyeY - 6} Q${x1 - 6} ${eyeY + 24} ${eyeX[1] + 8} ${eyeY + 22} Q${eyeX[1] - 10} ${eyeY + 6} ${cx} ${eyeY + 12} Q${eyeX[0] + 10} ${eyeY + 6} ${eyeX[0] - 8} ${eyeY + 22} Q${x0 + 6} ${eyeY + 24} ${x0} ${eyeY - 6}Z" fill="url(#wg_face_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="${eyeX[0]}" cy="${eyeY}" rx="17" ry="14" fill="#1f1830" opacity=".35"/><ellipse cx="${eyeX[1]}" cy="${eyeY}" rx="17" ry="14" fill="#1f1830" opacity=".35"/><path d="M${x0 + 8} ${eyeY - 12} Q${eyeX[0]} ${eyeY - 34} ${cx - 10} ${eyeY - 22}M${x1 - 8} ${eyeY - 12} Q${eyeX[1]} ${eyeY - 34} ${cx + 10} ${eyeY - 22}" stroke="#ffe07a" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#ffe07a" stroke="${dk}" stroke-width="1.8">${[[x0 + 12, eyeY + 8], [x1 - 12, eyeY + 8], [cx, eyeY - 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4"/>`).join('')}</g>${sp(x0 + 6, eyeY - 30, .8, 0, '#fff')}${sp(x1 - 4, eyeY + 20, .7, .7, '#ffe07a')}${sp(cx, eyeY - 30, .6, 1.3, '#fff')}<g transform="translate(${x1 - 4} ${eyeY - 12})"><g class="sx-fth"><path d="M0 0 Q30 -30 52 -64 Q54 -34 30 -6Q14 8 0 6Z" fill="${shade(col, .1)}" stroke="${dk}" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 0 Q30 -26 48 -56" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6"/></g></g></g>`; };
+
+  /* ---- CỔ (dài, chồm ra ngoài mép cổ) ---- */
+  X.neck.crystal = (col, dk) => `<g><path d="M118 288 Q200 326 282 288" stroke="${dk}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M118 288 Q200 326 282 288" stroke="#d9d4e6" stroke-width="3.6" fill="none" stroke-linecap="round"/>${Array.from({ length: 7 }, (_, i) => { const t = (i + 1) / 8, x = 118 + 164 * t, y = 288 + 38 * 4 * t * (1 - t) * .5; return `<path d="M${x.toFixed(1)} ${(y - 9).toFixed(1)} l7 9 l-7 9 l-7 -9Z" fill="${i % 2 ? shade(col, .3) : col}" stroke="${dk}" stroke-width="3" stroke-linejoin="round"/>`; }).join('')}<g transform="translate(200 346)"><path d="M0 -22 L16 -6 L10 24 L-10 24 L-16 -6Z" fill="url(#wg_neck_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-16 -6 L16 -6 M0 -22 L-5 -6 L-10 24 M0 -22 L5 -6 L10 24" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g class="sx-glint"><path d="M-8 -14 L-3 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>${sp(220, 336, .9, .2, '#fff')}${sp(180, 360, .6, 1, '#fff')}</g>`;
+  X.neck.windscarf = (col, dk) => `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M120 286 Q200 326 280 286 L284 312 Q200 352 116 312Z" fill="url(#wg_neck_%UID%)"/><path d="M126 296 Q200 334 274 296M122 306 Q200 344 278 306" stroke="#fff" stroke-width="3.4" fill="none" opacity=".55"/><g class="sx-wave"><path d="M262 306 Q320 300 352 322 Q384 340 410 330 L404 360 Q372 372 340 352 Q312 336 276 340Z" fill="${shade(col, -.12)}"/><path d="M296 320 Q330 322 356 340M312 332 Q340 336 372 350" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g></g>`;
+
+  /* ---- THÂN ---- */
+  X.body.bearsuit = (col, dk) => `<g class="sx-breath"><g clip-path="url(#cb_%UID%)"><path d="M94 290 Q200 322 306 290 L312 400 L88 400Z" fill="url(#wg_body_%UID%)"/><path d="M92 300 Q104 312 94 322 Q106 334 96 346 Q108 358 98 372 Q108 384 92 396M308 300 Q296 312 306 322 Q294 334 304 346 Q292 358 302 372 Q292 384 308 396" stroke="${shade(col, -.25)}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g><ellipse cx="200" cy="350" rx="52" ry="44" fill="${shade(col, .38)}" stroke="${dk}" stroke-width="4" opacity=".95"/><path d="M178 334 Q186 328 194 336M206 336 Q214 328 222 334" stroke="${shade(col, -.2)}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="200" cy="316" r="5" fill="${shade(col, -.3)}" stroke="${dk}" stroke-width="3"/><path d="M112 292 Q200 322 288 292" stroke="${shade(col, -.2)}" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+  X.body.astro = (col, dk) => `<g><g clip-path="url(#cb_%UID%)"><path d="M94 290 Q200 322 306 290 L312 400 L88 400Z" fill="#f4f6fb"/><path d="M94 290 Q200 322 306 290 L312 400 L88 400Z" fill="url(#wg_body_%UID%)" opacity=".28"/><path d="M92 340 Q200 362 308 340M92 352 Q200 374 308 352" stroke="${col}" stroke-width="7" fill="none" opacity=".85"/></g><path d="M104 288 Q200 330 296 288" stroke="${dk}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M104 288 Q200 330 296 288" stroke="#cfd6e6" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="164" y="318" width="72" height="34" rx="9" fill="#2d3550" stroke="${dk}" stroke-width="3.5"/><circle class="sx-led" cx="180" cy="335" r="5" fill="#ff5d5d"/><circle class="sx-led b" cx="200" cy="335" r="5" fill="#6bff9c"/><circle class="sx-led c" cx="220" cy="335" r="5" fill="#ffd24d"/><path d="M118 372 H146 M254 372 H282" stroke="${dk}" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><rect x="104" y="300" width="22" height="14" rx="4" fill="${col}" stroke="${dk}" stroke-width="3" transform="rotate(14 115 307)"/></g>`;
+
+  /* ---- LƯNG ---- */
+  const wingPair = (inner) => `<g>${inner(1, 'l')}${inner(-1, 'r')}</g>`;
+  X.back.dragonwing = (col, dk) => wingPair((s, c) => `<g transform="translate(${s > 0 ? 0 : 400} 0) scale(${s} 1)"><g class="sx-dw ${c}" transform="translate(132 316)"><path d="M0 0 Q-34 -74 -78 -92 Q-60 -64 -70 -50 Q-48 -52 -44 -34 Q-24 -36 -22 -14 Q-6 -12 0 8Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-2 0 Q-34 -50 -76 -90 M-2 2 Q-30 -30 -68 -50 M-2 4 Q-20 -14 -44 -32" stroke="${shade(col, -.35)}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="-78" cy="-92" r="4.5" fill="#ffe07a" stroke="${dk}" stroke-width="2.5"/></g></g>`);
+  X.back.firefly = (col, dk) => wingPair((s, c) => `<g transform="translate(${s > 0 ? 0 : 400} 0) scale(${s} 1)"><g class="sx-ff ${c}" transform="translate(134 318)"><path d="M0 4 Q-44 -34 -66 -86 Q-14 -88 6 -20Z" fill="#dff7ff" fill-opacity=".55" stroke="${dk}" stroke-width="3.8" stroke-linejoin="round"/><path d="M-2 8 Q-54 12 -78 -22 Q-60 -50 -10 -2Z" fill="#dff7ff" fill-opacity=".4" stroke="${dk}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-4 0 Q-34 -34 -60 -78 M-4 4 Q-44 -2 -66 -24" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></g></g>`) + `<g transform="translate(300 352)"><g class="sx-glow"><ellipse rx="26" ry="20" fill="${col}" opacity=".18"/><ellipse rx="17" ry="13" fill="${col}" opacity=".3"/><ellipse rx="12" ry="9" fill="${shade(col, .4)}" stroke="${dk}" stroke-width="3.5"/></g></g><g class="sx-fl"><circle cx="338" cy="300" r="4" fill="${shade(col, .3)}"/><circle cx="62" cy="330" r="3.4" fill="${shade(col, .3)}"/><circle cx="326" cy="250" r="3" fill="#fff"/></g>`;
+  X.back.rocket = (col, dk) => `<g transform="translate(292 300)"><g class="sx-fire"><path d="M-20 80 Q-30 118 -4 138 Q-4 112 0 100 Q4 112 4 138 Q30 118 20 80Z" fill="#ff8a3d" stroke="${dk}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-10 82 Q-12 106 0 120 Q12 106 10 82Z" fill="#ffe07a"/></g><g class="sx-puff"><circle cx="-8" cy="146" r="8" fill="#fff" opacity=".7"/><circle cx="8" cy="156" r="6" fill="#fff" opacity=".5"/></g><path d="M-26 82 Q-34 34 0 -20 Q34 34 26 82Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M-26 70 Q-48 84 -46 108 Q-30 96 -22 92Z M26 70 Q48 84 46 108 Q30 96 22 92Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="0" cy="26" r="11" fill="#bfeaff" stroke="${dk}" stroke-width="4"/><path d="M-5 21 Q-1 17 3 19" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-24 56 H24" stroke="#fff" stroke-width="4" opacity=".6"/><path d="M0 -20 Q0 -36 0 -34" stroke="${dk}" stroke-width="3"/></g>`;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -4616,6 +4763,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
           const have = owned(it.id), cons = it.consumable, afford = S.coins >= it.price; let btn;
           if (it.free) btn = `<button class="btn mini" disabled>Tặng sẵn</button>`;
           else if (have && !cons) btn = `<button class="btn mini alt" disabled>Đã có</button>`;
+          else if (it.quest) btn = `<button class="btn mini quest" disabled>🔒 Hoàn thành nhiệm vụ để nhận thưởng</button>`;
           else btn = `<button class="btn mini ${afford ? '' : 'poor'}" data-buy="${it.id}">${COIN}${it.price}</button>`;
           const on = cat === 'wear' && tryOn[it.slot] === it.id;
           return `<div class="item ${on ? 'try' : ''}" ${cat === 'wear' ? `data-try="${it.id}" data-slot="${it.slot}"` : ''}>${itemArt(it)}<b>${esc(it.name)}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}${it.fx ? `<small class="fxl">${foodLine(it)}</small>` : ''}${cons ? `<small class="own">Đang có: ${count(it.id)}</small>` : ''}${btn}</div>`;
@@ -4753,7 +4901,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div>';
       const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body);
       const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
-      const goalRow = g => { const done = g.progress >= g.target; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}" data-gid="${g.id}"><div><b>${esc(g.label)}</b>${g.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : ''}<div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
+      const goalRow = g => { const done = g.progress >= g.target; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}" data-gid="${g.id}"><div><b>${esc(g.label)}</b>${g.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : ''}${g.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(g.wearName || '')}</small>` : ''}<div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
       const drawTabs = () => {
         const claimN = (S.goals || []).filter(g => g.progress >= g.target && !g.claimed).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
         tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
@@ -4780,7 +4928,7 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       };
       const redraw = () => { $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); updGoals(); };
       let busy = false;
-      const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
+      const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}${r.wear ? ' Nhận phụ kiện hiếm: ' + ((C.BY_ID[r.wear] || {}).name || '') + '! 🎁' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
       body.addEventListener('click', async (e) => {
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
