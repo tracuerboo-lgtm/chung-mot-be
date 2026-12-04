@@ -82,16 +82,18 @@
 .kbd .kx{height:40px;border-radius:20px;background:#fff;border:2.5px solid #4a2c2a;color:#4a2c2a;font-weight:800;font-size:13px;padding:0 10px;font-family:inherit}
 .kbd .kr{display:flex;gap:4px;justify-content:center;margin-top:6px;padding:0 2px}.kbd .kt{font-weight:800;font-size:13px;color:#4a2c2a;margin:0 4px 5px}.kbd .kk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex:1;max-width:44px;height:clamp(38px,calc((100vw - 8px) / 10 * 1.3),46px);border-radius:10px;background:#fff;color:#4a2c2a;border:2.5px solid #4a2c2a;box-shadow:0 3px 0 #4a2c2a;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
 .kbd .kk:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2c2a}.kbd .kk.o{background:#ffcf4d}.kbd .kk.p{background:#ffb3c9}.kbd .kk.w{flex:1.6;max-width:58px;font-size:15px}.kbd .kk.sp{flex:5;max-width:none;font-size:15px}.kbd .kk.on{background:#ffb3c9}`;
+    const CSS2 = `.kbd.inline{position:static;z-index:auto;left:auto;right:auto;bottom:auto;margin-top:6px;padding:2px 2px 6px;border:2.5px solid #4a2c2a;border-radius:16px;animation:none}.kbd.inline .kr{margin-top:5px}.kbd.inline .kk{height:clamp(30px,calc(var(--appH,100dvh)*.043),42px)}`;
   /* Android: nếu bàn phím hệ thống vẫn bật (một số bộ gõ bỏ qua inputmode=none) thì giữ bàn phím game nằm TRÊN nó, không bị che */
-  function sync() { if (!el) return; const v = window.visualViewport; if (!v) return; const gap = Math.max(0, Math.round(window.innerHeight - (v.offsetTop + v.height))); el.style.bottom = gap > 60 ? gap + 'px' : '0'; document.documentElement.style.setProperty('--kbh', (el.offsetHeight + (gap > 60 ? gap : 0)) + 'px'); }
+  function sync() { if (!el || (st && st.o.host)) return; const v = window.visualViewport; if (!v) return; const gap = Math.max(0, Math.round(window.innerHeight - (v.offsetTop + v.height))); el.style.bottom = gap > 60 ? gap + 'px' : '0'; document.documentElement.style.setProperty('--kbh', (el.offsetHeight + (gap > 60 ? gap : 0)) + 'px'); }
   if (window.visualViewport) { visualViewport.addEventListener('resize', sync); visualViewport.addEventListener('scroll', sync); }
   document.addEventListener('contextmenu', (e) => { if (el && e.target.closest && (e.target.closest('.kbd') || e.target.closest('input'))) e.preventDefault(); }, true);
-  function ensureCss() { if (document.getElementById('kbdCss')) return; const s = document.createElement('style'); s.id = 'kbdCss'; s.textContent = CSS; document.head.append(s); }
+  function ensureCss() { if (document.getElementById('kbdCss')) return; const s = document.createElement('style'); s.id = 'kbdCss'; s.textContent = CSS + CSS2; document.head.append(s); }
   const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  function close() { const ap = document.getElementById('app'); if (ap && ap.style.transform) ap.style.transform = ''; if (el) { el.remove(); el = null; document.body.classList.remove('kbd-open'); document.documentElement.style.removeProperty('--kbh'); } st = null; }
+  function close() { const ap = document.getElementById('app'); if (ap && ap.style.transform) ap.style.transform = ''; if (el) { el.remove(); el = null; document.body.classList.remove('kbd-open', 'kbd-inline'); document.documentElement.style.removeProperty('--kbh'); } st = null; }
   function open(o) {   // o: {text, bg, placeholder, onChange(text), onSend(text) -> Promise|void, max}
     ensureCss(); close(); st = { text: o.text || '', caps: false, num: false, o };
-    el = document.createElement('div'); el.className = 'kbd'; el.style.cssText = bgCss(o.bg).replace(/;$/, '') + ';';
+    el = document.createElement('div'); el.className = 'kbd' + (o.host ? ' inline' : ''); el.style.cssText = bgCss(o.bg).replace(/;$/, '') + ';';
+    if (o.host) { o.host.append(el); document.body.classList.add('kbd-inline'); draw(); return { close, set: (t) => { if (st) { st.text = t; draw(); } } }; }   // bàn phím nằm gọn trong khung (chat), không nổi lên
     document.body.append(el); document.body.classList.add('kbd-open'); draw();
     const bump = () => { if (el) document.documentElement.style.setProperty('--kbh', el.offsetHeight + 'px'); };
     bump(); setTimeout(() => { bump(); sync(); }, 220);
@@ -101,10 +103,10 @@
     if (!el) return; const o = st.o;
     const rows = st.num ? NUM : ROWS, L = (c) => (st.caps || o.upper) && !st.num ? c.toUpperCase() : c, SL = esc(o.sendLabel || 'Gửi'), shown = o.mask ? '•'.repeat([...st.text].length) : st.text;
     const row = (r) => `<div class="kr">${[...r].map(c => `<button type="button" class="kk" data-k="${esc(L(c))}">${esc(L(c))}</button>`).join('')}</div>`;
-    el.innerHTML = `${o.title ? `<div class="kt">${esc(o.title)}</div>` : ''}<div class="kin"><div class="kf" data-ph="${esc(o.placeholder || 'Nhắn tin…')}">${esc(shown)}<span class="cur"></span></div><button type="button" class="ks" data-a="send">${SL}</button><button type="button" class="kx" data-a="close">Đóng</button></div>
+    el.innerHTML = `${o.title ? `<div class="kt">${esc(o.title)}</div>` : ''}${o.host ? '' : `<div class="kin"><div class="kf" data-ph="${esc(o.placeholder || 'Nhắn tin…')}">${esc(shown)}<span class="cur"></span></div><button type="button" class="ks" data-a="send">${SL}</button><button type="button" class="kx" data-a="close">Đóng</button></div>`}
       ${row(rows[0])}${row(rows[1])}<div class="kr"><button type="button" class="kk p w ${st.caps ? 'on' : ''}" data-a="shift">${st.num ? '#+=' : 'Hoa'}</button>${[...rows[2]].map(c => `<button type="button" class="kk" data-k="${esc(L(c))}">${esc(L(c))}</button>`).join('')}<button type="button" class="kk p w" data-a="del">Xóa</button></div>
       <div class="kr"><button type="button" class="kk o w" data-a="num">${st.num ? 'ABC' : '123'}</button><button type="button" class="kk sp" data-a="space">${st.num ? 'dấu cách' : 'Tiếng Việt · Telex'}</button><button type="button" class="kk o w" data-a="send">${SL}</button></div>`;
-    const f = el.querySelector('.kf'); f.scrollTop = f.scrollHeight;
+    const f = el.querySelector('.kf'); if (f) f.scrollTop = f.scrollHeight;
   }
   let guardUntil = 0;   // sau khi bấm Đóng, bỏ qua cú chạm ma (click) rơi xuống ô chat bên dưới để bàn phím không bật lại
   function set(t) { const max = (st.o.max || 200); st.text = t.slice(0, max); st.o.onChange && st.o.onChange(st.text); draw(); }

@@ -314,7 +314,7 @@
     if (t === 'chat') { $('#unread').hidden = true; const f = $('#chatList'); setTimeout(() => { f.scrollTop = f.scrollHeight; }, 60); }
   }
   pager.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)); if (TABS[i] && TABS[i] !== tab) { tab = TABS[i]; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'chat') $('#unread').hidden = true; } }, 80); });
-  const sheet = $('#sheet'), setOpen = (o) => sheet.classList.toggle('open', o);
+  const sheet = $('#sheet'), setOpen = (o) => { sheet.classList.toggle('open', o); if (!o) window.KBD.close(); };
   $$('.tabs button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); setOpen(true); });
   $('#grab').onclick = () => setOpen(!sheet.classList.contains('open'));
   let dragY = null; sheet.addEventListener('pointerdown', e => { if (e.target.closest('.grab, .tabs')) dragY = e.clientY; });
@@ -323,7 +323,9 @@
   const chatIn = $('#chatIn'); chatIn.dataset.nokb = '1'; window.KBD.bgFn = () => (S && S.equip && S.equip.kb) || 'kb_paw'; chatIn.readOnly = true; chatIn.setAttribute('inputmode', 'none');
   const sendChat = async (t) => { t = (t || '').trim(); if (!t) return; chatIn.value = ''; await call('chat', { text: t }); };
   $('#chatForm').addEventListener('submit', async e => { e.preventDefault(); await sendChat(chatIn.value); });
-  const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; window.KBD.open({ text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); const sh = $('#sheet'); if (!sh.classList.contains('open')) sh.classList.add('open'); setTimeout(() => { const f = $$('.pp')[2]; f && (f.scrollTop = f.scrollHeight); }, 80); };
+  const openKb = () => { chatIn.blur(); if (window.KBD.guard()) return; if (window.KBD.isOpen()) return; window.KBD.open({ host: $('#chatKb'), text: chatIn.value, bg: (S && S.equip && S.equip.kb) || 'kb_paw', placeholder: chatIn.placeholder, max: 200, onChange: v => { chatIn.value = v; }, onSend: async t => { await sendChat(t); } }); chatIn.classList.add('typing'); { const kb = $('#chatKb'), need = kb.offsetHeight + $('#tabs').offsetHeight + $('#chatForm').offsetHeight + 175; document.documentElement.style.setProperty('--kbSheetMin', need + 'px'); }   // máy ngắn: khung tự cao thêm vừa đủ để còn thấy ~2 tin
+    setTimeout(() => { const l = $('#chatList'); l.scrollTop = l.scrollHeight; }, 60); };
+  $('#chatList').addEventListener('click', () => { if (window.KBD.isOpen()) { window.KBD.close(); chatIn.classList.remove('typing'); } });
   chatIn.addEventListener('focus', openKb); window.openChatKb = openKb;
   $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab !== 'chat') window.KBD.close(); }));   // vào tab Chat KHÔNG tự bật bàn phím: chạm ô soạn tin ở đáy mới bật
   $('.playframe').addEventListener('pointerdown', () => { if (window.KBD.isOpen()) window.KBD.close(); });
