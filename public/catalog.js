@@ -63,6 +63,10 @@
     ['sweater', 'body', 'Áo len', 130], ['raincoat', 'body', 'Áo mưa', 120], ['tuxedo', 'body', 'Vest lịch lãm', 180], ['hero', 'body', 'Áo siêu nhân', 110], ['pajama', 'body', 'Đồ ngủ ngôi sao', 120],
     ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['sword', 'back', 'Kiếm ninja', 170],
   ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
+  // 20 bộ quần áo mới (8 bộ cuối có hiệu ứng/animation)
+  [['polo', 'Áo polo sọc', 90], ['plaid', 'Áo sơ mi ca-rô', 110], ['denim', 'Áo khoác jean', 140], ['chefcoat', 'Áo đầu bếp', 120], ['knight', 'Giáp hiệp sĩ', 190], ['pirate', 'Áo cướp biển', 130], ['puffer', 'Áo phao ấm', 150], ['tutu', 'Váy tutu ba lê', 160], ['poncho', 'Áo poncho', 120], ['labcoat', 'Áo blouse bác sĩ', 130], ['aodai', 'Áo dài hoa sen', 180], ['kimono', 'Kimono hoa', 170],
+    ['rainbow', 'Áo cầu vồng chuyển động', 260], ['galaxy', 'Áo dải ngân hà', 280], ['flame', 'Áo lửa rực cháy', 270], ['iceparka', 'Áo tuyết lấp lánh', 260], ['ledsuit', 'Áo đèn LED neon', 290], ['bubble', 'Áo bong bóng', 250], ['sakura', 'Áo hoa anh đào rơi', 280], ['robot', 'Áo người máy', 270],
+  ].forEach(([id, name, price]) => add('wear', 'body', id, name, price));
   // phụ kiện hiếm: chỉ nhận qua nhiệm vụ hành trình (hiện trong cửa hàng nhưng khóa)
   [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
   // bát ăn / bát uống

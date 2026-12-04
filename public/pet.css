@@ -179,3 +179,16 @@
 @keyframes sxEx { 0% { opacity: 1 } 20% { opacity: 0 } 100% { opacity: 0 } }
 .pet.static [class^="sx-"], .pet.static [class*=" sx-"] { animation: none !important; }
 .fxe.leash .dc { width: 100%; display: block; }
+
+.bfw{transform-box:fill-box;transform-origin:0% 60%;animation:bflap 2.2s ease-in-out infinite}
+@keyframes bflap{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(.7) scaleY(.94)}}
+/* wear3: hiệu ứng quần áo mới */
+.sx3-slide{animation:sx3Slide 3.2s linear infinite}
+@keyframes sx3Slide{from{transform:translateY(0)}to{transform:translateY(-96px)}}
+.sx3-spin{transform-box:view-box;animation:sx3Spin 9s linear infinite}
+@keyframes sx3Spin{to{transform:rotate(360deg)}}
+.sx3-rise{animation:sx3Rise 3.2s ease-in-out infinite}
+@keyframes sx3Rise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.sx3-fall{animation:sx3Fall 3.4s ease-in infinite}
+@keyframes sx3Fall{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}80%{opacity:.9}100%{transform:translateY(60px) translateX(-10px);opacity:0}}
+.pet.static .sx3-slide,.pet.static .sx3-spin,.pet.static .sx3-rise,.pet.static .sx3-fall{animation:none!important}

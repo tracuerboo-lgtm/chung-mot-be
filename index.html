@@ -202,6 +202,19 @@
 @keyframes sxEx { 0% { opacity: 1 } 20% { opacity: 0 } 100% { opacity: 0 } }
 .pet.static [class^="sx-"], .pet.static [class*=" sx-"] { animation: none !important; }
 .fxe.leash .dc { width: 100%; display: block; }
+
+.bfw{transform-box:fill-box;transform-origin:0% 60%;animation:bflap 2.2s ease-in-out infinite}
+@keyframes bflap{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(.7) scaleY(.94)}}
+/* wear3: hiệu ứng quần áo mới */
+.sx3-slide{animation:sx3Slide 3.2s linear infinite}
+@keyframes sx3Slide{from{transform:translateY(0)}to{transform:translateY(-96px)}}
+.sx3-spin{transform-box:view-box;animation:sx3Spin 9s linear infinite}
+@keyframes sx3Spin{to{transform:rotate(360deg)}}
+.sx3-rise{animation:sx3Rise 3.2s ease-in-out infinite}
+@keyframes sx3Rise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.sx3-fall{animation:sx3Fall 3.4s ease-in infinite}
+@keyframes sx3Fall{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}80%{opacity:.9}100%{transform:translateY(60px) translateX(-10px);opacity:0}}
+.pet.static .sx3-slide,.pet.static .sx3-spin,.pet.static .sx3-rise,.pet.static .sx3-fall{animation:none!important}
 /* ===== Chung Một Bé — style "nhãn dán hoạt hình": viền nâu dày, màu phẳng, tông kem + tím tro ===== */
 :root {
   --brown: #4b2d29; --brown2: #6b4540; --cream: #fff6e6; --cream2: #ffe9c4; --paper: #fff6e6; --text: #4b2d29; --muted: #8a6b66;
@@ -1639,7 +1652,7 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b127e2d"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b128105"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2080,6 +2093,10 @@ body[data-layout="combo"].in-game.kbd-inline .sheet.open { height: max(calc(var(
     ['sweater', 'body', 'Áo len', 130], ['raincoat', 'body', 'Áo mưa', 120], ['tuxedo', 'body', 'Vest lịch lãm', 180], ['hero', 'body', 'Áo siêu nhân', 110], ['pajama', 'body', 'Đồ ngủ ngôi sao', 120],
     ['butterfly', 'back', 'Cánh bướm', 190], ['balloons', 'back', 'Chùm bóng bay', 150], ['sword', 'back', 'Kiếm ninja', 170],
   ].forEach(([id, slot, name, price]) => add('wear', slot, id, name, price));
+  // 20 bộ quần áo mới (8 bộ cuối có hiệu ứng/animation)
+  [['polo', 'Áo polo sọc', 90], ['plaid', 'Áo sơ mi ca-rô', 110], ['denim', 'Áo khoác jean', 140], ['chefcoat', 'Áo đầu bếp', 120], ['knight', 'Giáp hiệp sĩ', 190], ['pirate', 'Áo cướp biển', 130], ['puffer', 'Áo phao ấm', 150], ['tutu', 'Váy tutu ba lê', 160], ['poncho', 'Áo poncho', 120], ['labcoat', 'Áo blouse bác sĩ', 130], ['aodai', 'Áo dài hoa sen', 180], ['kimono', 'Kimono hoa', 170],
+    ['rainbow', 'Áo cầu vồng chuyển động', 260], ['galaxy', 'Áo dải ngân hà', 280], ['flame', 'Áo lửa rực cháy', 270], ['iceparka', 'Áo tuyết lấp lánh', 260], ['ledsuit', 'Áo đèn LED neon', 290], ['bubble', 'Áo bong bóng', 250], ['sakura', 'Áo hoa anh đào rơi', 280], ['robot', 'Áo người máy', 270],
+  ].forEach(([id, name, price]) => add('wear', 'body', id, name, price));
   // phụ kiện hiếm: chỉ nhận qua nhiệm vụ hành trình (hiện trong cửa hàng nhưng khóa)
   [['starhat', 'head', 'Mũ phép thuật sao băng'], ['neoncat', 'head', 'Tai mèo phát sáng'], ['beehat', 'head', 'Mũ ong bay'], ['vr', 'face', 'Kính VR'], ['masquerade', 'face', 'Mặt nạ dạ hội lấp lánh'], ['crystal', 'neck', 'Vòng cổ pha lê'], ['windscarf', 'neck', 'Khăn choàng bay trong gió'], ['dragonwing', 'back', 'Cánh rồng nhỏ'], ['firefly', 'back', 'Cánh đom đóm']].forEach(([id, slot, name]) => add('wear', slot, id, name, 300, { quest: true, free: false }));
   // bát ăn / bát uống
@@ -4354,6 +4371,26 @@ I18N.add("en",{"name": "English", "short": "🇬🇧"},{
 "Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!": "Your partner hasn’t cared for the pet today. Remind them to join in!",
 "Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!": "You haven’t cared for the pet today. Come in to keep the streak!",
 "💬 {0} vừa nhắn tin cho bạn": "💬 {0} sent you a message",
+"Áo polo sọc": "Striped polo",
+"Áo sơ mi ca-rô": "Plaid shirt",
+"Áo khoác jean": "Denim jacket",
+"Áo đầu bếp": "Chef coat",
+"Giáp hiệp sĩ": "Knight armor",
+"Áo cướp biển": "Pirate shirt",
+"Áo phao ấm": "Puffer jacket",
+"Váy tutu ba lê": "Ballet tutu",
+"Áo poncho": "Poncho",
+"Áo blouse bác sĩ": "Doctor’s coat",
+"Áo dài hoa sen": "Lotus áo dài",
+"Kimono hoa": "Floral kimono",
+"Áo cầu vồng chuyển động": "Moving rainbow shirt",
+"Áo dải ngân hà": "Galaxy suit",
+"Áo lửa rực cháy": "Blazing flame suit",
+"Áo tuyết lấp lánh": "Sparkling snow parka",
+"Áo đèn LED neon": "Neon LED suit",
+"Áo bong bóng": "Bubble suit",
+"Áo hoa anh đào rơi": "Falling sakura suit",
+"Áo người máy": "Robot suit",
 "Xóa": "Delete",
 "Đã nhắc {0}": "Nudged {0}",
 "Cần lên cấp {0} để mở avatar này.": "Reach level {0} to unlock this avatar.",
@@ -5526,6 +5563,26 @@ I18N.add("zh",{"name": "中文", "short": "🇨🇳"},{
 "Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!": "对方今天还没照顾宝贝，提醒 TA 一起来吧！",
 "Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!": "你今天还没照顾宝贝，快来照顾以保持连续记录！",
 "💬 {0} vừa nhắn tin cho bạn": "💬 {0}给你发了消息",
+"Áo polo sọc": "条纹Polo衫",
+"Áo sơ mi ca-rô": "格子衬衫",
+"Áo khoác jean": "牛仔外套",
+"Áo đầu bếp": "厨师服",
+"Giáp hiệp sĩ": "骑士铠甲",
+"Áo cướp biển": "海盗衫",
+"Áo phao ấm": "保暖羽绒服",
+"Váy tutu ba lê": "芭蕾蓬蓬裙",
+"Áo poncho": "斗篷披风",
+"Áo blouse bác sĩ": "医生白大褂",
+"Áo dài hoa sen": "荷花奥黛",
+"Kimono hoa": "花朵和服",
+"Áo cầu vồng chuyển động": "流动彩虹衫",
+"Áo dải ngân hà": "银河套装",
+"Áo lửa rực cháy": "烈焰战袍",
+"Áo tuyết lấp lánh": "闪亮雪地外套",
+"Áo đèn LED neon": "霓虹LED套装",
+"Áo bong bóng": "泡泡衣",
+"Áo hoa anh đào rơi": "落樱花衣",
+"Áo người máy": "机器人装",
 "Xóa": "删除",
 "Đã nhắc {0}": "已提醒 {0}",
 "Cần lên cấp {0} để mở avatar này.": "需要升到 {0} 级才能解锁这个头像。",
@@ -6698,6 +6755,26 @@ I18N.add("ko",{"name": "한국어", "short": "🇰🇷"},{
 "Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!": "상대가 오늘 아직 돌보지 않았어요. 함께 돌보자고 알려 주세요!",
 "Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!": "오늘 아직 돌보지 않았어요. 들어와서 연속 기록을 지켜요!",
 "💬 {0} vừa nhắn tin cho bạn": "💬 {0}님이 메시지를 보냈어요",
+"Áo polo sọc": "줄무늬 폴로",
+"Áo sơ mi ca-rô": "체크 셔츠",
+"Áo khoác jean": "청재킷",
+"Áo đầu bếp": "요리사복",
+"Giáp hiệp sĩ": "기사 갑옷",
+"Áo cướp biển": "해적 셔츠",
+"Áo phao ấm": "따뜻한 패딩",
+"Váy tutu ba lê": "발레 투투",
+"Áo poncho": "판초",
+"Áo blouse bác sĩ": "의사 가운",
+"Áo dài hoa sen": "연꽃 아오자이",
+"Kimono hoa": "꽃 기모노",
+"Áo cầu vồng chuyển động": "움직이는 무지개 옷",
+"Áo dải ngân hà": "은하수 옷",
+"Áo lửa rực cháy": "활활 불꽃 옷",
+"Áo tuyết lấp lánh": "반짝이는 눈 파카",
+"Áo đèn LED neon": "네온 LED 옷",
+"Áo bong bóng": "비눗방울 옷",
+"Áo hoa anh đào rơi": "흩날리는 벚꽃 옷",
+"Áo người máy": "로봇 옷",
 "Xóa": "삭제",
 "Đã nhắc {0}": "{0}님에게 알렸어요",
 "Cần lên cấp {0} để mở avatar này.": "{0}레벨이 되면 이 아바타를 열 수 있어요.",
@@ -7870,6 +7947,26 @@ I18N.add("ja",{"name": "日本語", "short": "🇯🇵"},{
 "Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!": "相手は今日まだお世話をしていません。一緒にお世話しようと声をかけてね！",
 "Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!": "今日はまだお世話をしていません。連続記録を守りに来てね！",
 "💬 {0} vừa nhắn tin cho bạn": "💬 {0}さんからメッセージが届きました",
+"Áo polo sọc": "ストライプポロ",
+"Áo sơ mi ca-rô": "チェックシャツ",
+"Áo khoác jean": "デニムジャケット",
+"Áo đầu bếp": "コックコート",
+"Giáp hiệp sĩ": "騎士の鎧",
+"Áo cướp biển": "海賊シャツ",
+"Áo phao ấm": "あったかダウン",
+"Váy tutu ba lê": "バレエのチュチュ",
+"Áo poncho": "ポンチョ",
+"Áo blouse bác sĩ": "ドクターコート",
+"Áo dài hoa sen": "ハスのアオザイ",
+"Kimono hoa": "花柄の着物",
+"Áo cầu vồng chuyển động": "動く虹色シャツ",
+"Áo dải ngân hà": "天の川スーツ",
+"Áo lửa rực cháy": "燃える炎のスーツ",
+"Áo tuyết lấp lánh": "きらめく雪のパーカー",
+"Áo đèn LED neon": "ネオンLEDスーツ",
+"Áo bong bóng": "シャボン玉スーツ",
+"Áo hoa anh đào rơi": "舞う桜のスーツ",
+"Áo người máy": "ロボットスーツ",
 "Xóa": "削除",
 "Đã nhắc {0}": "{0}さんに知らせました",
 "Cần lên cấp {0} để mở avatar này.": "レベル{0}でこのアバターが解放されます。",
@@ -9042,6 +9139,26 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
 "Bạn ấy chưa chăm bé hôm nay, nhắc bạn ấy vào cùng chăm nhé!": "วันนี้อีกฝ่ายยังไม่ได้ดูแลน้อง ชวนมาดูแลด้วยกันนะ!",
 "Hôm nay bạn chưa chăm bé, vào chăm để giữ chuỗi nhé!": "วันนี้คุณยังไม่ได้ดูแลน้อง เข้ามาดูแลเพื่อรักษาสถิตินะ!",
 "💬 {0} vừa nhắn tin cho bạn": "💬 {0} ส่งข้อความถึงคุณ",
+"Áo polo sọc": "เสื้อโปโลลายทาง",
+"Áo sơ mi ca-rô": "เสื้อเชิ้ตลายสก็อต",
+"Áo khoác jean": "แจ็กเก็ตยีนส์",
+"Áo đầu bếp": "ชุดเชฟ",
+"Giáp hiệp sĩ": "ชุดเกราะอัศวิน",
+"Áo cướp biển": "เสื้อโจรสลัด",
+"Áo phao ấm": "เสื้อพองกันหนาว",
+"Váy tutu ba lê": "กระโปรงบัลเลต์",
+"Áo poncho": "เสื้อปอนโช",
+"Áo blouse bác sĩ": "ชุดกาวน์หมอ",
+"Áo dài hoa sen": "ชุดอ๋าวหญ่ายลายบัว",
+"Kimono hoa": "กิโมโนลายดอกไม้",
+"Áo cầu vồng chuyển động": "เสื้อสายรุ้งเคลื่อนไหว",
+"Áo dải ngân hà": "ชุดกาแล็กซี",
+"Áo lửa rực cháy": "ชุดเปลวไฟลุกโชน",
+"Áo tuyết lấp lánh": "เสื้อหิมะระยิบระยับ",
+"Áo đèn LED neon": "ชุดไฟ LED นีออน",
+"Áo bong bóng": "ชุดฟองสบู่",
+"Áo hoa anh đào rơi": "ชุดซากุระโปรยปราย",
+"Áo người máy": "ชุดหุ่นยนต์",
 "Xóa": "ลบ",
 "Đã nhắc {0}": "เตือน {0} แล้ว",
 "Cần lên cấp {0} để mở avatar này.": "ต้องถึงเลเวล {0} จึงจะปลดล็อกอวาตาร์นี้",
@@ -9618,7 +9735,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
     if (k === 'cape') return `<path d="M128 286 Q76 322 82 366 Q100 378 118 368 Q140 382 160 370 Q180 382 200 372 Q220 382 240 370 Q260 382 282 368 Q300 378 318 366 Q324 322 272 286Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M130 292 Q96 324 100 372 L116 368 Q112 332 140 296Z M170 300 Q158 334 160 372 L178 372 Q176 338 186 304Z M230 300 Q242 334 240 372 L222 372 Q224 338 214 304Z M270 292 Q304 324 300 372 L284 368 Q288 332 260 296Z" fill="${shade(col, -.3)}" opacity=".38"/><path d="M146 296 Q126 332 128 372 M200 306 Q198 340 200 374 M254 296 Q274 332 272 372" stroke="${shade(col, .3)}" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/><path d="M170 300 Q158 334 160 370 M230 300 Q242 334 240 370 M118 310 Q104 340 108 366 M282 310 Q296 340 292 366" stroke="${shade(col, -.4)}" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><path d="M128 286 Q200 312 272 286 Q200 296 128 286Z" fill="#000" opacity=".22"/>`;
     if (k === 'wings') return `<defs><linearGradient id="angG_%UID%" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="440"><stop offset="0" stop-color="#fffefa"/><stop offset=".55" stop-color="#fdf3de"/><stop offset="1" stop-color="#ecdcc2"/></linearGradient><linearGradient id="angS_%UID%" gradientUnits="userSpaceOnUse" x1="478" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#b9a58a" stop-opacity=".45"/><stop offset="1" stop-color="#b9a58a" stop-opacity="0"/></linearGradient></defs>` + `<g transform="translate(0 -26)"><g transform="translate(262 356) scale(.38)"><g class="wing wr">${featherWing('#fdf6e6', '#d9d0dc')}</g></g></g><g transform="translate(400 0) scale(-1 1)"><g transform="translate(0 -26)"><g transform="translate(262 356) scale(.38)"><g class="wing wr">${featherWing('#fdf6e6', '#d9d0dc')}</g></g></g></g>`;
     if (k === 'backpack') return `<rect x="268" y="292" width="62" height="92" rx="18" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><rect x="274" y="332" width="28" height="26" rx="7" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="3.5"/>`;
-    if (k === 'butterfly') return `<g transform="translate(0 -14)"><g transform="translate(268 322)"><g class="wing wr" stroke="${dk}" stroke-width="5" stroke-linejoin="round"><path d="M0 8 Q44 -62 92 -40 Q116 2 66 20 Q30 26 0 14Z" fill="url(#wg_back_%UID%)"/><path d="M2 14 Q54 12 86 36 Q92 66 56 70 Q16 60 2 20Z" fill="${shade(col, -.12)}"/><g fill="none" stroke="${shade(col, -.35)}" stroke-width="2.4" opacity=".6" stroke-linecap="round"><path d="M6 10 Q40 -26 84 -30 M6 12 Q50 -6 100 -8 M8 16 Q40 20 60 14 M8 22 Q36 34 56 52"/></g><g fill="#fff" stroke="none" opacity=".85"><circle cx="60" cy="-20" r="8"/><circle cx="84" cy="-4" r="5"/><circle cx="58" cy="46" r="5"/><circle cx="52" cy="26" r="3.6"/></g></g></g></g><g transform="translate(400 0) scale(-1 1)"><g transform="translate(0 -14)"><g transform="translate(268 322)"><g class="wing wr" stroke="${dk}" stroke-width="5" stroke-linejoin="round"><path d="M0 8 Q44 -62 92 -40 Q116 2 66 20 Q30 26 0 14Z" fill="url(#wg_back_%UID%)"/><path d="M2 14 Q54 12 86 36 Q92 66 56 70 Q16 60 2 20Z" fill="${shade(col, -.12)}"/><g fill="none" stroke="${shade(col, -.35)}" stroke-width="2.4" opacity=".6" stroke-linecap="round"><path d="M6 10 Q40 -26 84 -30 M6 12 Q50 -6 100 -8 M8 16 Q40 20 60 14 M8 22 Q36 34 56 52"/></g><g fill="#fff" stroke="none" opacity=".85"><circle cx="60" cy="-20" r="8"/><circle cx="84" cy="-4" r="5"/><circle cx="58" cy="46" r="5"/><circle cx="52" cy="26" r="3.6"/></g></g></g></g></g>`;
+    if (k === 'butterfly') return `<g transform="translate(264 300)"><g class="bfw" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M0 6 Q36 -50 76 -34 Q96 0 54 16 Q24 20 0 10Z" fill="url(#wg_back_%UID%)"/><path d="M2 10 Q44 10 70 28 Q74 50 44 52 Q12 46 2 16Z" fill="${shade(col, -.12)}"/><g fill="none" stroke="${shade(col, -.35)}" stroke-width="2.2" opacity=".6" stroke-linecap="round"><path d="M6 8 Q34 -20 68 -24 M6 10 Q40 -4 82 -6 M8 14 Q34 16 50 10"/></g><g fill="#fff" stroke="none" opacity=".85"><circle cx="50" cy="-16" r="6.5"/><circle cx="68" cy="-4" r="4"/><circle cx="46" cy="34" r="4"/></g></g></g><g transform="translate(400 0) scale(-1 1)"><g transform="translate(264 300)"><g class="bfw" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"><path d="M0 6 Q36 -50 76 -34 Q96 0 54 16 Q24 20 0 10Z" fill="url(#wg_back_%UID%)"/><path d="M2 10 Q44 10 70 28 Q74 50 44 52 Q12 46 2 16Z" fill="${shade(col, -.12)}"/><g fill="none" stroke="${shade(col, -.35)}" stroke-width="2.2" opacity=".6" stroke-linecap="round"><path d="M6 8 Q34 -20 68 -24 M6 10 Q40 -4 82 -6 M8 14 Q34 16 50 10"/></g><g fill="#fff" stroke="none" opacity=".85"><circle cx="50" cy="-16" r="6.5"/><circle cx="68" cy="-4" r="4"/><circle cx="46" cy="34" r="4"/></g></g></g></g>`;
     if (k === 'balloons') return `<g class="bln"><path d="M256 304 Q322 296 332 244 M256 304 Q344 300 364 262 M256 304 Q318 270 346 196" stroke="${dk}" stroke-width="3" fill="none"/><g stroke="${dk}" stroke-width="4.5">${[[332, 220, 'url(#wg_back_%UID%)'], [364, 240, '#ffd24d'], [346, 172, '#5fb3d8']].map(([x, y, c]) => `<ellipse cx="${x}" cy="${y}" rx="22" ry="27" fill="${c}"/><path d="M${x - 4} ${y + 27} l4 6 l4 -6Z" fill="${c}"/>`).join('')}</g><g fill="#fff" opacity=".6"><ellipse cx="324" cy="210" rx="4" ry="8"/><ellipse cx="356" cy="230" rx="4" ry="8"/><ellipse cx="338" cy="162" rx="4" ry="8"/></g></g>`;
     if (k === 'sword') return `<g transform="translate(22 8) rotate(50 200 340)"><rect x="189" y="258" width="22" height="122" rx="9" fill="#2b2b3a" stroke="${dk}" stroke-width="5"/><path d="M194 290 V366" stroke="#5a5a72" stroke-width="3" stroke-linecap="round"/><rect x="190" y="206" width="20" height="56" rx="6" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5"/><path d="M190 218 l20 12 M190 230 l20 12 M190 242 l20 12 M210 218 l-20 12 M210 230 l-20 12 M210 242 l-20 12" stroke="${dk}" stroke-width="2.4" opacity=".55"/><rect x="180" y="254" width="40" height="10" rx="5" fill="#ffd24d" stroke="${dk}" stroke-width="4"/><rect x="194" y="198" width="12" height="12" rx="4" fill="#ffd24d" stroke="${dk}" stroke-width="3.5"/></g>`;
     return '';
@@ -9663,7 +9780,6 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
   function accHead(cfg, eyeX, eyeY) {   // mũ + kính: trả về {hat, face}
     const dk = OL; let out = '', fout = '';
     const k = wearId(cfg, 'head'), col = wearCol(cfg, 'head');
-    if (wearId(cfg, 'back') === 'wings') out += angelHalo();
     if (X.head[k]) out += X.head[k](col, dk);
     if (k === 'crown') out += `<g transform="translate(200 112)"><path d="M-36 8 L-40 -26 L-20 -8 L0 -32 L20 -8 L40 -26 L36 8Z" fill="#ffd24d" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="-40" cy="-26" r="5" fill="url(#wg_head_%UID%)"/><circle cx="0" cy="-32" r="5.5" fill="url(#wg_head_%UID%)"/><circle cx="40" cy="-26" r="5" fill="url(#wg_head_%UID%)"/></g>`;
     if (k === 'flower') out += `<g transform="translate(140 130)">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-12" rx="9" ry="12" fill="url(#wg_head_%UID%)" stroke="${dk}" stroke-width="3.5" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#ffe07a" stroke="${dk}" stroke-width="3.5"/></g>`;
@@ -9683,7 +9799,7 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
     if (k === 'wreathhead') out += `<g transform="translate(200 118)"><path d="M-62 6 Q0 -34 62 6" stroke="${dk}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-62 6 Q0 -34 62 6" stroke="#6cc57a" stroke-width="9" fill="none" stroke-linecap="round"/>${[-52, -30, -8, 14, 36, 54].map((x, i) => `<circle cx="${x}" cy="${6 - 34 * (1 - Math.pow(x / 62, 2)) * 0.74 + 0}" r="7" fill="${['#f4a6b8', '#ffd24d', 'url(#wg_head_%UID%)'][i % 3]}" stroke="${dk}" stroke-width="3"/>`).join('')}</g>`;
     const f = wearId(cfg, 'face'), fc = wearCol(cfg, 'face');
     if (f === 'glasses') fout += `<g fill="rgba(255,255,255,.4)" stroke="${dk}" stroke-width="5"><circle cx="${eyeX[0]}" cy="${eyeY}" r="26"/><circle cx="${eyeX[1]}" cy="${eyeY}" r="26"/><path d="M${eyeX[0] + 26} ${eyeY - 4} Q200 ${eyeY - 12} ${eyeX[1] - 26} ${eyeY - 4}" fill="none"/></g>`;
-    if (f === 'sunglasses') fout += `<g stroke="${dk}" stroke-width="5" stroke-linejoin="round"><rect x="${eyeX[0] - 28}" y="${eyeY - 18}" width="56" height="38" rx="14" fill="#2a1f2e"/><rect x="${eyeX[1] - 28}" y="${eyeY - 18}" width="56" height="38" rx="14" fill="#2a1f2e"/><path d="M${eyeX[0] + 28} ${eyeY - 6} H${eyeX[1] - 28}" fill="none"/><path d="M${eyeX[0] - 18} ${eyeY - 8} l14 -2M${eyeX[1] - 18} ${eyeY - 8} l14 -2" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>`;
+    if (f === 'sunglasses') fout += `<g stroke="${dk}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M${eyeX[0] - 30} ${eyeY - 8} L${eyeX[0] - 58} ${eyeY - 14}M${eyeX[1] + 30} ${eyeY - 8} L${eyeX[1] + 58} ${eyeY - 14}" fill="none"/><path d="M${eyeX[0] - 30} ${eyeY - 14} H${eyeX[0] + 30} Q${eyeX[0] + 30} ${eyeY + 24} ${eyeX[0]} ${eyeY + 24} Q${eyeX[0] - 30} ${eyeY + 24} ${eyeX[0] - 30} ${eyeY - 14}Z" fill="#23202b"/><path d="M${eyeX[1] - 30} ${eyeY - 14} H${eyeX[1] + 30} Q${eyeX[1] + 30} ${eyeY + 24} ${eyeX[1]} ${eyeY + 24} Q${eyeX[1] - 30} ${eyeY + 24} ${eyeX[1] - 30} ${eyeY - 14}Z" fill="#23202b"/><path d="M${eyeX[0] + 30} ${eyeY - 10} Q200 ${eyeY - 20} ${eyeX[1] - 30} ${eyeY - 10}" fill="none"/><path d="M${eyeX[0] - 20} ${eyeY - 4} l12 -2 M${eyeX[0] - 20} ${eyeY + 6} l6 -1 M${eyeX[1] - 20} ${eyeY - 4} l12 -2 M${eyeX[1] - 20} ${eyeY + 6} l6 -1" stroke="#fff" stroke-width="4" opacity=".55" fill="none"/></g>`;
     if (f === 'heartglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".85">${eyeX.map(cx => `<path d="M${cx} ${eyeY + 22} C${cx - 36} ${eyeY - 2} ${cx - 22} ${eyeY - 30} ${cx} ${eyeY - 12} C${cx + 22} ${eyeY - 30} ${cx + 36} ${eyeY - 2} ${cx} ${eyeY + 22}Z"/>`).join('')}<path d="M${eyeX[0] + 24} ${eyeY - 6} H${eyeX[1] - 24}" fill="none"/></g>`;
     if (f === 'monocle') fout += `<g fill="rgba(255,255,255,.4)" stroke="${dk}" stroke-width="5"><circle cx="${eyeX[1]}" cy="${eyeY}" r="28"/></g><path d="M${eyeX[1] + 20} ${eyeY + 20} Q${eyeX[1] + 34} ${eyeY + 50} ${eyeX[1] + 26} ${eyeY + 80}" stroke="${dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M${eyeX[1] - 14} ${eyeY - 14} q8 -8 18 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     if (f === 'starglasses') fout += `<g stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" fill="url(#wg_face_%UID%)" fill-opacity=".9">${eyeX.map(cx => { const y = eyeY, r = 32, pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .5 : r; return `${(cx + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }); return `<path d="M${pts.join(' L')}Z"/>`; }).join('')}<path d="M${eyeX[0] + 22} ${eyeY - 2} H${eyeX[1] - 22}" fill="none"/></g>`;
@@ -9940,6 +10056,47 @@ I18N.add("th",{"name": "ไทย", "short": "🇹🇭"},{
   X.back.dragonwing = (col, dk) => wingPair((s, c) => `<g transform="translate(${s > 0 ? 0 : 400} 0) scale(${s} 1)"><g class="sx-dw ${c}" transform="translate(134 318)"><path d="M0 8 Q-40 -64 -108 -112 Q-94 -84 -112 -72 Q-82 -70 -84 -46 Q-56 -48 -52 -22 Q-26 -22 -22 4Z" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M-2 2 Q-48 -52 -106 -108 M-2 4 Q-50 -26 -110 -70 M-2 6 Q-34 -10 -82 -44" stroke="${shade(col, -.4)}" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-30 -20 Q-44 -34 -62 -42" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="-108" cy="-112" r="5.5" fill="#ffe07a" stroke="${dk}" stroke-width="3"/></g></g>`);
   X.back.firefly = (col, dk) => wingPair((s, c) => `<g transform="translate(${s > 0 ? 0 : 400} 0) scale(${s} 1)"><g class="sx-ff ${c}" transform="translate(134 320)"><path d="M0 6 Q-52 -42 -84 -112 Q-18 -118 8 -22Z" fill="#e8fbff" fill-opacity=".9" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M0 8 Q-62 14 -98 -22 Q-72 -62 -8 -4Z" fill="#e8fbff" fill-opacity=".8" stroke="${dk}" stroke-width="4.6" stroke-linejoin="round"/><path d="M-4 0 Q-40 -40 -74 -98 M-4 6 Q-56 0 -86 -30" stroke="${shade(col, -.2)}" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><path d="M-14 -22 Q-30 -50 -50 -70" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/></g></g>`) + `<g transform="translate(298 356)"><g class="sx-glow"><ellipse rx="34" ry="26" fill="${col}" opacity=".22"/><ellipse rx="23" ry="18" fill="${col}" opacity=".35"/></g><ellipse rx="15" ry="12" fill="url(#wg_back_%UID%)" stroke="${dk}" stroke-width="4.5"/><ellipse cx="-4" cy="-4" rx="5" ry="3.4" fill="#fff" opacity=".8"/></g><g class="sx-fl"><circle cx="342" cy="298" r="4.6" fill="#ffe07a" stroke="${dk}" stroke-width="2"/><circle cx="58" cy="326" r="4" fill="#ffe07a" stroke="${dk}" stroke-width="2"/><circle cx="330" cy="244" r="3.4" fill="#fff"/></g>`;
 
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* 20 bộ quần áo mới (12 tĩnh + 8 có hiệu ứng/animation) — đăng ký vào PETS_X.body */
+(function (root) {
+  const X = root.PETS_X; if (!X) return;
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const shade = (hex, k) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16); const f = (c) => k >= 0 ? c + (255 - c) * k : c * (1 + k); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => clamp(f(c)).toString(16).padStart(2, '0')).join(''); };
+  const BP = 'M94 290 Q200 322 306 290 L312 400 L88 400Z';
+  const clip = (inner) => `<g clip-path="url(#cb_%UID%)">${inner}</g>`;
+  const base = () => `<path d="${BP}" fill="url(#wg_body_%UID%)"/>`;
+  const btn = (x, y, c, dk) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="${dk}" stroke-width="2.6"/>`;
+  const dots = (arr, f) => arr.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+
+  /* ===== 12 BỘ TĨNH ===== */
+  X.body.polo = (col, dk) => clip(base() + [326, 346, 366].map(y => `<path d="M90 ${y} Q200 ${y + 26} 310 ${y}" stroke="#fff" stroke-width="9" fill="none" opacity=".85"/>`).join('')) + `<path d="M150 290 L174 322 L200 308 L226 322 L250 290 Q200 314 150 290Z" fill="#fff" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M200 308 V340" stroke="${dk}" stroke-width="3.5"/>${btn(200, 324, '#fff', dk)}`;
+  X.body.plaid = (col, dk) => clip(base() + [118, 150, 182, 214, 246, 278].map(x => `<path d="M${x} 296 V404" stroke="#fff" stroke-width="7" opacity=".4"/>`).join('') + [330, 354, 378].map(y => `<path d="M90 ${y} Q200 ${y + 24} 310 ${y}" stroke="${shade(col, -.35)}" stroke-width="8" fill="none" opacity=".45"/>`).join('')) + `<path d="M146 290 L176 326 L200 310 L224 326 L254 290 Q200 316 146 290Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/><path d="M200 312 V404" stroke="${dk}" stroke-width="3.5" opacity=".7"/>${[338, 366, 392].map(y => btn(200, y, '#fff', dk)).join('')}`;
+  X.body.denim = (col, dk) => clip(base() + `<path d="M200 310 V404" stroke="${shade(col, -.4)}" stroke-width="4"/><path d="M96 336 Q200 360 304 336" stroke="${shade(col, .35)}" stroke-width="3" stroke-dasharray="7 6" fill="none"/>` + [[126, 340], [244, 340]].map(([x, y]) => `<rect x="${x}" y="${y}" width="32" height="30" rx="5" fill="${shade(col, -.12)}" stroke="${dk}" stroke-width="3.5"/><path d="M${x + 3} ${y + 8} H${x + 29}" stroke="${shade(col, .4)}" stroke-width="2.5" stroke-dasharray="5 4"/>`).join('')) + `<path d="M140 290 L172 330 L200 312 L228 330 L260 290 Q200 316 140 290Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/>${btn(200, 350, '#ffd24d', dk)}${btn(200, 376, '#ffd24d', dk)}`;
+  X.body.chefcoat = (col, dk) => clip(`<path d="${BP}" fill="#fff"/><path d="M200 312 L200 404" stroke="#cfd3dc" stroke-width="3"/><path d="M200 316 Q150 336 142 404 M200 316 Q250 336 258 404" stroke="#cfd3dc" stroke-width="3" fill="none"/>`) + `<path d="M${94} 290 Q200 322 306 290" stroke="${dk}" stroke-width="3.5" fill="none" opacity=".4"/>${[338, 358, 378].map(y => btn(176, y, col, dk) + btn(224, y, col, dk)).join('')}<path d="M176 294 L200 330 L224 294 Q200 310 176 294Z" fill="${col}" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/>`;
+  X.body.knight = (col, dk) => clip(`<path d="M104 292 Q200 326 296 292 L304 396 Q200 410 96 396Z" fill="#b9c4d2" stroke="${dk}" stroke-width="4"/><path d="M104 292 Q200 326 296 292 L300 330 Q200 354 100 330Z" fill="#e6edf5" opacity=".7"/><path d="M98 346 Q200 372 302 346M98 370 Q200 396 302 370" stroke="#7d8ba0" stroke-width="4" fill="none"/><path d="M200 322 V404" stroke="#7d8ba0" stroke-width="4"/>`) + `<path d="M200 340 l-20 8 v22 q20 14 20 14 q0 0 20 -14 v-22Z" fill="${col}" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/><path d="M200 350 v28" stroke="#ffd24d" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="302" r="16" fill="#9aa7b8" stroke="${dk}" stroke-width="4"/><circle cx="294" cy="302" r="16" fill="#9aa7b8" stroke="${dk}" stroke-width="4"/>${dots([[110, 298, 3], [290, 298, 3], [120, 352, 3], [280, 352, 3]], '#fff')}`;
+  X.body.pirate = (col, dk) => clip(base() + [0, 1, 2, 3, 4].map(i => `<path d="M88 ${322 + i * 24} Q200 ${346 + i * 24} 312 ${322 + i * 24} L312 ${334 + i * 24} Q200 ${358 + i * 24} 88 ${334 + i * 24}Z" fill="#fff" opacity=".9"/>`).join('') + `<path d="M88 370 Q200 394 312 370 L312 392 Q200 416 88 392Z" fill="#2b2b3a"/>`) + `<rect x="184" y="372" width="32" height="24" rx="5" fill="#ffd24d" stroke="${dk}" stroke-width="4"/><rect x="192" y="379" width="16" height="10" rx="2" fill="#2b2b3a"/><path d="M150 290 Q200 324 250 290" stroke="${dk}" stroke-width="5" fill="none"/>`;
+  X.body.puffer = (col, dk) => clip(base() + [326, 350, 374].map(y => `<path d="M90 ${y} Q200 ${y + 26} 310 ${y}" stroke="${shade(col, -.4)}" stroke-width="5" fill="none" opacity=".7"/>`).join('') + [[128, 312], [200, 330], [272, 312], [150, 344], [250, 344], [200, 358]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="22" ry="7" fill="#fff" opacity=".18"/>`).join('') + `<path d="M200 316 V404" stroke="${dk}" stroke-width="5"/><rect x="195" y="330" width="10" height="14" rx="3" fill="#ffd24d" stroke="${dk}" stroke-width="2.5"/>`) + `<path d="M126 292 Q200 342 274 292 Q258 272 200 274 Q142 272 126 292Z" fill="${shade(col, -.1)}" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/>`;
+  X.body.tutu = (col, dk) => `<path d="M118 304 Q200 326 282 304 L292 336 Q200 358 108 336Z" fill="url(#wg_body_%UID%)" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><path d="M162 292 Q200 316 238 292" stroke="${dk}" stroke-width="5" fill="none"/>` + [[0, .15], [1, 0], [2, -.12]].map(([i, k]) => `<path d="M${112 - i * 12} ${340 + i * 14} Q200 ${366 + i * 14} ${288 + i * 12} ${340 + i * 14} Q${322 + i * 6} ${372 + i * 14} ${300 + i * 12} ${388 + i * 10} Q${270} ${398 + i * 10} ${244} ${386 + i * 10} Q${222} ${400 + i * 10} 200 ${388 + i * 10} Q178 ${400 + i * 10} 156 ${386 + i * 10} Q130 ${398 + i * 10} 100 ${388 + i * 10} Q${78 - i * 6} ${372 + i * 14} ${112 - i * 12} ${340 + i * 14}Z" fill="${shade(col, k)}" stroke="${dk}" stroke-width="4" stroke-linejoin="round" opacity="${1 - i * .02}"/>`).join('') + `<circle cx="200" cy="322" r="7" fill="#fff" stroke="${dk}" stroke-width="3"/>`;
+  X.body.poncho = (col, dk) => clip(`<path d="M92 292 Q200 326 308 292 L322 400 L78 400Z" fill="url(#wg_body_%UID%)"/><path d="M96 340 L116 322 L136 340 L156 322 L176 340 L196 322 L216 340 L236 322 L256 340 L276 322 L296 340 M90 366 L110 348 L130 366 L150 348 L170 366 L190 348 L210 366 L230 348 L250 366 L270 348 L290 366 L310 348" stroke="#fff" stroke-width="6" fill="none" opacity=".7" stroke-linejoin="round"/><path d="M84 388 H316" stroke="${shade(col, -.3)}" stroke-width="12"/>`) + `<path d="M140 290 Q200 330 260 290" stroke="${dk}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M140 290 Q200 330 260 290" stroke="${shade(col, -.25)}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  X.body.labcoat = (col, dk) => clip(`<path d="${BP}" fill="#fafcff"/><path d="M200 316 V404" stroke="#cfd6e2" stroke-width="3"/><rect x="236" y="350" width="34" height="32" rx="4" fill="#fafcff" stroke="#cfd6e2" stroke-width="3"/><path d="M246 340 V356 M254 340 V356" stroke="#e0524d" stroke-width="4" stroke-linecap="round"/>`) + `<path d="M138 290 L186 352 L200 318 L214 352 L262 290 Q200 316 138 290Z" fill="#e9eef7" stroke="${dk}" stroke-width="4" stroke-linejoin="round"/><path d="M168 296 Q166 350 200 356 Q234 350 232 296" stroke="#6c7a90" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="200" cy="360" r="9" fill="#c9d3e0" stroke="${dk}" stroke-width="3.5"/>`;
+  X.body.aodai = (col, dk) => clip(`<path d="M98 290 Q200 322 302 290 L310 400 L90 400Z" fill="url(#wg_body_%UID%)"/><path d="M200 318 V404" stroke="${shade(col, -.35)}" stroke-width="4"/><path d="M110 330 Q160 350 200 332 Q240 350 290 330" stroke="#ffe07a" stroke-width="5" fill="none" opacity=".8"/>` + [[140, 372], [260, 372], [170, 348], [230, 348]].map(([x, y]) => `<g transform="translate(${x} ${y})" fill="#fff" opacity=".85">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-7" rx="3.4" ry="6.4" transform="rotate(${a})"/>`).join('')}<circle r="3" fill="#ffd24d"/></g>`).join('')) + `<path d="M160 290 Q200 318 240 290 L238 306 Q200 332 162 306Z" fill="${shade(col, -.2)}" stroke="${dk}" stroke-width="4.5" stroke-linejoin="round"/>`;
+  X.body.kimono = (col, dk) => clip(base() + `<path d="M130 300 Q186 346 224 404 L192 404 Q168 356 120 316Z" fill="${shade(col, .38)}" stroke="${dk}" stroke-width="3.5" stroke-linejoin="round"/>` + dots([[260, 330, 5], [286, 350, 4], [240, 362, 4], [270, 380, 5], [112, 380, 4], [140, 394, 3]], '#fff') + `<rect x="86" y="368" width="228" height="26" fill="#e0524d" stroke="${dk}" stroke-width="3.5"/><path d="M86 381 H314" stroke="#ffd24d" stroke-width="3"/>`) + `<path d="M130 300 Q186 346 224 404" stroke="${dk}" stroke-width="4" fill="none" opacity=".4"/>`;
+
+  /* ===== 8 BỘ CÓ HIỆU ỨNG / ANIMATION ===== */
+  const RB = ['#ff5a6a', '#ff9a4a', '#ffd84a', '#5fcf6a', '#4aaaf0', '#9a6af0'];
+  X.body.rainbow = (col, dk) => clip(`<g class="sx3-slide">${[0, 1, 2].map(r => RB.map((c, i) => `<rect x="80" y="${236 + (r * 6 + i) * 16}" width="240" height="16.5" fill="${c}"/>`).join('')).join('')}</g><path d="${BP}" fill="url(#wg_body_%UID%)" opacity=".18"/><ellipse cx="150" cy="324" rx="40" ry="8" fill="#fff" opacity=".35" transform="rotate(-8 150 324)"/><path d="M94 290 Q200 322 306 290" stroke="${dk}" stroke-width="3" fill="none" opacity=".35"/>`) + `<g class="sx-tw" style="animation-delay:.3s"><path d="M268 340 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z" fill="#fff"/></g><g class="sx-tw" style="animation-delay:1.1s"><path d="M130 372 l2.4 6 l6 2.4 l-6 2.4 l-2.4 6 l-2.4 -6 l-6 -2.4 l6 -2.4Z" fill="#fff"/></g>`;
+  X.body.galaxy = (col, dk) => `<defs><linearGradient id="gx_%UID%" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1747"/><stop offset=".6" stop-color="#4a2f9a"/><stop offset="1" stop-color="#7a3fb0"/></linearGradient></defs>` + clip(`<path d="${BP}" fill="url(#gx_%UID%)"/><g class="sx3-spin" style="transform-origin:200px 350px"><ellipse cx="200" cy="350" rx="86" ry="22" fill="#ff7ad9" opacity=".32" transform="rotate(-22 200 350)"/><ellipse cx="200" cy="350" rx="56" ry="13" fill="#7ad7ff" opacity=".38" transform="rotate(-22 200 350)"/></g>` + [[124, 318, 1.6, 0], [160, 372, 1.3, .6], [236, 326, 1.8, 1.1], [272, 366, 1.4, .3], [214, 388, 1.5, 1.4], [108, 386, 1.2, .9]].map(([x, y, r, d]) => `<circle class="sx-tw" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="${r * 2}" fill="#fff"/>`).join('') + `<g class="sx-shoot"><path d="M150 330 l30 24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="182" cy="356" r="3.4" fill="#fff"/></g>`) + `<path d="M94 290 Q200 322 306 290" stroke="${dk}" stroke-width="3" fill="none" opacity=".4"/>`;
+  const flame = (x, y, w, h, c, d) => `<path class="sx-fire" style="animation-delay:${d}s" d="M${x - w} ${y} Q${x - w} ${y + h * .5} ${x} ${y + h} Q${x + w} ${y + h * .5} ${x + w} ${y} Q${x + w * .4} ${y + h * .3} ${x} ${y - h * .2} Q${x - w * .4} ${y + h * .3} ${x - w} ${y}Z" fill="${c}"/>`;
+  X.body.flame = (col, dk) => clip(`<path d="${BP}" fill="#7a1c1c"/><path d="M80 340 Q200 316 320 340 L320 410 L80 410Z" fill="#d6401e"/><path d="M80 372 Q200 350 320 372 L320 410 L80 410Z" fill="#ff8a28"/>` + [112, 156, 200, 244, 288].map((x, i) => flame(x, 322 + (i % 2) * 6, 22, 52, i % 2 ? '#ff9a2a' : '#ffbb33', i * .05)).join('') + [134, 178, 222, 266].map((x, i) => flame(x, 346, 14, 34, '#ffe27a', .08 + i * .06)).join('')) + `<path d="M94 290 Q200 322 306 290" stroke="${dk}" stroke-width="3" fill="none" opacity=".4"/>` + [[130, 300, 0], [210, 292, 1.1], [270, 304, .6]].map(([x, y, d]) => `<circle class="sx3-rise" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="2.6" fill="#ffcf5a"/>`).join('');
+  X.body.iceparka = (col, dk) => clip(`<path d="${BP}" fill="#cfeaff"/><path d="M94 290 Q200 322 306 290 L312 330 Q200 356 88 330Z" fill="#fff" opacity=".6"/><path d="M88 372 Q200 396 312 372" stroke="#9bd0f2" stroke-width="10" fill="none"/>` + [[130, 346], [270, 352], [200, 380]].map(([x, y]) => `<g transform="translate(${x} ${y})" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M0 -12 V12" transform="rotate(${a})"/>`).join('')}</g>`).join('') + [[116, 308, 0], [168, 322, .7], [232, 318, 1.4], [284, 312, .35], [200, 336, 1.1]].map(([x, y, d]) => `<circle class="sx3-fall" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="3.4" fill="#fff"/>`).join('')) + `<path d="M124 292 Q200 346 276 292 Q258 272 200 274 Q142 272 124 292Z" fill="#fff" stroke="${dk}" stroke-width="5" stroke-linejoin="round"/><circle class="sx-glint" cx="150" cy="290" r="3.6" fill="#bfe6ff"/><circle class="sx-glint" style="animation-delay:1.2s" cx="248" cy="292" r="3.6" fill="#bfe6ff"/>`;
+  X.body.ledsuit = (col, dk) => clip(`<path d="${BP}" fill="#181824"/>`) + `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path class="sx-neon" style="color:#35e6ff" stroke="#35e6ff" d="M104 306 Q200 336 296 306"/><path class="sx-neon" style="color:#ff4fd8;animation-delay:.5s" stroke="#ff4fd8" d="M200 330 V398"/><path class="sx-neon" style="color:#b5ff3a;animation-delay:1s" stroke="#b5ff3a" d="M112 364 L150 340 L176 366 L200 338 L224 366 L250 340 L288 364"/></g>` + [[120, 392, '#ff4fd8'], [280, 392, '#35e6ff'], [150, 316, '#b5ff3a'], [250, 316, '#ffd24d']].map(([x, y, c], i) => `<circle class="sx-led ${['', 'b', 'c', ''][i]}" cx="${x}" cy="${y}" r="4.4" fill="${c}"/>`).join('');
+  X.body.bubble = (col, dk) => clip(`<path d="${BP}" fill="#bfeaf2"/><path d="${BP}" fill="url(#wg_body_%UID%)" opacity=".35"/><path d="M88 372 Q200 396 312 372 L312 404 L88 404Z" fill="#8fd6e6" opacity=".7"/>` + [[128, 346, 15, 0], [176, 372, 10, .7], [232, 340, 13, 1.3], [270, 376, 9, .4], [200, 322, 8, 1.8], [150, 394, 7, 1.1]].map(([x, y, r, d]) => `<g class="sx3-rise" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.4"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .22}" fill="#fff"/></g>`).join('')) + `<path d="M94 290 Q200 322 306 290" stroke="${dk}" stroke-width="3" fill="none" opacity=".4"/>`;
+  const petal = (x, y, d, s) => `<g class="sx3-fall sx3-spin2" style="animation-delay:${d}s"><path transform="translate(${x} ${y}) scale(${s})" d="M0 -6 Q6 -4 4 3 Q0 7 -4 3 Q-6 -4 0 -6Z" fill="#ffc2da" stroke="#f08ab4" stroke-width="1.2"/></g>`;
+  X.body.sakura = (col, dk) => clip(`<path d="${BP}" fill="#fff0f6"/><path d="${BP}" fill="url(#wg_body_%UID%)" opacity=".35"/><path d="M92 396 Q130 372 150 340 Q166 318 206 316 M150 340 Q124 330 108 306 M180 322 Q196 350 232 360 Q262 366 296 350" stroke="#7a4b32" stroke-width="5" fill="none" stroke-linecap="round"/>` + [[108, 304], [132, 330], [166, 322], [206, 316], [232, 360], [270, 360], [296, 348], [130, 366]].map(([x, y]) => `<g transform="translate(${x} ${y})" fill="#ffb4d2" stroke="#f08ab4" stroke-width="1.4">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-6" rx="4" ry="6.4" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#ffd24d" stroke="none"/></g>`).join('') + petal(150, 296, 0, 1.2) + petal(220, 300, 1.2, 1) + petal(270, 308, .6, 1.1) + petal(108, 312, 1.8, .9)) + `<path d="M94 290 Q200 322 306 290" stroke="${dk}" stroke-width="3" fill="none" opacity=".4"/>`;
+  X.body.robot = (col, dk) => clip(`<path d="${BP}" fill="#aeb8c6"/><path d="${BP}" fill="url(#wg_body_%UID%)" opacity=".22"/><rect x="132" y="326" width="136" height="62" rx="12" fill="#3a4152" stroke="${dk}" stroke-width="4"/>` + [0, 1, 2].map(i => `<rect x="226" y="${346 + i * 12}" width="32" height="6" rx="3" fill="#6c7790"/>`).join('') + `<path d="M96 346 H128M272 346 H304M96 370 H128M272 370 H304" stroke="#7d8798" stroke-width="5"/>` + dots([[104, 302, 3], [296, 302, 3], [104, 394, 3], [296, 394, 3]], '#e6edf5')) + `<g class="sx3-spin" style="transform-origin:166px 357px"><g transform="translate(166 357)" fill="#ffd24d" stroke="${dk}" stroke-width="2.4" stroke-linejoin="round"><circle r="15"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="-3.4" y="-21" width="6.8" height="9" rx="1.6" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#3a4152"/></g></g>` + [[232, 336, '#e0524d', ''], [244, 336, '#ffd24d', 'b'], [256, 336, '#5fcf6a', 'c']].map(([x, y, c, k]) => `<circle class="sx-led ${k}" cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`).join('');
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -12032,7 +12189,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const card = $('#otherCard');
     if (!S.partner) { card.innerHTML = `<h3>💌 Chưa có bạn đồng hành</h3><p class="sub" style="margin:0">Gửi mã phòng <b>${S.code}</b> hoặc bấm 🔑 để chép link. Khi bạn ấy vào, hai người sẽ cùng chăm bé!</p>`; return; }
     const pr = S.partner.role, hints = S.hints.filter(h => h.role === pr), bn = S.bondNext, pct = clamp(((S.bond - bn.from) / (bn.to - bn.from)) * 100);
-    card.innerHTML = `<div class="mateinfo"><span class="chip">${S.partner.avatar ? window.AVATAR.html(S.partner.avatar, S.partner.frame, 26) : ''}<span class="dot ${S.partner.online ? 'on' : ''}"></span>${esc(S.partner.nick || S.partner.name)} <small style="margin:0">Lv.${S.partner.level || 1}</small> ${S.partner.online ? 'đang online' : 'offline · ' + ago(S.partner.lastSeen)}</span><span class="chip bond">💞 Lv.${S.bondLevel}<i style="width:${pct}%"></i></span><span class="chip">Tuổi <span id="ageV">${ageText()}</span></span></div><div class="growrow"><span>${S.stage.icon} <b>${esc(S.stage.name)}</b></span><div class="bar mid"><i style="width:${S.stage.pct}%"></i></div><small>${S.stage.nextName ? 'còn ~' + S.stage.daysLeft + ' ngày → ' + esc(S.stage.nextName) : 'Đã lớn hẳn'}</small></div><h3>${ROLE[pr].icon} Phần của ${esc(S.partner.name)}: ${ROLE[pr].name}<small>không thấy số</small></h3><div class="hintbox">${hints.length ? hints.map(h => '👀 ' + esc(h.text)).join('<br>') : '👀 Bé có vẻ ổn ở phần này.'}</div><div class="pokes">${POKES[pr].map((t, i) => `<button data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+    card.innerHTML = `<div class="mateinfo"><span class="chip">${S.partner.avatar ? window.AVATAR.html(S.partner.avatar, S.partner.frame, 26) : ''}<span class="dot ${S.partner.online ? 'on' : ''}"></span>${esc(S.partner.nick || S.partner.name)} <small style="margin:0">Lv.${S.partner.level || 1}</small> ${S.partner.online ? 'đang online' : 'offline · ' + ago(S.partner.lastSeen)}</span><span class="chip bond">💞 Lv.${S.bondLevel}</span><span class="chip">Tuổi <span id="ageV">${ageText()}</span></span></div><div class="growrow"><span>${S.stage.icon} <b>${esc(S.stage.name)}</b></span><div class="bar mid"><i style="width:${S.stage.pct}%"></i></div><small>${S.stage.nextName ? 'còn ~' + S.stage.daysLeft + ' ngày → ' + esc(S.stage.nextName) : 'Đã lớn hẳn'}</small></div><h3>${ROLE[pr].icon} Phần của ${esc(S.partner.name)}: ${ROLE[pr].name}<small>không thấy số</small></h3><div class="hintbox">${hints.length ? hints.map(h => '👀 ' + esc(h.text)).join('<br>') : '👀 Bé có vẻ ổn ở phần này.'}</div><div class="pokes">${POKES[pr].map((t, i) => `<button data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
     $$('.pokes button', card).forEach(b => b.onclick = async () => { await call('poke', { text: POKES[pr][+b.dataset.i] }); toast('Đã nhắc ' + (S.partner.nick || S.partner.name) + ' 📣', 'good', 1800); b.disabled = true; setTimeout(() => b.disabled = false, 8000); });
   }
   function renderLog() { $('#tabLog').innerHTML = S.log.slice().reverse().map(e => `<div class="log-i ${e.system ? 'sys' : ''}"><span>${e.system ? '✨' : ROLE[e.role] ? ROLE[e.role].icon : '•'}</span><span>${esc(T(e.text))}</span><time>${ago(e.t)}</time></div>`).join('') || '<p class="sub">Chưa có gì.</p>'; }
