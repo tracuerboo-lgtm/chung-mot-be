@@ -72,7 +72,9 @@
   function showJoinPreview(code, info, rejoin) {
     joinTarget = { code, rejoin, pet: info.pet };
     const pv = petSvg(info.pet, { anim: false });
-    $('#jnPet').innerHTML = info.home && window.HOME && window.HOME.sceneThumb ? `<div class="jnscn">${window.HOME.sceneThumb(info.home, info.eq, phase())}${pv}</div>` : pv; $('#jnTitle').textContent = info.pet.name;
+    // nền = đúng căn phòng thật (tỉ lệ khung chơi trên máy này), làm mờ phía sau; bé vẫn to như cũ
+    const rr = Math.max(.75, Math.min(1.3, (Math.min(window.innerWidth, 560) - 28) / ((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--appH')) || window.innerHeight) * .6)));
+    $('#jnPet').innerHTML = info.home && window.HOME && window.HOME.sceneThumb ? `<div class="jnbg" style="--rr:${rr.toFixed(3)}">${window.HOME.sceneThumb(info.home, info.eq, phase())}</div>${pv}` : pv; $('#jnTitle').textContent = info.pet.name;
     const other = info.hostRole === 'tummy' ? 'heart' : 'tummy', nm = (r) => r === 'tummy' ? '🍖 Quản gia bụng' : '💗 Bạn đồng hành';
     $('#jnRole').innerHTML = rejoin ? 'Bạn đã ở trong phòng này. Vào lại thôi!' : `${esc(info.hostName)} đang nuôi bé với vai <b>${nm(info.hostRole)}</b>.<br>Bạn sẽ giữ vai <b>${nm(other)}</b>.`;
     $('#jnName').value = myName(); $('#jnPass').value = $('#myPass').value; $('#jnErr').textContent = ''; show('join');
