@@ -225,7 +225,7 @@
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
-      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
+      goals: C.GOALS.map(g => ({ id: g.id, m: g.m, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));

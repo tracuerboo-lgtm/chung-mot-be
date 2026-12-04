@@ -233,7 +233,13 @@
       body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div>';
       const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body);
       const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
-      const goalRow = g => { const done = g.progress >= g.target; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}" data-gid="${g.id}"><div><b>${esc(g.label)}</b>${g.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : ''}${g.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(g.wearName || '')}</small>` : ''}<div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
+      const trackCard = ([m, emo, title], T) => {
+        const N = T.length, got = T.filter(g => g.claimed).length, next = T.find(g => !g.claimed), val = Math.max(...T.map(g => g.progress));
+        const done = !!next && next.progress >= next.target, all = !next;
+        const tags = next ? (next.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : '') + (next.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(next.wearName || '')}</small>` : '') : '';
+        const pips = T.map((g, i) => `<i class="${g.claimed ? 'on' : g === next ? 'cur' : ''}${g.wear || g.toy ? ' rare' : ''}">${g.wear ? '🎁' : g.toy ? '🧸' : ''}</i>`).join('');
+        return `<div class="mission goal track ${all ? 'claimed' : ''} ${done ? 'ready' : ''}"><div><b>${emo} ${esc(title)}</b><small class="tk-s">${all ? 'Đã hoàn thành mọi mốc 🎉' : 'Mốc tiếp theo: ' + esc(next.label)}</small>${tags}<div class="bar"><i style="width:${all ? 100 : Math.min(100, val / next.target * 100)}%"></i></div><div class="tk-pips">${pips}</div></div><div class="mr"><span>${all ? `${N}/${N}` : `${Math.min(val, next.target)}/${next.target}`}</span>${all ? '<em>Đã nhận ✔</em>' : mrHtml(false, done, 'data-goal', next.id, next.reward)}<small class="tk-c">${got}/${N} mốc</small></div></div>`;
+      };
       const drawTabs = () => {
         const claimN = (S.goals || []).filter(g => g.progress >= g.target && !g.claimed).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
         tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
@@ -245,29 +251,25 @@
           return `<div class="mission ${m.claimed ? 'claimed' : ''}"><div><b>${esc(m.label)}</b><small>${role}</small><div class="bar"><i style="width:${m.progress / m.target * 100}%"></i></div></div><div class="mr"><span>${m.progress}/${m.target}</span>${mrHtml(m.claimed, done, 'data-claim', m.id, m.reward)}</div></div>`;
         }).join('') + `<p class="hint">Xu từ mini game hôm nay: ${S.gameCoins}/${S.gameCap}</p>`;
       };
-      // danh sách hành trình dựng sẵn một lần (chia nhỏ từng đợt cho khỏi khựng), sau đó chỉ cập nhật tại chỗ
-      let built = false, gTok = 0;
-      const setHint = () => { const G = S.goals || []; gHint.innerHTML = `Nhiệm vụ hành trình không reset: làm dần trong suốt quá trình nuôi bé. Đã xong <b>${G.filter(g => g.claimed).length}/${G.length}</b>.`; };
-      const buildGoals = () => {
-        const my = ++gTok, G = (S.goals || []).slice(), rank = g => (g.claimed ? 2 : g.progress >= g.target ? 0 : 1); G.sort((x, y) => rank(x) - rank(y)); setHint(); gl.innerHTML = ''; let i = 0;
-        const step = (n) => { if (my !== gTok || !panel) return; gl.insertAdjacentHTML('beforeend', G.slice(i, i + n).map(goalRow).join('')); i += n; if (i < G.length) requestAnimationFrame(() => step(12)); else built = true; };
-        if (tab === 'goal') step(14); else requestAnimationFrame(() => step(12));
+      // mỗi chỉ số một ô (≈17 ô), dựng lại gọn nhẹ khi trạng thái đổi
+      let gSig = '';
+      const setHint = () => { const G = S.goals || []; gHint.innerHTML = `Nhiệm vụ hành trình không reset: mỗi ô có nhiều mốc tăng dần, nhận thưởng từng mốc một. Đã nhận <b>${G.filter(g => g.claimed).length}/${G.length}</b> mốc.`; };
+      const drawGoals = () => {
+        const G = S.goals || [], sig = JSON.stringify(G.map(g => [g.id, g.progress, g.claimed ? 1 : 0])); setHint(); if (sig === gSig) return; gSig = sig;
+        const rows = C.TRACKS.map(tr => ({ tr, T: G.filter(g => g.m === tr[0]) })).filter(x => x.T.length);
+        const rank = ({ T }) => { const n = T.find(g => !g.claimed); return !n ? 2 : n.progress >= n.target ? 0 : 1; };
+        rows.sort((x, y) => rank(x) - rank(y)); gl.innerHTML = rows.map(x => trackCard(x.tr, x.T)).join('');
       };
-      const updGoals = () => {
-        if (!built) return; setHint();
-        (S.goals || []).forEach(g => { const el = gl.querySelector(`[data-gid="${g.id}"]`); if (!el) return; const done = g.progress >= g.target;
-          el.classList.toggle('claimed', !!g.claimed); el.classList.toggle('ready', done && !g.claimed); el.querySelector('.bar i').style.width = (g.progress / g.target * 100) + '%'; el.querySelector('.mr').innerHTML = `<span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}`; });
-      };
-      const redraw = () => { $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); updGoals(); };
+      const redraw = () => { $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); drawGoals(); };
       let busy = false;
       const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}${r.wear ? ' Nhận phụ kiện hiếm: ' + ((C.BY_ID[r.wear] || {}).name || '') + '! 🎁' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
       body.addEventListener('click', async (e) => {
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
         const gb = e.target.closest('[data-goal]'); if (gb) { if (!gb.disabled) claimGoal(gb); return; }
-        const card = e.target.closest('.mission.goal.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
+        const card = e.target.closest('.mission.goal.track.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
       });
-      $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); buildGoals();
+      $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); drawGoals();
       api.redraw = redraw;
     }, 'missions');
   }

@@ -154,3 +154,19 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .recent .rcx.ask { background: #ff8fa3; color: #fff; }
 
 .btn.mini.quest { white-space: normal; font-size: 11px; line-height: 1.2; padding: 6px 8px; background: #e4d8c6; color: #4a3a2a; font-weight: 700; box-shadow: none; }
+
+.lang-home { position: absolute; top: 10px; left: 10px; z-index: 4; width: 40px; height: 40px; font-size: 14px; letter-spacing: .02em; display: grid; place-items: center; padding: 0; }
+.lang-home .lg-t { display: block; line-height: 1; }
+.tools button[data-langbtn] { font-size: inherit; }
+.langpop { position: fixed; z-index: 99999; min-width: 170px; padding: 6px; border: 2.5px solid var(--brown); border-radius: 18px; background: var(--cream); box-shadow: 0 3px 0 var(--brown), 0 12px 24px rgba(58,31,58,.25); display: grid; gap: 4px; }
+.langpop button { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; background: transparent; color: var(--brown); font: 700 15px/1.2 inherit; font-family: inherit; padding: 9px 10px; cursor: pointer; text-align: left; }
+.langpop button b { min-width: 30px; text-align: center; font-size: 13px; padding: 3px 0; border: 2px solid var(--brown); border-radius: 9px; background: #fff; }
+.langpop button.on { background: #ffe7a8; }
+.langpop button:active { transform: translateY(1px); }
+
+.mission.track .tk-s { display: block; font-size: 12px; opacity: .85; margin: 1px 0 4px; }
+.mission.track .tk-c { display: block; font-size: 11px; opacity: .7; margin-top: 3px; text-align: right; }
+.mission.track .tk-pips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mission.track .tk-pips i { min-width: 14px; height: 8px; border-radius: 4px; background: #eadfce; border: 1.5px solid var(--brown); font-style: normal; font-size: 9px; line-height: 8px; text-align: center; }
+.mission.track .tk-pips i.on { background: #6cc57a; } .mission.track .tk-pips i.cur { background: #ffd24d; }
+.mission.track .tk-pips i.rare { height: 16px; line-height: 14px; border-radius: 8px; padding: 0 2px; font-size: 10px; }

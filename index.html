@@ -354,6 +354,22 @@ h1::before { content: ''; position: absolute; right: -10px; top: -4px; width: 26
 .recent .rcx.ask { background: #ff8fa3; color: #fff; }
 
 .btn.mini.quest { white-space: normal; font-size: 11px; line-height: 1.2; padding: 6px 8px; background: #e4d8c6; color: #4a3a2a; font-weight: 700; box-shadow: none; }
+
+.lang-home { position: absolute; top: 10px; left: 10px; z-index: 4; width: 40px; height: 40px; font-size: 14px; letter-spacing: .02em; display: grid; place-items: center; padding: 0; }
+.lang-home .lg-t { display: block; line-height: 1; }
+.tools button[data-langbtn] { font-size: inherit; }
+.langpop { position: fixed; z-index: 99999; min-width: 170px; padding: 6px; border: 2.5px solid var(--brown); border-radius: 18px; background: var(--cream); box-shadow: 0 3px 0 var(--brown), 0 12px 24px rgba(58,31,58,.25); display: grid; gap: 4px; }
+.langpop button { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; background: transparent; color: var(--brown); font: 700 15px/1.2 inherit; font-family: inherit; padding: 9px 10px; cursor: pointer; text-align: left; }
+.langpop button b { min-width: 30px; text-align: center; font-size: 13px; padding: 3px 0; border: 2px solid var(--brown); border-radius: 9px; background: #fff; }
+.langpop button.on { background: #ffe7a8; }
+.langpop button:active { transform: translateY(1px); }
+
+.mission.track .tk-s { display: block; font-size: 12px; opacity: .85; margin: 1px 0 4px; }
+.mission.track .tk-c { display: block; font-size: 11px; opacity: .7; margin-top: 3px; text-align: right; }
+.mission.track .tk-pips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mission.track .tk-pips i { min-width: 14px; height: 8px; border-radius: 4px; background: #eadfce; border: 1.5px solid var(--brown); font-style: normal; font-size: 9px; line-height: 8px; text-align: center; }
+.mission.track .tk-pips i.on { background: #6cc57a; } .mission.track .tk-pips i.cur { background: #ffd24d; }
+.mission.track .tk-pips i.rare { height: 16px; line-height: 14px; border-radius: 8px; padding: 0 2px; font-size: 10px; }
 /* ===== Cảnh nhà của bé: nhiều lớp, có ánh sáng + đổ bóng ===== */
 .scene {
   --px: 0; --py: 0; --sky1: #8fd6f5; --sky2: #cdeefb; --hill: #7fcf7a; --hill2: #5cb464; --wallc: #cdeaf0; --base: #e9a98f; --fl1: #f8cd74; --fl2: #e9b052; --curtain: #f28c3c;
@@ -1597,7 +1613,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b125fd6"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b126239"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2174,6 +2190,8 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
     { id: 'g_chat50', m: 'chat', target: 50, label: 'Nhắn 50 tin cho bạn đồng hành', reward: 140 },
     { id: 'g_chat100', m: 'chat', target: 100, label: 'Nhắn 100 tin cho bạn đồng hành', reward: 220 },
   ];
+  // nhóm nhiệm vụ hành trình theo chỉ số: mỗi nhóm là MỘT ô, nhận thưởng lần lượt theo các mốc tăng dần
+  const TRACKS = [['feed', '🍖', 'Cho bé ăn'], ['water', '💧', 'Cho bé uống nước'], ['bath', '🛁', 'Tắm cho bé'], ['brush', '🪮', 'Chải lông cho bé'], ['play', '🎾', 'Chơi đùa với bé'], ['cuddle', '🤗', 'Vuốt ve bé'], ['walk', '🌳', 'Dắt bé đi dạo'], ['care', '💞', 'Chăm bé tổng cộng'], ['bond', '💗', 'Gắn kết'], ['days', '📅', 'Số ngày nuôi bé'], ['stage', '🌱', 'Bé lớn lên'], ['game', '🎮', 'Chơi mini game'], ['g_cook', '🍳', 'Đầu bếp siêu cấp'], ['buy', '🛍️', 'Mua đồ ở cửa hàng'], ['equip', '👕', 'Thay đồ cho bé'], ['home', '🏠', 'Sắp xếp lại nhà'], ['chat', '💬', 'Nhắn tin cho bạn đồng hành']];
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
   // mini game: xu tối đa mỗi ván, hệ số điểm → xu, trần mỗi ngày
@@ -2196,7 +2214,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
 });
 
 </script>
@@ -2428,7 +2446,7 @@ body[data-hud="b"].in-game .hud .stat { grid-template-rows: 26px 10px; }
       bond: Math.floor(room.bond), bondLevel: bondLevel(room.bond), bondNext: bondNext(room.bond),
       coins: room.coins, inv: room.inv, equip: room.equip, home: room.home, poops: room.poops || [], streak: streakView(room, slot, t), album: room.album || [],
       missions: C.MISSIONS.map(m => ({ id: m.id, role: m.role, label: m.label, target: m.target, reward: m.reward, progress: missionProgress(room, m), claimed: !!room.day.claimed[m.id] })),
-      goals: C.GOALS.map(g => ({ id: g.id, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
+      goals: C.GOALS.map(g => ({ id: g.id, m: g.m, label: g.label, target: g.target, reward: g.reward, toy: !!g.toy, wear: g.wear || null, wearName: g.wear && C.BY_ID[g.wear] ? C.BY_ID[g.wear].name : null, progress: Math.min(g.target, goalValue(room, g.m, t, ctx.gspeed || ctx.speed)), claimed: !!lifeOf(room).claimed[g.id] })),
       gameCoins: room.day.gameCoins, gameCap: C.GAME_DAILY_CAP,
       log: room.log.slice(-40), chat: room.chat.slice(-60),
     }, look(room));
@@ -4918,7 +4936,13 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
       body.innerHTML = '<div class="tabs2" id="mtabs"></div><div id="pDay" class="mpane"></div><div id="pGoal" class="mpane"><p class="hint" id="gHint"></p><div id="gl"></div></div>';
       const tabsEl = $('#mtabs', body), pDay = $('#pDay', body), pGoal = $('#pGoal', body), gl = $('#gl', body), gHint = $('#gHint', body);
       const mrHtml = (claimed, done, attr, id, reward) => claimed ? '<em>Đã nhận ✔</em>' : `<button class="btn mini ${done ? '' : 'alt'}" ${done ? '' : 'disabled'} ${attr}="${id}">${COIN}${reward}</button>`;
-      const goalRow = g => { const done = g.progress >= g.target; return `<div class="mission goal ${g.claimed ? 'claimed' : ''} ${done && !g.claimed ? 'ready' : ''}" data-gid="${g.id}"><div><b>${esc(g.label)}</b>${g.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : ''}${g.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(g.wearName || '')}</small>` : ''}<div class="bar"><i style="width:${g.progress / g.target * 100}%"></i></div></div><div class="mr"><span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}</div></div>`; };
+      const trackCard = ([m, emo, title], T) => {
+        const N = T.length, got = T.filter(g => g.claimed).length, next = T.find(g => !g.claimed), val = Math.max(...T.map(g => g.progress));
+        const done = !!next && next.progress >= next.target, all = !next;
+        const tags = next ? (next.toy ? '<small class="toytag">🧸 Thưởng thêm đồ chơi hiếm</small>' : '') + (next.wear ? `<small class="toytag">🎁 Thưởng phụ kiện hiếm: ${esc(next.wearName || '')}</small>` : '') : '';
+        const pips = T.map((g, i) => `<i class="${g.claimed ? 'on' : g === next ? 'cur' : ''}${g.wear || g.toy ? ' rare' : ''}">${g.wear ? '🎁' : g.toy ? '🧸' : ''}</i>`).join('');
+        return `<div class="mission goal track ${all ? 'claimed' : ''} ${done ? 'ready' : ''}"><div><b>${emo} ${esc(title)}</b><small class="tk-s">${all ? 'Đã hoàn thành mọi mốc 🎉' : 'Mốc tiếp theo: ' + esc(next.label)}</small>${tags}<div class="bar"><i style="width:${all ? 100 : Math.min(100, val / next.target * 100)}%"></i></div><div class="tk-pips">${pips}</div></div><div class="mr"><span>${all ? `${N}/${N}` : `${Math.min(val, next.target)}/${next.target}`}</span>${all ? '<em>Đã nhận ✔</em>' : mrHtml(false, done, 'data-goal', next.id, next.reward)}<small class="tk-c">${got}/${N} mốc</small></div></div>`;
+      };
       const drawTabs = () => {
         const claimN = (S.goals || []).filter(g => g.progress >= g.target && !g.claimed).length, dayN = S.missions.filter(m => m.progress >= m.target && !m.claimed).length;
         tabsEl.innerHTML = [['day', '📋 Hôm nay', dayN], ['goal', '🏆 Hành trình', claimN]].map(([k, n, c]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}${c ? ` <i class="dotn">${c}</i>` : ''}</button>`).join('');
@@ -4930,29 +4954,25 @@ const mk=(seed)=>{const rs=RS(seed);const R=(a,b)=>a+(b-a)*rs();
           return `<div class="mission ${m.claimed ? 'claimed' : ''}"><div><b>${esc(m.label)}</b><small>${role}</small><div class="bar"><i style="width:${m.progress / m.target * 100}%"></i></div></div><div class="mr"><span>${m.progress}/${m.target}</span>${mrHtml(m.claimed, done, 'data-claim', m.id, m.reward)}</div></div>`;
         }).join('') + `<p class="hint">Xu từ mini game hôm nay: ${S.gameCoins}/${S.gameCap}</p>`;
       };
-      // danh sách hành trình dựng sẵn một lần (chia nhỏ từng đợt cho khỏi khựng), sau đó chỉ cập nhật tại chỗ
-      let built = false, gTok = 0;
-      const setHint = () => { const G = S.goals || []; gHint.innerHTML = `Nhiệm vụ hành trình không reset: làm dần trong suốt quá trình nuôi bé. Đã xong <b>${G.filter(g => g.claimed).length}/${G.length}</b>.`; };
-      const buildGoals = () => {
-        const my = ++gTok, G = (S.goals || []).slice(), rank = g => (g.claimed ? 2 : g.progress >= g.target ? 0 : 1); G.sort((x, y) => rank(x) - rank(y)); setHint(); gl.innerHTML = ''; let i = 0;
-        const step = (n) => { if (my !== gTok || !panel) return; gl.insertAdjacentHTML('beforeend', G.slice(i, i + n).map(goalRow).join('')); i += n; if (i < G.length) requestAnimationFrame(() => step(12)); else built = true; };
-        if (tab === 'goal') step(14); else requestAnimationFrame(() => step(12));
+      // mỗi chỉ số một ô (≈17 ô), dựng lại gọn nhẹ khi trạng thái đổi
+      let gSig = '';
+      const setHint = () => { const G = S.goals || []; gHint.innerHTML = `Nhiệm vụ hành trình không reset: mỗi ô có nhiều mốc tăng dần, nhận thưởng từng mốc một. Đã nhận <b>${G.filter(g => g.claimed).length}/${G.length}</b> mốc.`; };
+      const drawGoals = () => {
+        const G = S.goals || [], sig = JSON.stringify(G.map(g => [g.id, g.progress, g.claimed ? 1 : 0])); setHint(); if (sig === gSig) return; gSig = sig;
+        const rows = C.TRACKS.map(tr => ({ tr, T: G.filter(g => g.m === tr[0]) })).filter(x => x.T.length);
+        const rank = ({ T }) => { const n = T.find(g => !g.claimed); return !n ? 2 : n.progress >= n.target ? 0 : 1; };
+        rows.sort((x, y) => rank(x) - rank(y)); gl.innerHTML = rows.map(x => trackCard(x.tr, x.T)).join('');
       };
-      const updGoals = () => {
-        if (!built) return; setHint();
-        (S.goals || []).forEach(g => { const el = gl.querySelector(`[data-gid="${g.id}"]`); if (!el) return; const done = g.progress >= g.target;
-          el.classList.toggle('claimed', !!g.claimed); el.classList.toggle('ready', done && !g.claimed); el.querySelector('.bar i').style.width = (g.progress / g.target * 100) + '%'; el.querySelector('.mr').innerHTML = `<span>${g.progress}/${g.target}</span>${mrHtml(g.claimed, done, 'data-goal', g.id, g.reward)}`; });
-      };
-      const redraw = () => { $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); updGoals(); };
+      const redraw = () => { $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); drawGoals(); };
       let busy = false;
       const claimGoal = async (b) => { if (busy) return; busy = true; b.disabled = true; const r = await act('goal', { goal: b.dataset.goal }); if (!r.error) { PD.sfx && PD.sfx('coin'); PD.toast(`+${r.coins} xu! 🏆${r.toy ? ' Nhận thêm đồ chơi hiếm: ' + ((C.BY_ID[r.toy] || {}).name || '') + '!' : ''}${r.wear ? ' Nhận phụ kiện hiếm: ' + ((C.BY_ID[r.wear] || {}).name || '') + '! 🎁' : ''}`, 'good', 4200); } else b.disabled = false; busy = false; };
       body.addEventListener('click', async (e) => {
         const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; drawTabs(); return; }
         const cl = e.target.closest('[data-claim]'); if (cl) { if (cl.disabled) return; cl.disabled = true; const r = await act('claim', { mission: cl.dataset.claim }); if (!r.error) PD.toast(`+${r.coins} xu! 🎯`, 'good'); else cl.disabled = false; return; }
         const gb = e.target.closest('[data-goal]'); if (gb) { if (!gb.disabled) claimGoal(gb); return; }
-        const card = e.target.closest('.mission.goal.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
+        const card = e.target.closest('.mission.goal.track.ready'); if (card) { const b = card.querySelector('[data-goal]'); if (b && !b.disabled) claimGoal(b); }
       });
-      $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); buildGoals();
+      $('#mCoins', panel).textContent = S.coins; drawTabs(); drawDay(); drawGoals();
       api.redraw = redraw;
     }, 'missions');
   }

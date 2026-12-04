@@ -199,6 +199,8 @@
     { id: 'g_chat50', m: 'chat', target: 50, label: 'Nhắn 50 tin cho bạn đồng hành', reward: 140 },
     { id: 'g_chat100', m: 'chat', target: 100, label: 'Nhắn 100 tin cho bạn đồng hành', reward: 220 },
   ];
+  // nhóm nhiệm vụ hành trình theo chỉ số: mỗi nhóm là MỘT ô, nhận thưởng lần lượt theo các mốc tăng dần
+  const TRACKS = [['feed', '🍖', 'Cho bé ăn'], ['water', '💧', 'Cho bé uống nước'], ['bath', '🛁', 'Tắm cho bé'], ['brush', '🪮', 'Chải lông cho bé'], ['play', '🎾', 'Chơi đùa với bé'], ['cuddle', '🤗', 'Vuốt ve bé'], ['walk', '🌳', 'Dắt bé đi dạo'], ['care', '💞', 'Chăm bé tổng cộng'], ['bond', '💗', 'Gắn kết'], ['days', '📅', 'Số ngày nuôi bé'], ['stage', '🌱', 'Bé lớn lên'], ['game', '🎮', 'Chơi mini game'], ['g_cook', '🍳', 'Đầu bếp siêu cấp'], ['buy', '🛍️', 'Mua đồ ở cửa hàng'], ['equip', '👕', 'Thay đồ cho bé'], ['home', '🏠', 'Sắp xếp lại nhà'], ['chat', '💬', 'Nhắn tin cho bạn đồng hành']];
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
   // mini game: xu tối đa mỗi ván, hệ số điểm → xu, trần mỗi ngày
@@ -221,5 +223,5 @@
   const titleOf = (lv) => { let t = TITLES[0][1]; TITLES.forEach(x => { if (lv >= x[0]) t = x[1]; }); return t; };
   const levelReward = (lv) => ({ coins: 20 + lv * 10, toy: lv === 5 || lv === 12 || lv === 20 || lv === 28 });
   const PROFILE = { AVATARS, FRAMES, TITLES, MAX_LEVEL, xpNeed, xpTotal, levelOf, titleOf, levelReward };
-  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
+  return { PROFILE, THEMES, THEME_GROUPS, WALL_COLORS, FLOORS, DECOR_SLOTS, WEAR_SLOTS, items, BY_ID, foodFx, MISSIONS, GOALS, TRACKS, REWARD, GAMES, GAME_SYSTEM_LV, GAME_DAILY_CAP, START_COINS, GROW };
 });
