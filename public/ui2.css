@@ -572,3 +572,4 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 .adrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 36px; } .adcnt { font-weight: 800; color: #4a2c2a; flex: 1; } .adrow .btn { min-width: 90px; }
 .mission.adcard { background: linear-gradient(180deg, #eaf8ff, #cfeeff); } .mission.adcard .btn { min-width: 74px; }
 .adrow [hidden] { display: none !important; }
+.adcardx:has(.advid) { width: min(300px, 100%); } .adbody:has(.advid) { padding: 0; min-height: 0; background: #000; overflow: hidden; } .advid { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 62vh; object-fit: cover; background: #000; }

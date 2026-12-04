@@ -21,7 +21,7 @@ if public:
     order.insert(order.index(root / 'demo' / shim), root / 'demo' / 'firebase-shim.js')
 js = ''.join(f'<script>\n{read(p)}\n</script>\n' for p in order)
 if mode == 'online':   # chỉ bản artifact thử quảng cáo thưởng (bản chính thức chưa bật)
-    js = '<script>window.ADS_ENABLED = 1;</script>\n' + js
+    js = '<script>window.ADS_ENABLED = 1; window.ADS_VIDEOS = ["ads/ad1.mp4", "ads/ad2.mp4", "ads/ad3.mp4", "ads/ad4.mp4", "ads/ad5.mp4"];</script>\n' + js
 if public:
     cfg = json.loads((root / 'worker' / 'config.json').read_text(encoding='utf8'))
     js = f'<script>window.PETDUO_FIREBASE = {json.dumps(FB)}; window.PETDUO_PUSH_API = {json.dumps(cfg["api"])}; window.PETDUO_VAPID = {json.dumps(cfg["vapid"])};</script>\n' + js
