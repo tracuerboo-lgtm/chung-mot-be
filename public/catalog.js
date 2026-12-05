@@ -214,7 +214,7 @@
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
   // mini game: xu tối đa mỗi ván, hệ số điểm → xu, trần mỗi ngày
-  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 15 } };
+  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 12 } };
   const GAME_SYSTEM_LV = 5; // hệ thống mini game mở khi một trong hai người chăm đạt cấp này
   const GAME_DAILY_CAP = 150;
   const AD = { daily: 5, coins: 40, minWatchMs: 4000, cooldownMs: 15000 };   // quảng cáo thưởng: số lượt/ngày, xu mỗi lượt, thời gian xem tối thiểu, nghỉ giữa các lượt

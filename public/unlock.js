@@ -7,7 +7,7 @@
     mg8: { lv: 8, icon: '🃏', name: 'Lật hình ghép đôi', tip: 'Lật các thẻ để tìm cặp hình giống nhau. Ghép nhanh và ít lần sai sẽ được nhiều xu hơn.' },
     mg10c: { lv: 10, icon: '🐭', name: 'Bắt chuột nghịch ngợm', tip: 'Chạm vào chú chuột khi nó thò đầu ra để bắt. Đừng để chuột chạy mất nhé!', only: 'cat' },
     mg10d: { lv: 10, icon: '🐿️', name: 'Bắt sóc nghịch ngợm', tip: 'Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!', only: 'dog' },
-    mg15: { lv: 15, icon: '👩‍🍳', name: 'Đầu bếp siêu cấp', tip: 'Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.' },
+    mg12: { lv: 12, icon: '👩‍🍳', name: 'Đầu bếp siêu cấp', tip: 'Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.' },
     twin: { icon: '🐾', name: 'Đón bé thứ hai', tip: 'Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.' },
   };
   const CSS = `.unl{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(40,22,20,.38);animation:unlbg .35s ease-out backwards;font-family:var(--font-b,inherit)}
@@ -49,6 +49,7 @@
     const lv = S.maxLevel || 1, key = 'petduo.unl.' + S.code, seen = st.get(key, null), form = (root.PETS && root.PETS.BREED_BY_ID[S.pet && S.pet.breed] || {}).form;
     const now = Object.keys(FEATS).filter(id => FEATS[id].lv && lv >= FEATS[id].lv && (!FEATS[id].only || FEATS[id].only === form));
     if (seen === null) { st.set(key, lv > 1 ? now : []); const C0 = root.CATALOG; st.set('petduo.unlt.' + S.code, C0 && S.inv ? C0.items.filter(i => i.drop && S.inv[i.id]).map(i => 'toy:' + i.id) : []); return; }
+    if (seen.includes('mg15') && !seen.includes('mg12')) seen.push('mg12');   // mini game cuối đã chuyển từ cấp 15 xuống 12
     const fresh = now.filter(id => !seen.includes(id));
     const C = root.CATALOG, owned = C && S.inv ? C.items.filter(i => i.drop && S.inv[i.id]).map(i => 'toy:' + i.id) : [], tk = 'petduo.unlt.' + S.code, tseen = st.get(tk, null);
     if (tseen === null) st.set(tk, owned); else { const nt = owned.filter(id => !tseen.includes(id)); if (nt.length) { st.set(tk, tseen.concat(nt)); fresh.push(...nt); } }
@@ -59,7 +60,7 @@
   function demoBtn() {
     if (!root.ADS_ENABLED) return; const tp = document.getElementById('tPanel'); if (!tp || document.getElementById('btnUnlDemo')) return;
     const b = document.createElement('button'); b.className = 'trow'; b.id = 'btnUnlDemo'; b.innerHTML = '<span class="ti">🎬</span><span class="tl">Xem thử hiệu ứng mở khóa</span>';
-    b.onclick = () => { tp.hidden = true; const m = document.getElementById('btnMenu'); if (m) m.setAttribute('aria-expanded', false); show(['mg5', 'mg8', 'mg10c', 'mg10d', 'mg15', 'twin', 'toy:toy_fish', 'toy:toy_star', 'toy:toy_bell']); };
+    b.onclick = () => { tp.hidden = true; const m = document.getElementById('btnMenu'); if (m) m.setAttribute('aria-expanded', false); show(['mg5', 'mg8', 'mg10c', 'mg10d', 'mg12', 'twin', 'toy:toy_fish', 'toy:toy_star', 'toy:toy_bell']); };
     tp.append(b);
   }
   if (typeof document !== 'undefined') { document.addEventListener('DOMContentLoaded', demoBtn); setTimeout(demoBtn, 800); }

@@ -337,7 +337,7 @@
       case 'walk':
         if (sl) return asleepErr();
         if (s.energy < 30) return { error: 'Bé mệt quá, chưa đi dạo nổi.' };
-        s.mood += 38; s.affection += 8; s.energy -= 22; s.water -= 14; s.satiety -= 9; s.hygiene -= 18;
+        s.mood += 38; s.affection += 8; s.energy -= 13; s.water -= 14; s.satiety -= 9; s.hygiene -= 18;
         msg = 'dắt bé đi dạo (bé khát nước và dính đầy bụi 🌳)'; break;
       case 'nap':
         if (sl) return { error: 'Bé đang ngủ rồi mà.' };

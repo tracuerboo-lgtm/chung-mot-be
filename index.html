@@ -1786,7 +1786,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
 </main>
 <div id="toasts"></div>
 
-<script>window.__BUILD = "6b137a8d"; (function () { if (!/^https?:/.test(location.protocol)) return;
+<script>window.__BUILD = "6b137ade"; (function () { if (!/^https?:/.test(location.protocol)) return;
   fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     if (v && v.build && v.build !== window.__BUILD) { try { if (sessionStorage.getItem("petduo.rl") === v.build) return; sessionStorage.setItem("petduo.rl", v.build); } catch (e) {} location.reload(); }
   }).catch(function () {}); })();</script>
@@ -2378,7 +2378,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
   // xu nhận được mỗi lần chăm
   const REWARD = { feed: 4, feed_pate: 4, treat: 3, treat_bone: 3, water: 2, water_milk: 2, bath: 6, brush: 4, play: 4, cuddle: 2, walk: 10, sleep: 0 };
   // mini game: xu tối đa mỗi ván, hệ số điểm → xu, trần mỗi ngày
-  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 15 } };
+  const GAMES = { catch: { name: 'Hứng bánh quy', rate: 1, max: 35, lv: 5 }, memory: { name: 'Lật hình ghép đôi', rate: 0.4, max: 40, lv: 8 }, whack: { name: 'Bắt chuột nghịch ngợm', rate: 1, max: 35, only: 'cat', lv: 10 }, squirrel: { name: 'Bắt sóc nghịch ngợm', rate: 1, max: 35, only: 'dog', lv: 10 }, cook: { name: 'Đầu bếp siêu cấp', rate: 0.35, max: 40, lv: 12 } };
   const GAME_SYSTEM_LV = 5; // hệ thống mini game mở khi một trong hai người chăm đạt cấp này
   const GAME_DAILY_CAP = 150;
   const AD = { daily: 5, coins: 40, minWatchMs: 4000, cooldownMs: 15000 };   // quảng cáo thưởng: số lượt/ngày, xu mỗi lượt, thời gian xem tối thiểu, nghỉ giữa các lượt
@@ -2742,7 +2742,7 @@ body.kbd-inline #chatDock .kbd.inline { border: 0; border-radius: 0; margin: 4px
       case 'walk':
         if (sl) return asleepErr();
         if (s.energy < 30) return { error: 'Bé mệt quá, chưa đi dạo nổi.' };
-        s.mood += 38; s.affection += 8; s.energy -= 22; s.water -= 14; s.satiety -= 9; s.hygiene -= 18;
+        s.mood += 38; s.affection += 8; s.energy -= 13; s.water -= 14; s.satiety -= 9; s.hygiene -= 18;
         msg = 'dắt bé đi dạo (bé khát nước và dính đầy bụi 🌳)'; break;
       case 'nap':
         if (sl) return { error: 'Bé đang ngủ rồi mà.' };
@@ -13330,7 +13330,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     mg8: { lv: 8, icon: '🃏', name: 'Lật hình ghép đôi', tip: 'Lật các thẻ để tìm cặp hình giống nhau. Ghép nhanh và ít lần sai sẽ được nhiều xu hơn.' },
     mg10c: { lv: 10, icon: '🐭', name: 'Bắt chuột nghịch ngợm', tip: 'Chạm vào chú chuột khi nó thò đầu ra để bắt. Đừng để chuột chạy mất nhé!', only: 'cat' },
     mg10d: { lv: 10, icon: '🐿️', name: 'Bắt sóc nghịch ngợm', tip: 'Chạm vào chú sóc khi nó thò ra để bắt. Đừng để sóc chạy mất nhé!', only: 'dog' },
-    mg15: { lv: 15, icon: '👩‍🍳', name: 'Đầu bếp siêu cấp', tip: 'Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.' },
+    mg12: { lv: 12, icon: '👩‍🍳', name: 'Đầu bếp siêu cấp', tip: 'Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.' },
     twin: { icon: '🐾', name: 'Đón bé thứ hai', tip: 'Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.' },
   };
   const CSS = `.unl{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(40,22,20,.38);animation:unlbg .35s ease-out backwards;font-family:var(--font-b,inherit)}
@@ -13372,6 +13372,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
     const lv = S.maxLevel || 1, key = 'petduo.unl.' + S.code, seen = st.get(key, null), form = (root.PETS && root.PETS.BREED_BY_ID[S.pet && S.pet.breed] || {}).form;
     const now = Object.keys(FEATS).filter(id => FEATS[id].lv && lv >= FEATS[id].lv && (!FEATS[id].only || FEATS[id].only === form));
     if (seen === null) { st.set(key, lv > 1 ? now : []); const C0 = root.CATALOG; st.set('petduo.unlt.' + S.code, C0 && S.inv ? C0.items.filter(i => i.drop && S.inv[i.id]).map(i => 'toy:' + i.id) : []); return; }
+    if (seen.includes('mg15') && !seen.includes('mg12')) seen.push('mg12');   // mini game cuối đã chuyển từ cấp 15 xuống 12
     const fresh = now.filter(id => !seen.includes(id));
     const C = root.CATALOG, owned = C && S.inv ? C.items.filter(i => i.drop && S.inv[i.id]).map(i => 'toy:' + i.id) : [], tk = 'petduo.unlt.' + S.code, tseen = st.get(tk, null);
     if (tseen === null) st.set(tk, owned); else { const nt = owned.filter(id => !tseen.includes(id)); if (nt.length) { st.set(tk, tseen.concat(nt)); fresh.push(...nt); } }
@@ -13382,7 +13383,7 @@ const fenceSvg = () => { const O = '#5a6479', W = '#f7f9ff', S = '#d3dcf0'; let 
   function demoBtn() {
     if (!root.ADS_ENABLED) return; const tp = document.getElementById('tPanel'); if (!tp || document.getElementById('btnUnlDemo')) return;
     const b = document.createElement('button'); b.className = 'trow'; b.id = 'btnUnlDemo'; b.innerHTML = '<span class="ti">🎬</span><span class="tl">Xem thử hiệu ứng mở khóa</span>';
-    b.onclick = () => { tp.hidden = true; const m = document.getElementById('btnMenu'); if (m) m.setAttribute('aria-expanded', false); show(['mg5', 'mg8', 'mg10c', 'mg10d', 'mg15', 'twin', 'toy:toy_fish', 'toy:toy_star', 'toy:toy_bell']); };
+    b.onclick = () => { tp.hidden = true; const m = document.getElementById('btnMenu'); if (m) m.setAttribute('aria-expanded', false); show(['mg5', 'mg8', 'mg10c', 'mg10d', 'mg12', 'twin', 'toy:toy_fish', 'toy:toy_star', 'toy:toy_bell']); };
     tp.append(b);
   }
   if (typeof document !== 'undefined') { document.addEventListener('DOMContentLoaded', demoBtn); setTimeout(demoBtn, 800); }
