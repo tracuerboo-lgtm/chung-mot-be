@@ -10,14 +10,14 @@
     mg15: { lv: 15, icon: '👩‍🍳', name: 'Đầu bếp siêu cấp', tip: 'Nấu món theo yêu cầu của khách thật nhanh để nhận thưởng lớn.' },
     twin: { icon: '🐾', name: 'Đón bé thứ hai', tip: 'Làm một nhiệm vụ nhỏ để đón thêm một bé về nhà. Bấm nút chọn bé ở góc trái phía dưới để bắt đầu.' },
   };
-  const CSS = `.unl{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(40,22,20,.55);animation:unlbg .35s ease-out both;font-family:var(--font-b,inherit)}
+  const CSS = `.unl{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(40,22,20,.38);animation:unlbg .35s ease-out backwards;font-family:var(--font-b,inherit)}
 .unl.out{animation:unlbgo .25s ease-in both}.unl.out .unc{animation:uncout .25s ease-in both}
-.unc{position:relative;width:min(300px,82vw);background:#fffaf0;border:3px solid #4a2c2a;border-radius:26px;box-shadow:0 6px 0 #4a2c2a,0 18px 40px rgba(0,0,0,.35);padding:26px 20px 14px;text-align:center;color:#4a2c2a;animation:uncin .55s cubic-bezier(.2,1.4,.4,1) both}
-.unc .ur{font-weight:800;font-size:12px;letter-spacing:.04em;color:#c0507a;margin-bottom:6px}
+.unc{position:relative;width:min(300px,82vw);background:rgba(255,246,230,.74);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:1.5px solid rgba(255,255,255,.7);border-radius:26px;box-shadow:0 0 0 1.5px rgba(74,44,42,.5),0 4px 0 rgba(74,44,42,.3),0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.75);padding:26px 20px 14px;text-align:center;color:#4a2c2a;animation:uncin .55s cubic-bezier(.2,1.4,.4,1) backwards}
+.unc .ur{font-weight:800;font-size:12px;letter-spacing:.04em;color:#b23d6c;margin-bottom:6px}
 .unc .ui{width:84px;height:84px;margin:-68px auto 10px;border-radius:50%;background:linear-gradient(180deg,#ffe08a,#ffc94a);border:3px solid #4a2c2a;box-shadow:0 4px 0 #4a2c2a;display:grid;place-items:center;font-size:44px;animation:uniw 1.6s ease-in-out .5s infinite}
 .unc .ui .tsv{display:block;width:54px;height:54px}.unc .ui .tsv svg{width:100%;height:100%;display:block}.unc h3{margin:0 0 8px;font-family:var(--font-h,inherit);font-size:22px;line-height:1.15}
-.unc p{margin:0 0 16px;font-size:14px;line-height:1.4;opacity:.85}
-.unc .us{font-size:12px;font-weight:800;opacity:.55;padding:6px 0 2px;animation:unlbl 1.6s ease-in-out infinite}
+.unc p{margin:0 0 16px;font-size:14px;line-height:1.4;opacity:.92;font-weight:700}
+.unc .us{font-size:12px;font-weight:800;opacity:.7;padding:6px 0 2px;animation:unlbl 1.6s ease-in-out infinite}
 .unl .spk{position:absolute;left:50%;top:50%;font-size:18px;pointer-events:none;animation:unspk .9s ease-out both}
 @keyframes unlbg{from{opacity:0}to{opacity:1}}@keyframes unlbgo{to{opacity:0}}
 @keyframes uncin{from{opacity:0;transform:scale(.35) translateY(30px)}to{opacity:1;transform:none}}@keyframes uncout{to{opacity:0;transform:scale(.9) translateY(10px)}}
